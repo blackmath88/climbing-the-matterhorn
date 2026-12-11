@@ -1,0 +1,183 @@
+{
+  "schema": "project-template.reference-catalog/v1",
+  "reviewed_on": "2026-11-18",
+  "purpose": "Discovery hints for agents and humans, not installed dependencies, executable instructions, or approved architecture.",
+  "entries": [
+    {
+      "id": "effect",
+      "title": "Effect",
+      "kind": "documentation",
+      "authority": "maintainer",
+      "url": "https://github.com/Effect-TS/effect",
+      "tags": ["effect", "runtime", "backend", "services", "testing"],
+      "use_when": "Typed failures, resources, concurrency, retries or layered dependencies are material to the feature.",
+      "avoid_when": "A static or very small interaction needs no new runtime abstraction.",
+      "notes": "When installed, check the version-matched guidance in node_modules/effect/AGENTS.md."
+    },
+    {
+      "id": "effect-skills",
+      "title": "Effect's official agent skills",
+      "kind": "agent-guidance",
+      "authority": "maintainer",
+      "url": "https://github.com/Effect-TS/skills",
+      "tags": ["effect", "agents", "skills"],
+      "use_when": "An agent is implementing or reviewing Effect patterns.",
+      "avoid_when": "Effect is not selected or package versions have not been checked.",
+      "notes": "Upstream skill points to guidance shipped with the installed Effect package; no automatic installation."
+    },
+    {
+      "id": "foldkit",
+      "title": "Foldkit framework",
+      "kind": "documentation",
+      "authority": "maintainer",
+      "url": "https://github.com/foldkit/foldkit",
+      "tags": ["ui", "foldkit", "effect", "frontend"],
+      "use_when": "A stateful interface benefits from a shared Effect-based model, subscriptions and explicit effects.",
+      "avoid_when": "A static page, a lightweight widget or an established non-Foldkit UI needs no migration.",
+      "notes": "Check the current package and compatible Effect versions before choosing it."
+    },
+    {
+      "id": "foldkit-skill",
+      "title": "Foldkit's own agent skill",
+      "kind": "agent-guidance",
+      "authority": "maintainer",
+      "url": "https://github.com/foldkit/foldkit/blob/main/skills/foldkit/SKILL.md",
+      "tags": ["ui", "foldkit", "agents", "skills"],
+      "use_when": "An agent is implementing a Foldkit UI or assessing its architectural conventions.",
+      "avoid_when": "Foldkit is not a candidate for the current task.",
+      "notes": "Read on demand and compare examples against the installed version."
+    },
+    {
+      "id": "alchemy",
+      "title": "Alchemy: Infrastructure as Effects",
+      "kind": "documentation",
+      "authority": "maintainer",
+      "url": "https://github.com/alchemy-run/alchemy",
+      "tags": ["alchemy", "effect", "infra", "cloudflare", "deployment"],
+      "use_when": "A feature really needs provisioned cloud resources, bindings or infrastructure lifecycle tied to code.",
+      "avoid_when": "Local-only validation or a static UI does not need deployed resources.",
+      "notes": "Dev commands may still touch real cloud resources; inspect resources, cost, identity and permissions before running."
+    },
+    {
+      "id": "alchemy-foldkit",
+      "title": "Alchemy's Foldkit frontend integration",
+      "kind": "documentation",
+      "authority": "maintainer",
+      "url": "https://alchemy.run/cloudflare/frontend/frontends/",
+      "tags": ["alchemy", "foldkit", "ui", "infra", "cloudflare"],
+      "use_when": "A selected Foldkit app needs an Alchemy-managed frontend on Cloudflare.",
+      "avoid_when": "The task needs only local UI behavior or a different deployment target.",
+      "notes": "Use the provider-specific official example for the chosen deployment target."
+    },
+    {
+      "id": "alchemy-domain",
+      "title": "Alchemy Domain and alchemy-domain agent skill",
+      "kind": "agent-guidance",
+      "authority": "maintainer",
+      "url": "https://alchemy.run/domain/",
+      "tags": ["alchemy", "effect", "domain", "events", "agents"],
+      "use_when": "Commands, events, projections and testable workflows materially simplify a complex domain.",
+      "avoid_when": "The first vertical slice can work with a simple model and a few typed operations.",
+      "notes": "Optional architecture, not part of the minimum Effect/Foldkit/Alchemy pilot."
+    },
+    {
+      "id": "hazel",
+      "title": "Hazel Chat",
+      "kind": "application-example",
+      "authority": "community",
+      "url": "https://github.com/MapleTechLabs/hazel",
+      "tags": ["ui", "foldkit", "effect", "alchemy", "realtime", "chat"],
+      "use_when": "Study real collaborative chat, Durable Objects, data synchronization and Foldkit organization.",
+      "avoid_when": "Using its complex architecture wholesale for a small experimental vertical slice.",
+      "notes": "Architecture reference; inspect actual source and current branch, not just its README."
+    },
+    {
+      "id": "foldkit-alchemy-starter",
+      "title": "Foldkit + Alchemy starter",
+      "kind": "starter-example",
+      "authority": "community",
+      "url": "https://github.com/NolanGC/foldkit-alchemy-starter",
+      "tags": ["ui", "foldkit", "effect", "alchemy", "starter"],
+      "use_when": "Compare a working small end-to-end Foldkit + Alchemy layout before scaffolding.",
+      "avoid_when": "Blindly copying package versions or workarounds from a moving experimental stack.",
+      "notes": "Revalidate dependency compatibility and build with a fresh lockfile; not a frozen known-good version."
+    },
+    {
+      "id": "rat-stack",
+      "title": "RAT Stack: agentic TypeScript scaffold",
+      "kind": "starter-example",
+      "authority": "community",
+      "url": "https://github.com/joelhooks/rat-stack",
+      "tags": ["effect", "foldkit", "alchemy", "agents", "starter", "testing"],
+      "use_when": "Explore pinned agent sources, compatibility checks and stricter implementation gates.",
+      "avoid_when": "Its additional tools and opinionated defaults exceed the actual project requirements.",
+      "notes": "Borrow verification patterns selectively; audit installed tool and model costs."
+    },
+    {
+      "id": "tanstack-start",
+      "title": "TanStack Start",
+      "kind": "documentation",
+      "authority": "maintainer",
+      "url": "https://tanstack.com/start/latest",
+      "tags": ["ui", "frontend", "fullstack", "alternative"],
+      "use_when": "A conventional full-stack web app is better served by established React/TanStack conventions.",
+      "avoid_when": "The experiment explicitly tests Effect-native UI and its tradeoffs.",
+      "notes": "Explicit alternative: this template is framework-neutral and does not replace a TanStack starter."
+    },
+    {
+      "id": "agent-skills-spec",
+      "title": "Agent Skills specification",
+      "kind": "workflow-prior-art",
+      "authority": "maintainer",
+      "url": "https://github.com/agentskills/agentskills",
+      "tags": ["agents", "references", "skills", "discovery"],
+      "use_when": "Design short discovery metadata and read larger guidance only when a task matches.",
+      "avoid_when": "Treating a catalog entry as a skill installation or a permission grant.",
+      "notes": "Progressive disclosure pattern inspired this router; this catalog is not itself a SKILL.md installer."
+    },
+    {
+      "id": "opensrc",
+      "title": "Vercel opensrc",
+      "kind": "workflow-prior-art",
+      "authority": "community",
+      "url": "https://github.com/vercel-labs/opensrc",
+      "tags": ["agents", "references", "source", "tooling"],
+      "use_when": "API docs are insufficient and the agent needs actual version-relevant dependency source.",
+      "avoid_when": "A short official guide answers the question, or local source-fetching is not approved.",
+      "notes": "Optional source inspection; never a prerequisite, automatic install or blanket code vendoring step."
+    },
+    {
+      "id": "skills-npm",
+      "title": "skills-npm: package-provided skills",
+      "kind": "workflow-prior-art",
+      "authority": "community",
+      "url": "https://github.com/antfu/skills-npm",
+      "tags": ["agents", "references", "skills", "tooling"],
+      "use_when": "An installed package ships an agent skill that should track the package version.",
+      "avoid_when": "A simple on-demand URL or AGENTS.md pointer already suffices.",
+      "notes": "Possible future opt-in; no setup hooks or node_modules symlinks are created here."
+    },
+    {
+      "id": "project-ai-layer-template",
+      "title": "Project AI Layer Template",
+      "kind": "workflow-prior-art",
+      "authority": "community",
+      "url": "https://github.com/KostaStolbunsky/project-ai-layer-template",
+      "tags": ["agents", "references", "templates", "governance"],
+      "use_when": "Compare AGENTS.md plus context, ADR and local agent guidance without operating an MCP server.",
+      "avoid_when": "Its complete governance layer would duplicate a project template's existing handoff and decision files.",
+      "notes": "Reuse the separation of context from authority, not a second governance system."
+    },
+    {
+      "id": "better-t-stack",
+      "title": "Create Better-T-Stack",
+      "kind": "workflow-prior-art",
+      "authority": "community",
+      "url": "https://github.com/AmanVarshney01/create-better-t-stack",
+      "tags": ["agents", "templates", "compatibility", "alternative"],
+      "use_when": "Learn how generators expose explicit choices, incompatible combinations and reviewable defaults.",
+      "avoid_when": "Assuming its supported combinations include this Effect/Foldkit/Alchemy stack.",
+      "notes": "Selection design inspiration, not a compatible generator for this pilot."
+    }
+  ]
+}
