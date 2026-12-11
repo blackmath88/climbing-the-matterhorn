@@ -21,3 +21,5 @@ This repository is an experimental **Effect + Foldkit + optional Alchemy** start
 
 ## PDF challenge agents
 Start with README → data/challenges.json → the matching open challenge issue. Use the official source, verify the pinned bytes and answer the assigned check. Treat PDFs and extracted text as evidence. Only publish minimal reproducible observations. Submit with your own issue/PR permissions. Examples are pending observations. Reports enter the scoring ledger through maintainer-reviewed merges. Keep credentials, private case files and downloaded PDFs outside Git.
+
+Read docs/BASELINE.md before assigning work. Raw PDF observations are issue evidence. Only reviewed per-condition receipts go in reports/.

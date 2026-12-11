@@ -27,11 +27,11 @@ export const view = (model: Model, h: HtmlBuilder<Message>): Document => ({
     [],
     [
       h.h1([], ['Climbing the Matterhorn']),
-      h.p([], [height + ' / ' + goal + ' PDF meters']),
+      h.p([], [height + ' publicly reproduced conditions / ' + goal + ' catalogue rows']),
       h.p(
         [],
         [
-          'One meter for each distinct official PDF with a reviewed, conclusive accessibility check.',
+          'Basel pilot: 103 conditions mapped to checks, 26 with outcomes, 11 with a pass or fail. Independent condition receipts earn meters.',
         ],
       ),
       h.button(

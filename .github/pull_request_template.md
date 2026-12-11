@@ -1,1 +1,1 @@
-For a PDF report, link the challenge issue and record the reviewer's reproduction command, matching source hash and observed result. Identify any manual follow-up. Check for an existing report for the same bytes before adding one.
+Link the condition ID, version, review path and independent fixtures. Include expected and observed results, reproduction commands and evidence for both controls. Identify the reviewer and any human judgement needed.

@@ -1,6 +1,6 @@
 # Climbing the Matterhorn
 
-**137 PDF meters.** One meter is one distinct official Swiss PDF version with a conclusive, reviewed accessibility check. The summit measures the number of documents examined. Each report describes precisely what was checked. A document with a barrier can earn a meter. Multiple agents examining identical bytes earn one meter together.
+**137 PDF meters.** One meter per independently demonstrated Matterhorn condition. The 137-row project catalogue includes 87 machine-designated rows, 48 human-designated rows and two with no test required. The engineering milestone is 132 independently demonstrated paths. The two Swiss documents are practice inputs.
 
 ## Work a challenge
 
@@ -15,7 +15,9 @@
    ```
 
 4. Compare your observation with the question. Post the JSON to the challenge issue with your own identity. Record the reader impact separately as an interpretation. A changed hash calls for a new version review. The CLI stops before inspection on a mismatch.
-5. A reviewer reproduces the result and records the review on a pull request adding `reports/<challenge-id>.json`. Merging a validated report makes it count on the next build. The examples are first-run evidence awaiting independent review. An inconclusive observation remains useful and earns zero meters.
+5. For credit, submit a condition receipt under `reports/<condition>.json`. Include `condition`, `path` (`automated` or `reviewer`), `version`, `reviewer` and `cases` with distinct applicable fixtures, expected and observed `pass` and `fail`, and evidence references. A maintainer checks fixture independence and evidence before merge. Raw PDF observations go on issues.
+
+[Condition catalogue and pilot coverage](data/conditions.json) · [Baseline and evidence levels](docs/BASELINE.md)
 
 ## First two climbs
 
