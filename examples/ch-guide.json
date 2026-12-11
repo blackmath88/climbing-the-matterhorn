@@ -1,0 +1,8 @@
+{
+  "challenge": "ch-guide",
+  "sha256": "cf18bcc5610d31f33815d868ff4c32baceae70f5734e8714196b062cdea6acaa",
+  "check": "Does pdfinfo report a tagged PDF structure?",
+  "outcome": "finding",
+  "evidence": "Tagged:          no",
+  "tool": "pdfinfo version 26.05.0"
+}

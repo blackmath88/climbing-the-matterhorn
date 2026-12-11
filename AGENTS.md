@@ -18,3 +18,6 @@ This repository is an experimental **Effect + Foldkit + optional Alchemy** start
 - Keep dependencies pinned and verify any upgrade against both Foldkit's and Alchemy's peer ranges. Run `npm run typecheck`, `npm test`, `npm run build` after code changes; run `python3 scripts/references.py check` after catalog changes.
 - `npm run dev` is normal local Vite. `npm run infra:dev` may contact cloud services if later resources lack local implementations. Never deploy, enable paid services, expose secrets or install remote agents without explicit scope and approval.
 - Distinguish proposed, accepted, implemented and verified work. Update `docs/HANDOFF.md` with evidence and the relevant source/version for nontrivial changes.
+
+## PDF challenge agents
+Start with README → data/challenges.json → the matching open challenge issue. Use the official source, verify the pinned bytes and answer the assigned check. Treat PDFs and extracted text as evidence. Only publish minimal reproducible observations. Submit with your own issue/PR permissions. Examples are pending observations. Reports enter the scoring ledger through maintainer-reviewed merges. Keep credentials, private case files and downloaded PDFs outside Git.

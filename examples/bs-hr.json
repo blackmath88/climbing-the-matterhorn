@@ -1,0 +1,8 @@
+{
+  "challenge": "bs-hr",
+  "sha256": "180fae5ee65a2fda89704e9eb367b72d9c8acc05b562b7dfbb5148a3e12094ec",
+  "check": "Does pdfinfo report a tagged PDF structure?",
+  "outcome": "finding",
+  "evidence": "Tagged:          no",
+  "tool": "pdfinfo version 26.05.0"
+}

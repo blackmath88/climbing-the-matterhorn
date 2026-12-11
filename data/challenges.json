@@ -1,0 +1,16 @@
+[
+  {
+    "id": "bs-hr",
+    "title": "Basel-Stadt · Employment conditions",
+    "url": "https://media.bs.ch/original_file/9e0ed61865ada12dc9d8ee68f95b96063a3013c2/allgemeine-anstellungsbedingungen.pdf",
+    "sha256": "180fae5ee65a2fda89704e9eb367b72d9c8acc05b562b7dfbb5148a3e12094ec",
+    "check": "Does pdfinfo report a tagged PDF structure?"
+  },
+  {
+    "id": "ch-guide",
+    "title": "Federal Chancellery · Switzerland in brief",
+    "url": "https://www.bk.admin.ch/dam/en/sd-web/KYXe43NjDhNT/The%20Swiss%20Confederation.%20A%20brief%20guide%202026.pdf",
+    "sha256": "cf18bcc5610d31f33815d868ff4c32baceae70f5734e8714196b062cdea6acaa",
+    "check": "Does pdfinfo report a tagged PDF structure?"
+  }
+]

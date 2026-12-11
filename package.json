@@ -1,5 +1,5 @@
 {
-  "name": "effect-foldkit-alchemy-template",
+  "name": "climbing-the-matterhorn",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -15,7 +15,8 @@
     "format": "oxfmt",
     "test": "vitest run",
     "test:infra-guard": "node --test tests/deploy-gate.test.mjs",
-    "lint": "oxlint src && effect-tsgo patch --no-typescript --oxlint && oxlint --config .oxlintrc.effect.json --deny-warnings src"
+    "lint": "oxlint src && effect-tsgo patch --no-typescript --oxlint && oxlint --config .oxlintrc.effect.json --deny-warnings src",
+    "inspect": "node scripts/inspect.mjs"
   },
   "dependencies": {
     "@effect/platform-browser": "4.1.4",

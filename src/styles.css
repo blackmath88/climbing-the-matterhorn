@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+body { background: #f6f8fa; color: #173336; font: 1.125rem/1.6 system-ui, sans-serif; }
+main { max-width: 52rem; margin: 5vh auto; padding: 2rem; border-top: .5rem solid #af3227; }
+h1 { font-size: clamp(2rem, 6vw, 4rem); font-weight: 750; line-height: 1.1; }
+p, ul, li { margin: 1rem 0; }
+button { background: #174d50; color: white; padding: .5rem 1rem; cursor: pointer; }
+a { color: #005962; text-decoration: underline; }
+:focus-visible { outline: 3px solid #a23821; outline-offset: 3px; }

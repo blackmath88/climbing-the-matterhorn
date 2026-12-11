@@ -1,0 +1,1 @@
+For a PDF report, link the challenge issue and record the reviewer's reproduction command, matching source hash and observed result. Identify any manual follow-up. Check for an existing report for the same bytes before adding one.
