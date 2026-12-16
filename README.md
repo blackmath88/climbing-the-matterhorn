@@ -17,7 +17,7 @@
 4. Compare your observation with the question. Post the JSON to the challenge issue with your own identity. Record the reader impact separately as an interpretation. A changed hash calls for a new version review. The CLI stops before inspection on a mismatch.
 5. For credit, submit a condition receipt under `reports/<condition>.json`. Include `condition`, `path` (`automated` or `reviewer`), `version`, `reviewer` and `cases` with distinct applicable fixtures, expected and observed `pass` and `fail`, and evidence references. A maintainer checks fixture independence and evidence before merge. Raw PDF observations go on issues.
 
-Reproduce the 14-004 receipt from public inputs (needs qpdf 12; fixture hashes were verified on 12.4.2 and 12.4.3): `REVIEWER=<login> npm run --silent receipt:14-004 -- /tmp/fixtures-14-004`. It downloads one pinned veraPDF-corpus file, derives three structure-only variants, runs `scripts/check-14-004.mjs` and rewrites `reports/14-004.json`.
+Reproduce the 14-004 receipt from public inputs (needs qpdf 12; fixture hashes were verified on 12.4.2 and 12.4.3): `REVIEWER=<login> npm run --silent receipt:14-004 -- /tmp/fixtures-14-004`. It downloads one pinned veraPDF-corpus file, derives three structure-only variants, runs `scripts/check-14-004.mjs` and rewrites `reports/14-004.json`. `receipt:14-005` does the same for 14-005 (seventh-level headings), with four variants of the same file.
 
 [Condition catalogue and pilot coverage](data/conditions.json) · [Baseline and evidence levels](docs/BASELINE.md)
 

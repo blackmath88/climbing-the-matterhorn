@@ -19,7 +19,10 @@
     "inspect": "node scripts/inspect.mjs",
     "check:14-004": "node scripts/check-14-004.mjs",
     "fixtures:14-004": "node scripts/fixtures-14-004.mjs",
-    "receipt:14-004": "node scripts/receipt-14-004.mjs"
+    "receipt:14-004": "node scripts/receipt-14-004.mjs",
+    "check:14-005": "node scripts/check-14-005.mjs",
+    "fixtures:14-005": "node scripts/fixtures-14-005.mjs",
+    "receipt:14-005": "node scripts/receipt-14-005.mjs"
   },
   "dependencies": {
     "@effect/platform-browser": "4.1.4",
