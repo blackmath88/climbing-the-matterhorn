@@ -24,3 +24,7 @@ In a 1,000-file Basel sample, 103 conditions were mapped to executable checks. O
 [Research status and Basel talking points](STATUS.md) record the public baseline at c432a71. The two receipts in reports/ are deterministic checks on H-designated conditions. PR #5 was still open at review. The detailed Matterhorn 1.1 tables match the 137 catalogue IDs and their designations (87 M, 48 H, 2 without a test). The introductory count differs. Keep the scoring cap of 135 separate from the 132 milestone and documentation of all 137 entries.
 
 On the next receipt merge, refresh the dated README and status counts from reports/ and the PR state. Preserve the historical pilot and track experimental candidates separately. Review fixture independence and missing failures before awarding credit. No scanner, score, deployment or dependencies changed in this documentation pass.
+
+## Public report and review inbox
+
+See [MISSIONS.md](MISSIONS.md). Baseline 98991f1, Node 24. Run `node --test tests/mission.test.mjs tests/deploy-gate.test.mjs` and `node scripts/build-report.mjs`. The report and local triage use Node built-ins only. Run the reviewer from a separate trusted main checkout. Do not run PR code on the review host. The workflow and Worker config require owner-side activation. No deployment or persistent agent was verified here. Keep the Foldkit app and Alchemy deployment guard intact.

@@ -1,0 +1,14 @@
+name: PDF observation
+description: Submit a result from a pinned public challenge
+title: "[Observation] "
+body:
+  - type: markdown
+    attributes:
+      value: "Keep the title prefix. Paste only the JSON from npm run --silent inspect. Never attach a PDF, credentials or personal information."
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation
+      render: json
+    validations:
+      required: true
