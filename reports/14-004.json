@@ -1,0 +1,32 @@
+{
+  "condition": "14-004",
+  "path": "automated",
+  "version": "climbing:14-004:heading-numerals (scripts/check-14-004.mjs), qpdf version 12.4.3",
+  "reviewer": "blackmath88",
+  "cases": [
+    {
+      "fixture": "veraPDF-corpus bb75f4f0 PDF_UA-1/7.4 Headings/7.4.2 Numbered headings/7.4.2-t01-pass-a.pdf (CC BY 4.0), sha256 9a1aac50a3e4a7add225665db9fcafbdc74dc5d8ec70884ce214fabdde306f10",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: /H1 23 0 R at StructTreeRoot/K[0]/K[1]; role chain /H1; page 1: /H2 24 0 R at StructTreeRoot/K[0]/K[2]; role chain /H2"
+    },
+    {
+      "fixture": "/H2 renamed /HII, role-mapped to the unnumbered /H; derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-004.mjs, sha256 6e84cec39933df0bbb0fa5306e172a7428ea1516dcfa53604c130ff4c5203872",
+      "expected": "fail",
+      "observed": "fail",
+      "evidence": "page 1: /HII 15 0 R at StructTreeRoot/K[0]/K[2]; role chain /HII -> /H"
+    },
+    {
+      "fixture": "/H2 renamed /HII, role-mapped to /H2 (allowed); derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-004.mjs, sha256 928d992fbf4268435082f3ead119d660a9dee0f990ae00e4ef6fad03289eecd4",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: /H1 14 0 R at StructTreeRoot/K[0]/K[1]; role chain /H1; page 1: /HII 15 0 R at StructTreeRoot/K[0]/K[2]; role chain /HII -> /H2"
+    },
+    {
+      "fixture": "/H1 renamed /Heading_I, role-mapped to /P; derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-004.mjs, sha256 84bb0e5b798bf1d5b62ff63dcce00109245b8a8b44fe38a1d2bfebffadb7ff32",
+      "expected": "fail",
+      "observed": "fail",
+      "evidence": "page 1: /Heading_I 14 0 R at StructTreeRoot/K[0]/K[1]; role chain /Heading_I -> /P"
+    }
+  ]
+}

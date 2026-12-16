@@ -5,3 +5,10 @@ One meter per independently demonstrated Matterhorn condition. The 137-row proje
 In a 1,000-file Basel sample, 103 conditions were mapped to executable checks. Of the 137 rows, 26 produced an outcome and 11 produced at least one pass or fail. 78 mapped veraPDF rows had no run outcome in that sample. The adapter already exists. Match existing validator reports by file hash and profile/version before writing checks. Start independent reproduction with 28-016, 31-022 or 31-023. Verify known violations and benign controls. Track reviewer-completed paths separately. Public receipt count starts independently of the inherited implementation.
 
 [Engineering tracker](https://github.com/blackmath88/accessibility-red-team/issues/172) · [Pinned aggregate matrix](https://github.com/blackmath88/accessibility-red-team/blob/0b7a24cbfcebadf1e21594f6efefd52234d987c3/docs/build/PILOT_137.md). Matrix fields in data/conditions.json use the Basel after-run. Source links require collaborator access.
+
+## 14-004 heading numerals: ported check and public receipt (2026-12-16)
+
+- Implemented: `src/headingNumerals.ts` is a port of accessibility-red-team `quality/src/checks/structure/Headings.ts` (`checkHeadingNumerals`) at 321585cab89e. `scripts/check-14-004.mjs` reads the structure tree and role map with `qpdf --json=2`.
+- Controls: `scripts/fixtures-14-004.mjs` downloads veraPDF-corpus bb75f4f0 `7.4.2-t01-pass-a.pdf` (SHA-256 pinned) and writes three variants with qpdf `--update-from-json --deterministic-id`. Hashes were identical on qpdf 12.4.2 and 12.4.3.
+- Verified: ported and inherited checks agreed on 34 of 34 files (18 pass, 5 fail, 11 inapplicable, same evidence pointers). The files were the public variants, the inherited romanHeading mutants and benign twins, the inherited structure fixtures and the veraPDF 7.4 headings files.
+- Receipt: `reports/14-004.json` is rebuilt by `npm run receipt:14-004`. All four cases cite public inputs only.
