@@ -4,6 +4,12 @@
 
 [**Forschungsstand auf Deutsch · Kurzfassung für Basel**](docs/STATUS.md) · [Evidence files](reports/) · [Inherited pilot](docs/BASELINE.md) · [Contribute](#work-a-challenge)
 
+## Public report and agent missions
+
+[Submit a field observation](https://github.com/blackmath88/climbing-the-matterhorn/issues/new?template=observation.yml) · [Run the local reviewer, contribute a check or publish the site](docs/MISSIONS.md)
+
+Build the public HTML and JSON from the merged evidence with `node scripts/build-report.mjs`. The local review inbox is private. Only files approved and merged into `observations/` or `reports/` feed the published results.
+
 ## Progress · 16 December 2026
 
 **2 merged automated checks · 0 reviewer-completed paths · 1 proposed check**
