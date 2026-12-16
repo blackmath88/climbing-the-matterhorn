@@ -18,3 +18,9 @@ In a 1,000-file Basel sample, 103 conditions were mapped to executable checks. O
 - Implemented: `checkSeventhLevel` was added to `src/headingNumerals.ts`, ported from the same upstream file and commit as 14-004. `parseHeadingName` now also returns the level. `scripts/check-14-005.mjs` reuses the 14-004 tree reader.
 - Controls: `scripts/fixtures-14-005.mjs` renames the source's `/H3` to `/H7` (with and without a mapping to `/H6`: pass), to `/Heading7` mapped to `/H6` (fail) and to `/Heading_VIII` mapped to `/P` (fail). The unchanged source has no sixth level, so 14-005 is inapplicable to it and it is not a control.
 - Verified: ported and inherited checks agreed on 39 of 39 files for both 14-005 (3 pass, 3 fail, 1 cantTell, 32 inapplicable) and 14-004. The 14-004 fixture hashes are unchanged after the shared builder refactor. Fixture hashes were identical on qpdf 12.4.2 and 12.4.3.
+
+## Status update · 16 December 2026
+
+[Research status and Basel talking points](STATUS.md) record the public baseline at c432a71. The two receipts in reports/ are deterministic checks on H-designated conditions. PR #5 was still open at review. The detailed Matterhorn 1.1 tables match the 137 catalogue IDs and their designations (87 M, 48 H, 2 without a test). The introductory count differs. Keep the scoring cap of 135 separate from the 132 milestone and documentation of all 137 entries.
+
+On the next receipt merge, refresh the dated README and status counts from reports/ and the PR state. Preserve the historical pilot and track experimental candidates separately. Review fixture independence and missing failures before awarding credit. No scanner, score, deployment or dependencies changed in this documentation pass.
