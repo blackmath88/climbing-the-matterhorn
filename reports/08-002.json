@@ -1,0 +1,26 @@
+{
+  "condition": "08-002",
+  "path": "automated",
+  "version": "climbing:08-002:ocr-text-tagged (scripts/check-08-002.mjs), qpdf version 12.4.3",
+  "reviewer": "blackmath88",
+  "cases": [
+    {
+      "fixture": "veraPDF-corpus bb75f4f0 PDF_UA-1/7.21 Fonts/7.21.3 Composite fonts/7.21.3.3 CMaps/7.21.3.3-t01-pass-a.pdf (CC BY 4.0), sha256 934aad4663e50b28a7b244921cb68ba0df7b7a9953351b7d6cb45397768b1b4b",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: obj:21 0 R at byte 145: invisible text inside tagged marked content with MCID 0"
+    },
+    {
+      "fixture": "a 1x1 image XObject painted on the page; invisible text still tagged; derived from verapdf-7.21.3.3-t01-pass-a.pdf by fixtures-08-002.mjs, sha256 3d1dfdc0a5712308f23ba6b17d43478d7b0e5f9db2502972bc6fc4441ccc8cf6",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: obj:21 0 R at byte 174: invisible text inside tagged marked content with MCID 0"
+    },
+    {
+      "fixture": "a 1x1 image XObject painted on the page; structure tree no longer references the invisible text; derived from verapdf-7.21.3.3-t01-pass-a.pdf by fixtures-08-002.mjs, sha256 4e71b9699601ef82b3664f9fd4cbf0370f8dbfee1e4a1a8ac2f9e6f7c2fa9954",
+      "expected": "fail",
+      "observed": "fail",
+      "evidence": "page 1: obj:21 0 R at byte 174: invisible text outside tagged marked content"
+    }
+  ]
+}

@@ -22,7 +22,10 @@
     "receipt:14-004": "node scripts/receipt-14-004.mjs",
     "check:14-005": "node scripts/check-14-005.mjs",
     "fixtures:14-005": "node scripts/fixtures-14-005.mjs",
-    "receipt:14-005": "node scripts/receipt-14-005.mjs"
+    "receipt:14-005": "node scripts/receipt-14-005.mjs",
+    "check:08-002": "node scripts/check-08-002.mjs",
+    "fixtures:08-002": "node scripts/fixtures-08-002.mjs",
+    "receipt:08-002": "node scripts/receipt-08-002.mjs"
   },
   "dependencies": {
     "@effect/platform-browser": "4.1.4",

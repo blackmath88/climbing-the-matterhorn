@@ -1,6 +1,6 @@
 // Run the 14-004 heading-numerals check on local PDFs: npm run --silent check:14-004 -- <file.pdf>...
 // Reads the structure tree and role map with `qpdf --json=2`; prints one JSON line per file.
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { realpathSync } from 'node:fs'
 import { readFileSync } from 'node:fs'
@@ -14,6 +14,14 @@ const options = {
   env: { ...process.env, LC_ALL: 'C' },
   maxBuffer: 1 << 28,
   timeout: 60000,
+}
+// qpdf's JSON for a file. Exit code 3 means qpdf succeeded with warnings (a damaged but readable
+// file), which upstream accepts too; any other non-zero code is an error.
+export const qpdfJson = (file, args) => {
+  const result = spawnSync('qpdf', [...args, '--', resolve(file)], options)
+  if (result.status !== 0 && result.status !== 3)
+    throw new Error(`qpdf failed on ${file}: ${result.stderr || result.error}`)
+  return JSON.parse(result.stdout)
 }
 export const qpdfVersion = () =>
   execFileSync('qpdf', ['--version'], options).split('\n')[0]
@@ -35,9 +43,7 @@ const isRef = value =>
   typeof value === 'string' && / 0 R$|^\d+ \d+ R$/.test(value)
 
 export const readElements = file => {
-  const json = JSON.parse(
-    execFileSync('qpdf', ['--json=2', resolve(file)], options),
-  )
+  const json = qpdfJson(file, ['--json=2'])
   const objects = json.qpdf[1]
   const get = value => (isRef(value) ? objects[`obj:${value}`]?.value : value)
   const catalog = get(objects.trailer.value['/Root'])
