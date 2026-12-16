@@ -12,3 +12,9 @@ In a 1,000-file Basel sample, 103 conditions were mapped to executable checks. O
 - Controls: `scripts/fixtures-14-004.mjs` downloads veraPDF-corpus bb75f4f0 `7.4.2-t01-pass-a.pdf` (SHA-256 pinned) and writes three variants with qpdf `--update-from-json --deterministic-id`. Hashes were identical on qpdf 12.4.2 and 12.4.3.
 - Verified: ported and inherited checks agreed on 34 of 34 files (18 pass, 5 fail, 11 inapplicable, same evidence pointers). The files were the public variants, the inherited romanHeading mutants and benign twins, the inherited structure fixtures and the veraPDF 7.4 headings files.
 - Receipt: `reports/14-004.json` is rebuilt by `npm run receipt:14-004`. All four cases cite public inputs only.
+
+## 14-005 seventh-level headings: ported check and public receipt (2026-12-16)
+
+- Implemented: `checkSeventhLevel` was added to `src/headingNumerals.ts`, ported from the same upstream file and commit as 14-004. `parseHeadingName` now also returns the level. `scripts/check-14-005.mjs` reuses the 14-004 tree reader.
+- Controls: `scripts/fixtures-14-005.mjs` renames the source's `/H3` to `/H7` (with and without a mapping to `/H6`: pass), to `/Heading7` mapped to `/H6` (fail) and to `/Heading_VIII` mapped to `/P` (fail). The unchanged source has no sixth level, so 14-005 is inapplicable to it and it is not a control.
+- Verified: ported and inherited checks agreed on 39 of 39 files for both 14-005 (3 pass, 3 fail, 1 cantTell, 32 inapplicable) and 14-004. The 14-004 fixture hashes are unchanged after the shared builder refactor. Fixture hashes were identical on qpdf 12.4.2 and 12.4.3.

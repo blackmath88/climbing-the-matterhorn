@@ -15,7 +15,7 @@ export const SOURCE = {
   name: 'verapdf-7.4.2-t01-pass-a.pdf',
 }
 
-// Each variant renames one /H1–/H6 element and adds one role-map entry; content streams are untouched.
+// Each variant renames one /H1–/H6 element and, when mapTo is set, adds one role-map entry; content streams are untouched.
 export const VARIANTS = [
   {
     name: 'roman-to-H.pdf',
@@ -47,7 +47,8 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const qpdf = args =>
   execFileSync('qpdf', args, { encoding: 'utf8', maxBuffer: 1 << 28 })
 
-const variant = (source, out, { level, rename, mapTo }) => {
+// mapTo undefined: rename only, no role-map entry.
+export const variant = (source, out, { level, rename, mapTo }) => {
   const objects = JSON.parse(qpdf(['--json=2', '--json-key=qpdf', source]))
     .qpdf[1]
   const get = ref => objects[`obj:${ref}`]?.value
@@ -67,12 +68,16 @@ const variant = (source, out, { level, rename, mapTo }) => {
       { jsonversion: 2 },
       {
         [ref]: { value: { ...element.value, '/S': `/${rename}` } },
-        [`obj:${rootRef}`]: {
-          value: {
-            ...root,
-            '/RoleMap': { ...roleMap, [`/${rename}`]: `/${mapTo}` },
-          },
-        },
+        ...(mapTo === undefined
+          ? {}
+          : {
+              [`obj:${rootRef}`]: {
+                value: {
+                  ...root,
+                  '/RoleMap': { ...roleMap, [`/${rename}`]: `/${mapTo}` },
+                },
+              },
+            }),
       },
     ],
   }
@@ -85,25 +90,31 @@ const variant = (source, out, { level, rename, mapTo }) => {
   }
 }
 
-if (fileURLToPath(import.meta.url) === realpathSync(process.argv[1] ?? '.')) {
-  const dir = resolve(process.argv[2] ?? 'fixtures-14-004')
+// Download and verify the source, then write each variant; one JSON line per file on stdout.
+// withSource: also list the unchanged source as a pass control.
+export const build = async (dir, variants, withSource) => {
   mkdirSync(dir, { recursive: true })
   const bytes = Buffer.from(await (await fetch(SOURCE.url)).arrayBuffer())
   if (sha(bytes) !== SOURCE.sha256)
     throw new Error('Source bytes changed. Review the new version first.')
   const source = join(dir, SOURCE.name)
   writeFileSync(source, bytes)
-  console.log(
-    JSON.stringify({
-      file: source,
-      expected: 'pass',
-      why: 'unchanged veraPDF source',
-      sha256: SOURCE.sha256,
-    }),
-  )
-  for (const v of VARIANTS) {
+  if (withSource)
+    console.log(
+      JSON.stringify({
+        file: source,
+        expected: 'pass',
+        why: 'unchanged veraPDF source',
+        sha256: SOURCE.sha256,
+      }),
+    )
+  for (const v of variants) {
     const out = join(dir, v.name)
     variant(source, out, v)
     console.log(JSON.stringify({ file: out, expected: v.expected, why: v.why }))
   }
+}
+
+if (fileURLToPath(import.meta.url) === realpathSync(process.argv[1] ?? '.')) {
+  await build(resolve(process.argv[2] ?? 'fixtures-14-004'), VARIANTS, true)
 }

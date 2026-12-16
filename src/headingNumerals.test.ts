@@ -1,6 +1,10 @@
 import { expect, test } from 'vitest'
 
-import { checkHeadingNumerals, parseHeadingName } from './headingNumerals'
+import {
+  checkHeadingNumerals,
+  checkSeventhLevel,
+  parseHeadingName,
+} from './headingNumerals'
 
 test('recognises numbered heading names', () => {
   expect(parseHeadingName('H3')?.numeral).toBe('arabic')
@@ -33,4 +37,24 @@ test('fails a non-Arabic heading tag only when no Arabic heading is on its role 
   expect(checkHeadingNumerals([element('HII', ['H'])]).evidence).toEqual([
     'page 1: /HII; role chain /HII -> /H',
   ])
+})
+
+test('reads heading levels', () => {
+  expect(parseHeadingName('H7')?.level).toBe(7)
+  expect(parseHeadingName('Heading_VIII')?.level).toBe(8)
+  expect(parseHeadingName('HIV')?.level).toBe(4)
+  expect(parseHeadingName('H٣')?.level).toBeUndefined()
+})
+
+test('14-005: deeper levels need an H-numbered type of level 7 or more on the chain', () => {
+  const outcome = (...elements: ReturnType<typeof element>[]) =>
+    checkSeventhLevel(elements).outcome
+  expect(outcome(element('H1'), element('H3'))).toBe('inapplicable')
+  expect(outcome(element('H6'))).toBe('cantTell')
+  expect(outcome(element('H7'))).toBe('pass')
+  expect(outcome(element('H7', ['H6']))).toBe('pass')
+  expect(outcome(element('HVII', ['H6']))).toBe('pass')
+  expect(outcome(element('Heading7', ['H6']))).toBe('fail')
+  expect(outcome(element('H7'), element('Heading_VIII', ['P']))).toBe('fail')
+  expect(checkSeventhLevel(undefined).outcome).toBe('inapplicable')
 })

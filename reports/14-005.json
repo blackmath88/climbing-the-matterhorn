@@ -1,0 +1,32 @@
+{
+  "condition": "14-005",
+  "path": "automated",
+  "version": "climbing:14-005:seventh-level-heading (scripts/check-14-005.mjs), qpdf version 12.4.3",
+  "reviewer": "blackmath88",
+  "cases": [
+    {
+      "fixture": "/H3 renamed /H7, no role mapping; derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-005.mjs, sha256 034bd9c618ebfd7421fcf1d29cad6ecdc75f65d6ded2b8adfc33c93f8f3ef7dc",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: /H7 16 0 R at StructTreeRoot/K[0]/K[3]; heading level 7; role chain /H7"
+    },
+    {
+      "fixture": "/H3 renamed /H7, role-mapped to /H6 (allowed); derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-005.mjs, sha256 c75725029a3fa437fc2a0fa3095cbb8dd93a5d629e8b7cf05f649aee3c5d6d25",
+      "expected": "pass",
+      "observed": "pass",
+      "evidence": "page 1: /H7 16 0 R at StructTreeRoot/K[0]/K[3]; heading level 7; role chain /H7 -> /H6"
+    },
+    {
+      "fixture": "/H3 renamed /Heading7, role-mapped to /H6; derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-005.mjs, sha256 0d1f9a9d4f41cee7930ab7d7a07a45bd3bb6e95fd847ff151d42d2768ca3c434",
+      "expected": "fail",
+      "observed": "fail",
+      "evidence": "page 1: /Heading7 16 0 R at StructTreeRoot/K[0]/K[3]; heading level 7; role chain /Heading7 -> /H6"
+    },
+    {
+      "fixture": "/H3 renamed /Heading_VIII, role-mapped to /P; derived from verapdf-7.4.2-t01-pass-a.pdf by fixtures-14-005.mjs, sha256 4347a5f26872fbb45d8cd293b14cb2a03a459c073cc35101fac0e31e786afcc8",
+      "expected": "fail",
+      "observed": "fail",
+      "evidence": "page 1: /Heading_VIII 16 0 R at StructTreeRoot/K[0]/K[3]; heading level 8; role chain /Heading_VIII -> /P"
+    }
+  ]
+}
