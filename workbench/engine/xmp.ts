@@ -13,6 +13,9 @@ export type XmpEdit = { ok: true; xml: string } | { ok: false; reason: string }
 
 /** Set dc:title in an existing packet. Refuses instead of guessing when the packet is not plainly structured. */
 export function setXmpTitle(xml: string, title: string): XmpEdit {
+  const parsed = parseXmp(xml)
+  if (parsed.errors.length) return { ok: false, reason: `Vorhandene XMP-Metadaten nicht eindeutig lesbar (${parsed.errors[0]})` }
+  if (parsed.titleAlternatives > 1) return { ok: false, reason: 'Titel in mehreren Sprachen: in der Quelle ändern' }
   if (XML_FORBIDDEN.test(title)) return { ok: false, reason: 'Titel enthält Steuerzeichen, die in XMP nicht zulässig sind' }
   const rdf = [...new Set(prefixesFor(xml, RDF))]
   if (rdf.length !== 1) return { ok: false, reason: 'XMP-Metadaten ohne eindeutigen RDF-Namensraum' }
@@ -62,7 +65,8 @@ export const newXmp = (title: string) =>
  */
 export const xmpFacts = (xml: string): string[] => parseXmp(xml).facts
 
-export function parseXmp(xml: string): { facts: string[]; errors: string[] } {
+export function parseXmp(xml: string): { facts: string[]; errors: string[]; titleAlternatives: number } {
+  let titleAlternatives = 0
   const facts: string[] = []
   const errors: string[] = []
   const stack: Array<{ name: string; qname: string; ns: Map<string, string>; text: string; hasChild: boolean }> = []
@@ -94,18 +98,20 @@ export function parseXmp(xml: string): { facts: string[]; errors: string[] } {
     for (const [k, v] of pairs) if (k.startsWith('xmlns:')) ns.set(k.slice(6), v); else if (k === 'xmlns') ns.set('', v)
     if (stack.length) stack.at(-1)!.hasChild = true
     const name = resolve(qname!, ns)
+    // Every rdf:li inside dc:title is one language alternative, empty or not, whatever the prefixes.
+    if (name === `{${RDF}}li` && stack.some(e => e.name === `{${DC}}title`)) titleAlternatives++
     stack.push({ name, qname: qname!, ns, text: '', hasChild: false })
     for (const [k, v] of pairs) if (!k.startsWith('xmlns') && resolve(k, ns) !== `{${RDF}}about`) facts.push(`${path()}@${resolve(k, ns)}=${v}`)
     if (selfClose) stack.pop()
   }
   if (stack.length) errors.push(`<${stack.at(-1)!.qname}> nicht geschlossen`)
-  return { facts: facts.sort(), errors }
+  return { facts: facts.sort(), errors, titleAlternatives }
 }
 
 /** Facts of the original that are missing in the copy, ignoring the dc:title that was meant to change. */
 export function lostXmpFacts(before: string, after: string, titleChanged: boolean): string[] {
   // Only a single-language title may change; translations are always compared.
-  const titleEntries = xmpFacts(before).filter(f => f.includes(`{${DC}}title`) && /\}li=/.test(f)).length
+  const titleEntries = parseXmp(before).titleAlternatives
   const isTitle = (f: string) => titleChanged && titleEntries <= 1 && f.includes(`{${DC}}title`)
   const remaining = new Map<string, number>()
   for (const f of xmpFacts(after)) remaining.set(f, (remaining.get(f) ?? 0) + 1)

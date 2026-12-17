@@ -61,7 +61,7 @@ npm run workbench & npm run workbench:journey   # Browser-Durchlauf, Bildschirmf
 
 ## Sicherheit
 
-- PDFs sind nicht vertrauenswürdig. Grenzen: 40 MB, 300 Seiten, PDF.js mit Zeit- und Bildgrenze, Poppler mit fester Pixelgrösse, ein schwerer Auftrag gleichzeitig.
+- PDFs sind nicht vertrauenswürdig. Grenzen: 40 MB, 300 Seiten, Seiteninhalt mit PDF.js in einem Worker mit Frist und Speichergrenze, Bildgrenze 40 Megapixel, Poppler mit fester Pixelgrösse, ein schwerer Auftrag gleichzeitig. Das Lesen der Metadaten mit PDF.js beim Gegenlesen läuft ausserhalb des Workers.
 - Gesperrt und unverändert bleiben: verschlüsselte, signierte (auch verschachtelte Signaturfelder), beschädigte, gescannte und Nicht-PDF-Dateien.
 - Text aus dem Dokument kann nichts auslösen: Er wird nur angezeigt oder als markierte Daten an ein optionales Modell gegeben. Freigaben entstehen nur durch eine Person.
 - Server nur auf 127.0.0.1, Host- und Origin-Prüfung, CSP, keine Telemetrie, keine Schlüssel im Browser.
@@ -74,21 +74,21 @@ npm run workbench & npm run workbench:journey   # Browser-Durchlauf, Bildschirmf
 | Fähigkeit | Stand | Grenze |
 |---|---|---|
 | Sperren: verschlüsselt, signiert (auch verschachtelte Felder), beschädigt, kein PDF, zu gross | INDEPENDENTLY VERIFIED | Signaturen werden nicht kryptografisch geprüft |
-| Scans sperren: ganzseitige, gekachelte, Inline- und übergrosse Bilder, Dokumente ohne Text | INDEPENDENTLY VERIFIED | Gemischte Dokumente: einzelne Bildseiten nur als Befund; Schwelle unter 5 Zeichen |
+| Scans sperren: in den getesteten Formen (ganzseitig, gekachelt, Inline-Bild, übergrosses Bild) und jedes Dokument mit weniger als 5 Zeichen Text | INDEPENDENTLY VERIFIED | Erkennung nur der erkannten Fälle; gemischte Dokumente: einzelne Bildseiten nur als Befund |
 | Fenstertitel anzeigen (A) | INDEPENDENTLY VERIFIED | |
-| Dokumenttitel setzen, Info und XMP (B) | INDEPENDENTLY VERIFIED | Mehrsprachige oder unklar gebaute XMP-Titel werden nicht geändert |
+| Dokumenttitel setzen, Info und XMP (B) | IMPLEMENTED | Einsprachige Titel unabhängig geprüft; Schutz mehrsprachiger Titel nach der letzten Review-Runde nachgebessert und nur durch eigene Tests belegt |
 | Dokumentsprache setzen, Erkennung de/fr/it/en (B) | INDEPENDENTLY VERIFIED | Nur Dokumentebene, keine Sprachwechsel im Text |
 | Überschriftenebene korrigieren (B) | INDEPENDENTLY VERIFIED | Urteil pro Stelle; geteilte Regeln ohne eindeutige Zuordnung bleiben ungeprüft |
 | Alternativtext für Abbildungen, Vorschlag aus der Legende (B) | INDEPENDENTLY VERIFIED | Inhaltliche Richtigkeit prüft eine Person |
 | Kontrast messen, nur Hinweis, keine Farbänderung (C) | INDEPENDENTLY VERIFIED | Hintergrund nur Fläche oder Weiss; über Bildern unsicher |
 | Lesefolge bei zwei Spalten erkennen (C) | PARTIAL | Einfache Spaltenerkennung, keine Korrektur |
 | Freigabe an Digest gebunden, Kopie an geprüfte Freigaben gebunden, Konflikte sichtbar | INDEPENDENTLY VERIFIED | Einzelplatz |
-| Erhaltungsprüfung (Seiten, Inhaltsströme, Anmerkungen, Formulare, Struktur, Eigenschaften inkl. XMP, Text, Darstellung) | INDEPENDENTLY VERIFIED | Anmerkungen nach Typ/Position/Ziel, Formulare nach Name/Typ der obersten Ebene, Darstellung bis 60 Seiten |
+| Erhaltungsprüfung (Seiten, Inhaltsströme, Anmerkungen, Formulare, Struktur, Eigenschaften, Text, Darstellung) | INDEPENDENTLY VERIFIED | XMP-Vergleich nur IMPLEMENTED (siehe Titel); Anmerkungen nach Typ/Position/Ziel, Formulare nach Name/Typ der obersten Ebene, Darstellung bis 60 Seiten |
 | Nachprüfung mit veraPDF PDF/UA-1, Original und Kopie im selben Lauf, strenge Berichtsprüfung | INDEPENDENTLY VERIFIED | Teilprüfung, keine Konformitätsaussage |
 | Teilweise geschriebene Freigaben führen zu Entwurf, nie zu verifizierter Kopie | IMPLEMENTED | |
 | Rückfragen, Antworten, neue Fassung, Vergleich, Verlauf, Export | IMPLEMENTED | Kein Versand von Rückfragen, nur lokal erfasst |
 | Optionale KI für Alternativtext-Entwürfe | PARTIAL | Adapter, Grenzen und Weiterleitungsschutz getestet; kein Modell im Test angebunden |
-| Grenzen für unbekannte PDFs | PARTIAL | PDF.js im Worker mit Frist und Speichergrenze; qpdf, veraPDF, Poppler nur mit Zeitlimit |
+| Grenzen für unbekannte PDFs | PARTIAL | Seiteninhalt (PDF.js) im Worker mit Frist und Speichergrenze; Metadaten-Lesen, qpdf, veraPDF, Poppler nur mit Zeitlimit |
 | Tabellen, Listen, Formularfelder, Lesezeichen, Artefakte reparieren | UNSUPPORTED | Befund an die Quelle |
 | Texterkennung für Scans | UNSUPPORTED | Bewusst gesperrt |
 | PDF/UA-Kennung setzen | UNSUPPORTED | Eine Teilprüfung belegt keine Konformität |

@@ -306,6 +306,11 @@ describe('final acceptance round', () => {
     const single = multi.replace('<r:li xml:lang="fr">Rapport annuel</r:li>', '')
     expect(lostXmpFacts(multi, single, true).some(f => f.endsWith('=Rapport annuel'))).toBe(true)
     expect(parseXmp('<a>x&#11;y</a>').errors.length).toBeGreaterThan(0)
+    const defaultNs = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><r:Description r:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title><r:Alt xmlns="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><li xml:lang="x-default"></li><li xml:lang="fr">Rapport annuel</li></r:Alt></dc:title></r:Description></r:RDF></x:xmpmeta>'
+    expect(parseXmp(defaultNs).titleAlternatives).toBe(2)
+    expect(setXmpTitle(defaultNs, 'Jahresbericht').ok).toBe(false)
+    const after = defaultNs.replace('<li xml:lang="x-default"></li><li xml:lang="fr">Rapport annuel</li>', '<li xml:lang="x-default">Neu</li>')
+    expect(lostXmpFacts(defaultNs, after, true).some(f => f.endsWith('=Rapport annuel'))).toBe(true)
   })
 
   it('a build with a skipped approved change is not a verified copy', async () => {
