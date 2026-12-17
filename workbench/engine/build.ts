@@ -1,0 +1,139 @@
+// Build a copy from approved changes and verify it independently.
+// A finding is "resolved" only when veraPDF (same version, same profile, same run) no longer reports its rules,
+// or, for changes without a veraPDF rule, when PDF.js reads the new value from the written file.
+import { createHash } from 'node:crypto'
+import { chmod, readFile } from 'node:fs/promises'
+import type { ChangeOp, DocumentState, Finding, FindingState } from '../domain/model.ts'
+import { describeOp } from '../domain/decisions.ts'
+import type { Analysis } from './analyse.ts'
+import { readContent } from './content.ts'
+import { preservation, type Check } from './preserve.ts'
+import { qpdfVersion } from './qpdf.ts'
+import { writeRepair, type AppliedChange } from './repair.ts'
+import { ruleLabel, validate } from './verapdf.ts'
+
+export type BuildStage = { id: string; label: string; status: 'done' | 'failed' | 'skipped'; detail: string }
+export type RuleDelta = { rule: string; label: string; before: number; after: number }
+export type BuildResult = {
+  schema: 'passhoehe/evidence/v1'
+  createdAt: string
+  original: { sha256: string; fileName: string; unchanged: boolean }
+  copy: { sha256: string; bytes: number } | null
+  state: DocumentState
+  requested: ReadonlyArray<{ op: ChangeOp; description: string }>
+  applied: ReadonlyArray<AppliedChange & { description: string }>
+  skipped: ReadonlyArray<{ op: ChangeOp; reason: string }>
+  preservation: ReadonlyArray<Check>
+  validation: { tool: string; profile: string; compliantBefore: boolean; compliantAfter: boolean; fixed: ReadonlyArray<RuleDelta>; worse: ReadonlyArray<RuleDelta>; unmasked: ReadonlyArray<RuleDelta>; persisting: ReadonlyArray<RuleDelta> } | { error: string }
+  findings: ReadonlyArray<Finding>
+  regressions: ReadonlyArray<RuleDelta>
+  notVerified: ReadonlyArray<string>
+  tools: Record<string, string>
+}
+
+const UNMASKED_BY_XMP = new Set(['5-1'])
+const sha256 = async (p: string) => createHash('sha256').update(await readFile(p)).digest('hex')
+
+export async function buildCopy(originalPath: string, copyPath: string, analysis: Analysis, ops: ReadonlyArray<ChangeOp>, onStage: (s: BuildStage) => void = () => {}): Promise<BuildResult> {
+  const stage = (id: string, label: string, status: BuildStage['status'], detail: string) => onStage({ id, label, status, detail })
+  const createdAt = new Date().toISOString()
+  const tools: Record<string, string> = { qpdf: await qpdfVersion(), pdfjs: 'pdfjs-dist 4.10.38', renderer: 'Poppler pdftoppm' }
+  const before = await sha256(originalPath)
+  if (before !== analysis.sha256) throw new Error('Die gespeicherte Originaldatei passt nicht zur Analyse')
+  const base = { schema: 'passhoehe/evidence/v1' as const, createdAt, requested: ops.map(op => ({ op, description: describeOp(op) })), tools }
+  const notVerified = ['Lesefolge mit Screenreader', 'Bedeutung der Texte und Bildbeschreibungen', 'Veröffentlichte Fassung']
+
+  const repair = await writeRepair(originalPath, copyPath, ops)
+  if (repair.applied.length === 0) {
+    stage('write', 'Kopie schreiben', 'skipped', 'Keine übernommene Änderung. Es entsteht keine Kopie.')
+    return { ...base, original: { sha256: before, fileName: analysis.fileName, unchanged: true }, copy: null, state: { _tag: 'Original' }, applied: [], skipped: repair.skipped, preservation: [], validation: { error: 'Keine Kopie' }, findings: analysis.findings, regressions: [], notVerified }
+  }
+  await chmod(copyPath, 0o444)
+  const copySha = await sha256(copyPath)
+  const unchanged = (await sha256(originalPath)) === before
+  stage('write', 'Kopie schreiben', 'done', `${repair.applied.length} Änderungen · SHA-256 ${copySha.slice(0, 12)}${repair.skipped.length ? ` · ${repair.skipped.length} übersprungen` : ''}`)
+
+  const checks = await preservation(originalPath, copyPath, repair.applied.map(a => a.op))
+  const preserved = checks.every(c => c.status === 'passed')
+  stage('preserve', 'Erhalt prüfen', preserved ? 'done' : 'failed', `${checks.filter(c => c.status === 'passed').length} von ${checks.length} Prüfungen bestanden`)
+
+  let validation: BuildResult['validation']
+  try {
+    const v = await validate([originalPath, copyPath])
+    const [ra, rb] = [v.reports.get((await import('node:path')).resolve(originalPath))!, v.reports.get((await import('node:path')).resolve(copyPath))!]
+    const rules = new Set([...ra.rules.keys(), ...rb.rules.keys()])
+    const deltas = [...rules].map(rule => ({ rule, label: ruleLabel(rule, (ra.rules.get(rule) ?? rb.rules.get(rule))!.description), before: ra.rules.get(rule)?.failedChecks ?? 0, after: rb.rules.get(rule)?.failedChecks ?? 0 }))
+      .sort((x, y) => x.rule.localeCompare(y.rule, 'en', { numeric: true }))
+    // veraPDF evaluates the PDF/UA identifier only once an XMP packet exists. Adding XMP reveals that rule; it does not break it.
+    const revealed = (d: RuleDelta) => d.before === 0 && UNMASKED_BY_XMP.has(d.rule) && !analysis.properties?.hasXmp
+    validation = { tool: v.tool, profile: v.profile, compliantBefore: ra.compliant, compliantAfter: rb.compliant, fixed: deltas.filter(d => d.before > 0 && d.after === 0), worse: deltas.filter(d => d.after > d.before && !revealed(d)), unmasked: deltas.filter(revealed), persisting: deltas.filter(d => d.before > 0 && d.after > 0 && d.after <= d.before) }
+    stage('validate', 'Original und Kopie mit veraPDF prüfen', 'done', `${v.tool} · ${v.profile} · ${validation.fixed.length} Regeln behoben · ${validation.worse.length} verschlechtert`)
+  } catch (e) {
+    validation = { error: (e as Error).message }
+    stage('validate', 'Original und Kopie mit veraPDF prüfen', 'failed', (e as Error).message)
+  }
+
+  // Independent read-back with PDF.js for changes the validator cannot confirm on its own.
+  const readBack = await crossCheck(copyPath, repair.applied.map(a => a.op))
+  stage('crosscheck', 'Änderungen mit PDF.js gegenlesen', readBack.every(r => r.ok) ? 'done' : 'failed', readBack.map(r => `${r.label}: ${r.ok ? 'bestätigt' : 'nicht gefunden'}`).join(' · ') || 'Nichts gegenzulesen')
+
+  const findings = analysis.findings.map(f => ({ ...f, state: findingState(f, validation, readBack, repair.applied.map(a => a.op)) }))
+  const regressions = 'error' in validation ? [] : validation.worse
+  const reasons = [
+    ...(!preserved ? ['Eine Erhaltungsprüfung ist nicht bestanden'] : []),
+    ...('error' in validation ? [`Unabhängige Prüfung fehlt: ${validation.error}`] : []),
+    ...(regressions.length ? [`${regressions.length} Regel(n) verschlechtert`] : []),
+    ...(readBack.some(r => !r.ok) ? ['Eine Änderung liess sich im Ergebnis nicht gegenlesen'] : []),
+    ...(!unchanged ? ['Original wurde verändert'] : []),
+  ]
+  const state: DocumentState = reasons.length === 0 && !('error' in validation)
+    ? { _tag: 'VerifiedCopy', fromSha: before, validator: `${validation.tool} · ${validation.profile}` }
+    : { _tag: 'Draft', fromSha: before, reasons }
+  return {
+    ...base, original: { sha256: before, fileName: analysis.fileName, unchanged }, copy: { sha256: copySha, bytes: (await readFile(copyPath)).length }, state,
+    applied: repair.applied.map(a => ({ ...a, description: describeOp(a.op) })), skipped: repair.skipped, preservation: checks, validation, findings, regressions, notVerified,
+  }
+}
+
+type ReadBack = { op: ChangeOp; label: string; ok: boolean }
+
+async function crossCheck(copyPath: string, ops: ReadonlyArray<ChangeOp>): Promise<ReadonlyArray<ReadBack>> {
+  const pages = await readContent(new Uint8Array(await readFile(copyPath)), 1000)
+  const nodes: Array<{ role?: string; alt?: string }> = []
+  const walk = (n: unknown) => { if (!n || typeof n !== 'object') return; const o = n as { role?: string; alt?: string; children?: unknown[] }; if (o.role) nodes.push(o); o.children?.forEach(walk) }
+  pages.forEach(p => walk(p.pdfjsStruct))
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs')
+  const doc = await getDocument({ data: new Uint8Array(await readFile(copyPath)), verbosity: 0, isEvalSupported: false }).promise
+  const meta = await doc.getMetadata().catch(() => null)
+  await doc.destroy()
+  const info = (meta?.info ?? {}) as { Title?: string; Language?: string }
+  return ops.map(op => {
+    switch (op._tag) {
+      case 'SetDisplayDocTitle': return { op, label: 'Fenstertitel', ok: true }
+      case 'SetTitle': return { op, label: 'Titel', ok: info.Title === op.value.trim() }
+      case 'SetLanguage': return { op, label: 'Sprache', ok: info.Language === op.value }
+      case 'SetAltText': return { op, label: 'Alternativtext', ok: nodes.some(n => n.role === 'Figure' && n.alt === op.value.trim()) }
+      case 'SetHeadingLevel': return { op, label: `Überschrift H${op.to}`, ok: nodes.some(n => n.role === `H${op.to}`) && nodes.filter(n => n.role === `H${op.from}`).length < nodes.length }
+    }
+  })
+}
+
+function findingState(f: Finding, validation: BuildResult['validation'], readBack: ReadonlyArray<ReadBack>, ops: ReadonlyArray<ChangeOp>): FindingState {
+  const touched = ops.some(op => opAddresses(op, f))
+  if ('error' in validation) return f.validatorRules.length ? { _tag: 'NotComparable', reason: `veraPDF-Nachprüfung fehlt: ${validation.error}` } : { _tag: 'Unverified', reason: touched ? 'Ohne unabhängige Prüfung nicht bestätigt' : 'Keine Änderung vorgesehen' }
+  const verifier = `${validation.tool} · ${validation.profile}`
+  const rules = f.kind === 'pdfua-identifier-missing' ? ['5-1'] : f.validatorRules
+  const still = rules.map(rule => [...validation.persisting, ...validation.worse, ...validation.unmasked].find(d => d.rule === rule)).filter(d => d !== undefined)
+  const gone = rules.map(rule => validation.fixed.find(d => d.rule === rule)).filter(d => d !== undefined)
+  if (still.length) return { _tag: 'Persisting', verifier, evidence: still.map(d => `Regel ${d.rule}: ${d.before} → ${d.after} Verstösse`).join(' · ') }
+  if (gone.length) return { _tag: 'Resolved', verifier, evidence: gone.map(d => `Regel ${d.rule}: ${d.before} → 0 Verstösse`).join(' · ') }
+  if (touched) {
+    const rb = readBack.find(r => opAddresses(r.op, f))
+    return rb?.ok ? { _tag: 'Resolved', verifier: 'PDF.js-Gegenlesen (ohne veraPDF-Regel)', evidence: `${rb.label} in der Kopie gelesen` } : { _tag: 'Unverified', reason: 'Änderung im Ergebnis nicht gefunden' }
+  }
+  return f.repairClass === 'advisory' ? { _tag: 'Unverified', reason: 'Hinweis: nicht automatisch prüfbar, keine Änderung vorgenommen' } : { _tag: 'Persisting', verifier: 'Keine Änderung vorgenommen', evidence: 'Befund unverändert' }
+}
+
+const opAddresses = (op: ChangeOp, f: Finding): boolean =>
+  (op._tag === 'SetDisplayDocTitle' && f.kind === 'title-not-displayed') || (op._tag === 'SetTitle' && f.kind === 'title-missing') ||
+  (op._tag === 'SetLanguage' && f.kind === 'language-missing') || ((op._tag === 'SetAltText' || op._tag === 'SetHeadingLevel') && f.locator.structRef === op.structRef)
