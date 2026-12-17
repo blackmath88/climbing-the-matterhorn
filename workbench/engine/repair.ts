@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ChangeOp } from '../domain/model.ts'
 import { gate } from './inspect.ts'
-import { newXmp, setXmpTitle } from './xmp.ts'
+import { newXmp, setXmpTitle, XML_FORBIDDEN } from './xmp.ts'
 import { dict, isRef, objKey, pdfName, qpdf, readJson, streamText, type Dict, type Json, type QpdfDoc } from './qpdf.ts'
 
 export type AppliedChange = { op: ChangeOp; objects: ReadonlyArray<string>; before: string | null; after: string }
@@ -49,6 +49,7 @@ export async function writeRepair(input: string, output: string, ops: ReadonlyAr
       case 'SetTitle': {
         const value = op.value.trim()
         if (!value) { skipped.push({ op, reason: 'Leerer Titel' }); break }
+        if (XML_FORBIDDEN.test(value)) { skipped.push({ op, reason: 'Titel enthält unzulässige Steuerzeichen' }); break }
         const metaRef = catalog()['/Metadata']
         const xml = isRef(metaRef) ? streamText(doc, metaRef) : null
         if (isRef(metaRef) && xml === null) { skipped.push({ op, reason: 'XMP-Metadaten nicht lesbar: Titel nicht geändert' }); break }
@@ -78,6 +79,7 @@ export async function writeRepair(input: string, output: string, ops: ReadonlyAr
         const elem = structElem(doc, op.structRef)
         if (!elem || pdfName(elem['/S']) === null) { skipped.push({ op, reason: 'Strukturelement nicht gefunden' }); break }
         if (!op.value.trim()) { skipped.push({ op, reason: 'Leere Beschreibung' }); break }
+        if (XML_FORBIDDEN.test(op.value)) { skipped.push({ op, reason: 'Beschreibung enthält unzulässige Steuerzeichen' }); break }
         setValue(op.structRef, { ...current(op.structRef), '/Alt': u(op.value.trim()) })
         applied.push({ op, objects: [op.structRef], before: null, after: op.value.trim() })
         break

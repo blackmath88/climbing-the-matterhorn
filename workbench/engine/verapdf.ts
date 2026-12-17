@@ -51,6 +51,9 @@ export async function validate(paths: ReadonlyArray<string>): Promise<Validation
     if (!String(v.profileName ?? '').startsWith(PROFILE_LABEL + ' ')) throw new Error(`veraPDF prüfte mit anderem Profil: ${v.profileName ?? 'unbekannt'}`)
     const d = v.details
     if (!d || !Array.isArray(d.ruleSummaries)) throw new Error('veraPDF-Ergebnis ohne Regelliste')
+    const count = (x: unknown) => Number.isSafeInteger(x) && (x as number) >= 0
+    if (![d.passedRules, d.failedRules, d.passedChecks, d.failedChecks].every(count) || !d.ruleSummaries.every(x => count(x.failedChecks)) || typeof v.compliant !== 'boolean')
+      throw new Error('veraPDF-Ergebnis mit fehlenden oder ungültigen Zählern')
     const failed = d.ruleSummaries.filter(x => x.status === 'failed')
     const checks = failed.reduce((n, x) => n + x.failedChecks, 0)
     if (failed.length !== d.failedRules || checks !== d.failedChecks || v.compliant !== (d.failedRules === 0)) throw new Error('veraPDF-Ergebnis in sich widersprüchlich')

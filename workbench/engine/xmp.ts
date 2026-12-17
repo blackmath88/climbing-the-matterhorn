@@ -2,6 +2,9 @@
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 const DC = 'http://purl.org/dc/elements/1.1/'
 
+/** Characters XML 1.0 does not allow, including lone surrogates. */
+export const XML_FORBIDDEN = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/
+
 const escXml = (s: string) => s.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]!)
 const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const prefixesFor = (xml: string, uri: string) => [...xml.matchAll(/xmlns:([\w.-]+)\s*=\s*["']([^"']*)["']/g)].filter(m => m[2] === uri).map(m => m[1]!)
@@ -10,6 +13,7 @@ export type XmpEdit = { ok: true; xml: string } | { ok: false; reason: string }
 
 /** Set dc:title in an existing packet. Refuses instead of guessing when the packet is not plainly structured. */
 export function setXmpTitle(xml: string, title: string): XmpEdit {
+  if (XML_FORBIDDEN.test(title)) return { ok: false, reason: 'Titel enthält Steuerzeichen, die in XMP nicht zulässig sind' }
   const rdf = [...new Set(prefixesFor(xml, RDF))]
   if (rdf.length !== 1) return { ok: false, reason: 'XMP-Metadaten ohne eindeutigen RDF-Namensraum' }
   const r = rdf[0]!
@@ -64,6 +68,8 @@ export function parseXmp(xml: string): { facts: string[]; errors: string[] } {
     if (p && !ns.has(p)) errors.push(`Präfix ${p} nicht gebunden`)
     return `{${ns.get(p) ?? p}}${l}`
   }
+  if (XML_FORBIDDEN.test(xml)) errors.push('Unzulässiges Zeichen')
+  for (const m of xml.matchAll(/&([^;\s<&]{0,12});?/g)) if (!/^(lt|gt|amp|quot|apos|#\d+|#x[0-9a-fA-F]+)$/.test(m[1]!) || !m[0].endsWith(';')) { errors.push(`Ungültige Entität ${m[0]}`); break }
   const decode = (t: string) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
   const path = () => stack.map(s => s.name).join('/')
   for (const m of xml.replace(/<\?[\s\S]*?\?>|<!--[\s\S]*?-->/g, '').matchAll(/<(\/?)([\w.:-]+)((?:\s+[\w.:-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)/g)) {

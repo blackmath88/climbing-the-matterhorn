@@ -265,3 +265,36 @@ process.exit(2)
     } finally { delete process.env.PASSHOEHE_VERAPDF }
   })
 })
+
+describe('third review round', () => {
+  const adv = (name: string) => join(import.meta.dirname, '../fixtures/adversarial', `${name}.pdf`)
+
+  it('an oversized inline image blocks the document', async () => {
+    const a = await analyse(adv('inline'), 'inline', () => {}, { validator: false })
+    expect(a.state._tag).toBe('Blocked')
+  })
+
+  it('XML-forbidden characters never reach the XMP packet', async () => {
+    const r = await writeRepair(adv('rights2'), join(TMP, 'vt.pdf'), [{ _tag: 'SetTitle', value: 'Bericht\u000bKosten' }])
+    expect(r.applied).toEqual([])
+    expect(setXmpTitle('<x/>', 'a\u0001b').ok).toBe(false)
+    expect(parseXmp('<a>x\u000by</a>').errors.length).toBeGreaterThan(0)
+    expect(parseXmp('<a>Tom &amp Jerry</a>').errors.length).toBeGreaterThan(0)
+  })
+
+  it('a validator report with missing counts is not a verification', async () => {
+    const fake = join(TMP, 'fake-verapdf2.mjs')
+    await writeFile(fake, `#!/usr/bin/env node
+if (process.argv[2] === '--version') { console.log('veraPDF 1.30.3'); process.exit(0) }
+const names = process.argv.slice(6)
+console.log(JSON.stringify({ report: { jobs: names.map(name => ({ itemDetails: { name }, validationResult: [{ jobEndStatus: 'normal', profileName: 'PDF/UA-1 validation profile', compliant: true, details: { failedRules: 0, failedChecks: 0, ruleSummaries: [] } }] })), batchSummary: { totalJobs: names.length, validationSummary: { failedJobCount: 0, successfulJobCount: names.length, totalJobCount: names.length } } } }))
+`)
+    await chmod(fake, 0o755)
+    process.env.PASSHOEHE_VERAPDF = fake
+    try {
+      const a = await analyse(fx('01-titelanzeige-fehlt'), '01', () => {}, { validator: false })
+      const r = await buildCopy(fx('01-titelanzeige-fehlt'), join(TMP, 'fake2.pdf'), a, [{ _tag: 'SetDisplayDocTitle' }])
+      expect(r.state._tag).toBe('Draft')
+    } finally { delete process.env.PASSHOEHE_VERAPDF }
+  })
+})

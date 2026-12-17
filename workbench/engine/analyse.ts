@@ -6,7 +6,7 @@ import type { Box, ChangeOp, DocumentState, Finding, FindingKind, RepairClass, S
 import { MAX_IMAGE_PIXELS, readContentBounded, type PageContent, type Rgb, type TextRun } from './content.ts'
 import { flatten, gate, MAX_PAGES, properties, structTree, type Properties, type StructNode } from './inspect.ts'
 import { guessLanguage } from './language.ts'
-import { dict, pdfName, readJson, type QpdfDoc } from './qpdf.ts'
+import { array, dict, isRef, pdfName, readJson, streamText, type QpdfDoc } from './qpdf.ts'
 import { ruleLabel, validate, type FileReport } from './verapdf.ts'
 
 export type StageId = 'read' | 'metadata' | 'structure' | 'content' | 'validator' | 'recommendations'
@@ -69,6 +69,14 @@ export async function analyse(path: string, fileName: string, onStage: StageList
     const d = o.stream?.dict as Record<string, unknown> | undefined
     return d && d['/Subtype'] === '/Image' ? [Number(d['/Width'] ?? 0) * Number(d['/Height'] ?? 0)] : []
   })
+  // Inline images (BI … ID … EI) live inside content streams, not as objects.
+  for (const p of doc.pages) for (const c of array(doc, dict(doc, p.object)?.['/Contents'])) {
+    const text = isRef(c) ? streamText(doc, c) : null
+    if (text) for (const m of text.matchAll(/\bBI\b([\s\S]{0,400}?)\bID\b/g)) {
+      const w = Number(/\/(?:W|Width)\s+(\d+)/.exec(m[1]!)?.[1] ?? 0), h = Number(/\/(?:H|Height)\s+(\d+)/.exec(m[1]!)?.[1] ?? 0)
+      images.push(w * h || 1)
+    }
+  }
   if (images.some(px => px > MAX_IMAGE_PIXELS)) {
     const reason = `Ein Bild ist grösser als ${MAX_IMAGE_PIXELS / 1e6} Megapixel und wird nicht dekodiert. Ohne vollständige Analyse wird keine Kopie erstellt.`
     stage({ id: 'content', label: 'Seiteninhalt lesen', status: 'failed', detail: reason })
@@ -89,9 +97,10 @@ export async function analyse(path: string, fileName: string, onStage: StageList
 
   const pages = content.map(p => ({ index: p.index, width: p.width, height: p.height }))
   const scanPages = content.filter(p => p.textChars < 5 && imageCoverage(p) > 0.5)
-  const imageOnly = totalChars < 5 && (images.length > 0 || content.some(p => p.graphics.some(x => x.kind === 'image')))
+  // No text at all: whatever the page shows, it cannot be read. Blocked even if no image could be measured.
+  const imageOnly = totalChars < 5
   if (content.length > 0 && (scanPages.length === content.length || imageOnly)) {
-    const reason = 'Scan ohne Textebene. Hilfstechnologien finden keinen Text. Ein Titel oder Tags ändern daran nichts.'
+    const reason = images.length || scanPages.length ? 'Scan ohne Textebene. Hilfstechnologien finden keinen Text. Ein Titel oder Tags ändern daran nichts.' : 'Kein lesbarer Text gefunden. Was die Seiten zeigen, erreicht Hilfstechnologien nicht. Ein Titel oder Tags ändern daran nichts.'
     for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: zuerst wird eine Fassung mit Text benötigt.' })
     const f = finding('scan-no-text', 'scan', 'source-required', 'Scan ohne Textebene', 'Gibt es eine Fassung mit echtem Text?', 'Ein Screenreader liest nichts vor. Suche und Vergrösserung funktionieren nicht.', 'Original mit Textebene anfordern oder Texterkennung durch eine Fachstelle', { page: 0 }, [])
     return { ...base, stages, properties: props, pages, findings: [f], state: { _tag: 'Blocked', category: 'scan', reason, responsible: 'Quelle oder Fachstelle für Texterkennung', nextAction: 'Original mit Textebene anfordern' } }

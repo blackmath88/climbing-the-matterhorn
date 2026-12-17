@@ -12,6 +12,7 @@ import { analyse, type Analysis } from './engine/analyse.ts'
 import { buildCopy } from './engine/build.ts'
 import { MAX_BYTES } from './engine/inspect.ts'
 import { reportHtml } from './engine/report.ts'
+import { XML_FORBIDDEN } from './engine/xmp.ts'
 import { aiStatus, suggestAltText } from './engine/model-adapter.ts'
 
 const ROOT = import.meta.dirname
@@ -123,6 +124,7 @@ async function applyDecision(id: string, body: Record<string, unknown>) {
   const s = version?.suggestions.find(x => x.id === sid)
   if (!version || !s) throw new HttpError(404, 'Vorschlag nicht gefunden')
   if (sha !== c.versions.at(-1)!.sha256) throw new HttpError(409, 'Entscheidungen sind nur für die neueste Fassung möglich')
+  if (decision._tag === 'Edit' && 'value' in decision.op && XML_FORBIDDEN.test(String(decision.op.value))) throw new HttpError(400, 'Der Text enthält unzulässige Steuerzeichen')
   if (version.suggestions.filter(x => x.id === sid).length !== 1) throw new HttpError(409, 'Vorschlag nicht eindeutig')
   // An approval names exactly the change the person saw. A change edited meanwhile in another window is not approved.
   if (decision._tag === 'Accept' && body.digest !== opDigest(s.op)) throw new HttpError(409, 'Der Vorschlag wurde inzwischen geändert. Bitte neu laden und erneut prüfen.')
