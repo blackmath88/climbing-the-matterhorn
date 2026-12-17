@@ -1,0 +1,377 @@
+{
+ "schema": "passhoehe/evidence/v1",
+ "createdAt": "2026-12-17T17:52:35.928Z",
+ "requested": [
+  {
+   "op": {
+    "_tag": "SetDisplayDocTitle"
+   },
+   "description": "Dokumenttitel als Fenstertitel anzeigen"
+  },
+  {
+   "op": {
+    "_tag": "SetLanguage",
+    "value": "de-CH"
+   },
+   "description": "Dokumentsprache de-CH"
+  },
+  {
+   "op": {
+    "_tag": "SetHeadingLevel",
+    "structRef": "11 0 R",
+    "from": 3,
+    "to": 2
+   },
+   "description": "Überschrift H3 → H2"
+  },
+  {
+   "op": {
+    "_tag": "SetAltText",
+    "structRef": "15 0 R",
+    "value": "Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr"
+   },
+   "description": "Alternativtext «Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr»"
+  }
+ ],
+ "tools": {
+  "qpdf": "qpdf version 12.4.2",
+  "pdfjs": "pdfjs-dist 4.10.38",
+  "renderer": "Poppler pdftoppm"
+ },
+ "original": {
+  "sha256": "9938afc19b222ad05175cadf19b9fb5fdcf90abc328668b15db3350a2355df9b",
+  "fileName": "Beispiel · Jahresbericht 2026 (synthetisch).pdf",
+  "unchanged": true
+ },
+ "copy": {
+  "sha256": "ede51bebb7c1b3ba59159ad8c52fa971daf3cdc46577f9bb89a391a4ac737eab",
+  "bytes": 5057
+ },
+ "state": {
+  "_tag": "VerifiedCopy",
+  "fromSha": "9938afc19b222ad05175cadf19b9fb5fdcf90abc328668b15db3350a2355df9b",
+  "validator": "veraPDF 1.30.3 · PDF/UA-1"
+ },
+ "applied": [
+  {
+   "op": {
+    "_tag": "SetDisplayDocTitle"
+   },
+   "objects": [
+    "1 0 R"
+   ],
+   "before": "false",
+   "after": "true",
+   "description": "Dokumenttitel als Fenstertitel anzeigen"
+  },
+  {
+   "op": {
+    "_tag": "SetLanguage",
+    "value": "de-CH"
+   },
+   "objects": [
+    "1 0 R"
+   ],
+   "before": null,
+   "after": "de-CH",
+   "description": "Dokumentsprache de-CH"
+  },
+  {
+   "op": {
+    "_tag": "SetHeadingLevel",
+    "structRef": "11 0 R",
+    "from": 3,
+    "to": 2
+   },
+   "objects": [
+    "11 0 R"
+   ],
+   "before": "H3",
+   "after": "H2",
+   "description": "Überschrift H3 → H2"
+  },
+  {
+   "op": {
+    "_tag": "SetAltText",
+    "structRef": "15 0 R",
+    "value": "Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr"
+   },
+   "objects": [
+    "15 0 R"
+   ],
+   "before": null,
+   "after": "Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr",
+   "description": "Alternativtext «Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr»"
+  }
+ ],
+ "skipped": [],
+ "preservation": [
+  {
+   "id": "pages",
+   "label": "Seitenzahl gleich",
+   "status": "passed",
+   "detail": "2 → 2 Seiten"
+  },
+  {
+   "id": "content-streams",
+   "label": "Seiteninhalt und Bilder unverändert",
+   "status": "passed",
+   "detail": "Inhaltsströme und Bilddaten aller 2 Seiten byte-identisch (dekodiert)"
+  },
+  {
+   "id": "annotations",
+   "label": "Links und Anmerkungen unverändert",
+   "status": "passed",
+   "detail": "0 Anmerkungen verglichen (Typ, Position, Ziel)"
+  },
+  {
+   "id": "forms",
+   "label": "Formularfelder unverändert",
+   "status": "passed",
+   "detail": "Keine Formularfelder"
+  },
+  {
+   "id": "structure",
+   "label": "Strukturbaum nur wie gewählt verändert",
+   "status": "passed",
+   "detail": "11 Elemente verglichen, 2 gewollte Änderungen"
+  },
+  {
+   "id": "text",
+   "label": "Text jeder Seite unverändert",
+   "status": "passed",
+   "detail": "2 Seiten mit PDF.js gelesen"
+  },
+  {
+   "id": "properties",
+   "label": "Nur gewählte Eigenschaften verändert",
+   "status": "passed",
+   "detail": "Geändert: SetDisplayDocTitle, SetLanguage, SetHeadingLevel, SetAltText · 2 XMP-Angaben erhalten"
+  },
+  {
+   "id": "render",
+   "label": "Darstellung pixelgleich",
+   "status": "passed",
+   "detail": "alle 2 Seiten mit Poppler pdftoppm verglichen (längste Seite 900 px, Graustufen)"
+  }
+ ],
+ "validation": {
+  "tool": "veraPDF 1.30.3",
+  "profile": "PDF/UA-1",
+  "compliantBefore": false,
+  "compliantAfter": false,
+  "fixed": [
+   {
+    "rule": "7.1-10",
+    "label": "Titel wird nicht als Fenstertitel angezeigt",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "rule": "7.2-22",
+    "label": "Sprache für Alternativtext nicht bestimmbar",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "rule": "7.2-33",
+    "label": "Sprache der Metadaten nicht bestimmbar",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "rule": "7.2-34",
+    "label": "Sprache des Seiteninhalts nicht bestimmbar",
+    "before": 14,
+    "after": 0
+   },
+   {
+    "rule": "7.3-1",
+    "label": "Abbildung ohne Alternativtext",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "rule": "7.4.2-1",
+    "label": "Überschriftenebenen springen",
+    "before": 1,
+    "after": 0
+   }
+  ],
+  "worse": [],
+  "unmasked": [],
+  "persisting": [
+   {
+    "rule": "5-1",
+    "label": "PDF/UA-Kennung fehlt",
+    "before": 1,
+    "after": 1
+   },
+   {
+    "rule": "7.21.4.1-1",
+    "label": "Schrift nicht eingebettet",
+    "before": 2,
+    "after": 2
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "title-not-displayed:document",
+   "kind": "title-not-displayed",
+   "repairClass": "safe-automatic",
+   "title": "Titel wird nicht als Fenstertitel angezeigt",
+   "question": "Soll der vorhandene Titel im PDF-Tab erscheinen?",
+   "impact": "Das Dokument hat den Titel «Jahresbericht 2026 der Fachstelle Muster», der Viewer zeigt aber den Dateinamen.",
+   "nextAction": "Titelanzeige übernehmen",
+   "locator": {},
+   "validatorRules": [
+    "7.1-10"
+   ],
+   "state": {
+    "_tag": "Resolved",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 7.1-10: 1 → 0 Verstösse"
+   }
+  },
+  {
+   "id": "language-missing:document",
+   "kind": "language-missing",
+   "repairClass": "human-approved",
+   "title": "Dokumentsprache fehlt",
+   "question": "In welcher Sprache ist das Dokument verfasst?",
+   "impact": "Ein Screenreader liest mit der Systemsprache vor. Deutsche Wörter klingen dann womöglich englisch.",
+   "nextAction": "Sprache bestätigen",
+   "locator": {},
+   "validatorRules": [
+    "7.2-34",
+    "7.2-33",
+    "7.2-22"
+   ],
+   "state": {
+    "_tag": "Resolved",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 7.2-34: 14 → 0 Verstösse · Regel 7.2-33: 1 → 0 Verstösse · Regel 7.2-22: 1 → 0 Verstösse"
+   }
+  },
+  {
+   "id": "heading-skip:246be44ebb",
+   "kind": "heading-skip",
+   "repairClass": "human-approved",
+   "title": "Überschrift springt von H1 auf H3",
+   "question": "Ist «Anfragen und Beratung» ein Unterkapitel der vorherigen Überschrift?",
+   "impact": "Wer per Überschriften navigiert, vermutet eine fehlende Ebene und verliert die Orientierung.",
+   "nextAction": "Ebene bestätigen oder Autorin bzw. Autor fragen",
+   "locator": {
+    "page": 0,
+    "box": {
+     "x": 64,
+     "y": 199,
+     "w": 145.17100000000002,
+     "h": 13
+    },
+    "structRef": "11 0 R"
+   },
+   "validatorRules": [
+    "7.4.2-1"
+   ],
+   "state": {
+    "_tag": "Resolved",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 7.4.2-1: 1 → 0 Verstösse"
+   }
+  },
+  {
+   "id": "figure-alt-missing:0-2",
+   "kind": "figure-alt-missing",
+   "repairClass": "human-approved",
+   "title": "Abbildung ohne Alternativtext",
+   "question": "Was ist die Kernaussage dieser Abbildung?",
+   "impact": "Ein Screenreader überspringt die Abbildung oder sagt nur «Grafik». Die Information fehlt.",
+   "nextAction": "Beschreibung schreiben oder Abbildung als dekorativ an die Quelle zurückgeben",
+   "locator": {
+    "page": 0,
+    "box": {
+     "x": 64,
+     "y": 392,
+     "w": 240,
+     "h": 150
+    },
+    "structRef": "15 0 R"
+   },
+   "validatorRules": [
+    "7.3-1"
+   ],
+   "state": {
+    "_tag": "Resolved",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 7.3-1: 1 → 0 Verstösse"
+   }
+  },
+  {
+   "id": "low-contrast:0-4adf3dd288",
+   "kind": "low-contrast",
+   "repairClass": "advisory",
+   "title": "Geringer Kontrast 3.0 : 1",
+   "question": "Ist «Hinweis: Die Zahlen für Dezember sind provisorisch.» ein Hinweis, der gut lesbar sein muss?",
+   "impact": "Gemessen 2.96 : 1, empfohlen mindestens 4.5 : 1. Menschen mit Sehbeeinträchtigung lesen den Text schwer.",
+   "nextAction": "In der Quelle eine dunklere Textfarbe wählen. Passhöhe verändert keine Farben.",
+   "locator": {
+    "page": 0,
+    "box": {
+     "x": 64,
+     "y": 291,
+     "w": 255.50799999999992,
+     "h": 11
+    }
+   },
+   "validatorRules": [],
+   "state": {
+    "_tag": "Unverified",
+    "reason": "Hinweis: nicht automatisch prüfbar, keine Änderung vorgenommen"
+   }
+  },
+  {
+   "id": "font-not-embedded:document",
+   "kind": "font-not-embedded",
+   "repairClass": "source-required",
+   "title": "Schriften nicht eingebettet",
+   "question": "Kann die Quelle mit eingebetteten Schriften exportiert werden?",
+   "impact": "Die Darstellung hängt vom Gerät ab. Zeichen können falsch angezeigt oder vorgelesen werden.",
+   "nextAction": "In der Quelle beim Export «Schriften einbetten» wählen",
+   "locator": {},
+   "validatorRules": [
+    "7.21.4.1-1"
+   ],
+   "state": {
+    "_tag": "Persisting",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 7.21.4.1-1: 2 → 2 Verstösse"
+   }
+  },
+  {
+   "id": "pdfua-identifier-missing:document",
+   "kind": "pdfua-identifier-missing",
+   "repairClass": "advisory",
+   "title": "Keine PDF/UA-Kennung",
+   "question": "Erfüllt das Dokument PDF/UA vollständig?",
+   "impact": "Die Kennung ist eine Konformitätserklärung. Passhöhe setzt sie nicht, weil eine Teilprüfung keine Konformität belegt.",
+   "nextAction": "Erst nach vollständiger Prüfung in der Quelle setzen",
+   "locator": {},
+   "validatorRules": [
+    "5-1"
+   ],
+   "state": {
+    "_tag": "Persisting",
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
+    "evidence": "Regel 5-1: 1 → 1 Verstösse"
+   }
+  }
+ ],
+ "regressions": [],
+ "notVerified": [
+  "Lesefolge mit Screenreader",
+  "Bedeutung der Texte und Bildbeschreibungen",
+  "Veröffentlichte Fassung"
+ ]
+}

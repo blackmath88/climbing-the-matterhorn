@@ -182,7 +182,7 @@ async function answerQuestion(id: string, qid: string, body: Record<string, unkn
       next = { ...next, history: [...next.history, historyEntry(latest, s, decision, now)] }
     }
   }
-  next = { ...next, history: [...next.history, { at: now, versionSha: q.versionSha, suggestionId: s?.id ?? '', findingId: q.findingId, event: 'Answer', detail: `${input.by}: ${input.answer._tag}` }] }
+  next = { ...next, history: [...next.history, { at: now, versionSha: q.versionSha, suggestionId: s?.id ?? '', findingId: q.findingId, event: 'Answer', detail: `${input.by}: ${({ Confirm: 'Vorschlag bestätigt', Correct: 'Korrektur', Decline: 'Begründet abgelehnt', NewSource: 'Neue Quelle folgt' } as const)[input.answer._tag]}` }] }
   await saveCase(next)
   return next
 }

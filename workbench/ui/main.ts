@@ -579,7 +579,7 @@ function iterateScreen() {
       <label class="btn" for="version-file" data-key="version-label">Neue Fassung hochladen</label><input id="version-file" class="sr-only" type="file" accept="application/pdf,.pdf" data-key="version-file">
       ${diff ? `<section class="vdiff"><h3>Fassung ${versions.length - 1} → ${versions.length}</h3><p class="muted small">Vergleich der eigenen Analyse (Befund-ID). «Nicht mehr gefunden» ist kein Nachweis einer Reparatur.</p>
         <dl><div><dt>Nicht mehr gefunden</dt><dd>${diff.notFoundAgain.map(f => esc(f.title)).join('<br>') || '–'}</dd></div><div><dt>Weiterhin vorhanden</dt><dd>${diff.persisting.map(f => esc(f.title)).join('<br>') || '–'}</dd></div><div><dt>Neu</dt><dd>${diff.added.map(f => esc(f.title)).join('<br>') || '–'}</dd></div></dl></section>` : ''}
-      <h3>Verlauf</h3><ol class="history">${[...c.history].reverse().slice(0, 30).map(h => `<li><span class="mono">${esc(h.at.slice(0, 16).replace('T', ' '))} · F${versions.findIndex(v => v.sha256 === h.versionSha) + 1}</span>${esc(eventLabel(h.event))}: ${esc(h.detail)}</li>`).join('') || '<li class="muted">Noch nichts entschieden.</li>'}</ol>
+      <h3>Verlauf</h3><ol class="history">${[...c.history].reverse().slice(0, 30).map(h => `<li><span class="mono">${esc(new Date(h.at).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' }))} · F${versions.findIndex(v => v.sha256 === h.versionSha) + 1}</span>${h.event === 'NewVersion' ? '' : `${esc(eventLabel(h.event))}: `}${esc(h.detail)}</li>`).join('') || '<li class="muted">Noch nichts entschieden.</li>'}</ol>
     </div>
   </section>`
 }
