@@ -9,6 +9,7 @@ export function reportHtml(r: BuildResult, c: ReviewCase): string {
   const v = 'error' in r.validation ? null : r.validation
   const group = (title: string, items: ReadonlyArray<Finding>) => items.length === 0 ? '' : `<h2>${esc(title)} <span>${items.length}</span></h2><ul>${items.map(f => `<li><strong>${esc(f.title)}</strong><br>${esc(STATE[f.state._tag])}${'evidence' in f.state ? ` · ${esc(f.state.evidence)}` : ''}${'reason' in f.state ? ` · ${esc(f.state.reason)}` : ''}${f.state._tag !== 'Resolved' ? `<br><em>Nächster Schritt: ${esc(f.nextAction)}</em>` : ''}</li>`).join('')}</ul>`
   const resolved = r.findings.filter(f => f.state._tag === 'Resolved')
+  const added = r.findings.filter(f => f.state._tag === 'New')
   const persisting = r.findings.filter(f => f.state._tag === 'Persisting' || f.state._tag === 'Detected')
   const unverified = r.findings.filter(f => f.state._tag === 'Unverified' || f.state._tag === 'NotComparable')
   const open = c.questions.filter(q => q.versionSha === r.original.sha256 && !q.answer)
@@ -20,7 +21,7 @@ export function reportHtml(r: BuildResult, c: ReviewCase): string {
 <p>Diese Prüfung ist eine Teilprüfung. Sie belegt keine vollständige Konformität mit PDF/UA, WCAG oder gesetzlichen Vorgaben.${v && !v.compliantAfter ? ' veraPDF meldet für die Kopie weiterhin Verstösse gegen PDF/UA-1.' : ''}</p>
 <h2>Gewählte Änderungen <span>${r.applied.length}</span></h2><ul>${r.applied.map(a => `<li>${esc(a.description)}</li>`).join('') || '<li>Keine</li>'}</ul>
 ${group('Behoben und nachgewiesen', resolved)}${group('Verbleibende Barrieren', persisting)}${group('Ungeprüft oder nicht vergleichbar', unverified)}
-${v && v.worse.length ? `<h2>Verschlechterungen <span>${v.worse.length}</span></h2><ul>${v.worse.map(d => `<li>${esc(d.label)} <code>${esc(d.rule)}</code>: ${d.before} → ${d.after}</li>`).join('')}</ul>` : ''}
+${(v && v.worse.length) || added.length ? `<h2>Verschlechterungen und neue Befunde <span>${(v ? v.worse.length : 0) + added.length}</span></h2><ul>${(v ? v.worse : []).map(d => `<li>${esc(d.label)} <code>${esc(d.rule)}</code>: ${d.before} → ${d.after}</li>`).join('')}${added.map(f => `<li>${esc(f.title)}: ${esc('evidence' in f.state ? f.state.evidence : '')}</li>`).join('')}</ul>` : ''}
 ${v && v.unmasked.length ? `<h2>Neu sichtbar <span>${v.unmasked.length}</span></h2><p>veraPDF prüft diese Regeln erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.</p><ul>${v.unmasked.map(d => `<li>${esc(d.label)} <code>${esc(d.rule)}</code></li>`).join('')}</ul>` : ''}
 ${open.length ? `<h2>Offene Rückfragen <span>${open.length}</span></h2><ul>${open.map(q => `<li>${esc(q.question)}<br><em>${esc(q.context)}</em></li>`).join('')}</ul>` : ''}
 <h2>Erhalt des Inhalts</h2><table><tbody>${r.preservation.map(p => `<tr><td>${p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft'}</td><td>${esc(p.label)}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table>

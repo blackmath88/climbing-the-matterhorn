@@ -11,3 +11,6 @@ Synthetic PDFs from the independent review (Codex gates 1 and 2), built with the
 | tiled.pdf | No text, three image strips covering the page: must be blocked as a scan |
 | sig.pdf | Unsigned signature field nested under a parent field: must be blocked as signed |
 | single.pdf | StructTreeRoot /K as a single reference: headings must still be found |
+| large-scan.pdf | One 6400 × 6400 image above the decoding budget: must block, not silently drop the image |
+| localdc.pdf | Dublin Core namespace declared only on dc:rights: an added title must bind its own namespace |
+| shift.pdf | Fixing one jump moves it elsewhere: the new jump must be reported and the copy stays a draft |

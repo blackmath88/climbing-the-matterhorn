@@ -197,7 +197,18 @@ const withValue = (op: ChangeOp, value: string): ChangeOp => {
 
 const approvalSet = (v: Version) => v.suggestions.filter(isApproved).map(s => `${s.id}|${opDigest(s.op)}`).sort()
 
+async function checkBuildRequest(id: string, body: Record<string, unknown>) {
+  const c = await loadCase(id)
+  const version = c.versions.at(-1)!
+  if (version.state._tag === 'Blocked') throw new HttpError(409, 'Diese Fassung ist gesperrt. Es wird keine Kopie erstellt.')
+  if (body.versionSha !== version.sha256) throw new HttpError(409, 'Eine neuere Fassung liegt vor. Bitte neu laden.')
+  const reviewed = Array.isArray(body.approved) ? body.approved.map(String).sort() : null
+  if (!reviewed || JSON.stringify(reviewed) !== JSON.stringify(approvalSet(version))) throw new HttpError(409, 'Die Freigaben haben sich inzwischen geändert. Bitte neu laden und erneut prüfen.')
+  if (reviewed.length === 0) throw new HttpError(409, 'Keine übernommene Änderung')
+}
+
 async function runBuild(id: string, body: Record<string, unknown>, emit: (e: unknown) => void) {
+  await checkBuildRequest(id, body)
   const c = await loadCase(id)
   const version = c.versions.at(-1)!
   // The build runs on exactly the version and approvals the person reviewed.
@@ -269,6 +280,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     if (qa && req.method === 'POST') { const body = await readJsonBody(req); return json(res, 200, await withLock(id, () => answerQuestion(id, qa[1]!, body))) }
     if (rest === 'build' && req.method === 'POST') {
       const body = await readJsonBody(req)
+      // Conflicts are answered as 409 before the progress stream opens; the check repeats under the lock.
+      await withLock(id, () => checkBuildRequest(id, body))
       const emit = stream(res)
       try { const r = await withLock(id, () => heavy(() => runBuild(id, body, emit))); emit({ type: 'build', ...r }) }
       catch (e) { emit({ type: 'error', message: (e as Error).message }) }

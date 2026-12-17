@@ -1,14 +1,15 @@
 // Engine acceptance tests against the synthetic fixtures, with real qpdf, PDF.js, Poppler and veraPDF.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, readFile, rm } from 'node:fs/promises'
+import { chmod, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { analyse, type Analysis } from '../engine/analyse.ts'
 import { buildCopy } from '../engine/build.ts'
 import { writeRepair } from '../engine/repair.ts'
 import { dict, readJson, streamText } from '../engine/qpdf.ts'
-import { lostXmpFacts } from '../engine/xmp.ts'
+import { lostXmpFacts, parseXmp, setXmpTitle } from '../engine/xmp.ts'
+import { readContentBounded } from '../engine/content.ts'
 import { properties } from '../engine/inspect.ts'
 import { aiStatus, suggestAltText } from '../engine/model-adapter.ts'
 import type { ChangeOp } from '../domain/model.ts'
@@ -207,5 +208,60 @@ describe('adversarial fixtures from the independent review', () => {
     expect(a.outline.length).toBe(4)
     const covered = new Set(a.findings.flatMap(f => f.validatorRules))
     if (a.validator && 'failedRules' in a.validator) for (const r of a.validator.failedRules) expect(covered.has(r.rule)).toBe(true)
+  })
+})
+
+describe('second review round', () => {
+  const adv = (name: string) => join(import.meta.dirname, '../fixtures/adversarial', `${name}.pdf`)
+
+  it('an image above the decoding budget blocks the document instead of disappearing', async () => {
+    const a = await analyse(adv('large-scan'), 'large', () => {}, { validator: false })
+    expect(a.state._tag).toBe('Blocked')
+    expect(a.suggestions).toEqual([])
+  })
+
+  it('a title next to a locally scoped Dublin Core namespace yields valid XMP', async () => {
+    const out = join(TMP, 'localdc.pdf')
+    await writeRepair(adv('localdc'), out, [{ _tag: 'SetTitle', value: 'Erstes Kapitel' }])
+    const d = await readJson(out, { streamData: true })
+    const x = streamText(d, String(dict(d, d.trailer['/Root'])?.['/Metadata']))!
+    expect(parseXmp(x).errors).toEqual([])
+    expect(x).toContain('Copyright Example')
+  })
+
+  it('an edit that would leave an unbound prefix is refused', () => {
+    const r = setXmpTitle('<x:xmpmeta xmlns:x="adobe:ns:meta/"><r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><r:Description r:about=""><dc:title><r:Alt><r:li>Alt</r:li></r:Alt></dc:title></r:Description></r:RDF></x:xmpmeta>', 'Neu')
+    expect(r.ok).toBe(false)
+  })
+
+  it('a heading jump that moves elsewhere is reported as new, and the copy is not verified', async () => {
+    const a = await analyse(adv('shift'), 'shift', () => {})
+    const op = a.suggestions.find(s => s.op._tag === 'SetHeadingLevel')!.op
+    const r = await buildCopy(adv('shift'), join(TMP, 'shift1.pdf'), a, [op])
+    expect(r.findings.some(f => f.state._tag === 'New')).toBe(true)
+    expect(r.findings.filter(f => f.kind === 'heading-skip').map(f => f.state._tag)).not.toContain('Resolved')
+    expect(r.state._tag).toBe('Draft')
+  })
+
+  it('PDF.js reading is stopped at the deadline', async () => {
+    await expect(readContentBounded(new Uint8Array(await readFile(fx('00-beispiel-jahresbericht'))), 10, 1)).rejects.toThrow(/nicht innerhalb/)
+  })
+
+  it('a validator report that accounts for failed jobs is not a verification', async () => {
+    const fake = join(TMP, 'fake-verapdf.mjs')
+    await writeFile(fake, `#!/usr/bin/env node
+if (process.argv[2] === '--version') { console.log('veraPDF 1.30.3'); process.exit(0) }
+const names = process.argv.slice(6)
+console.log(JSON.stringify({ report: { jobs: names.map(name => ({ itemDetails: { name }, validationResult: [{ jobEndStatus: 'normal', profileName: 'PDF/UA-1 validation profile', compliant: true, details: { passedRules: 0, passedChecks: 0, failedRules: 0, failedChecks: 0, ruleSummaries: [] } }] })), batchSummary: { totalJobs: names.length, validationSummary: { failedJobCount: names.length, successfulJobCount: 0, totalJobCount: names.length } } } }))
+process.exit(2)
+`)
+    await chmod(fake, 0o755)
+    process.env.PASSHOEHE_VERAPDF = fake
+    try {
+      const a = await analyse(fx('01-titelanzeige-fehlt'), '01', () => {}, { validator: false })
+      const r = await buildCopy(fx('01-titelanzeige-fehlt'), join(TMP, 'fake.pdf'), a, [{ _tag: 'SetDisplayDocTitle' }])
+      expect(r.state._tag).toBe('Draft')
+      expect('error' in r.validation).toBe(true)
+    } finally { delete process.env.PASSHOEHE_VERAPDF }
   })
 })

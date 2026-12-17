@@ -51,8 +51,8 @@ describe('server', () => {
   })
 
   it('refuses a build when nothing is approved', async () => {
-    const events = await stream(`/api/cases/${c.id}/build`, reviewed(c))
-    expect(events.at(-1)).toMatchObject({ type: 'error' })
+    const r = await post(`/api/cases/${c.id}/build`, reviewed(c))
+    expect(r.status).toBe(409)
   })
 
   it('refuses an approval of a change the client did not see', async () => {
@@ -69,8 +69,8 @@ describe('server', () => {
     const s = latest(c).suggestions.find(x => x.op._tag === 'SetLanguage')!
     const before = reviewed(c)
     c = (await decide(c, s.id, { _tag: 'Accept' })).body as ReviewCase
-    const events = await stream(`/api/cases/${c.id}/build`, before)
-    expect(events.at(-1)).toMatchObject({ type: 'error' })
+    const r = await post(`/api/cases/${c.id}/build`, before)
+    expect(r.status).toBe(409)
     c = (await decide(c, s.id, { _tag: 'Reopen' })).body as ReviewCase
   })
 
@@ -138,7 +138,7 @@ describe('server', () => {
     const events = await stream('/api/cases?name=geschuetzt.pdf', await readFile(join(ROOT, 'fixtures/pdf/09a-geschuetzt.pdf')))
     const b = events.find(e => e.type === 'case')!.case as ReviewCase
     expect(latest(b).state._tag).toBe('Blocked')
-    const build = await stream(`/api/cases/${b.id}/build`, reviewed(b))
-    expect(build.at(-1)).toMatchObject({ type: 'error' })
+    const build = await post(`/api/cases/${b.id}/build`, reviewed(b))
+    expect(build.status).toBe(409)
   })
 })

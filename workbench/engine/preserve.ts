@@ -5,10 +5,10 @@ import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ChangeOp } from '../domain/model.ts'
-import { readContent } from './content.ts'
+import { readContentBounded, type PageContent } from './content.ts'
 import { flatten, properties, structTree } from './inspect.ts'
 import { array, dict, isRef, objKey, pdfName, pdfText, readJson, streamText as streamTextOf, type QpdfDoc } from './qpdf.ts'
-import { lostXmpFacts, xmpFacts } from './xmp.ts'
+import { lostXmpFacts, parseXmp, xmpFacts } from './xmp.ts'
 
 export type Check = { id: string; label: string; status: 'passed' | 'failed' | 'not-run'; detail: string }
 export const RENDER_PAGE_LIMIT = 60
@@ -76,15 +76,21 @@ export async function preservation(original: string, copy: string, ops: Readonly
   if (pa.tagged !== pb.tagged || pa.marked !== pb.marked || pa.pdfuaPart !== pb.pdfuaPart) propIssues.push('Tag-Kennzeichnung oder PDF/UA-Kennung verändert')
 
   // Text per page, read with PDF.js.
-  const [ca, cb] = await Promise.all([readFile(original), readFile(copy)].map(async p => readContent(new Uint8Array(await p), 1000)))
-  const text = (pages: Awaited<ReturnType<typeof readContent>>) => pages.map(p => sha(p.runs.map(r => r.text).join('\n')))
-  const textA = text(ca!), textB = text(cb!)
-  push('text', 'Text jeder Seite unverändert', textA.join() === textB.join(), `${textA.length} Seiten mit PDF.js gelesen`)
+  try {
+    const [ca, cb] = await Promise.all([readFile(original), readFile(copy)].map(async p => readContentBounded(new Uint8Array(await p), 1000)))
+    const text = (pages: ReadonlyArray<PageContent>) => pages.map(p => sha(p.runs.map(r => r.text).join('\n')))
+    const textA = text(ca!), textB = text(cb!)
+    push('text', 'Text jeder Seite unverändert', textA.join() === textB.join(), `${textA.length} Seiten mit PDF.js gelesen`)
+  } catch (e) {
+    checks.push({ id: 'text', label: 'Text jeder Seite unverändert', status: 'not-run', detail: `Nicht geprüft: ${(e as Error).message.slice(0, 120)}` })
+  }
 
   // XMP: every property of the original must still be in the copy, except a title Passhöhe was asked to set.
   const xmp = (d: QpdfDoc) => { const m = dict(d, d.trailer['/Root'])?.['/Metadata']; return isRef(m) ? streamTextOf(d, m) : null }
   const xa = xmp(a), xb = xmp(b)
   const lost = xa === null ? [] : xb === null ? ['XMP-Paket entfernt'] : lostXmpFacts(xa, xb, wanted.has('SetTitle'))
+  const xbErrors = xb === null ? [] : parseXmp(xb).errors
+  if (xbErrors.length) propIssues.push(`XMP der Kopie ungültig: ${xbErrors[0]}`)
   if (lost.length) propIssues.push(`XMP-Angaben verloren: ${lost.slice(0, 3).map(f => f.replace(/\{[^}]*\}/g, '')).join(', ')}`)
   push('properties', 'Nur gewählte Eigenschaften verändert', propIssues.length === 0, propIssues.length ? propIssues.join(' · ') : `Geändert: ${[...wanted].join(', ') || 'nichts'}${xa ? ` · ${xmpFacts(xa).length} XMP-Angaben erhalten` : ''}`)
   checks.push(await renderCompare(original, copy, a.pages.length))

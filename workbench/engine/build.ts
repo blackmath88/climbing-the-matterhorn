@@ -6,7 +6,7 @@ import { chmod, readFile } from 'node:fs/promises'
 import type { ChangeOp, DocumentState, Finding, FindingState } from '../domain/model.ts'
 import { describeOp } from '../domain/decisions.ts'
 import type { Analysis } from './analyse.ts'
-import { readContent } from './content.ts'
+import { readContentBounded } from './content.ts'
 import { flatten, structTree } from './inspect.ts'
 import { preservation, type Check } from './preserve.ts'
 import { dict, pdfName, pdfText, qpdfVersion, readJson } from './qpdf.ts'
@@ -79,13 +79,21 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
   const readBack = await crossCheck(originalPath, copyPath, repair.applied.map(a => a.op))
   stage('crosscheck', 'Änderungen mit PDF.js gegenlesen', readBack.every(r => r.ok) ? 'done' : 'failed', readBack.map(r => `${r.label}: ${r.ok ? 'bestätigt' : 'nicht gefunden'}`).join(' · ') || 'Nichts gegenzulesen')
 
-  const findings = analysis.findings.map(f => ({ ...f, state: findingState(f, analysis.findings, validation, readBack, repair.applied.map(a => a.op)) }))
+  const outlines = await headingSkips(originalPath, copyPath)
+  const findings: Finding[] = analysis.findings.map(f => ({ ...f, state: f.kind === 'heading-skip' ? headingState(f, outlines, validation) : findingState(f, analysis.findings, validation, readBack, repair.applied.map(a => a.op)) }))
+  // Heading jumps the copy has and the original did not are new barriers.
+  if (outlines) for (const n of outlines.added) findings.push({
+    id: `heading-skip:neu-${n.position}`, kind: 'heading-skip', repairClass: 'human-approved', title: `Neuer Überschriftensprung in der Kopie: H${n.prev} → H${n.level}`,
+    question: 'Passt die Ebene dieser Überschrift noch?', impact: 'Die Änderung hat an anderer Stelle eine Ebene übersprungen.', nextAction: 'Entscheidung zurücknehmen oder weitere Ebene anpassen',
+    locator: {}, validatorRules: ['7.4.2-1'], state: { _tag: 'New', verifier: 'Eigene Strukturanalyse der Kopie', evidence: `Position ${n.position}: H${n.prev} gefolgt von H${n.level}` },
+  })
   const regressions = 'error' in validation ? [] : validation.worse
   const reasons = [
     ...(!preserved ? ['Eine Erhaltungsprüfung ist nicht bestanden'] : []),
     ...('error' in validation ? [`Unabhängige Prüfung fehlt: ${validation.error}`] : []),
     ...(regressions.length ? [`${regressions.length} Regel(n) verschlechtert`] : []),
     ...(readBack.some(r => !r.ok) ? ['Eine Änderung liess sich im Ergebnis nicht gegenlesen'] : []),
+    ...(findings.some(f => f.state._tag === 'New') ? [`${findings.filter(f => f.state._tag === 'New').length} neue Befunde in der Kopie`] : []),
     ...(!unchanged ? ['Original wurde verändert'] : []),
   ]
   const state: DocumentState = reasons.length === 0 && !('error' in validation)
@@ -101,7 +109,7 @@ type ReadBack = { op: ChangeOp; label: string; ok: boolean }
 
 async function crossCheck(originalPath: string, copyPath: string, ops: ReadonlyArray<ChangeOp>): Promise<ReadonlyArray<ReadBack>> {
   const bytes = new Uint8Array(await readFile(copyPath))
-  const pages = await readContent(bytes.slice(), 1000)
+  const pages = await readContentBounded(bytes.slice(), 1000)
   const nodes: Array<{ role?: string; alt?: string }> = []
   const walk = (n: unknown) => { if (!n || typeof n !== 'object') return; const o = n as { role?: string; alt?: string; children?: unknown[] }; if (o.role) nodes.push(o); o.children?.forEach(walk) }
   pages.forEach(p => walk(p.pdfjsStruct))
@@ -127,6 +135,44 @@ async function crossCheck(originalPath: string, copyPath: string, ops: ReadonlyA
       case 'SetHeadingLevel': return { op, label: `Überschrift H${op.to} (qpdf am Element, PDF.js im Baum)`, ok: pdfName(elem(op.structRef)?.['/S']) === `H${op.to}` && nodes.some(n => n.role === `H${op.to}`) }
     }
   })
+}
+
+type Skip = { position: number; level: number; prev: number; text: string }
+type Outlines = { before: ReadonlyMap<string, number>; skipsBefore: ReadonlySet<number>; skipsAfter: ReadonlySet<number>; added: ReadonlyArray<Skip> } | null
+
+/** Heading jumps of original and copy by position in the structure tree (qpdf renumbers objects, positions stay). */
+async function headingSkips(originalPath: string, copyPath: string): Promise<Outlines> {
+  const [a, b] = await Promise.all([readJson(originalPath), readJson(copyPath)])
+  const ta = structTree(a), tb = structTree(b)
+  if (!ta || !tb) return null
+  const na = flatten(ta), nb = flatten(tb)
+  if (na.length !== nb.length) return null
+  const skips = (nodes: typeof na): Skip[] => {
+    const out: Skip[] = []
+    let prev = 0
+    nodes.forEach((n, i) => {
+      const m = /^H([1-6])$/.exec(n.standardRole)
+      if (!m) return
+      const level = Number(m[1])
+      if (level > prev + 1) out.push({ position: i, level, prev, text: n.ref })
+      prev = level
+    })
+    return out
+  }
+  const sa = skips(na), sb = skips(nb)
+  const before = new Set(sa.map(x => x.position))
+  return { before: new Map(na.map((n, i) => [n.ref, i] as const)), skipsBefore: before, skipsAfter: new Set(sb.map(x => x.position)), added: sb.filter(x => !before.has(x.position)) }
+}
+
+function headingState(f: Finding, o: Outlines, validation: BuildResult['validation']): FindingState {
+  if ('error' in validation) return { _tag: 'NotComparable', reason: `veraPDF-Nachprüfung fehlt: ${validation.error}` }
+  const pos = f.locator.structRef ? o?.before.get(f.locator.structRef) : undefined
+  if (!o || pos === undefined) return { _tag: 'Unverified', reason: 'Struktur von Original und Kopie nicht vergleichbar' }
+  const rule = [...validation.fixed, ...validation.persisting, ...validation.worse].find(d => d.rule === '7.4.2-1')
+  const ruleText = rule ? `Regel 7.4.2-1: ${rule.before} → ${rule.after} Verstösse` : 'Regel 7.4.2-1 ohne Befund'
+  if (o.skipsAfter.has(pos)) return { _tag: 'Persisting', verifier: 'Eigene Strukturanalyse der Kopie', evidence: `Sprung an dieser Stelle weiterhin vorhanden · ${ruleText}` }
+  if (!rule || rule.after === 0) return { _tag: 'Resolved', verifier: `${validation.tool} · ${validation.profile} und eigene Strukturanalyse`, evidence: `Kein Sprung mehr an dieser Stelle · ${ruleText}` }
+  return { _tag: 'Unverified', reason: `Kein Sprung mehr an dieser Stelle, aber veraPDF meldet weiterhin Verstösse (${ruleText}). Die Zuordnung ist nicht eindeutig.` }
 }
 
 function findingState(f: Finding, all: ReadonlyArray<Finding>, validation: BuildResult['validation'], readBack: ReadonlyArray<ReadBack>, ops: ReadonlyArray<ChangeOp>): FindingState {

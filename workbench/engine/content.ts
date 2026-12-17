@@ -1,5 +1,6 @@
 // Page content via PDF.js: text per marked-content id, image and shape positions, fill colours.
 // Coordinates are returned in points with the origin at the top-left of the page.
+import { Worker } from 'node:worker_threads'
 import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import type { Box } from '../domain/model.ts'
 
@@ -38,7 +39,7 @@ const mcidOf = (id: unknown): number | null => {
 
 /** Upper bounds for reading untrusted files: total time and decoded image size. */
 export const CONTENT_DEADLINE_MS = 120_000
-const MAX_IMAGE_PIXELS = 40_000_000
+export const MAX_IMAGE_PIXELS = 40_000_000
 
 export async function readContent(bytes: Uint8Array, maxPages: number): Promise<ReadonlyArray<PageContent>> {
   const deadline = Date.now() + CONTENT_DEADLINE_MS
@@ -125,4 +126,23 @@ function mergeShapes(gs: ReadonlyArray<Graphic>): ReadonlyArray<Graphic> {
 export async function pageCount(bytes: Uint8Array): Promise<number> {
   const doc = await getDocument({ data: bytes.slice(), verbosity: 0, isEvalSupported: false }).promise
   try { return doc.numPages } finally { await doc.destroy() }
+}
+
+/** Memory ceiling for one reading job. */
+export const CONTENT_MEMORY_MB = 1536
+
+/**
+ * readContent in a worker thread with a hard deadline and memory limit. A file that stalls PDF.js
+ * inside a single page, or while loading, is stopped and reported instead of blocking the server.
+ */
+export function readContentBounded(bytes: Uint8Array, maxPages: number, deadlineMs = CONTENT_DEADLINE_MS): Promise<ReadonlyArray<PageContent>> {
+  return new Promise((ok, fail) => {
+    const worker = new Worker(new URL('./content-worker.ts', import.meta.url), { workerData: { bytes, maxPages }, resourceLimits: { maxOldGenerationSizeMb: CONTENT_MEMORY_MB } })
+    let settled = false
+    const done = (fn: () => void) => { if (settled) return; settled = true; clearTimeout(timer); fn(); void worker.terminate() }
+    const timer = setTimeout(() => done(() => fail(new Error(`Seiteninhalt nicht innerhalb von ${deadlineMs / 1000} s lesbar`))), deadlineMs)
+    worker.once('message', (r: ReadonlyArray<PageContent>) => done(() => ok(r)))
+    worker.once('error', e => done(() => fail(new Error(/memory|heap/i.test(e.message) ? `Speichergrenze von ${CONTENT_MEMORY_MB} MB überschritten` : e.message))))
+    worker.once('exit', code => done(() => fail(new Error(`Lesen abgebrochen (Code ${code})`))))
+  })
 }

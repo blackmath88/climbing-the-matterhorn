@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process'
 import { resolve } from 'node:path'
 
-export const VERAPDF = process.env.PASSHOEHE_VERAPDF ?? 'verapdf'
+const verapdfBin = () => process.env.PASSHOEHE_VERAPDF ?? 'verapdf'
 export const PROFILE = 'ua1'
 export const PROFILE_LABEL = 'PDF/UA-1'
 
@@ -12,7 +12,7 @@ export type Validation = { tool: string; profile: string; reports: ReadonlyMap<s
 
 const run = (args: ReadonlyArray<string>, timeout: number) =>
   new Promise<{ code: number; stdout: string; stderr: string }>((ok, fail) => {
-    execFile(VERAPDF, args, { timeout, maxBuffer: 128 * 1024 * 1024 }, (err, stdout, stderr) => {
+    execFile(verapdfBin(), args, { timeout, maxBuffer: 128 * 1024 * 1024 }, (err, stdout, stderr) => {
       const code = err && typeof (err as { code?: unknown }).code === 'number' ? (err as { code: number }).code : err ? -1 : 0
       if (err && code === -1) return fail(new Error(`veraPDF nicht verfügbar: ${err.message.slice(0, 160)}`))
       ok({ code, stdout, stderr })
@@ -26,13 +26,18 @@ export async function validate(paths: ReadonlyArray<string>): Promise<Validation
   // veraPDF exits non-zero for non-compliant files; the JSON report is still complete.
   const r = await run(['-f', PROFILE, '--format', 'json', ...paths], 10 * 60_000)
   type Summary = { clause: string; testNumber: number; status: string; failedChecks: number; description: string }
-  type Result = { compliant: boolean; jobEndStatus?: string; profileName?: string; details?: { failedRules: number; failedChecks: number; ruleSummaries: Summary[] } }
+  type Result = { compliant: boolean; jobEndStatus?: string; profileName?: string; details?: { passedRules: number; passedChecks: number; failedRules: number; failedChecks: number; ruleSummaries: Summary[] } }
   type Job = { itemDetails?: { name?: string }; validationResult?: Result | Result[]; taskException?: unknown }
-  let parsed: { report?: { jobs?: Job[]; batchSummary?: { veraExceptions?: number; outOfMemory?: number; failedParsingJobs?: number; failedEncryptedJobs?: number } } }
+  let parsed: { report?: { jobs?: Job[]; batchSummary?: { veraExceptions?: number; outOfMemory?: number; failedParsingJobs?: number; failedEncryptedJobs?: number; validationSummary?: { totalJobCount?: number; successfulJobCount?: number; failedJobCount?: number } } } }
   try { parsed = JSON.parse(r.stdout) } catch { throw new Error('veraPDF lieferte keinen lesbaren Bericht') }
   const batch = parsed.report?.batchSummary
   if (!parsed.report?.jobs || !batch) throw new Error('veraPDF-Bericht unvollständig')
   if (batch.veraExceptions || batch.outOfMemory || batch.failedParsingJobs || batch.failedEncryptedJobs) throw new Error('veraPDF meldet einen Abbruch oder Lesefehler')
+  // The batch must account for exactly the requested files, each as a successful validation job.
+  const vs = batch.validationSummary
+  if (r.code !== 0 && r.code !== 1) throw new Error(`veraPDF beendete sich mit Code ${r.code}`)
+  if (parsed.report.jobs.length !== paths.length || !vs || vs.totalJobCount !== paths.length || vs.successfulJobCount !== paths.length || vs.failedJobCount !== 0)
+    throw new Error('veraPDF hat nicht alle Dateien erfolgreich geprüft')
   const reports = new Map<string, FileReport>()
   // Only a complete, normally finished job with the requested profile and self-consistent counts counts as a result.
   for (const job of parsed.report.jobs) {
@@ -49,6 +54,7 @@ export async function validate(paths: ReadonlyArray<string>): Promise<Validation
     const failed = d.ruleSummaries.filter(x => x.status === 'failed')
     const checks = failed.reduce((n, x) => n + x.failedChecks, 0)
     if (failed.length !== d.failedRules || checks !== d.failedChecks || v.compliant !== (d.failedRules === 0)) throw new Error('veraPDF-Ergebnis in sich widersprüchlich')
+    if (d.passedRules + d.failedRules === 0 || d.passedChecks + d.failedChecks === 0) throw new Error('veraPDF hat keine Regel geprüft')
     reports.set(name, { compliant: v.compliant, rules: new Map(failed.map(x => [`${x.clause}-${x.testNumber}`, { failedChecks: x.failedChecks, description: x.description }])) })
   }
   for (const p of paths) if (!reports.has(resolve(p))) throw new Error(`veraPDF lieferte kein Ergebnis für ${p.split('/').pop()}`)

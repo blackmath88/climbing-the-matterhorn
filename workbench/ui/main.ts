@@ -469,7 +469,7 @@ function decisionPanel(f: Finding, v: Version) {
   } else {
     body = `<p class="note">${f.repairClass === 'advisory' ? `${I.info} Hinweis. Passhöhe ändert hier nichts.` : `${I.source} Nicht im PDF reparierbar.`}</p>`
   }
-  return `<div class="decide-inner">
+  return `<div class="decide-inner">${errorBox()}
     <p class="kicker cls-${f.repairClass}">${esc(cls.label)}</p>
     <h2 tabindex="-1" data-key="decide-h">${esc(f.question)}</h2>
     <p>${esc(f.impact)}</p>
@@ -513,7 +513,7 @@ function resultSentence(r: BuildResult): string {
 }
 function resultScreen() {
   if (state.running === 'build' || (!state.build && state.buildStages.length)) return `<section class="analyse"><p class="kicker">Kopie erstellen und prüfen</p><h1>${esc(latest()?.fileName)}</h1>${errorBox()}${stageList(state.buildStages)}${!state.running ? `<button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review">${I.arrowL} Zurück zur Prüfung</button>` : ''}</section>`
-  if (!state.build) return `<section class="analyse"><h1>Noch kein Ergebnis</h1><p class="lead">Übernehmen Sie mindestens eine Änderung und wählen Sie «Kopie erstellen und prüfen».</p><button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review2">${I.arrowL} Zur Prüfung</button></section>`
+  if (!state.build) return `<section class="analyse"><h1>Noch kein Ergebnis</h1>${errorBox()}<p class="lead">Übernehmen Sie mindestens eine Änderung und wählen Sie «Kopie erstellen und prüfen».</p><button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review2">${I.arrowL} Zur Prüfung</button></section>`
   const r = state.build.result, b = state.build
   const v = 'error' in r.validation ? null : r.validation
   const verified = r.state._tag === 'VerifiedCopy'
@@ -540,7 +540,7 @@ function resultScreen() {
     <div class="rgrid">
       ${block('Bestätigte Verbesserungen', I.check, resolved.map(fItem), 'ok', 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.')}
       ${block('Verbleibende Barrieren', I.alert, open.map(fItem), 'warn', 'Keine bekannten.')}
-      ${v ? block('Verschlechterungen', I.alert, v.worse.map(d => `<li><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></li>`), 'bad', 'Keine. veraPDF meldet nichts Neues.') : block('Verschlechterungen', I.alert, [], 'bad', 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
+      ${v ? block('Verschlechterungen', I.alert, [...v.worse.map(d => `<li><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></li>`), ...r.findings.filter(f => f.state._tag === 'New').map(fItem)], 'bad', 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', I.alert, [], 'bad', 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
       ${block('Ungeprüft', I.info, unverified.map(fItem), 'info', 'Keine.')}
       ${block('Offene Entscheidungen', I.person, pending.map(s => `<li><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : 'Nicht entschieden'}</span></li>`), 'open', 'Keine.')}
       ${block('In der Quelle beheben', I.source, source.map(f => `<li><strong>${esc(f.title)}</strong><em>${esc(f.nextAction)}</em></li>`), 'info', 'Nichts.')}
@@ -651,7 +651,7 @@ app.addEventListener('click', e => {
     case 'go': state.screen = el.dataset.screen as Screen; state.error = null; render(); focusMain(); break
     case 'example': void analyseFile(null, true); break
     case 'open-case': void openCase(el.dataset.id!).then(render); break
-    case 'select': state.selected = el.dataset.id!; state.editing = null; state.rejecting = null; state.asking = null; state.compare = 'selected'; { const fx = selectedFinding(); if (fx?.locator.page !== undefined) state.page = fx.locator.page } if (window.matchMedia('(max-width: 900px)').matches) { state.pane = 'decide'; pendingFocus = 'decide-h' } render(); break
+    case 'select': state.error = null; state.selected = el.dataset.id!; state.editing = null; state.rejecting = null; state.asking = null; state.compare = 'selected'; { const fx = selectedFinding(); if (fx?.locator.page !== undefined) state.page = fx.locator.page } if (window.matchMedia('(max-width: 900px)').matches) { state.pane = 'decide'; pendingFocus = 'decide-h' } render(); break
     case 'pane': state.pane = el.dataset.pane as Pane; render(); break
     case 'compare': state.compare = el.dataset.mode as State['compare']; render(); announce(state.compare === 'preview' ? 'Rechte Spalte zeigt den Vorschlag als hypothetische Vorschau' : 'Rechte Spalte zeigt die gewählte Fassung'); break
     case 'page': state.page = Math.max(0, state.page + Number(el.dataset.d)); render(); break

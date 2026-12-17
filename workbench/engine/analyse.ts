@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import type { Box, ChangeOp, DocumentState, Finding, FindingKind, RepairClass, Suggestion } from '../domain/model.ts'
-import { readContent, type PageContent, type Rgb, type TextRun } from './content.ts'
+import { MAX_IMAGE_PIXELS, readContentBounded, type PageContent, type Rgb, type TextRun } from './content.ts'
 import { flatten, gate, MAX_PAGES, properties, structTree, type Properties, type StructNode } from './inspect.ts'
 import { guessLanguage } from './language.ts'
 import { dict, pdfName, readJson, type QpdfDoc } from './qpdf.ts'
@@ -64,9 +64,21 @@ export async function analyse(path: string, fileName: string, onStage: StageList
   const nodes = tree ? flatten(tree) : []
   stage({ id: 'structure', label: 'Struktur prüfen', status: 'done', detail: tree ? `${nodes.length - 1} Strukturelemente` : 'Keine Tags: Das Dokument hat keinen Strukturbaum.' })
 
+  // Images counted from the file itself, independent of PDF.js, so an image PDF.js skips cannot hide a scan.
+  const images = Object.values(doc.objects).flatMap(o => {
+    const d = o.stream?.dict as Record<string, unknown> | undefined
+    return d && d['/Subtype'] === '/Image' ? [Number(d['/Width'] ?? 0) * Number(d['/Height'] ?? 0)] : []
+  })
+  if (images.some(px => px > MAX_IMAGE_PIXELS)) {
+    const reason = `Ein Bild ist grösser als ${MAX_IMAGE_PIXELS / 1e6} Megapixel und wird nicht dekodiert. Ohne vollständige Analyse wird keine Kopie erstellt.`
+    stage({ id: 'content', label: 'Seiteninhalt lesen', status: 'failed', detail: reason })
+    for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: die Datei wird nicht verändert.' })
+    return { ...base, stages, properties: props, state: { _tag: 'Blocked', category: 'unsupported', reason, responsible: 'Herausgebende Stelle', nextAction: 'Datei mit kleineren Bildern oder mit Textebene aus der Quelle anfordern' } }
+  }
+
   // 4 · content
   let content: ReadonlyArray<PageContent>
-  try { content = await readContent(new Uint8Array(bytes), MAX_PAGES) } catch (e) {
+  try { content = await readContentBounded(new Uint8Array(bytes), MAX_PAGES) } catch (e) {
     const reason = `Der Seiteninhalt liess sich nicht sicher lesen: ${(e as Error).message.slice(0, 160)}`
     stage({ id: 'content', label: 'Seiteninhalt lesen', status: 'failed', detail: reason })
     for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: die Datei wird nicht verändert.' })
@@ -77,7 +89,7 @@ export async function analyse(path: string, fileName: string, onStage: StageList
 
   const pages = content.map(p => ({ index: p.index, width: p.width, height: p.height }))
   const scanPages = content.filter(p => p.textChars < 5 && imageCoverage(p) > 0.5)
-  const imageOnly = totalChars < 5 && content.some(p => p.graphics.some(x => x.kind === 'image'))
+  const imageOnly = totalChars < 5 && (images.length > 0 || content.some(p => p.graphics.some(x => x.kind === 'image')))
   if (content.length > 0 && (scanPages.length === content.length || imageOnly)) {
     const reason = 'Scan ohne Textebene. Hilfstechnologien finden keinen Text. Ein Titel oder Tags ändern daran nichts.'
     for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: zuerst wird eine Fassung mit Text benötigt.' })
