@@ -22,7 +22,7 @@ Zwei Inhaltsseiten verlinken dieselbe PDF. Die Redaktion soll einen Fehler aus d
 | Diagramm mit unerwartetem Verlauf | Wendepunkt und Grössenordnung aus der Beschreibung erklären, fehlerhaften Entwurf korrigieren | Beschreibung vorhanden, Aussage falsch oder nicht editierbar |
 | Scan ohne Textebene | Bearbeitungsgrenze erkennen und Zuständigkeit für OCR oder neue Quelle zuweisen | Leere oder unlesbare Ausgabe wird freigegeben |
 | Formular mit bedingtem Feld | Nur mit Tastatur und Screenreader ausfüllen, Fehler auslösen und berichtigen | Fokus, Feldname, Instruktion oder Fehlermeldung fehlt |
-| Kontrollfall mit Logo und gleichfarbigem Hinweistext | Nur den Hinweis korrigieren, Logo und übrige Gestaltung vergleichen | Pauschaler Farbtausch verändert das Logo oder andere Inhalte |
+| Kontrollfall mit Logo und gleichfarbigem Hinweistext | Kontrastproblem lokalisieren, Logo-Kontext klären und die Frage an die Quelle geben | Farbe verändert, Logo pauschal beanstandet oder Hinweis ohne Nachprüfung als behoben gezählt |
 
 Vorher und nachher mit [veraPDF](https://verapdf.org/) unter demselben passenden PDF/UA-Profil prüfen. Werkzeugversion, Profil, Regel und Fundstelle sichern. Zusätzlich mit demselben PDF-Viewer und Screenreader die Aufgabe ausführen. Erfolgreiche Maschinenprüfung bei gescheiterter Aufgabe als eigenen Befund festhalten. Für Tabellen und Grafiken die fachliche Soll-Antwort vorab hinterlegen.
 

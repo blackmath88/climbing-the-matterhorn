@@ -1,6 +1,6 @@
 # Passhöhe · Vom PDF-Fund zur geprüften Kopie
 
-[Discovery](README.md) · [Produktvergleich](ASKEM.md) · [UI-Quellen](UI.md) · [Versuchsprotokoll](PILOT.md)
+[Discovery](README.md) · [Aktueller Umsetzungsplan](ROADMAP.md) · [Produktvergleich](ASKEM.md) · [UI-Quellen](UI.md) · [Versuchsprotokoll](PILOT.md)
 
 17. Dezember 2026 · Konzept zur Diskussion. Alle Ansichten und Dialogtexte unten sind Entwürfe. Kein Auftrag zur Implementierung. Der bestehende Prototyp und der Forschungszähler bleiben unverändert.
 
@@ -23,7 +23,7 @@ Askem beschreibt [QA](https://askem.com/product/quality-assurance/) und [PDF Fix
 | Titel und Sprache berichtigen | Metadatenkorrektur | Begrenzte Metadatenkorrektur mit separater Nachprüfung im Forschungsprojekt vorhanden. Die Demo ist noch nicht damit verbunden. | Original und ausgegebene Datei unabhängig lesen, Regelvergleich und Erhalt des Inhalts zeigen. |
 | Überschriften und Reihenfolge | Struktur und Lesefolge werden bearbeitet | Die Vorlage zeigt H3 zu H2. Zwei publizierte Matterhorn-Prüfungen betreffen andere Überschriftenmuster. | Einen echten fehlplatzierten Titel erkennen, fachlich einordnen und in der Kopie per Überschriftennavigation erreichen. Lesereihenfolge separat prüfen. |
 | Bildbeschreibung | Automatische Vorschläge, Ausnahmen bei Fachwissen | Ein editierbarer Entwurf aus bekannten Diagrammdaten und optionaler Modellaufruf für dieses Beispiel. | Eine unbekannte Abbildung verstehen, Werte und Aussage mit der Quelle abgleichen, Text in der Kopie auslesen und mit Screenreader prüfen. |
-| Kontrast und Markenschutz | Kontraständerungen sind eine Prüffrage aus der Vorrecherche. Der öffentliche Fixer-Ablauf belegt den genauen Umfang nicht. | Die Vorlage berechnet einen Grauton für eine bekannte Textstelle. | Bei einem fremden Dokument Zielobjekt, Hintergrund und Nutzung prüfen. Mehrfach verwendete Ressourcen, Logo und übrige Seiten im Bildvergleich kontrollieren. |
+| Kontrast und Markenschutz | Kontraständerungen sind eine Prüffrage aus der Vorrecherche. Der öffentliche Fixer-Ablauf belegt den genauen Umfang nicht. | Die alte Vorlage berechnet einen Grauton. Im Zielbild entfällt jede Farbänderung. | Bei einem fremden Dokument Zielobjekt, Hintergrund und Nutzung prüfen. Mehrfach verwendete Ressourcen, Logo und übrige Seiten im Bildvergleich kontrollieren. |
 | Tabellen, Listen, Formulare, Scans | Automatische Strukturkorrekturen und dokumentierte Ausnahmen | Keine allgemeine Reparatur dieser Klassen im Standalone-Beispiel belegt. | [Fälle einzeln abnehmen](PILOT.md). Bei Unsicherheit die richtige Folgeaufgabe ausgeben. |
 | Nachweis und Export | Validierung pro Dokument und Download | PDF- und JSON-Export im Beispiel. Regelvergleich im separaten Forschungsablauf. | Das Protokoll aus einer erneuten Prüfung der exportierten Bytes erzeugen. Neue und ungeprüfte Befunde sichtbar lassen. |
 | Menge, Publikation, Betrieb | Grosse Chargen beworben, Veröffentlichung beim Kunden. Anbindung zwischen QA und Fixer offen. | Bestandsanalyse und Einzelreparatur haben unterschiedliche Reichweiten. Durchsatz, KDKP-Betrieb und CMS-Rückmeldung sind offen. | Laufzeit, Ausnahmen, Wiederaufnahme, Kosten und erneute Prüfung der publizierten Version messen. |
@@ -70,7 +70,7 @@ Beispielansicht für einen fiktiven Bericht. Die Tabelle beschreibt die räumlic
 | Überschrift | Ausschnitt und zwei kurze Gliederungen, z. B. H1 → H3 gegenüber H1 → H2 | Ist das wirklich ein Unterkapitel? |
 | Lesefolge | Nummerierte Bereiche und fortlaufender Text in Lesereihenfolge | Wo gehört die Randnotiz hin? |
 | Bild | Grafik einmal gross, bisherige Beschreibung und editierbarer Vorschlag | Ist die Kernaussage richtig? Ist die Abbildung dekorativ? |
-| Textkontrast | Identischer Ausschnitt, Messwerte, betroffene Textobjekte und unverändertes Logo | Ist nur die richtige Textstelle betroffen? |
+| Textkontrast | Ausschnitt, Messgrundlage und betroffene Textstelle ohne Farbänderung | Handelt es sich um einen Hinweis oder einen Teil des Logos? |
 | Formular oder Scan | Konkretes Hindernis und benötigtes Ausgangsmaterial | Wer kann die Quelldatei oder eine fachliche Entscheidung liefern? |
 
 Bei unsichtbaren Änderungen hat die semantische Gegenüberstellung Vorrang. Zwei identische Miniaturseiten allein helfen hier kaum. Eine simulierte Lesereihenfolge trägt die Bezeichnung «Strukturvorschau». Die tatsächliche Bedienung mit assistiver Technik wird am Ergebnis getestet.
@@ -101,7 +101,7 @@ Nach dem Download lautet der Stand «Kopie ausgegeben». Erst wenn eine erneute 
 | --- | --- | --- |
 | 0:00–0:40 | Im vorhandenen Atlas eine wiederkehrende Dokumentfamilie, einen Befund und eine freigegebene Version auswählen. | Echte Fundstelle und Versionsbezug. Fehlt die Verbindung zur Einzelansicht, den Wechsel zum separaten Nachweis offen benennen. |
 | 0:40–1:50 | An einem für die Vorführung zugelassenen Original und seiner geprüften Kopie die Titelanzeige vor und nach der Reparatur öffnen. | Tatsächliche Metadaten und unabhängiger Prüflauf. Vor dem Termin zulässiges Dateipaar und Ergebnis sichern. Ohne Paar nur das Beispiel zeigen. |
-| 1:50–3:00 | Sichtbar in «Beispiel» wechseln. Hinweistext abdunkeln, Logo unverändert lassen. Danach Überschrift oder Alternativtext bearbeiten und eine Änderung verwerfen. | Interaktion der [synthetischen Vorlage](../README.md). Die gespeicherte Auswahl in einem unabhängigen Werkzeug öffnen. |
+| 1:50–3:00 | Sichtbar in «Beispiel» wechseln. Kontrast als offene Frage besprechen. Keine Farbkorrektur übernehmen. Danach Überschrift oder Alternativtext bearbeiten und eine Änderung verwerfen. | Interaktion der [synthetischen Vorlage](../README.md). Die gespeicherte Auswahl in einem unabhängigen Werkzeug öffnen. |
 | 3:00–3:40 | Eine blockierte Datei auswählen, etwa einen Scan ohne Textebene. | Falls die Ausnahmebehandlung noch fehlt, als Ablaufentwurf erläutern. Erwartet werden konkreter Grund, zuständige Rolle und nächste Aktion. |
 | 3:40–4:25 | Zeigen, was nach dem Export noch aussteht. | Lokale Kopie, publizierte Version und erneut geprüfte Fundstelle getrennt halten. Kein vorgetäuschter CMS-Schreibzugriff. |
 | 4:25–5:00 | Zur Dokumentfamilie zurückkehren. «Was würde sich ändern, wenn wir die nächste Ausgabe gleich aus einer korrigierten Vorlage erzeugen?» | Pilotfrage mit Aufwand und Qualität pro veröffentlichter Ausgabe. Keine ungeprüfte Einsparung hochrechnen. |
@@ -113,7 +113,7 @@ Nach dem Download lautet der Stand «Kopie ausgegeben». Erst wenn eine erneute 
 | Stufe | Erforderliche Evidenz | Entscheidung |
 | --- | --- | --- |
 | 1 · Eine echte Kopie, eine begründete Sperre | Ein zugelassenes, unsigniertes Original mit begrenzter Titelkorrektur. Ein ungeeigneter Fall. Original bleibt unverändert. Ausgabe neu einlesen, Inhaltserhalt und vergleichbare Regeln prüfen. | Kann eine unbeteiligte Redaktion beide Ergebnisse erklären und die richtige Folgehandlung wählen? |
-| 2 · Die drei sichtbaren Produktversprechen | Je ein unbekanntes Beispiel für Textkontrast, Überschriften und Alternativtext mit fachlicher Soll-Antwort. Akzeptieren, Ändern und Verwerfen am exportierten Ergebnis nachweisen. | Nur die einzeln bestandenen Funktionen als verfügbar ausweisen. |
+| 2 · Die drei sichtbaren Produktversprechen | Je ein unbekanntes Beispiel für Textkontrast, Überschriften und Alternativtext mit fachlicher Soll-Antwort. Kontrast ausschliesslich melden. Bei den übrigen Vorschlägen Akzeptieren, Ändern und Verwerfen am exportierten Ergebnis nachweisen. | Nur die einzeln bestandenen Funktionen als verfügbar ausweisen. |
 | 3 · Vergleich im Arbeitsalltag | [Sechs Kontrollfälle](PILOT.md), danach 10–20 repräsentative Versionen als vorgeschlagene Erprobung. Gleiche Eingaben und Qualitätsmassstäbe für bisheriges Verfahren, Askem bei verfügbarem Zugang und eigene Lösung. | Prüfen, ob weniger Personenzeit bei mindestens gleich guter Aufgabenerfüllung und vergleichbarer Abschlussquote anfällt. Keine statistische Hochrechnung aus der kleinen Stichprobe. |
 | 4 · Veröffentlichung und Wiederholung | Zwei Seiten, eine Datei, Quellenwechsel während der Bearbeitung, bestätigte Veröffentlichung und erneuter Scan. Zweite Ausgabe aus verbesserter Vorlage prüfen. | Erst hier lassen sich Aussagen über den vollständigen Prozess und Vermeidung wiederkehrender Fehler treffen. |
 

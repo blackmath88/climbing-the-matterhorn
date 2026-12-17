@@ -6,6 +6,7 @@ Stand 17. Dezember 2026 · Nur Recherche und Versuchsplanung. Die [bestehende De
 
 | Entscheid | Lektüre |
 | --- | --- |
+| Was muss sich am Prototyp als Nächstes ändern? | [Prioritäten, UI und Abnahme](ROADMAP.md) |
 | Wie zeigen wir an einer echten Datei, was funktioniert? | [Produktkonzept, Oberfläche und Fünf-Minuten-Demo](CONCEPT.md) |
 | Wie sieht der Ablauf aus und wo finde ich die Ansichten? | [UI, Funktionen und Linkverzeichnis](UI.md) |
 | Was kann Askem öffentlich belegen? | [Produkt und technische Schnittstellen](ASKEM.md) |
