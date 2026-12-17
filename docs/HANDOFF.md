@@ -28,3 +28,8 @@ On the next receipt merge, refresh the dated README and status counts from repor
 ## Public report and review inbox
 
 See [MISSIONS.md](MISSIONS.md). Baseline 98991f1, Node 24. Run `node --test tests/mission.test.mjs tests/deploy-gate.test.mjs` and `node scripts/build-report.mjs`. The report and local triage use Node built-ins only. Run the reviewer from a separate trusted main checkout. Do not run PR code on the review host. The workflow and Worker config require owner-side activation. No deployment or persistent agent was verified here. Keep the Foldkit app and Alchemy deployment guard intact.
+
+
+## Passhöhe · standalone review example (17 December 2026)
+
+See [review](../review/README.md). Synthetic only, outside the evidence ledger and Foldkit runtime. Node and Python checks passed with pypdf 6.21.4 and pypdfium2 5.13.0 for the tag edits, pixel isolation, rejected change and loopback stub. Browser checks pending because Chromium was unavailable. No external model, deployment or repository-wide npm checks were run.
