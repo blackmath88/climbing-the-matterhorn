@@ -146,6 +146,15 @@ export const Version = Schema.Struct({
 })
 export type Version = typeof Version.Type
 
+export const Build = Schema.Struct({
+  id: Schema.String,
+  versionSha: Schema.String,
+  createdAt: Schema.String,
+  copySha: Schema.optional(Schema.String),
+  state: DocumentState,
+})
+export type Build = typeof Build.Type
+
 export const ReviewCase = Schema.Struct({
   schema: Schema.Literal('passhoehe/case/v1'),
   id: Schema.String,
@@ -153,6 +162,7 @@ export const ReviewCase = Schema.Struct({
   versions: Schema.Array(Version),
   questions: Schema.Array(Question),
   history: Schema.Array(HistoryEntry),
+  builds: Schema.Array(Build),
 })
 export type ReviewCase = typeof ReviewCase.Type
 

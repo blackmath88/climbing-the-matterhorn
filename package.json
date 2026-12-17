@@ -11,7 +11,7 @@
     "infra:deploy": "node scripts/confirm-deploy.mjs && alchemy deploy",
     "refs": "python3 scripts/references.py list",
     "refs:check": "python3 scripts/references.py check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p workbench",
     "format": "oxfmt",
     "test": "vitest run",
     "test:infra-guard": "node --test tests/deploy-gate.test.mjs",
@@ -22,7 +22,11 @@
     "receipt:14-004": "node scripts/receipt-14-004.mjs",
     "check:14-005": "node scripts/check-14-005.mjs",
     "fixtures:14-005": "node scripts/fixtures-14-005.mjs",
-    "receipt:14-005": "node scripts/receipt-14-005.mjs"
+    "receipt:14-005": "node scripts/receipt-14-005.mjs",
+    "workbench": "node workbench/server.ts",
+    "workbench:build": "vite build --config workbench/vite.config.ts",
+    "workbench:fixtures": "node workbench/fixtures/generate.ts",
+    "workbench:journey": "node workbench/tests/journey.mjs"
   },
   "dependencies": {
     "@effect/platform-browser": "4.1.4",

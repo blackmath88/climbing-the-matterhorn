@@ -4,12 +4,12 @@
 
 ## Eine Minute zum Ausprobieren
 
-1. Vergleiche die graue Zeile mit dem Logo. Beide haben dieselbe Ausgangsfarbe. Übernimm den neuen Textkontrast. Das Logo bleibt grau.
+1. Vergleiche die graue Zeile mit dem Logo. Der geringe Kontrast ist nur ein Hinweis. Passhöhe färbt keinen Text, kein Logo und keine Grafik um. Ein dunklerer Ton gehört in die Quelldatei.
 2. Wähle **Überschrift**. Das Bild bleibt gleich. Die Struktur wechselt von H3 auf H2. Verwirf die Änderung, wenn die Hierarchie ungeklärt ist.
 3. Bearbeite den Alternativtext und übernimm ihn. Lade das Original, das PDF mit deiner Auswahl und das JSON-Protokoll herunter. Prüfe die Tags mit einem unabhängigen PDF-Werkzeug.
 4. Öffne die Aufwandsschätzung. Ersetze die fiktiven Werte durch gemessene Zeiten und vollständige Kosten.
 
-Das Beispiel erzeugt beide PDFs aus einer gemeinsamen Vorlage. Die drei Fundstellen sind vorgegeben. Der Grauton wird berechnet, der Überschriftenvorschlag folgt der bekannten Hierarchie und die Bildbeschreibung nutzt die Quelldaten. Die Vorschau zeichnet dieselbe Vorlage auf Canvas, ohne PDF-Renderer. Kein Import fremder PDFs, kein allgemeiner Scanner und keine Konformitätsbescheinigung. Offene oder verworfene Vorschläge bleiben im Export unverändert. Neuladen löscht die Auswahl.
+Das Beispiel erzeugt beide PDFs aus einer gemeinsamen Vorlage. Die drei Fundstellen sind vorgegeben. Der empfohlene Grauton wird nur angezeigt, der Überschriftenvorschlag folgt der bekannten Hierarchie und die Bildbeschreibung nutzt die Quelldaten. Die Vorschau zeichnet dieselbe Vorlage auf Canvas, ohne PDF-Renderer. Kein Import fremder PDFs, kein allgemeiner Scanner und keine Konformitätsbescheinigung. Offene oder verworfene Vorschläge bleiben im Export unverändert. Neuladen löscht die Auswahl.
 
 ## Optionaler Modellzugang
 

@@ -74,7 +74,7 @@ export async function preservation(original: string, copy: string, ops: Readonly
   // Text per page, read with PDF.js.
   const [ca, cb] = await Promise.all([readFile(original), readFile(copy)].map(async p => readContent(new Uint8Array(await p), 1000)))
   const text = (pages: Awaited<ReturnType<typeof readContent>>) => pages.map(p => sha(p.runs.map(r => r.text).join('\n')))
-  const textA = text(ca), textB = text(cb)
+  const textA = text(ca!), textB = text(cb!)
   push('text', 'Text jeder Seite unverändert', textA.join() === textB.join(), `${textA.length} Seiten mit PDF.js gelesen`)
 
   checks.push(await renderCompare(original, copy, a.pages.length))
