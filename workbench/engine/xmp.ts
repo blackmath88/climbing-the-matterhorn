@@ -25,6 +25,9 @@ export function setXmpTitle(xml: string, title: string): XmpEdit {
     const empty = new RegExp(`<${escRe(p)}:title(\\s[^>]*)?/>`, 'g')
     const hits = (xml.match(full)?.length ?? 0) + (xml.match(empty)?.length ?? 0)
     if (hits > 1) return { ok: false, reason: 'Mehrere Titel in den XMP-Metadaten' }
+    // A title in several languages is not replaced: translations would be lost.
+    const existing = xml.match(full)?.[0] ?? ''
+    if ((existing.match(new RegExp(`<${escRe(r)}:li[\\s>]`, 'g'))?.length ?? 0) > 1) return { ok: false, reason: 'Titel in mehreren Sprachen: in der Quelle ändern' }
     if (hits === 1) return verified(xml.replace(full, () => alt(p)).replace(empty, () => alt(p)), title)
   }
   // Prefer the existing Description that already declares Dublin Core.
@@ -69,6 +72,10 @@ export function parseXmp(xml: string): { facts: string[]; errors: string[] } {
     return `{${ns.get(p) ?? p}}${l}`
   }
   if (XML_FORBIDDEN.test(xml)) errors.push('Unzulässiges Zeichen')
+  for (const m of xml.matchAll(/&#(x[0-9a-fA-F]+|\d+);/g)) {
+    const cp = m[1]!.startsWith('x') ? parseInt(m[1]!.slice(1), 16) : Number(m[1])
+    if (cp > 0x10ffff || XML_FORBIDDEN.test(cp <= 0xffff ? String.fromCharCode(cp) : 'a')) { errors.push(`Unzulässige Zeichenreferenz ${m[0]}`); break }
+  }
   for (const m of xml.matchAll(/&([^;\s<&]{0,12});?/g)) if (!/^(lt|gt|amp|quot|apos|#\d+|#x[0-9a-fA-F]+)$/.test(m[1]!) || !m[0].endsWith(';')) { errors.push(`Ungültige Entität ${m[0]}`); break }
   const decode = (t: string) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
   const path = () => stack.map(s => s.name).join('/')
@@ -97,7 +104,9 @@ export function parseXmp(xml: string): { facts: string[]; errors: string[] } {
 
 /** Facts of the original that are missing in the copy, ignoring the dc:title that was meant to change. */
 export function lostXmpFacts(before: string, after: string, titleChanged: boolean): string[] {
-  const isTitle = (f: string) => titleChanged && f.includes(`{${DC}}title`)
+  // Only a single-language title may change; translations are always compared.
+  const titleEntries = xmpFacts(before).filter(f => f.includes(`{${DC}}title`) && /\}li=/.test(f)).length
+  const isTitle = (f: string) => titleChanged && titleEntries <= 1 && f.includes(`{${DC}}title`)
   const remaining = new Map<string, number>()
   for (const f of xmpFacts(after)) remaining.set(f, (remaining.get(f) ?? 0) + 1)
   // Facts are compared without the Description element they sit in, since a new Description may be added.

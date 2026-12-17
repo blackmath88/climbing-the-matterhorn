@@ -69,25 +69,28 @@ npm run workbench & npm run workbench:journey   # Browser-Durchlauf, Bildschirmf
 
 ## Fähigkeiten
 
-**Umgesetzt** heisst gebaut und durch eigene Tests abgedeckt. **Unabhängig geprüft** heisst zusätzlich vom unabhängigen Review (Codex) mit eigenen Reproduktionen nachgeprüft. Der Stand des letzten Reviews steht im Pull Request.
+**IMPLEMENTED**: gebaut und durch eigene Tests abgedeckt. **INDEPENDENTLY VERIFIED**: zusätzlich im unabhängigen Review (Codex, vier Runden) mit eigenen Reproduktionen nachgeprüft, nur für die getesteten Fälle. **PARTIAL**: Teil des Ziels erreicht. **UNSUPPORTED**: bewusst nicht enthalten. **PLANNED**: noch nicht gebaut.
 
-| Fähigkeit | Stand |
-|---|---|
-| Sperren: verschlüsselt, signiert, beschädigt, Scan, kein PDF, zu gross | Unabhängig geprüft |
-| Fenstertitel anzeigen (A) | Unabhängig geprüft |
-| Dokumenttitel setzen, Info und XMP, XMP-Angaben bleiben erhalten (B) | Unabhängig geprüft |
-| Dokumentsprache setzen mit Spracherkennung de/fr/it/en (B) | Unabhängig geprüft |
-| Überschriftenebene korrigieren (B) | Unabhängig geprüft |
-| Alternativtext für Abbildungen, Vorschlag aus der Legende (B) | Unabhängig geprüft |
-| Kontrast messen, nur Hinweis, keine Farbänderung (C) | Unabhängig geprüft |
-| Lesefolge bei zwei Spalten erkennen, nur Hinweis (C) | Teilweise: einfache Spaltenerkennung, keine Korrektur |
-| Freigabe an Digest gebunden, Kopie an geprüfte Freigaben gebunden | Unabhängig geprüft |
-| Erhaltungsprüfung: Seiten, Inhaltsströme, Anmerkungen, Formulare, Struktur, Eigenschaften, Text, Darstellung | Unabhängig geprüft; Darstellung bis 60 Seiten |
-| Unabhängige Nachprüfung mit veraPDF PDF/UA-1, Original und Kopie im selben Lauf | Unabhängig geprüft |
-| Rückfragen, Antworten, neue Fassung, Vergleich, Verlauf, Export | Umgesetzt |
-| Optionale KI für Alternativtext-Entwürfe | Teilweise: Adapter und Grenzen getestet, kein Modell im Test angebunden |
-| Tabellen, Listen, Formularfelder, Lesezeichen, Artefakte reparieren | Nicht unterstützt (Befund an die Quelle über veraPDF-Regel) |
-| Texterkennung für Scans | Nicht unterstützt (bewusst gesperrt) |
-| PDF/UA-Kennung setzen | Nicht unterstützt (bewusst, eine Teilprüfung belegt keine Konformität) |
-| «Veröffentlicht und nachgeprüft» | Geplant: Zustand im Modell, kein Abruf veröffentlichter Dateien |
-| Mehrbenutzerbetrieb, Anmeldung, Rollen | Geplant |
+| Fähigkeit | Stand | Grenze |
+|---|---|---|
+| Sperren: verschlüsselt, signiert (auch verschachtelte Felder), beschädigt, kein PDF, zu gross | INDEPENDENTLY VERIFIED | Signaturen werden nicht kryptografisch geprüft |
+| Scans sperren: ganzseitige, gekachelte, Inline- und übergrosse Bilder, Dokumente ohne Text | INDEPENDENTLY VERIFIED | Gemischte Dokumente: einzelne Bildseiten nur als Befund; Schwelle unter 5 Zeichen |
+| Fenstertitel anzeigen (A) | INDEPENDENTLY VERIFIED | |
+| Dokumenttitel setzen, Info und XMP (B) | INDEPENDENTLY VERIFIED | Mehrsprachige oder unklar gebaute XMP-Titel werden nicht geändert |
+| Dokumentsprache setzen, Erkennung de/fr/it/en (B) | INDEPENDENTLY VERIFIED | Nur Dokumentebene, keine Sprachwechsel im Text |
+| Überschriftenebene korrigieren (B) | INDEPENDENTLY VERIFIED | Urteil pro Stelle; geteilte Regeln ohne eindeutige Zuordnung bleiben ungeprüft |
+| Alternativtext für Abbildungen, Vorschlag aus der Legende (B) | INDEPENDENTLY VERIFIED | Inhaltliche Richtigkeit prüft eine Person |
+| Kontrast messen, nur Hinweis, keine Farbänderung (C) | INDEPENDENTLY VERIFIED | Hintergrund nur Fläche oder Weiss; über Bildern unsicher |
+| Lesefolge bei zwei Spalten erkennen (C) | PARTIAL | Einfache Spaltenerkennung, keine Korrektur |
+| Freigabe an Digest gebunden, Kopie an geprüfte Freigaben gebunden, Konflikte sichtbar | INDEPENDENTLY VERIFIED | Einzelplatz |
+| Erhaltungsprüfung (Seiten, Inhaltsströme, Anmerkungen, Formulare, Struktur, Eigenschaften inkl. XMP, Text, Darstellung) | INDEPENDENTLY VERIFIED | Anmerkungen nach Typ/Position/Ziel, Formulare nach Name/Typ der obersten Ebene, Darstellung bis 60 Seiten |
+| Nachprüfung mit veraPDF PDF/UA-1, Original und Kopie im selben Lauf, strenge Berichtsprüfung | INDEPENDENTLY VERIFIED | Teilprüfung, keine Konformitätsaussage |
+| Teilweise geschriebene Freigaben führen zu Entwurf, nie zu verifizierter Kopie | IMPLEMENTED | |
+| Rückfragen, Antworten, neue Fassung, Vergleich, Verlauf, Export | IMPLEMENTED | Kein Versand von Rückfragen, nur lokal erfasst |
+| Optionale KI für Alternativtext-Entwürfe | PARTIAL | Adapter, Grenzen und Weiterleitungsschutz getestet; kein Modell im Test angebunden |
+| Grenzen für unbekannte PDFs | PARTIAL | PDF.js im Worker mit Frist und Speichergrenze; qpdf, veraPDF, Poppler nur mit Zeitlimit |
+| Tabellen, Listen, Formularfelder, Lesezeichen, Artefakte reparieren | UNSUPPORTED | Befund an die Quelle |
+| Texterkennung für Scans | UNSUPPORTED | Bewusst gesperrt |
+| PDF/UA-Kennung setzen | UNSUPPORTED | Eine Teilprüfung belegt keine Konformität |
+| «Veröffentlicht und nachgeprüft» | PLANNED | Zustand im Modell, kein Abruf veröffentlichter Dateien |
+| Mehrbenutzerbetrieb, Anmeldung, Rollen, Stapelverarbeitung | PLANNED | |

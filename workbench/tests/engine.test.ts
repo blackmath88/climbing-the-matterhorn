@@ -298,3 +298,20 @@ console.log(JSON.stringify({ report: { jobs: names.map(name => ({ itemDetails: {
     } finally { delete process.env.PASSHOEHE_VERAPDF }
   })
 })
+
+describe('final acceptance round', () => {
+  it('a title in several languages is not replaced, and lost translations are noticed', () => {
+    const multi = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><r:Description r:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title><r:Alt><r:li xml:lang="x-default">untitled</r:li><r:li xml:lang="fr">Rapport annuel</r:li></r:Alt></dc:title></r:Description></r:RDF></x:xmpmeta>'
+    expect(setXmpTitle(multi, 'Jahresbericht').ok).toBe(false)
+    const single = multi.replace('<r:li xml:lang="fr">Rapport annuel</r:li>', '')
+    expect(lostXmpFacts(multi, single, true).some(f => f.endsWith('=Rapport annuel'))).toBe(true)
+    expect(parseXmp('<a>x&#11;y</a>').errors.length).toBeGreaterThan(0)
+  })
+
+  it('a build with a skipped approved change is not a verified copy', async () => {
+    const a = await analyse(fx('02-metadaten-fehlen'), '02', () => {}, { validator: false })
+    const r = await buildCopy(fx('02-metadaten-fehlen'), join(TMP, 'partial.pdf'), a, [{ _tag: 'SetTitle', value: 'Merkblatt' }, { _tag: 'SetLanguage', value: 'de; bad' }])
+    expect(r.skipped.length).toBe(1)
+    expect(r.state._tag).toBe('Draft')
+  })
+})

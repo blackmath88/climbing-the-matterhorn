@@ -545,6 +545,7 @@ function resultScreen() {
       ${block('Offene Entscheidungen', I.person, pending.map(s => `<li><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : 'Nicht entschieden'}</span></li>`), 'open', 'Keine.')}
       ${block('In der Quelle beheben', I.source, source.map(f => `<li><strong>${esc(f.title)}</strong><em>${esc(f.nextAction)}</em></li>`), 'info', 'Nichts.')}
     </div>
+    ${r.skipped.length ? `<p class="error" role="alert">${I.alert}Gewählt, aber nicht geschrieben: ${r.skipped.map(s => `${esc(describeOp(s.op))} (${esc(s.reason)})`).join(' · ')}</p>` : ''}
     ${v && v.unmasked.length ? `<p class="note">${I.info} Neu sichtbar: ${v.unmasked.map(d => esc(d.label)).join(', ')}. veraPDF prüft das erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.</p>` : ''}
     <details class="evidence"><summary>Erhalt und Nachweis im Detail</summary>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Erhaltungsprüfungen"><table><caption class="sr-only">Erhaltungsprüfungen</caption><thead><tr><th scope="col">Prüfung</th><th scope="col">Ergebnis</th><th scope="col">Umfang</th></tr></thead><tbody>${r.preservation.map(p => `<tr><td>${esc(p.label)}</td><td class="tone-${p.status === 'passed' ? 'ok' : p.status === 'failed' ? 'bad' : 'info'}">${p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft'}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div>

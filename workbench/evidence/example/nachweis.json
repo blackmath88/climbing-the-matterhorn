@@ -1,6 +1,6 @@
 {
  "schema": "passhoehe/evidence/v1",
- "createdAt": "2026-12-17T17:52:35.928Z",
+ "createdAt": "2026-12-17T18:32:32.985Z",
  "requested": [
   {
    "op": {
@@ -277,8 +277,8 @@
    ],
    "state": {
     "_tag": "Resolved",
-    "verifier": "veraPDF 1.30.3 · PDF/UA-1",
-    "evidence": "Regel 7.4.2-1: 1 → 0 Verstösse"
+    "verifier": "veraPDF 1.30.3 · PDF/UA-1 und eigene Strukturanalyse",
+    "evidence": "Kein Sprung mehr an dieser Stelle · Regel 7.4.2-1: 1 → 0 Verstösse"
    }
   },
   {
@@ -372,6 +372,9 @@
  "notVerified": [
   "Lesefolge mit Screenreader",
   "Bedeutung der Texte und Bildbeschreibungen",
-  "Veröffentlichte Fassung"
+  "Veröffentlichte Fassung",
+  "Anmerkungen nur nach Typ, Position und Ziel verglichen",
+  "Formularfelder nur nach Name und Typ der obersten Ebene verglichen",
+  "Darstellung höchstens der ersten 60 Seiten verglichen"
  ]
 }

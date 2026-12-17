@@ -43,7 +43,8 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
   const before = await sha256(originalPath)
   if (before !== analysis.sha256) throw new Error('Die gespeicherte Originaldatei passt nicht zur Analyse')
   const base = { schema: 'passhoehe/evidence/v1' as const, createdAt, requested: ops.map(op => ({ op, description: describeOp(op) })), tools }
-  const notVerified = ['Lesefolge mit Screenreader', 'Bedeutung der Texte und Bildbeschreibungen', 'Veröffentlichte Fassung']
+  const notVerified = ['Lesefolge mit Screenreader', 'Bedeutung der Texte und Bildbeschreibungen', 'Veröffentlichte Fassung',
+    'Anmerkungen nur nach Typ, Position und Ziel verglichen', 'Formularfelder nur nach Name und Typ der obersten Ebene verglichen', 'Darstellung höchstens der ersten 60 Seiten verglichen']
 
   const repair = await writeRepair(originalPath, copyPath, ops)
   if (repair.applied.length === 0) {
@@ -93,6 +94,7 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
     ...('error' in validation ? [`Unabhängige Prüfung fehlt: ${validation.error}`] : []),
     ...(regressions.length ? [`${regressions.length} Regel(n) verschlechtert`] : []),
     ...(readBack.some(r => !r.ok) ? ['Eine Änderung liess sich im Ergebnis nicht gegenlesen'] : []),
+    ...(repair.skipped.length ? [`${repair.skipped.length} gewählte Änderung(en) nicht geschrieben: ${repair.skipped.map(s => s.reason).join('; ')}`] : []),
     ...(findings.some(f => f.state._tag === 'New') ? [`${findings.filter(f => f.state._tag === 'New').length} neue Befunde in der Kopie`] : []),
     ...(!unchanged ? ['Original wurde verändert'] : []),
   ]
