@@ -25,18 +25,31 @@ export async function validate(paths: ReadonlyArray<string>): Promise<Validation
   if (!/^veraPDF/.test(tool)) throw new Error('veraPDF meldet keine Version')
   // veraPDF exits non-zero for non-compliant files; the JSON report is still complete.
   const r = await run(['-f', PROFILE, '--format', 'json', ...paths], 10 * 60_000)
-  let parsed: { report: { jobs: Array<{ itemDetails: { name: string }; validationResult?: unknown; taskException?: unknown }> } }
+  type Summary = { clause: string; testNumber: number; status: string; failedChecks: number; description: string }
+  type Result = { compliant: boolean; jobEndStatus?: string; profileName?: string; details?: { failedRules: number; failedChecks: number; ruleSummaries: Summary[] } }
+  type Job = { itemDetails?: { name?: string }; validationResult?: Result | Result[]; taskException?: unknown }
+  let parsed: { report?: { jobs?: Job[]; batchSummary?: { veraExceptions?: number; outOfMemory?: number; failedParsingJobs?: number; failedEncryptedJobs?: number } } }
   try { parsed = JSON.parse(r.stdout) } catch { throw new Error('veraPDF lieferte keinen lesbaren Bericht') }
+  const batch = parsed.report?.batchSummary
+  if (!parsed.report?.jobs || !batch) throw new Error('veraPDF-Bericht unvollständig')
+  if (batch.veraExceptions || batch.outOfMemory || batch.failedParsingJobs || batch.failedEncryptedJobs) throw new Error('veraPDF meldet einen Abbruch oder Lesefehler')
   const reports = new Map<string, FileReport>()
+  // Only a complete, normally finished job with the requested profile and self-consistent counts counts as a result.
   for (const job of parsed.report.jobs) {
-    const name = resolve(job.itemDetails.name)
+    const name = resolve(String(job.itemDetails?.name ?? ''))
     if (reports.has(name)) throw new Error('veraPDF meldete eine Datei doppelt')
-    const v = ([] as unknown[]).concat(job.validationResult ?? [])[0] as { compliant: boolean; profileName?: string; details: { ruleSummaries: Array<{ clause: string; testNumber: number; status: string; failedChecks: number; description: string }> } } | undefined
-    if (!v) continue
-    reports.set(name, {
-      compliant: v.compliant,
-      rules: new Map(v.details.ruleSummaries.filter(s => s.status === 'failed').map(s => [`${s.clause}-${s.testNumber}`, { failedChecks: s.failedChecks, description: s.description }])),
-    })
+    if (job.taskException) throw new Error(`veraPDF-Ausnahme für ${name.split('/').pop()}`)
+    const results = ([] as Result[]).concat(job.validationResult ?? [])
+    if (results.length !== 1) throw new Error(`veraPDF lieferte ${results.length} Ergebnisse für ${name.split('/').pop()}`)
+    const v = results[0]!
+    if (v.jobEndStatus !== 'normal') throw new Error(`veraPDF-Prüfung nicht normal beendet (${v.jobEndStatus ?? 'ohne Status'})`)
+    if (!String(v.profileName ?? '').startsWith(PROFILE_LABEL + ' ')) throw new Error(`veraPDF prüfte mit anderem Profil: ${v.profileName ?? 'unbekannt'}`)
+    const d = v.details
+    if (!d || !Array.isArray(d.ruleSummaries)) throw new Error('veraPDF-Ergebnis ohne Regelliste')
+    const failed = d.ruleSummaries.filter(x => x.status === 'failed')
+    const checks = failed.reduce((n, x) => n + x.failedChecks, 0)
+    if (failed.length !== d.failedRules || checks !== d.failedChecks || v.compliant !== (d.failedRules === 0)) throw new Error('veraPDF-Ergebnis in sich widersprüchlich')
+    reports.set(name, { compliant: v.compliant, rules: new Map(failed.map(x => [`${x.clause}-${x.testNumber}`, { failedChecks: x.failedChecks, description: x.description }])) })
   }
   for (const p of paths) if (!reports.has(resolve(p))) throw new Error(`veraPDF lieferte kein Ergebnis für ${p.split('/').pop()}`)
   return { tool, profile: PROFILE_LABEL, reports }

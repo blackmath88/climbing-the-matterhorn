@@ -6,13 +6,13 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { ChangeOp } from '../domain/model.ts'
 import { gate } from './inspect.ts'
+import { newXmp, setXmpTitle } from './xmp.ts'
 import { dict, isRef, objKey, pdfName, qpdf, readJson, streamText, type Dict, type Json, type QpdfDoc } from './qpdf.ts'
 
 export type AppliedChange = { op: ChangeOp; objects: ReadonlyArray<string>; before: string | null; after: string }
 export type RepairResult = { applied: ReadonlyArray<AppliedChange>; skipped: ReadonlyArray<{ op: ChangeOp; reason: string }> }
 
 const u = (s: string) => `u:${s}`
-const escXml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export async function writeRepair(input: string, output: string, ops: ReadonlyArray<ChangeOp>): Promise<RepairResult> {
   const g = await gate(input)
@@ -49,14 +49,17 @@ export async function writeRepair(input: string, output: string, ops: ReadonlyAr
       case 'SetTitle': {
         const value = op.value.trim()
         if (!value) { skipped.push({ op, reason: 'Leerer Titel' }); break }
+        const metaRef = catalog()['/Metadata']
+        const xml = isRef(metaRef) ? streamText(doc, metaRef) : null
+        if (isRef(metaRef) && xml === null) { skipped.push({ op, reason: 'XMP-Metadaten nicht lesbar: Titel nicht geändert' }); break }
+        const edit = xml !== null ? setXmpTitle(xml, value) : { ok: true as const, xml: newXmp(value) }
+        if (!edit.ok) { skipped.push({ op, reason: `${edit.reason}: Titel nicht geändert` }); break }
+        const packet = edit.xml
         const touched: string[] = []
         const infoRef = doc.trailer['/Info']
         const oldInfo = isRef(infoRef) ? current(infoRef) : null
         if (isRef(infoRef)) { setValue(infoRef, { ...current(infoRef), '/Title': u(value) }); touched.push(infoRef) }
         else { const ref = `${++nextId} 0 R`; setValue(ref, { '/Title': u(value) }); updates['trailer'] = { value: { ...doc.trailer, '/Info': ref } } as unknown as Json; touched.push(ref, 'trailer') }
-        const metaRef = catalog()['/Metadata']
-        const xml = isRef(metaRef) ? streamText(doc, metaRef) : null
-        const packet = xml ? withXmpTitle(xml, value) : newXmp(value)
         const metaDict = { '/Type': '/Metadata', '/Subtype': '/XML' }
         if (isRef(metaRef)) { updates[objKey(metaRef)] = { stream: { dict: metaDict, data: Buffer.from(packet, 'utf8').toString('base64') } }; touched.push(metaRef) }
         else { const ref = `${++nextId} 0 R`; updates[objKey(ref)] = { stream: { dict: metaDict, data: Buffer.from(packet, 'utf8').toString('base64') } }; setValue(rootRef, { ...catalog(), '/Metadata': ref }); touched.push(ref, rootRef) }
@@ -110,12 +113,3 @@ function structElem(doc: QpdfDoc, ref: string): Dict | null {
   return d && pdfName(d['/Type'] ?? '/StructElem') === 'StructElem' ? d : null
 }
 
-function withXmpTitle(xml: string, title: string): string {
-  const li = `<dc:title><rdf:Alt><rdf:li xml:lang="x-default">${escXml(title)}</rdf:li></rdf:Alt></dc:title>`
-  if (/<dc:title>[\s\S]*?<\/dc:title>/.test(xml)) return xml.replace(/<dc:title>[\s\S]*?<\/dc:title>/, li)
-  if (/<dc:title\s*\/>/.test(xml)) return xml.replace(/<dc:title\s*\/>/, li)
-  const desc = `<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">${li}</rdf:Description>`
-  return xml.includes('</rdf:RDF>') ? xml.replace('</rdf:RDF>', `${desc}</rdf:RDF>`) : newXmp(title)
-}
-const newXmp = (title: string) =>
-  `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title><rdf:Alt><rdf:li xml:lang="x-default">${escXml(title)}</rdf:li></rdf:Alt></dc:title></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`

@@ -53,9 +53,13 @@ export const dict = (doc: QpdfDoc, v: Json | undefined): Dict | null => {
   const d = deref(doc, v)
   return d && typeof d === 'object' && !Array.isArray(d) ? (d as Dict) : null
 }
+/** An array value, following a reference only to an array container. A single indirect element keeps its reference. */
 export const array = (doc: QpdfDoc, v: Json | undefined): ReadonlyArray<Json> => {
+  if (v === undefined || v === null) return []
+  if (Array.isArray(v)) return v
   const d = deref(doc, v)
-  return Array.isArray(d) ? d : d === undefined || d === null ? [] : [d]
+  if (Array.isArray(d)) return d
+  return d === undefined || d === null ? [] : [v]
 }
 
 /** Decode a qpdf JSON string value: "u:" unicode, "b:" hex bytes (UTF-16BE with BOM or PDFDocEncoding≈latin1). */

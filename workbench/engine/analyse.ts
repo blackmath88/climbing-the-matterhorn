@@ -65,15 +65,22 @@ export async function analyse(path: string, fileName: string, onStage: StageList
   stage({ id: 'structure', label: 'Struktur prüfen', status: 'done', detail: tree ? `${nodes.length - 1} Strukturelemente` : 'Keine Tags: Das Dokument hat keinen Strukturbaum.' })
 
   // 4 · content
-  const content = await readContent(new Uint8Array(bytes), MAX_PAGES)
+  let content: ReadonlyArray<PageContent>
+  try { content = await readContent(new Uint8Array(bytes), MAX_PAGES) } catch (e) {
+    const reason = `Der Seiteninhalt liess sich nicht sicher lesen: ${(e as Error).message.slice(0, 160)}`
+    stage({ id: 'content', label: 'Seiteninhalt lesen', status: 'failed', detail: reason })
+    for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: die Datei wird nicht verändert.' })
+    return { ...base, stages, properties: props, state: { _tag: 'Blocked', category: 'unsupported', reason, responsible: 'Herausgebende Stelle', nextAction: 'Datei neu aus der Quelle exportieren oder aufteilen' } }
+  }
   const totalChars = content.reduce((s, p) => s + p.textChars, 0)
   stage({ id: 'content', label: 'Seiteninhalt lesen', status: 'done', detail: `${totalChars} Zeichen Text · ${content.reduce((s, p) => s + p.graphics.filter(x => x.kind === 'image').length, 0)} Bilder` })
 
   const pages = content.map(p => ({ index: p.index, width: p.width, height: p.height }))
-  const scanPages = content.filter(p => p.textChars < 5 && p.graphics.some(x => x.kind === 'image' && x.box.w * x.box.h > 0.5 * p.width * p.height))
-  if (scanPages.length === content.length && content.length > 0) {
+  const scanPages = content.filter(p => p.textChars < 5 && imageCoverage(p) > 0.5)
+  const imageOnly = totalChars < 5 && content.some(p => p.graphics.some(x => x.kind === 'image'))
+  if (content.length > 0 && (scanPages.length === content.length || imageOnly)) {
     const reason = 'Scan ohne Textebene. Hilfstechnologien finden keinen Text. Ein Titel oder Tags ändern daran nichts.'
-    for (const [id, label] of REMAINING_STAGES.slice(1)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: zuerst wird eine Fassung mit Text benötigt.' })
+    for (const [id, label] of REMAINING_STAGES.slice(3)) stage({ id, label, status: 'skipped', detail: 'Nicht ausgeführt: zuerst wird eine Fassung mit Text benötigt.' })
     const f = finding('scan-no-text', 'scan', 'source-required', 'Scan ohne Textebene', 'Gibt es eine Fassung mit echtem Text?', 'Ein Screenreader liest nichts vor. Suche und Vergrösserung funktionieren nicht.', 'Original mit Textebene anfordern oder Texterkennung durch eine Fachstelle', { page: 0 }, [])
     return { ...base, stages, properties: props, pages, findings: [f], state: { _tag: 'Blocked', category: 'scan', reason, responsible: 'Quelle oder Fachstelle für Texterkennung', nextAction: 'Original mit Textebene anfordern' } }
   }
@@ -104,8 +111,13 @@ const REMAINING_STAGES: ReadonlyArray<readonly [StageId, string]> = [
   ['validator', 'Barrierefreiheit prüfen (veraPDF)'], ['recommendations', 'Empfehlungen vorbereiten'],
 ]
 
+/** Finding ids must be unique within one analysis: two identical headings get distinct ids, so one decision changes one object. */
+let idsInUse = new Map<string, number>()
 function finding(kind: FindingKind, key: string, repairClass: RepairClass, title: string, question: string, impact: string, nextAction: string, locator: Finding['locator'], validatorRules: ReadonlyArray<string>): Finding {
-  return { id: `${kind}:${key}`, kind, repairClass, title, question, impact, nextAction, locator, validatorRules: [...validatorRules], state: { _tag: 'Detected' } }
+  const base = `${kind}:${key}`
+  const n = (idsInUse.get(base) ?? 0) + 1
+  idsInUse.set(base, n)
+  return { id: n === 1 ? base : `${base}~${n}`, kind, repairClass, title, question, impact, nextAction, locator, validatorRules: [...validatorRules], state: { _tag: 'Detected' } }
 }
 const suggestion = (f: Finding, op: ChangeOp, origin: Suggestion['origin'], originNote: string): Suggestion =>
   ({ id: `s:${f.id}`, findingId: f.id, repairClass: f.repairClass, origin, originNote, op, state: { _tag: 'Proposed' } })
@@ -123,6 +135,7 @@ const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y <
 const contains = (outer: Box, inner: Box) => outer.x <= inner.x && outer.y <= inner.y && outer.x + outer.w >= inner.x + inner.w && outer.y + outer.h >= inner.y + inner.h
 
 function recommend(doc: QpdfDoc, props: Properties, tree: StructNode | null, content: ReadonlyArray<PageContent>, report: FileReport | null) {
+  idsInUse = new Map()
   const findings: Finding[] = []
   const suggestions: Suggestion[] = []
   const failed = (rules: ReadonlyArray<string>) => rules.filter(r => !report || report.rules.has(r))
@@ -172,6 +185,11 @@ function recommend(doc: QpdfDoc, props: Properties, tree: StructNode | null, con
     findings.push(finding('untagged', 'document', 'source-required', 'Dokument ohne Tags', 'Kann die Quelle mit Tags exportiert werden?',
       'Ohne Tags kennen Hilfstechnologien weder Überschriften noch Lesefolge, Listen oder Tabellen.', 'In der Quelle (z. B. Word) mit der Option «Barrierefreies PDF» neu exportieren', {}, failed(['7.1-11', '6.2-1', '7.1-3'])))
   }
+
+  // Individual scanned pages inside an otherwise textual document
+  for (const p of content) if (p.textChars < 5 && imageCoverage(p) > 0.5)
+    findings.push(finding('scan-no-text', `page-${p.index}`, 'source-required', `Seite ${p.index + 1} ist ein Bild ohne Text`, 'Gibt es diese Seite mit echtem Text?',
+      'Ein Screenreader liest auf dieser Seite nichts vor.', 'Seite mit Textebene aus der Quelle anfordern', { page: p.index }, []))
 
   // Headings
   const outline: OutlineEntry[] = nodes.filter(n => /^H[1-6]$/.test(n.standardRole)).map(n => ({ ref: n.ref, level: Number(n.standardRole[1]), text: nodeText(n), ...nodeBox(n) }))
@@ -256,7 +274,8 @@ function recommend(doc: QpdfDoc, props: Properties, tree: StructNode | null, con
     'Die Kennung ist eine Konformitätserklärung. Passhöhe setzt sie nicht, weil eine Teilprüfung keine Konformität belegt.', 'Erst nach vollständiger Prüfung in der Quelle setzen', {}, failed(['5-1'])))
   if (report) {
     const covered = new Set(findings.flatMap(f => f.validatorRules))
-    for (const [rule, r] of report.rules) if (!covered.has(rule) && !['7.1-8', '7.1-9', '7.1-10', '7.2-34', '7.2-33', '7.2-22', '7.3-1', '7.4.2-1', '7.1-11', '6.2-1', '7.1-3', '5-1', '7.21.4.1-1'].includes(rule))
+    // Every failing rule appears somewhere: either on an own finding or as its own entry.
+    for (const [rule, r] of report.rules) if (!covered.has(rule))
       findings.push(finding('other-validator-rule', rule, 'source-required', ruleLabel(rule, r.description), 'Wer kann das in der Quelle beheben?', `veraPDF meldet ${r.failedChecks} Verstösse gegen Regel ${rule}.`, 'An die Quelle zurückgeben', {}, [rule]))
   }
   return { findings, suggestions, outline, figures, readingOrder, contrast }
@@ -271,4 +290,17 @@ function hasUnembeddedFonts(doc: QpdfDoc): boolean {
     const fd = dict(doc, d['/FontDescriptor'])
     return !fd || !(fd['/FontFile'] || fd['/FontFile2'] || fd['/FontFile3'])
   })
+}
+
+/** Share of the page covered by images, sampled on a grid so overlapping strips are not counted twice. */
+function imageCoverage(p: PageContent): number {
+  const imgs = p.graphics.filter(g => g.kind === 'image')
+  if (!imgs.length) return 0
+  const N = 40
+  let hit = 0
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = ((i + 0.5) / N) * p.width, y = ((j + 0.5) / N) * p.height
+    if (imgs.some(g => x >= g.box.x && x <= g.box.x + g.box.w && y >= g.box.y && y <= g.box.y + g.box.h)) hit++
+  }
+  return hit / (N * N)
 }

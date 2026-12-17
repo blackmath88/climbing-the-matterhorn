@@ -7,8 +7,9 @@ import type { ChangeOp, DocumentState, Finding, FindingState } from '../domain/m
 import { describeOp } from '../domain/decisions.ts'
 import type { Analysis } from './analyse.ts'
 import { readContent } from './content.ts'
+import { flatten, structTree } from './inspect.ts'
 import { preservation, type Check } from './preserve.ts'
-import { qpdfVersion } from './qpdf.ts'
+import { dict, pdfName, pdfText, qpdfVersion, readJson } from './qpdf.ts'
 import { writeRepair, type AppliedChange } from './repair.ts'
 import { ruleLabel, validate } from './verapdf.ts'
 
@@ -38,6 +39,7 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
   const stage = (id: string, label: string, status: BuildStage['status'], detail: string) => onStage({ id, label, status, detail })
   const createdAt = new Date().toISOString()
   const tools: Record<string, string> = { qpdf: await qpdfVersion(), pdfjs: 'pdfjs-dist 4.10.38', renderer: 'Poppler pdftoppm' }
+  if (analysis.state._tag === 'Blocked') throw new Error(`Gesperrt: ${analysis.state.reason}`)
   const before = await sha256(originalPath)
   if (before !== analysis.sha256) throw new Error('Die gespeicherte Originaldatei passt nicht zur Analyse')
   const base = { schema: 'passhoehe/evidence/v1' as const, createdAt, requested: ops.map(op => ({ op, description: describeOp(op) })), tools }
@@ -74,10 +76,10 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
   }
 
   // Independent read-back with PDF.js for changes the validator cannot confirm on its own.
-  const readBack = await crossCheck(copyPath, repair.applied.map(a => a.op))
+  const readBack = await crossCheck(originalPath, copyPath, repair.applied.map(a => a.op))
   stage('crosscheck', 'Änderungen mit PDF.js gegenlesen', readBack.every(r => r.ok) ? 'done' : 'failed', readBack.map(r => `${r.label}: ${r.ok ? 'bestätigt' : 'nicht gefunden'}`).join(' · ') || 'Nichts gegenzulesen')
 
-  const findings = analysis.findings.map(f => ({ ...f, state: findingState(f, validation, readBack, repair.applied.map(a => a.op)) }))
+  const findings = analysis.findings.map(f => ({ ...f, state: findingState(f, analysis.findings, validation, readBack, repair.applied.map(a => a.op)) }))
   const regressions = 'error' in validation ? [] : validation.worse
   const reasons = [
     ...(!preserved ? ['Eine Erhaltungsprüfung ist nicht bestanden'] : []),
@@ -97,35 +99,51 @@ export async function buildCopy(originalPath: string, copyPath: string, analysis
 
 type ReadBack = { op: ChangeOp; label: string; ok: boolean }
 
-async function crossCheck(copyPath: string, ops: ReadonlyArray<ChangeOp>): Promise<ReadonlyArray<ReadBack>> {
-  const pages = await readContent(new Uint8Array(await readFile(copyPath)), 1000)
+async function crossCheck(originalPath: string, copyPath: string, ops: ReadonlyArray<ChangeOp>): Promise<ReadonlyArray<ReadBack>> {
+  const bytes = new Uint8Array(await readFile(copyPath))
+  const pages = await readContent(bytes.slice(), 1000)
   const nodes: Array<{ role?: string; alt?: string }> = []
   const walk = (n: unknown) => { if (!n || typeof n !== 'object') return; const o = n as { role?: string; alt?: string; children?: unknown[] }; if (o.role) nodes.push(o); o.children?.forEach(walk) }
   pages.forEach(p => walk(p.pdfjsStruct))
   const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs')
-  const doc = await getDocument({ data: new Uint8Array(await readFile(copyPath)), verbosity: 0, isEvalSupported: false }).promise
+  const doc = await getDocument({ data: bytes.slice(), verbosity: 0, isEvalSupported: false }).promise
   const meta = await doc.getMetadata().catch(() => null)
+  const prefs = (await doc.getViewerPreferences().catch(() => null)) as { DisplayDocTitle?: boolean } | null
   await doc.destroy()
+  // The exact structure element, read back from the written file. qpdf renumbers objects when writing,
+  // so original references are mapped by position in the structure tree.
+  const [qa, q] = await Promise.all([readJson(originalPath), readJson(copyPath)])
+  const ta = structTree(qa), tb = structTree(q)
+  const na = ta ? flatten(ta) : [], nb = tb ? flatten(tb) : []
+  const toCopy = new Map(na.length === nb.length ? na.map((n, i) => [n.ref, nb[i]!.ref] as const) : [])
+  const elem = (ref: string) => { const r = toCopy.get(ref); return r ? dict(q, r) : null }
   const info = (meta?.info ?? {}) as { Title?: string; Language?: string }
   return ops.map(op => {
     switch (op._tag) {
-      case 'SetDisplayDocTitle': return { op, label: 'Fenstertitel', ok: true }
-      case 'SetTitle': return { op, label: 'Titel', ok: info.Title === op.value.trim() }
-      case 'SetLanguage': return { op, label: 'Sprache', ok: info.Language === op.value }
-      case 'SetAltText': return { op, label: 'Alternativtext', ok: nodes.some(n => n.role === 'Figure' && n.alt === op.value.trim()) }
-      case 'SetHeadingLevel': return { op, label: `Überschrift H${op.to}`, ok: nodes.some(n => n.role === `H${op.to}`) && nodes.filter(n => n.role === `H${op.from}`).length < nodes.length }
+      case 'SetDisplayDocTitle': return { op, label: 'Fenstertitel (PDF.js)', ok: prefs?.DisplayDocTitle === true }
+      case 'SetTitle': return { op, label: 'Titel (PDF.js)', ok: info.Title === op.value.trim() && prefs?.DisplayDocTitle === true }
+      case 'SetLanguage': return { op, label: 'Sprache (PDF.js)', ok: info.Language === op.value }
+      case 'SetAltText': return { op, label: 'Alternativtext (qpdf am Element, PDF.js im Baum)', ok: pdfText(elem(op.structRef)?.['/Alt']) === op.value.trim() && nodes.some(n => n.role === 'Figure' && n.alt === op.value.trim()) }
+      case 'SetHeadingLevel': return { op, label: `Überschrift H${op.to} (qpdf am Element, PDF.js im Baum)`, ok: pdfName(elem(op.structRef)?.['/S']) === `H${op.to}` && nodes.some(n => n.role === `H${op.to}`) }
     }
   })
 }
 
-function findingState(f: Finding, validation: BuildResult['validation'], readBack: ReadonlyArray<ReadBack>, ops: ReadonlyArray<ChangeOp>): FindingState {
+function findingState(f: Finding, all: ReadonlyArray<Finding>, validation: BuildResult['validation'], readBack: ReadonlyArray<ReadBack>, ops: ReadonlyArray<ChangeOp>): FindingState {
   const touched = ops.some(op => opAddresses(op, f))
   if ('error' in validation) return f.validatorRules.length ? { _tag: 'NotComparable', reason: `veraPDF-Nachprüfung fehlt: ${validation.error}` } : { _tag: 'Unverified', reason: touched ? 'Ohne unabhängige Prüfung nicht bestätigt' : 'Keine Änderung vorgesehen' }
   const verifier = `${validation.tool} · ${validation.profile}`
   const rules = f.kind === 'pdfua-identifier-missing' ? ['5-1'] : f.validatorRules
   const still = rules.map(rule => [...validation.persisting, ...validation.worse, ...validation.unmasked].find(d => d.rule === rule)).filter(d => d !== undefined)
   const gone = rules.map(rule => validation.fixed.find(d => d.rule === rule)).filter(d => d !== undefined)
-  if (still.length) return { _tag: 'Persisting', verifier, evidence: still.map(d => `Regel ${d.rule}: ${d.before} → ${d.after} Verstösse`).join(' · ') }
+  const evidence = (ds: ReadonlyArray<RuleDelta>) => ds.map(d => `Regel ${d.rule}: ${d.before} → ${d.after} Verstösse`).join(' · ')
+  // A rule shared by several findings only counts in total. A partial drop cannot be assigned to one occurrence.
+  const shared = still.some(d => all.filter(x => x.id !== f.id && x.validatorRules.includes(d.rule)).length > 0)
+  if (still.length && shared && still.some(d => d.after < d.before)) {
+    const rb = touched ? readBack.find(r => opAddresses(r.op, f)) : undefined
+    return { _tag: 'Unverified', reason: `${evidence(still)}. Die Regel betrifft mehrere Stellen; die Zuordnung zu dieser Stelle ist nicht eindeutig.${rb?.ok ? ` Änderung in der Kopie gelesen (${rb.label}).` : ''}` }
+  }
+  if (still.length) return { _tag: 'Persisting', verifier, evidence: evidence(still) }
   if (gone.length) return { _tag: 'Resolved', verifier, evidence: gone.map(d => `Regel ${d.rule}: ${d.before} → 0 Verstösse`).join(' · ') }
   if (touched) {
     const rb = readBack.find(r => opAddresses(r.op, f))

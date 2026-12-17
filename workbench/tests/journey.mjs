@@ -47,6 +47,7 @@ async function desktop() {
   await axe(page, 'Prüfen')
 
   // Walk every finding with a suggestion and accept it; screenshot each comparison type once.
+  let focusChecked = false
   const titles = await page.locator('.finding .f-title').allInnerTexts()
   for (const t of titles) {
     await page.locator('.finding', { hasText: t }).click()
@@ -54,7 +55,11 @@ async function desktop() {
     const slug = t.toLowerCase().replace(/[^a-z0-9äöü]+/g, '-').slice(0, 30)
     await page.screenshot({ path: join(OUT, `c-finding-${slug}.png`) })
     const accept = page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ })
-    if (await accept.count() && await accept.isEnabled()) { await accept.click(); await page.getByText('Übernommen', { exact: true }).first().waitFor() }
+    if (await accept.count() && await accept.isEnabled()) {
+      await accept.click(); await page.getByText('Übernommen', { exact: true }).first().waitFor()
+      const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
+      if (!focusChecked) { check('Fokus nach Übernehmen auf «Zurücknehmen»', focused === 'reopen', String(focused)); focusChecked = true }
+    }
   }
   const contrastNote = await page.locator('.finding', { hasText: /Kontrast/ }).count()
   if (contrastNote) {
@@ -64,7 +69,13 @@ async function desktop() {
   await page.getByRole('button', { name: /Kopie erstellen/ }).click()
   await page.getByRole('heading', { name: /Kopie|Verifizierte/ }).waitFor({ timeout: 120_000 })
   const h = await page.getByRole('heading', { level: 1 }).last().innerText()
-  check('Ergebnis vorhanden', /Verifizierte Kopie erstellt|Kopie nicht verifiziert/.test(h), h)
+  check('Ergebnis: verifizierte Kopie', h === 'Verifizierte Kopie erstellt', h)
+  const href = await page.getByRole('link', { name: /Verbesserte Kopie/ }).getAttribute('href')
+  const dl = await page.request.get(new URL(href, BASE).toString())
+  const body = await dl.body()
+  check('Download der Kopie funktioniert', dl.ok() && body.subarray(0, 5).toString() === '%PDF-', `${dl.status()} · ${body.length} Bytes`)
+  const summary = await page.locator('.summary').innerText()
+  check('Bestätigte Verbesserungen gezählt', /^4 Verbesserungen bestätigt/.test(summary), summary)
   await page.screenshot({ path: join(OUT, 'd-result-desktop.png'), fullPage: true })
   await axe(page, 'Ergebnis')
 
@@ -93,6 +104,8 @@ async function mobile(url) {
   await page.screenshot({ path: join(OUT, 'c-review-mobile-decide.png'), fullPage: true })
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   check('Mobil: kein horizontales Scrollen', !overflow)
+  const focusedMobile = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
+  check('Mobil: Fokus auf der Entscheidung nach Auswahl', focusedMobile === 'decide-h', String(focusedMobile))
   await axe(page, 'Prüfen mobil')
   await ctx.close()
 }

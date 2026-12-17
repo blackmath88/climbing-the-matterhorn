@@ -7,7 +7,8 @@ import { join } from 'node:path'
 import type { ChangeOp } from '../domain/model.ts'
 import { readContent } from './content.ts'
 import { flatten, properties, structTree } from './inspect.ts'
-import { array, dict, isRef, objKey, pdfName, pdfText, readJson, type QpdfDoc } from './qpdf.ts'
+import { array, dict, isRef, objKey, pdfName, pdfText, readJson, streamText as streamTextOf, type QpdfDoc } from './qpdf.ts'
+import { lostXmpFacts, xmpFacts } from './xmp.ts'
 
 export type Check = { id: string; label: string; status: 'passed' | 'failed' | 'not-run'; detail: string }
 export const RENDER_PAGE_LIMIT = 60
@@ -20,16 +21,20 @@ export async function preservation(original: string, copy: string, ops: Readonly
 
   push('pages', 'Seitenzahl gleich', a.pages.length === b.pages.length, `${a.pages.length} → ${b.pages.length} Seiten`)
 
+  let missingStreams = 0
+  const streamData = (d: QpdfDoc, r: string) => { const data = d.objects[objKey(r)]?.stream?.data; if (typeof data !== 'string') missingStreams++; return data ?? '' }
   const pageStreams = (d: QpdfDoc) => d.pages.map(p => {
     const page = dict(d, p.object) ?? {}
-    const contents = array(d, page['/Contents']).filter(isRef).map(r => d.objects[objKey(r)]?.stream?.data ?? '')
+    const refs = array(d, page['/Contents'])
+    if (refs.some(r => !isRef(r))) missingStreams++
+    const contents = refs.filter(isRef).map(r => streamData(d, r))
     const xobj = dict(d, dict(d, page['/Resources'])?.['/XObject']) ?? {}
     const images = Object.values(xobj).filter(isRef).map(r => d.objects[objKey(r)]?.stream?.data ?? '')
     return sha(contents.join('|') + '#' + images.join('|'))
   })
   const sa = pageStreams(a), sb = pageStreams(b)
   const streamDiff = sa.map((h, i) => (h === sb[i] ? null : i + 1)).filter(x => x !== null)
-  push('content-streams', 'Seiteninhalt und Bilder unverändert', streamDiff.length === 0 && sa.length === sb.length, streamDiff.length ? `Abweichung auf Seite ${streamDiff.join(', ')}` : `Inhaltsströme und Bilddaten aller ${sa.length} Seiten byte-identisch (dekodiert)`)
+  push('content-streams', 'Seiteninhalt und Bilder unverändert', streamDiff.length === 0 && sa.length === sb.length && missingStreams === 0, missingStreams ? `${missingStreams} Inhaltsströme nicht lesbar: Vergleich nicht möglich` : streamDiff.length ? `Abweichung auf Seite ${streamDiff.join(', ')}` : `Inhaltsströme und Bilddaten aller ${sa.length} Seiten byte-identisch (dekodiert)`)
 
   const annots = (d: QpdfDoc) => d.pages.map(p => array(d, dict(d, p.object)?.['/Annots']).map(x => {
     const an = dict(d, x) ?? {}
@@ -69,7 +74,6 @@ export async function preservation(original: string, copy: string, ops: Readonly
   if (!wanted.has('SetLanguage') && pa.lang !== pb.lang) propIssues.push('Sprache verändert')
   if (!wanted.has('SetDisplayDocTitle') && !wanted.has('SetTitle') && pa.displayDocTitle !== pb.displayDocTitle) propIssues.push('Fenstertitel verändert')
   if (pa.tagged !== pb.tagged || pa.marked !== pb.marked || pa.pdfuaPart !== pb.pdfuaPart) propIssues.push('Tag-Kennzeichnung oder PDF/UA-Kennung verändert')
-  push('properties', 'Nur gewählte Eigenschaften verändert', propIssues.length === 0, propIssues.length ? propIssues.join(' · ') : `Geändert: ${[...wanted].join(', ') || 'nichts'}`)
 
   // Text per page, read with PDF.js.
   const [ca, cb] = await Promise.all([readFile(original), readFile(copy)].map(async p => readContent(new Uint8Array(await p), 1000)))
@@ -77,6 +81,12 @@ export async function preservation(original: string, copy: string, ops: Readonly
   const textA = text(ca!), textB = text(cb!)
   push('text', 'Text jeder Seite unverändert', textA.join() === textB.join(), `${textA.length} Seiten mit PDF.js gelesen`)
 
+  // XMP: every property of the original must still be in the copy, except a title Passhöhe was asked to set.
+  const xmp = (d: QpdfDoc) => { const m = dict(d, d.trailer['/Root'])?.['/Metadata']; return isRef(m) ? streamTextOf(d, m) : null }
+  const xa = xmp(a), xb = xmp(b)
+  const lost = xa === null ? [] : xb === null ? ['XMP-Paket entfernt'] : lostXmpFacts(xa, xb, wanted.has('SetTitle'))
+  if (lost.length) propIssues.push(`XMP-Angaben verloren: ${lost.slice(0, 3).map(f => f.replace(/\{[^}]*\}/g, '')).join(', ')}`)
+  push('properties', 'Nur gewählte Eigenschaften verändert', propIssues.length === 0, propIssues.length ? propIssues.join(' · ') : `Geändert: ${[...wanted].join(', ') || 'nichts'}${xa ? ` · ${xmpFacts(xa).length} XMP-Angaben erhalten` : ''}`)
   checks.push(await renderCompare(original, copy, a.pages.length))
   return checks
 }
@@ -87,14 +97,14 @@ async function renderCompare(a: string, b: string, pages: number): Promise<Check
   try {
     const last = Math.min(pages, RENDER_PAGE_LIMIT)
     const render = (file: string, prefix: string) => new Promise<void>((ok, fail) =>
-      execFile('pdftoppm', ['-r', '60', '-gray', '-f', '1', '-l', String(last), file, join(dir, prefix)], { timeout: 120_000 }, err => (err ? fail(err) : ok())))
+      execFile('pdftoppm', ['-scale-to', '900', '-gray', '-f', '1', '-l', String(last), file, join(dir, prefix)], { timeout: 120_000 }, err => (err ? fail(err) : ok())))
     await Promise.all([render(a, 'a'), render(b, 'b')])
     const files = (await readdir(dir)).sort()
     const fa = files.filter(f => f.startsWith('a')), fb = files.filter(f => f.startsWith('b'))
     const diffs: number[] = []
     for (let i = 0; i < fa.length; i++) if (sha(await readFile(join(dir, fa[i]!))) !== sha(await readFile(join(dir, fb[i] ?? 'missing')).catch(() => Buffer.alloc(0)))) diffs.push(i + 1)
     const scope = last < pages ? `Seiten 1–${last} von ${pages} (Stichprobe)` : `alle ${pages} Seiten`
-    return { id: 'render', label, status: diffs.length === 0 && fa.length === fb.length ? 'passed' : 'failed', detail: diffs.length ? `Abweichung auf Seite ${diffs.join(', ')}` : `${scope} mit Poppler pdftoppm bei 60 dpi verglichen` }
+    return { id: 'render', label, status: diffs.length === 0 && fa.length === fb.length ? 'passed' : 'failed', detail: diffs.length ? `Abweichung auf Seite ${diffs.join(', ')}` : `${scope} mit Poppler pdftoppm verglichen (längste Seite 900 px, Graustufen)` }
   } catch (e) {
     return { id: 'render', label, status: 'not-run', detail: `Nicht geprüft: ${(e as Error).message.slice(0, 120)}` }
   } finally {

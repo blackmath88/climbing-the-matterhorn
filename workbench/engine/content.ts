@@ -36,11 +36,17 @@ const mcidOf = (id: unknown): number | null => {
   return m ? Number(m[1]) : null
 }
 
+/** Upper bounds for reading untrusted files: total time and decoded image size. */
+export const CONTENT_DEADLINE_MS = 120_000
+const MAX_IMAGE_PIXELS = 40_000_000
+
 export async function readContent(bytes: Uint8Array, maxPages: number): Promise<ReadonlyArray<PageContent>> {
-  const doc = await getDocument({ data: bytes.slice(), verbosity: 0, isEvalSupported: false, disableFontFace: true, useSystemFonts: false, stopAtErrors: false }).promise
+  const deadline = Date.now() + CONTENT_DEADLINE_MS
+  const doc = await getDocument({ data: bytes.slice(), verbosity: 0, isEvalSupported: false, disableFontFace: true, useSystemFonts: false, stopAtErrors: false, maxImageSize: MAX_IMAGE_PIXELS }).promise
   try {
     const pages: PageContent[] = []
     for (let i = 1; i <= Math.min(doc.numPages, maxPages); i++) {
+      if (Date.now() > deadline) throw new Error(`Seiteninhalt nicht innerhalb von ${CONTENT_DEADLINE_MS / 1000} s lesbar`)
       const page = await doc.getPage(i)
       const [x0, y0, x1, y1] = page.view as [number, number, number, number]
       const width = x1 - x0, height = y1 - y0

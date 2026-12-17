@@ -242,3 +242,9 @@ details summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
   .tally { gap: 12px; flex-wrap: wrap; }
 }
 .stale { font-style: normal; color: var(--warn); font-size: 12px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.evidence .props { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+.evidence .props dd, .evidence td { overflow-wrap: anywhere; }
+.drop:has(input:focus-visible) label.btn, label.btn:has(+ input:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
+.decide-inner h2:focus { outline: none; box-shadow: inset 3px 0 0 var(--signal); padding-left: 8px; }
+@media (max-width: 900px) { .evidence .props { grid-template-columns: minmax(0, 1fr); } }

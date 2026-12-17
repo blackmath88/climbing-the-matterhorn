@@ -26,7 +26,8 @@
     "workbench": "node workbench/server.ts",
     "workbench:build": "vite build --config workbench/vite.config.ts",
     "workbench:fixtures": "node workbench/fixtures/generate.ts",
-    "workbench:journey": "node workbench/tests/journey.mjs"
+    "workbench:journey": "node workbench/tests/journey.mjs",
+    "workbench:test": "vitest run --config workbench/vitest.config.ts"
   },
   "dependencies": {
     "@effect/platform-browser": "4.1.4",

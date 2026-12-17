@@ -38,8 +38,18 @@ function isSigned(doc: QpdfDoc): boolean {
   if (root['/Perms']) return true
   const acro = dict(doc, root['/AcroForm'])
   if (acro && (Number(acro['/SigFlags'] ?? 0) & 1)) return true
-  const fields = acro ? array(doc, acro['/Fields']) : []
-  if (fields.some(f => pdfName(dict(doc, f)?.['/FT']) === 'Sig')) return true
+  // Signature fields may sit deep in the field tree and inherit /FT from a parent.
+  const seen = new Set<string>()
+  const hasSigField = (f: Json, inherited: string | null, depth: number): boolean => {
+    if (depth > 32) return true
+    if (isRef(f)) { if (seen.has(f)) return false; seen.add(f) }
+    const d = dict(doc, f)
+    if (!d) return false
+    const ft = pdfName(d['/FT']) ?? inherited
+    if (ft === 'Sig' || d['/V'] && pdfName(dict(doc, d['/V'])?.['/Type']) === 'Sig') return true
+    return array(doc, d['/Kids']).some(k => hasSigField(k, ft, depth + 1))
+  }
+  if (acro && array(doc, acro['/Fields']).some(f => hasSigField(f, null, 0))) return true
   return Object.values(doc.objects).some(o => o.value && typeof o.value === 'object' && !Array.isArray(o.value) && pdfName((o.value as Record<string, Json>)['/Type']) === 'Sig')
 }
 

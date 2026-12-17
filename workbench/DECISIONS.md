@@ -15,6 +15,10 @@ Mission vom 17. Dezember 2026 auf Branch `feat/passhoehe-workbench` (Basis `5ab8
 | D7 | **Kontrast nur als Hinweis.** Messung gegen eine Fläche unter dem Text oder den weissen Seitenhintergrund. Keine Farbänderung. | Mission und ROADMAP verlangen das. Logos und Gestaltung bleiben Sache der Quelle. |
 | D8 | **PDF/UA-Kennung wird nie gesetzt.** Regel 5-1 wird bei neu angelegten XMP-Metadaten als «neu sichtbar» geführt, nicht als Verschlechterung. | Eine Teilprüfung belegt keine Konformität. veraPDF prüft 5-1 erst, wenn XMP vorhanden ist. |
 | D9 | **Signaturen werden konservativ gesperrt.** Signaturfelder, `SigFlags`, `/Perms` oder ein `/Sig`-Objekt führen zur Sperre. Signaturen werden nicht kryptografisch geprüft. | Jede Änderung würde eine Signatur brechen. |
+| D11 | **Freigabe und Kopie an das Gesehene gebunden.** Übernehmen sendet den Digest der angezeigten Änderung, «Kopie erstellen» die Fassung und die Liste der Freigaben. Weicht das Gespeicherte ab, antwortet der Server mit 409. | Eine in einem zweiten Fenster geänderte Fassung darf nicht ungesehen freigegeben oder geschrieben werden. |
+| D12 | **XMP nur namensraumbewusst ändern.** Nur dc:title wird ersetzt oder ergänzt; ist das Paket nicht eindeutig gebaut, wird der Titel nicht geschrieben. Die Erhaltungsprüfung vergleicht alle XMP-Angaben. | Rechte- und Herkunftsangaben in XMP dürfen nicht verloren gehen. |
+| D13 | **Geteilte Regeln werden nicht einer Stelle zugeschrieben.** Sinkt eine Regel, die mehrere Befunde betrifft, nur teilweise, gelten die betroffenen Befunde als ungeprüft. | veraPDF meldet Summen pro Regel, keine Zuordnung zur einzelnen Stelle. |
+| D14 | **Nur ein schwerer Auftrag gleichzeitig, mit Grenzen.** Analyse und Kopie laufen nacheinander; PDF.js mit Zeit- und Bildgrössengrenze, Poppler mit fester Pixelgrösse. Jeder Zugriff, auch lesend, braucht den Loopback-Host. | Unbekannte PDFs sind nicht vertrauenswürdig. Schutz vor DNS-Rebinding. |
 | D10 | **Testvorlagen synthetisch und deterministisch.** Erzeugt durch `workbench/fixtures/generate.ts`. | Öffentliches Repository: keine echten Dokumente. |
 
 ## Verlauf
@@ -22,3 +26,5 @@ Mission vom 17. Dezember 2026 auf Branch `feat/passhoehe-workbench` (Basis `5ab8
 - M0: Basis grün (typecheck, 8 Tests, Build). qpdf 12.4.2, veraPDF 1.30.3, Poppler und Chromium sind lokal vorhanden. pypdf ist nicht vorhanden; der Python-Test des alten Beispiels läuft hier nicht.
 - Engine: Sperren, Eigenschaften, Strukturbaum, Inhalt, veraPDF, Befunde, Schreiben, Erhalt und Nachprüfung.
 - Testlauf mit dem Beispieldokument: 4 Änderungen, 8 von 8 Erhaltungsprüfungen bestanden, 6 Regeln behoben, keine verschlechtert.
+- M1: Werkbank-Oberfläche A–E, lokaler Server, Browser-Durchlauf mit axe. Automatische Kontrastkorrektur im alten Beispiel entfernt.
+- Codex-Gate 1+2: REJECT mit 10 P0 und 7 P1 (doppelte Befund-IDs, ungesehene Freigabe, XMP-Verlust, unvollständiger veraPDF-Bericht, Gegenlesen ohne Ziel, gekachelter Scan, verschachtelte Signatur, einzelne Inhaltsströme, Weiterleitung beim Modell, Host-Prüfung bei GET; Teilverbesserung geteilter Regeln, Grenzen, UI-Zustände, Fokus). Alle behoben, Reproduktionen als `fixtures/adversarial/` mit Tests.

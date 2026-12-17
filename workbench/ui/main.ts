@@ -4,7 +4,7 @@ import './styles.css'
 import * as pdfjs from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { counts, describeOp, isApproved, compareVersions } from '../domain/decisions.ts'
-import type { ChangeOp, Finding, Question, ReviewCase, Suggestion, Version } from '../domain/model.ts'
+import { opDigest, type ChangeOp, type Finding, type Question, type ReviewCase, type Suggestion, type Version } from '../domain/model.ts'
 import type { Analysis, Stage } from '../engine/analyse.ts'
 import type { BuildResult, BuildStage } from '../engine/build.ts'
 
@@ -16,9 +16,10 @@ type Screen = 'open' | 'analyse' | 'review' | 'result' | 'iterate'
 type Pane = 'list' | 'doc' | 'decide'
 type State = {
   screen: Screen
-  ai: { enabled: boolean; reason?: string; model?: string }
+  ai: { enabled: boolean; reason?: string; model?: string; endpoint?: string; remote?: boolean; sends?: string }
   recent: ReadonlyArray<{ id: string; title: string; versions: number; addedAt: string }>
-  stages: ReadonlyArray<Stage | BuildStage>
+  stages: ReadonlyArray<Stage>
+  buildStages: ReadonlyArray<BuildStage>
   running: null | 'analyse' | 'build'
   runTitle: string
   c: ReviewCase | null
@@ -37,7 +38,7 @@ type State = {
   aiDraft: { findingId: string; text: string; origin: string } | null
 }
 const state: State = {
-  screen: 'open', ai: { enabled: false }, recent: [], stages: [], running: null, runTitle: '', c: null, analyses: {},
+  screen: 'open', ai: { enabled: false }, recent: [], stages: [], buildStages: [], running: null, runTitle: '', c: null, analyses: {},
   selected: null, page: 0, zoom: 1, compare: 'selected', editing: null, rejecting: null, asking: null, answering: null,
   build: null, error: null, pane: 'doc', aiDraft: null,
 }
@@ -160,26 +161,36 @@ async function analyseFile(file: File | null, example = false, versionOf: string
   render()
 }
 
-async function decide(s: Suggestion, decision: unknown, msg: string) {
+let pendingFocus: string | null = null
+async function decide(s: Suggestion, decision: { _tag: string; [k: string]: unknown }, msg: string, focusAfter: string) {
   try {
-    state.c = await api<ReviewCase>(`/api/cases/${state.c!.id}/decisions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ versionSha: latest()!.sha256, suggestionId: s.id, decision }) })
+    // The digest names exactly the change shown here; the server refuses if it changed meanwhile.
+    state.c = await api<ReviewCase>(`/api/cases/${state.c!.id}/decisions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ versionSha: latest()!.sha256, suggestionId: s.id, decision, digest: opDigest(s.op) }) })
     state.editing = null; state.rejecting = null; state.error = null
+    pendingFocus = focusAfter
     announce(msg)
-  } catch (e) { state.error = (e as Error).message }
+  } catch (e) { state.error = (e as Error).message; pendingFocus = 'decide-h'; await refreshCase() }
   render()
+}
+async function refreshCase() {
+  if (!state.c) return
+  try { const r = await api<{ case: ReviewCase; analyses: Record<string, Analysis> }>(`/api/cases/${state.c.id}`); state.c = r.case; state.analyses = r.analyses } catch { /* keep the shown state; the error is displayed */ }
 }
 
 async function build() {
-  state.error = null; state.stages = []; state.running = 'build'; state.screen = 'result'; state.build = null
+  const v = latest()!
+  const approved = v.suggestions.filter(isApproved).map(s => `${s.id}|${opDigest(s.op)}`).sort()
+  state.error = null; state.buildStages = []; state.running = 'build'; state.screen = 'result'; state.build = null
   render(); focusMain()
   try {
-    await runStream(`/api/cases/${state.c!.id}/build`, { method: 'POST' }, e => {
-      if (e.type === 'stage') { state.stages = [...state.stages, e.stage as BuildStage]; announce((e.stage as BuildStage).label); render() }
+    await runStream(`/api/cases/${state.c!.id}/build`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ versionSha: v.sha256, approved }) }, e => {
+      if (e.type === 'stage') { state.buildStages = [...state.buildStages, e.stage as BuildStage]; announce((e.stage as BuildStage).label); render() }
       else if (e.type === 'build') { state.c = e.case as ReviewCase; state.build = { id: String(e.build), result: e.result as BuildResult } }
       else if (e.type === 'error') state.error = String(e.message)
     })
   } catch (e) { state.error = (e as Error).message }
   state.running = null
+  if (state.error) await refreshCase()
   render()
   const done = state.build as State['build']
   if (done) announce(resultSentence(done.result))
@@ -209,6 +220,7 @@ async function answer() {
 async function aiSuggest(f: Finding) {
   const s = suggestionFor(f)
   if (!s || s.op._tag !== 'SetAltText') return
+  if (state.ai.remote && !window.confirm(`${state.ai.sends} werden an ${state.ai.endpoint} gesendet. Fortfahren?`)) return
   type Ai = { ok: boolean; text?: string; origin?: string; reason?: string }
   const r: Ai = await api<Ai>(`/api/cases/${state.c!.id}/suggest`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ versionSha: latest()!.sha256, structRef: s.op.structRef }) }).catch((e): Ai => ({ ok: false, reason: (e as Error).message }))
   if (r.ok && r.text) { state.editing = { id: s.id, value: r.text }; state.aiDraft = { findingId: f.id, text: r.text, origin: r.origin ?? 'Modell' }; announce('Modellentwurf eingesetzt. Bitte prüfen und bearbeiten.') }
@@ -223,7 +235,13 @@ function render() {
   const active = document.activeElement as HTMLElement | null
   lastFocusKey = active?.dataset.key ?? lastFocusKey
   app.innerHTML = header() + `<main id="main" tabindex="-1" class="screen-${state.screen}">${screen()}</main>`
-  if (lastFocusKey) { const el = app.querySelector<HTMLElement>(`[data-key="${CSS.escape(lastFocusKey)}"]`); if (el && active && active !== document.body) el.focus({ preventScroll: true }) }
+  const had = !!active && active !== document.body
+  const want = pendingFocus ?? lastFocusKey
+  pendingFocus = null
+  const el = want ? app.querySelector<HTMLElement>(`[data-key="${CSS.escape(want)}"]`) : null
+  // Keep focus where the person was; if that control is gone, move to the decision heading or main.
+  if (el && (had || want !== lastFocusKey)) el.focus({ preventScroll: true })
+  else if (had && document.activeElement === document.body) (app.querySelector<HTMLElement>('[data-key="decide-h"]') ?? document.getElementById('main'))?.focus({ preventScroll: true })
   void paintPages()
 }
 const focusMain = () => window.setTimeout(() => document.getElementById('main')?.focus(), 0)
@@ -235,7 +253,7 @@ function header() {
   return `<header class="top">
     <a class="brand" href="#" data-act="home" data-key="home"><svg viewBox="0 0 24 16" width="22" height="14" aria-hidden="true"><path d="M1 15 9 3l5 7 3-4 6 9z" fill="currentColor"/></svg>Passhöhe</a>
     <nav class="steps" aria-label="Arbeitsschritte"><ol>${steps.map(([s, label], i) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="n">${i + 1}</span>${label}</button></li>`).join('')}</ol></nav>
-    <p class="where">${I.local}<span>Lokal verarbeitet · ${state.ai.enabled ? `Modell: ${esc(state.ai.model)}` : 'ohne KI'}</span></p>
+    <p class="where">${I.local}<span>PDF lokal verarbeitet · ${!state.ai.enabled ? 'ohne KI' : state.ai.remote ? `KI entfernt: ${esc(state.ai.endpoint)}` : `KI lokal: ${esc(state.ai.model)}`}</span></p>
   </header>${v && state.screen !== 'open' ? docbar(v) : ''}`
 }
 
@@ -298,16 +316,18 @@ function openScreen() {
 
 // B · analyse
 const STAGE_LABEL: Record<string, string> = { done: 'Erledigt', failed: 'Nicht möglich', skipped: 'Übersprungen' }
-function stageList() {
-  return `<ol class="stages">${state.stages.map(s => `<li class="st-${s.status}"><span class="st-i">${s.status === 'done' ? I.check : s.status === 'failed' ? I.alert : I.minus}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i spin" aria-hidden="true"></span><div><strong>Läuft …</strong><p>Der nächste Schritt erscheint, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
+function stageList(list: ReadonlyArray<Stage | BuildStage>) {
+  return `<ol class="stages">${list.map(s => `<li class="st-${s.status}"><span class="st-i">${s.status === 'done' ? I.check : s.status === 'failed' ? I.alert : I.minus}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i spin" aria-hidden="true"></span><div><strong>Läuft …</strong><p>Der nächste Schritt erscheint, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
 }
 function analyseScreen() {
   const v = latest()
-  const done = !state.running && v && state.stages.length
+  // While running: the stages as they arrive. Afterwards: the stages saved with the analysis.
+  const list = state.running === 'analyse' ? state.stages : analysis()?.stages ?? state.stages
+  const done = !state.running && v && list.length
   const blocked = v?.state._tag === 'Blocked' ? v.state : null
   return `<section class="analyse">
-    <p class="kicker">Analyse</p><h1>${esc(state.runTitle || v?.fileName || '')}</h1>
-    ${errorBox()}${stageList()}
+    <p class="kicker">Analyse</p><h1>${esc(state.running === 'analyse' ? state.runTitle : v?.fileName ?? state.runTitle)}</h1>
+    ${errorBox()}${stageList(list)}
     ${done && blocked ? blockedPanel(blocked) : ''}
     ${done && !blocked ? `<div class="next"><p>${v.findings.length} Befunde, ${v.suggestions.length} Vorschläge.</p><button type="button" class="btn primary" data-act="go" data-screen="review" data-key="to-review">Befunde prüfen ${I.arrowR}</button></div>` : ''}
     ${!state.running && !v && state.error ? `<button type="button" class="btn" data-act="home" data-key="back-home">Andere Datei wählen</button>` : ''}
@@ -435,22 +455,23 @@ function decisionPanel(f: Finding, v: Version) {
     const editing = state.editing?.id === s.id
     const rejecting = state.rejecting?.id === s.id
     const value = opValue(s.op)
+    const editable = s.op._tag !== 'SetDisplayDocTitle'
     const empty = s.op._tag !== 'SetDisplayDocTitle' && !value
     body = `<div class="proposal"><p class="kicker">${s.origin === 'person' ? 'Ihre Fassung' : s.origin === 'model' ? 'Modellentwurf' : 'Vorschlag'}</p><p class="value">${esc(describeOp(s.op))}</p><p class="origin">${I.info}${esc(s.originNote)}</p></div>
       ${editing ? editor(s) : ''}
       ${rejecting ? `<form class="inline-form" data-form="reject"><label for="reason">Begründung (für die Nachvollziehbarkeit)</label><input id="reason" data-key="reason" value="${esc(state.rejecting!.reason)}" placeholder="z. B. Titel noch nicht freigegeben"><div class="row"><button class="btn" type="submit" data-key="reject-save">Verwerfen</button><button class="btn quiet" type="button" data-act="cancel" data-key="reject-cancel">Abbrechen</button></div></form>` : ''}
       <p class="state tone-${st.tone}">${toneIcon[st.tone]}<span>${st.text}${s.state._tag === 'Rejected' ? `: ${esc(s.state.reason)}. Der Befund bleibt offen.` : ''}${s.state._tag === 'Accepted' && !isApproved(s) ? ': Der Vorschlag wurde nach der Freigabe geändert.' : ''}</span></p>
       ${editing || rejecting ? '' : `<div class="actions">${s.state._tag === 'Accepted' && isApproved(s)
-        ? `<button type="button" class="btn" data-act="reopen" data-key="reopen">${I.undo} Zurücknehmen</button><button type="button" class="btn quiet" data-act="edit" data-key="edit">Bearbeiten</button>`
+        ? `<button type="button" class="btn" data-act="reopen" data-key="reopen">${I.undo} Zurücknehmen</button>${editable ? '<button type="button" class="btn quiet" data-act="edit" data-key="edit">Bearbeiten</button>' : ''}`
         : s.state._tag === 'Rejected' || s.state._tag === 'NeedsClarification'
           ? `<button type="button" class="btn" data-act="reopen" data-key="reopen">${I.undo} Wieder öffnen</button>`
-          : `<button type="button" class="btn primary" data-act="accept" data-key="accept" ${empty ? 'disabled aria-describedby="empty-hint"' : ''}>${s.repairClass === 'safe-automatic' ? 'Änderung übernehmen' : 'Übernehmen'}</button><button type="button" class="btn" data-act="edit" data-key="edit">Bearbeiten</button><button type="button" class="btn quiet" data-act="reject" data-key="reject">Verwerfen</button>${empty ? '<p id="empty-hint" class="muted small">Zuerst einen Wert eintragen.</p>' : ''}`}</div>`}`
+          : `<button type="button" class="btn primary" data-act="accept" data-key="accept" ${empty ? 'disabled aria-describedby="empty-hint"' : ''}>${s.repairClass === 'safe-automatic' ? 'Änderung übernehmen' : 'Übernehmen'}</button>${editable ? '<button type="button" class="btn" data-act="edit" data-key="edit">Bearbeiten</button>' : ''}<button type="button" class="btn quiet" data-act="reject" data-key="reject">Verwerfen</button>${empty ? '<p id="empty-hint" class="muted small">Zuerst einen Wert eintragen.</p>' : ''}`}</div>`}`
   } else {
     body = `<p class="note">${f.repairClass === 'advisory' ? `${I.info} Hinweis. Passhöhe ändert hier nichts.` : `${I.source} Nicht im PDF reparierbar.`}</p>`
   }
   return `<div class="decide-inner">
     <p class="kicker cls-${f.repairClass}">${esc(cls.label)}</p>
-    <h2>${esc(f.question)}</h2>
+    <h2 tabindex="-1" data-key="decide-h">${esc(f.question)}</h2>
     <p>${esc(f.impact)}</p>
     <p class="next-step"><strong>Nächster Schritt</strong> ${esc(f.nextAction)}</p>
     ${body}
@@ -471,7 +492,7 @@ function editor(s: Suggestion) {
         ? `<textarea id="edit" rows="4" data-key="edit-field">${esc(e.value)}</textarea>`
         : `<input id="edit" data-key="edit-field" value="${esc(e.value)}">`
   const label = { SetTitle: 'Dokumenttitel', SetLanguage: 'Dokumentsprache', SetAltText: 'Alternativtext', SetHeadingLevel: 'Überschriftenebene', SetDisplayDocTitle: '' }[s.op._tag]
-  const ai = s.op._tag === 'SetAltText' && state.ai.enabled ? `<button type="button" class="btn quiet" data-act="ai" data-key="ai">Entwurf vom Modell</button>` : ''
+  const ai = s.op._tag === 'SetAltText' && state.ai.enabled ? `<button type="button" class="btn quiet" data-act="ai" data-key="ai" aria-describedby="ai-note">Entwurf vom Modell</button><p id="ai-note" class="muted small">Sendet ${esc(state.ai.sends)} an ${esc(state.ai.endpoint)}${state.ai.remote ? ' (externer Dienst)' : ' (lokal)'}. Kein PDF, keine Bilder.</p>` : ''
   return `<form class="inline-form" data-form="edit"><label for="edit">${label}</label>${field}<p class="muted small">Gespeichert als Ihre Fassung. Danach erneut übernehmen.</p><div class="row"><button class="btn primary" type="submit" data-key="edit-save">Speichern</button><button class="btn quiet" type="button" data-act="cancel" data-key="edit-cancel">Abbrechen</button>${ai}</div></form>`
 }
 
@@ -491,7 +512,7 @@ function resultSentence(r: BuildResult): string {
   return `${resolved} Verbesserung${resolved === 1 ? '' : 'en'} bestätigt · ${open} Barriere${open === 1 ? '' : 'n'} offen · ${unverified} ungeprüft`
 }
 function resultScreen() {
-  if (state.running || (!state.build && state.stages.length)) return `<section class="analyse"><p class="kicker">Kopie erstellen und prüfen</p><h1>${esc(latest()?.fileName)}</h1>${errorBox()}${stageList()}${!state.running ? `<button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review">${I.arrowL} Zurück zur Prüfung</button>` : ''}</section>`
+  if (state.running === 'build' || (!state.build && state.buildStages.length)) return `<section class="analyse"><p class="kicker">Kopie erstellen und prüfen</p><h1>${esc(latest()?.fileName)}</h1>${errorBox()}${stageList(state.buildStages)}${!state.running ? `<button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review">${I.arrowL} Zurück zur Prüfung</button>` : ''}</section>`
   if (!state.build) return `<section class="analyse"><h1>Noch kein Ergebnis</h1><p class="lead">Übernehmen Sie mindestens eine Änderung und wählen Sie «Kopie erstellen und prüfen».</p><button type="button" class="btn" data-act="go" data-screen="review" data-key="back-review2">${I.arrowL} Zur Prüfung</button></section>`
   const r = state.build.result, b = state.build
   const v = 'error' in r.validation ? null : r.validation
@@ -508,7 +529,7 @@ function resultScreen() {
       <h1>${verified ? 'Verifizierte Kopie erstellt' : r.copy ? 'Kopie nicht verifiziert' : 'Keine Kopie erstellt'}</h1>
       <p class="summary">${esc(resultSentence(r))}</p>
       ${!verified && r.state._tag === 'Draft' ? `<p class="error" role="alert">${I.alert}Nicht freigegeben: ${esc(r.state.reasons.join(' · '))}. Es wird keine verbesserte Datei angeboten.</p>` : ''}
-      <p class="muted">Teilprüfung mit ${v ? `${esc(v.tool)} (${esc(v.profile)})` : 'ausgefallenem Prüfer'} und eigenen Erhaltungsprüfungen. ${v && !v.compliantAfter ? 'veraPDF meldet für die Kopie weiterhin Verstösse: Das Dokument erfüllt PDF/UA nicht vollständig.' : ''} Keine Aussage über gesetzliche Konformität.</p>
+      <p class="muted">Teilprüfung mit ${v ? `${esc(v.tool)} (${esc(v.profile)})` : 'ausgefallenem Prüfer, daher ohne unabhängigen Vergleich,'} und eigenen Erhaltungsprüfungen. ${v && !v.compliantAfter ? 'veraPDF meldet für die Kopie weiterhin Verstösse: Das Dokument erfüllt PDF/UA nicht vollständig.' : ''} Keine Aussage über gesetzliche Konformität.</p>
     </div>
     <div class="downloads">
       <a class="btn" href="/api/cases/${state.c!.id}/files/original/${r.original.sha256}" target="_blank" rel="noopener" data-key="dl-orig">${I.file} Original</a>
@@ -519,14 +540,14 @@ function resultScreen() {
     <div class="rgrid">
       ${block('Bestätigte Verbesserungen', I.check, resolved.map(fItem), 'ok', 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.')}
       ${block('Verbleibende Barrieren', I.alert, open.map(fItem), 'warn', 'Keine bekannten.')}
-      ${block('Verschlechterungen', I.alert, (v?.worse ?? []).map(d => `<li><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></li>`), 'bad', 'Keine. veraPDF meldet nichts Neues.')}
+      ${v ? block('Verschlechterungen', I.alert, v.worse.map(d => `<li><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></li>`), 'bad', 'Keine. veraPDF meldet nichts Neues.') : block('Verschlechterungen', I.alert, [], 'bad', 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
       ${block('Ungeprüft', I.info, unverified.map(fItem), 'info', 'Keine.')}
       ${block('Offene Entscheidungen', I.person, pending.map(s => `<li><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : 'Nicht entschieden'}</span></li>`), 'open', 'Keine.')}
       ${block('In der Quelle beheben', I.source, source.map(f => `<li><strong>${esc(f.title)}</strong><em>${esc(f.nextAction)}</em></li>`), 'info', 'Nichts.')}
     </div>
     ${v && v.unmasked.length ? `<p class="note">${I.info} Neu sichtbar: ${v.unmasked.map(d => esc(d.label)).join(', ')}. veraPDF prüft das erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.</p>` : ''}
     <details class="evidence"><summary>Erhalt und Nachweis im Detail</summary>
-      <table><caption class="sr-only">Erhaltungsprüfungen</caption><thead><tr><th scope="col">Prüfung</th><th scope="col">Ergebnis</th><th scope="col">Umfang</th></tr></thead><tbody>${r.preservation.map(p => `<tr><td>${esc(p.label)}</td><td class="tone-${p.status === 'passed' ? 'ok' : p.status === 'failed' ? 'bad' : 'info'}">${p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft'}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Erhaltungsprüfungen"><table><caption class="sr-only">Erhaltungsprüfungen</caption><thead><tr><th scope="col">Prüfung</th><th scope="col">Ergebnis</th><th scope="col">Umfang</th></tr></thead><tbody>${r.preservation.map(p => `<tr><td>${esc(p.label)}</td><td class="tone-${p.status === 'passed' ? 'ok' : p.status === 'failed' ? 'bad' : 'info'}">${p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft'}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div>
       <dl class="props"><dt>Original</dt><dd class="mono">${r.original.sha256} · unverändert: ${r.original.unchanged ? 'ja' : 'NEIN'}</dd><dt>Kopie</dt><dd class="mono">${esc(r.copy?.sha256 ?? '–')}</dd><dt>Geschrieben</dt><dd>${r.applied.map(a => esc(a.description)).join(' · ') || '–'}</dd><dt>Werkzeuge</dt><dd class="mono">${Object.values(r.tools).map(esc).join(' · ')}</dd></dl>
     </details>
     <p class="row"><button type="button" class="btn" data-act="go" data-screen="review" data-key="res-review">${I.arrowL} Entscheidungen ändern</button><button type="button" class="btn" data-act="go" data-screen="iterate" data-key="res-iter">Rückfragen und neue Fassung ${I.arrowR}</button></p>
@@ -626,17 +647,17 @@ app.addEventListener('click', e => {
   const s = f ? suggestionFor(f) : undefined
   if (act !== 'downloaded') e.preventDefault()
   switch (act) {
-    case 'home': state.screen = 'open'; state.c = null; state.build = null; state.stages = []; state.error = null; location.hash = ''; void api<State['recent']>('/api/cases').then(r => { state.recent = r; render() }); render(); focusMain(); break
+    case 'home': state.screen = 'open'; state.c = null; state.build = null; state.stages = []; state.buildStages = []; state.error = null; location.hash = ''; void api<State['recent']>('/api/cases').then(r => { state.recent = r; render() }); render(); focusMain(); break
     case 'go': state.screen = el.dataset.screen as Screen; state.error = null; render(); focusMain(); break
     case 'example': void analyseFile(null, true); break
     case 'open-case': void openCase(el.dataset.id!).then(render); break
-    case 'select': state.selected = el.dataset.id!; state.editing = null; state.rejecting = null; state.asking = null; state.compare = 'selected'; { const fx = selectedFinding(); if (fx?.locator.page !== undefined) state.page = fx.locator.page } state.pane = window.matchMedia('(max-width: 900px)').matches ? 'decide' : state.pane; render(); break
+    case 'select': state.selected = el.dataset.id!; state.editing = null; state.rejecting = null; state.asking = null; state.compare = 'selected'; { const fx = selectedFinding(); if (fx?.locator.page !== undefined) state.page = fx.locator.page } if (window.matchMedia('(max-width: 900px)').matches) { state.pane = 'decide'; pendingFocus = 'decide-h' } render(); break
     case 'pane': state.pane = el.dataset.pane as Pane; render(); break
     case 'compare': state.compare = el.dataset.mode as State['compare']; render(); announce(state.compare === 'preview' ? 'Rechte Spalte zeigt den Vorschlag als hypothetische Vorschau' : 'Rechte Spalte zeigt die gewählte Fassung'); break
     case 'page': state.page = Math.max(0, state.page + Number(el.dataset.d)); render(); break
     case 'zoom': state.zoom = Math.min(2.5, Math.max(0.5, state.zoom + Number(el.dataset.d))); render(); break
-    case 'accept': if (s) void decide(s, { _tag: 'Accept' }, `${f!.title}: übernommen`); break
-    case 'reopen': if (s) void decide(s, { _tag: 'Reopen' }, `${f!.title}: wieder offen`); break
+    case 'accept': if (s) void decide(s, { _tag: 'Accept' }, `${f!.title}: übernommen`, 'reopen'); break
+    case 'reopen': if (s) void decide(s, { _tag: 'Reopen' }, `${f!.title}: wieder offen`, 'accept'); break
     case 'edit': if (s) { state.editing = { id: s.id, value: opValue(s.op) }; state.rejecting = null; render(); document.getElementById('edit')?.focus() } break
     case 'reject': if (s) { state.rejecting = { id: s.id, reason: '' }; state.editing = null; render(); document.getElementById('reason')?.focus() } break
     case 'ask': if (f) { state.asking = { findingId: f.id, question: f.question, context: '' }; render(); document.getElementById('q')?.focus() } break
@@ -657,9 +678,9 @@ app.addEventListener('submit', e => {
     const value = (document.getElementById('edit') as HTMLInputElement).value.trim()
     if (!value) { state.error = 'Bitte einen Wert eintragen'; render(); return }
     const op: ChangeOp = s.op._tag === 'SetHeadingLevel' ? { ...s.op, to: Number(value.slice(1)) } : s.op._tag === 'SetDisplayDocTitle' ? s.op : { ...s.op, value }
-    void decide(s, { _tag: 'Edit', op }, `${f!.title}: als Ihre Fassung gespeichert. Bitte erneut übernehmen.`)
+    void decide(s, { _tag: 'Edit', op }, `${f!.title}: als Ihre Fassung gespeichert. Bitte erneut übernehmen.`, 'accept')
   }
-  if (form === 'reject' && s) void decide(s, { _tag: 'Reject', reason: (document.getElementById('reason') as HTMLInputElement).value.trim() || 'Ohne Begründung' }, `${f!.title}: verworfen. Der Befund bleibt offen.`)
+  if (form === 'reject' && s) void decide(s, { _tag: 'Reject', reason: (document.getElementById('reason') as HTMLInputElement).value.trim() || 'Ohne Begründung' }, `${f!.title}: verworfen. Der Befund bleibt offen.`, 'reopen')
   if (form === 'ask') { state.asking = { ...state.asking!, question: (document.getElementById('q') as HTMLTextAreaElement).value, context: (document.getElementById('ctx') as HTMLTextAreaElement).value }; void ask() }
   if (form === 'answer') {
     const a = state.answering!

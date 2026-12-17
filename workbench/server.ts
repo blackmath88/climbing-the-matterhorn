@@ -5,8 +5,8 @@ import { existsSync } from 'node:fs'
 import { chmod, mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { extname, join, resolve } from 'node:path'
-import { decide, freshSuggestions, historyEntry, approvedOps, type Decision } from './domain/decisions.ts'
-import { ChangeOp, decodeCase, type Question, type ReviewCase, type Version } from './domain/model.ts'
+import { decide, freshSuggestions, historyEntry, approvedOps, isApproved, type Decision } from './domain/decisions.ts'
+import { ChangeOp, decodeCase, opDigest, type Question, type ReviewCase, type Version } from './domain/model.ts'
 import { Schema } from 'effect'
 import { analyse, type Analysis } from './engine/analyse.ts'
 import { buildCopy } from './engine/build.ts'
@@ -44,6 +44,14 @@ function withLock<T>(id: string, fn: () => Promise<T>): Promise<T> {
   const prev = locks.get(id) ?? Promise.resolve()
   const next = prev.then(fn, fn)
   locks.set(id, next.catch(() => {}))
+  return next
+}
+
+// PDF parsing, rendering and validation are heavy. One such job runs at a time across all cases.
+let heavyChain: Promise<unknown> = Promise.resolve()
+function heavy<T>(fn: () => Promise<T>): Promise<T> {
+  const next = heavyChain.then(fn, fn)
+  heavyChain = next.catch(() => {})
   return next
 }
 
@@ -115,6 +123,9 @@ async function applyDecision(id: string, body: Record<string, unknown>) {
   const s = version?.suggestions.find(x => x.id === sid)
   if (!version || !s) throw new HttpError(404, 'Vorschlag nicht gefunden')
   if (sha !== c.versions.at(-1)!.sha256) throw new HttpError(409, 'Entscheidungen sind nur für die neueste Fassung möglich')
+  if (version.suggestions.filter(x => x.id === sid).length !== 1) throw new HttpError(409, 'Vorschlag nicht eindeutig')
+  // An approval names exactly the change the person saw. A change edited meanwhile in another window is not approved.
+  if (decision._tag === 'Accept' && body.digest !== opDigest(s.op)) throw new HttpError(409, 'Der Vorschlag wurde inzwischen geändert. Bitte neu laden und erneut prüfen.')
   const now = new Date().toISOString()
   const next = updateVersion(c, sha, v => ({ ...v, suggestions: v.suggestions.map(x => (x.id === sid ? decide(x, decision, now) : x)) }))
   const withHistory = { ...next, history: [...next.history, historyEntry(version, s, decision, now)] }
@@ -184,9 +195,15 @@ const withValue = (op: ChangeOp, value: string): ChangeOp => {
   }
 }
 
-async function runBuild(id: string, emit: (e: unknown) => void) {
+const approvalSet = (v: Version) => v.suggestions.filter(isApproved).map(s => `${s.id}|${opDigest(s.op)}`).sort()
+
+async function runBuild(id: string, body: Record<string, unknown>, emit: (e: unknown) => void) {
   const c = await loadCase(id)
   const version = c.versions.at(-1)!
+  // The build runs on exactly the version and approvals the person reviewed.
+  if (body.versionSha !== version.sha256) throw new HttpError(409, 'Eine neuere Fassung liegt vor. Bitte neu laden.')
+  const reviewed = Array.isArray(body.approved) ? body.approved.map(String).sort() : null
+  if (!reviewed || JSON.stringify(reviewed) !== JSON.stringify(approvalSet(version))) throw new HttpError(409, 'Die Freigaben haben sich inzwischen geändert. Bitte neu laden und erneut prüfen.')
   if (version.state._tag === 'Blocked') throw new HttpError(409, 'Diese Fassung ist gesperrt. Es wird keine Kopie erstellt.')
   const ops = approvedOps(version.suggestions)
   if (ops.length === 0) throw new HttpError(409, 'Keine übernommene Änderung')
@@ -207,10 +224,11 @@ async function runBuild(id: string, emit: (e: unknown) => void) {
 async function handle(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? '/', `http://${HOST}`)
   const p = url.pathname
+  // Every request, reads included, must name this loopback server: protects against DNS rebinding.
+  if (req.headers.host !== `${HOST}:${PORT}` && req.headers.host !== `localhost:${PORT}`) throw new HttpError(403, 'Unbekannter Host')
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     const origin = req.headers.origin
     if (origin && origin !== `http://${HOST}:${PORT}` && origin !== `http://localhost:${PORT}`) throw new HttpError(403, 'Fremde Herkunft')
-    if (req.headers.host !== `${HOST}:${PORT}` && req.headers.host !== `localhost:${PORT}`) throw new HttpError(403, 'Unbekannter Host')
   }
 
   if (p === '/api/health') return json(res, 200, { ai: aiStatus(), dataDir: 'lokal', version: 'passhoehe-workbench/0.1' })
@@ -224,7 +242,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     if (bytes.length === 0) throw new HttpError(400, 'Leere Datei')
     const name = p === '/api/example' ? 'Beispiel · Jahresbericht 2026 (synthetisch).pdf' : cleanName(url.searchParams.get('name'))
     const emit = stream(res)
-    try { const c = await addVersion(null, bytes, name, emit); emit({ type: 'case', case: c, analysis: await loadAnalysis(c.id, c.versions[0]!.sha256) }) }
+    try { const c = await heavy(() => addVersion(null, bytes, name, emit)); emit({ type: 'case', case: c, analysis: await loadAnalysis(c.id, c.versions[0]!.sha256) }) }
     catch (e) { emit({ type: 'error', message: (e as Error).message }) }
     return res.end()
   }
@@ -240,7 +258,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
       const bytes = await readBody(req, MAX_BYTES + 1)
       const emit = stream(res)
       try {
-        const c = await withLock(id, async () => addVersion(await loadCase(id), bytes, cleanName(url.searchParams.get('name')), emit))
+        const c = await withLock(id, () => heavy(async () => addVersion(await loadCase(id), bytes, cleanName(url.searchParams.get('name')), emit)))
         emit({ type: 'case', case: c, analysis: await loadAnalysis(id, c.versions.at(-1)!.sha256) })
       } catch (e) { emit({ type: 'error', message: (e as Error).message }) }
       return res.end()
@@ -250,8 +268,9 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     const qa = rest.match(/^questions\/([a-f0-9-]{36})\/answer$/)
     if (qa && req.method === 'POST') { const body = await readJsonBody(req); return json(res, 200, await withLock(id, () => answerQuestion(id, qa[1]!, body))) }
     if (rest === 'build' && req.method === 'POST') {
+      const body = await readJsonBody(req)
       const emit = stream(res)
-      try { const r = await withLock(id, () => runBuild(id, emit)); emit({ type: 'build', ...r }) }
+      try { const r = await withLock(id, () => heavy(() => runBuild(id, body, emit))); emit({ type: 'build', ...r }) }
       catch (e) { emit({ type: 'error', message: (e as Error).message }) }
       return res.end()
     }
