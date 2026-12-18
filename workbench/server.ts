@@ -248,7 +248,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   if (p === '/api/cases' && req.method === 'GET') {
     const ids = existsSync(join(DATA, 'cases')) ? await readdir(join(DATA, 'cases')) : []
     const list = (await Promise.all(ids.filter(validId).map(id => loadCase(id).catch(() => null)))).filter((c): c is ReviewCase => !!c)
-    return json(res, 200, list.map(c => ({ id: c.id, title: c.title, versions: c.versions.length, addedAt: c.versions[0]?.addedAt })).sort((a, b) => String(b.addedAt).localeCompare(String(a.addedAt))).slice(0, 8))
+    return json(res, 200, list.map(c => ({ id: c.id, title: c.title, versions: c.versions.length, addedAt: c.versions.at(-1)?.addedAt })).sort((a, b) => String(b.addedAt).localeCompare(String(a.addedAt))))
   }
   if ((p === '/api/cases' || p === '/api/example') && req.method === 'POST') {
     const bytes = p === '/api/example' ? await readFile(EXAMPLE) : await readBody(req, MAX_BYTES + 1)

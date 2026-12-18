@@ -18,7 +18,7 @@ npm run workbench            # http://127.0.0.1:8740
 
 1. **Öffnen**: PDF wählen oder Beispiel. Nichts verlässt den Rechner.
 2. **Analyse**: Die Schritte erscheinen, sobald sie tatsächlich abgeschlossen sind: lesen und sperren, Metadaten, Struktur, Seiteninhalt, veraPDF, Empfehlungen.
-3. **Prüfen**: Befunde links nach Reparaturklasse, Seite mit Markierung in der Mitte, Entscheidung rechts. Pro Befund ein passender Vergleich (Fenstertitel, Sprache, Gliederung, Bildausschnitt mit Alternativtext, Lesefolge, Kontrastmessung). «Gewählte Fassung» zeigt, was geschrieben wird; «Vorschau Vorschlag» ist ausdrücklich hypothetisch.
+3. **Prüfen**: Nach der Analyse öffnet sich direkt die Seite. Oben ein Satz, was zu tun ist (z. B. «4 Vorschläge warten auf Ihre Entscheidung. 3 Stellen prüfen Sie selbst.»), mit Fortschritt und «Alle Stellen». Alle Stellen der Seite sind nummeriert markiert und wählbar; die gewählte trägt ein einzeiliges Etikett mit Vorschlag. Reihenfolge nach Ort: Seite, dann von oben nach unten, danach das ganze Dokument. Die Befundliste ist am Desktop zuerst zu und gliedert nach Ort (Seite 1, Seite 2, Ganzes Dokument), mit Suche, Filter (Alle, Offen, Erledigt, Manuell) und Zählern (Offen, Übernommen, Abgelehnt, Manuell prüfen). In der Mitte die Seite mit Markierung, wo das PDF eine Position liefert, oder die Strukturansicht (Dokumentangaben, Überschriften, Lesereihenfolge, Abbildungen) für Unsichtbares. Rechts die Erklärung: Bisher → Vorschlag, warum, wer betroffen ist, was sich ändert (alle schreibbaren Änderungen sind auf der Seite unsichtbar, das steht dort ausdrücklich), wie sicher, nächster Schritt. Darunter Übernehmen, Bearbeiten, Ablehnen, Zurückstellen, Rückgängig, nächster offener Befund; Tastenkürzel abschaltbar. «Zurückstellen» ist nur eine lokale Merkhilfe im Browser und ändert keinen Zustand. Auf dem Telefon: ganze Breite für die Seite, schwebende Leiste unten, Befundliste und Erklärung als Blätter.
 4. **Ergebnis**: Kopie schreiben, Erhalt prüfen, Original und Kopie im selben veraPDF-Lauf prüfen, Änderungen gegenlesen. Download nur bei verifizierter Kopie. Bericht (HTML) und Nachweis (JSON) immer.
 5. **Rückfragen**: Fragen an die Quelle, Antworten erfassen (keine Antwort gibt etwas frei), neue Fassung hochladen und vergleichen, Verlauf, Fall exportieren.
 
@@ -49,6 +49,13 @@ workbench/
 ```
 
 Entscheidungen und Verlauf: [DECISIONS.md](DECISIONS.md).
+
+## Oberfläche
+
+- `ui/review-model.ts`: reine Regeln für die Prüfansicht (Themen, Prüfstatus, Filter, nächster offener Befund, Erklärungen), getestet in `tests/review-model.test.ts`.
+- `ui/primitives.ts`: Material, Toolbar, SegmentedControl, IconButton, Button, StatusIndicator, FindingRow, Comparison, Sheet, Notification.
+- `ui/styles.css`: Gestaltungsgrundlagen als CSS-Variablen, helles und dunkles Erscheinungsbild. Durchscheinende Flächen nur für Navigation, Bedienleisten, Inspektor und Blätter. Deckend bei «Transparenz reduzieren», ohne `backdrop-filter` und auf Wunsch (Darstellung → Flächen: Deckend). Erzwungene Farben, reduzierte Bewegung, Systemschriften, keine externen Schriften.
+- `tests/screens.mjs`: Bildschirmfotos in 1440 × 1000, 1280 × 800, 768 × 1024, 390 × 844 und 320 × 700, hell und dunkel (`SCHEME=dark`). Ergebnisse in `evidence/screens/viewports`, Ausgangslage vor der Überarbeitung in `evidence/screens/baseline`.
 
 ## Tests
 
