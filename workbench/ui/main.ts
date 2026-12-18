@@ -8,7 +8,8 @@ import { counts, describeOp, isApproved, compareVersions } from '../domain/decis
 import { opDigest, type ChangeOp, type Finding, type Question, type ReviewCase, type Suggestion, type Version } from '../domain/model.ts'
 import type { Analysis, Stage } from '../engine/analyse.ts'
 import type { BuildResult, BuildStage } from '../engine/build.ts'
-import { Button, Comparison, FindingRow, I, IconButton, Material, Notification, SegmentedControl, Sheet, StatusIndicator, Toolbar, esc, type Tone } from './primitives.ts'
+import { BrandMark, Button, Comparison, FindingRow, I, IconButton, Mark, Material, Notification, SegmentedControl, Sheet, StatusIndicator, Toolbar, esc } from './primitives.ts'
+import { answerSignal, documentSignal, findingSignal, preservationSignal, reviewSignal, stageSignal, type Signal } from './signals.ts'
 import {
   CATEGORIES, FILTERS, affected, categoryLabel, categoryOf, certainty, headingChain, matches, nextOpen, ordered, reviewStatus, skippedLevels,
   statusText, tally, visibleChange, type Filter, type ReviewStatus,
@@ -111,11 +112,7 @@ const deferKey = () => `pdfcheck.deferred.${state.c?.id}.${latest()?.sha256}`
 function loadDeferred() { try { state.deferred = new Set(JSON.parse(localStorage.getItem(deferKey()) ?? '[]') as string[]) } catch { state.deferred = new Set() } }
 function saveDeferred() { try { localStorage.setItem(deferKey(), JSON.stringify([...state.deferred])) } catch { /* visit only */ } }
 
-const TONE: Record<ReviewStatus, Tone> = { open: 'open', accepted: 'ok', rejected: 'no', manual: 'manual' }
-function rowTone(f: Finding, s: Suggestion | undefined): Tone {
-  const st = reviewStatus(f, s)
-  return st === 'open' && state.deferred.has(f.id) ? 'deferred' : TONE[st]
-}
+const rowSignal = (f: Finding, s: Suggestion | undefined): Signal => reviewSignal(reviewStatus(f, s), state.deferred.has(f.id))
 
 /** Open findings come from the last verified check of this version when there is one, otherwise from the analysis. */
 function currentBuild(v: Version): { result: BuildResult; stale: boolean } | null {
@@ -124,12 +121,12 @@ function currentBuild(v: Version): { result: BuildResult; stale: boolean } | nul
   const stale = state.c!.history.some(h => h.versionSha === v.sha256 && h.at > b.result.createdAt)
   return { result: b.result, stale }
 }
-const DOC_STATE: Record<Version['state']['_tag'], { text: string; tone: Tone }> = {
-  Original: { text: 'Original · unverändert', tone: 'info' },
-  Draft: { text: 'Entwurf · nicht freigegeben', tone: 'warn' },
-  VerifiedCopy: { text: 'Verifizierte Kopie', tone: 'ok' },
-  Blocked: { text: 'Gesperrt · keine Kopie', tone: 'bad' },
-  PublishedRechecked: { text: 'Veröffentlicht und nachgeprüft', tone: 'ok' },
+const DOC_STATE: Record<Version['state']['_tag'], string> = {
+  Original: 'Original unverändert',
+  Draft: 'Entwurf, nicht freigegeben',
+  VerifiedCopy: 'Kopie nachgeprüft',
+  Blocked: 'Gesperrt, keine Kopie',
+  PublishedRechecked: 'Veröffentlicht und nachgeprüft',
 }
 
 // ---------- actions ----------
@@ -268,7 +265,15 @@ function step(d: 1 | -1) {
 function goNextOpen() {
   const id = nextOpen(items(), selectedFinding()?.id ?? null, state.deferred)
   if (id) select(id, { focus: 'decide-h' })
-  else { announce('Keine offenen Befunde mehr. Sie können die Kopie erstellen.'); pendingFocus = 'build'; render() }
+  else {
+    const v = latest(), canBuild = !!v && counts(v).approved > 0, deferred = items().some(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id))
+    announce(`Keine offenen Befunde mehr${deferred ? ' ausser zurückgestellten' : ''}. ${canBuild ? 'Sie können die Kopie erstellen.' : 'Übernehmen Sie mindestens einen Vorschlag, um eine Kopie zu erstellen.'}`)
+    if (canBuild) {
+      // The build action lives in the findings list: reveal it before moving focus there.
+      if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!prefs.list) { prefs.list = true; savePrefs() }
+      pendingFocus = 'build'; render()
+    }
+  }
 }
 function openSheet(name: Exclude<SheetName, null>, from: string) { state.sheet = name; state.sheetReturn = from; pendingFocus = name === 'inspector' ? 'decide-h' : `${name}-sheet-first`; render() }
 function closeSheet() { const back = state.sheetReturn; state.sheet = null; state.sheetReturn = null; pendingFocus = back; render() }
@@ -284,6 +289,9 @@ function render() {
   const sheetOpen = state.sheet !== null
   app.innerHTML = `${header()}<main id="main" tabindex="-1" class="screen screen-${state.screen}" ${sheetOpen ? 'inert' : ''}>${screen()}</main>${sheetOpen ? sheetLayer() : ''}`
   for (const [k, top, left] of scrollers) { const el = app.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (el) { el.scrollTop = top; el.scrollLeft = left } }
+  travelThumbs()
+  const db = app.querySelector<HTMLElement>('.sheet-inspector .decision-bar')
+  if (db) app.querySelector<HTMLElement>('.sheet-body')?.style.setProperty('--db-h', `${db.offsetHeight + 16}px`)
   const had = !!active && active !== document.body
   const want = pendingFocus ?? lastFocusKey
   pendingFocus = null
@@ -293,6 +301,19 @@ function render() {
   else if (had && document.activeElement === document.body) (app.querySelector<HTMLElement>('[data-key="decide-h"]') ?? document.getElementById('main'))?.focus({ preventScroll: true })
   void paintPages()
 }
+// Segmented thumbs: the markup always carries the new index; start from the old one so the thumb travels.
+const thumbAt = new Map<string, string>()
+function travelThumbs() {
+  const moving: HTMLElement[] = []
+  for (const el of app.querySelectorAll<HTMLElement>('[data-seg]')) {
+    const key = el.dataset.seg!, next = el.style.getPropertyValue('--i'), prev = thumbAt.get(key)
+    thumbAt.set(key, next)
+    if (prev !== undefined && prev !== next) { el.style.setProperty('--i', prev); moving.push(el) }
+  }
+  if (!moving.length) return
+  void app.offsetWidth
+  for (const el of moving) el.style.setProperty('--i', thumbAt.get(el.dataset.seg!)!)
+}
 const focusMain = () => window.setTimeout(() => document.getElementById('main')?.focus(), 0)
 
 function header() {
@@ -300,11 +321,12 @@ function header() {
   const steps: ReadonlyArray<[Screen, string]> = [['analyse', 'Analyse'], ['review', 'Prüfen'], ['result', 'Ergebnis'], ['iterate', 'Rückfragen']]
   const enabled = (s: Screen) => (!!state.c && !state.running) || s === state.screen
   const inCase = !!v && state.screen !== 'open'
-  const ds = v ? DOC_STATE[v.state._tag] : null
+  const docText = v ? DOC_STATE[v.state._tag] : ''
+  const open = v ? items().filter(x => reviewStatus(x.f, x.s) === 'open' && !state.deferred.has(x.f.id)).length : 0
   return `<header class="topbar" ${state.sheet ? 'inert' : ''}>${Material('bar', `
-    <a class="brand" href="#" data-act="home" data-key="home"><span class="brand-mark" aria-hidden="true">${I.check}</span><span class="brand-name">pdf-check</span></a>
-    ${inCase ? `<div class="doc-title"><p class="doc-name" title="${esc(v.fileName)}">${esc(v.fileName)}</p><p class="doc-sub">Fassung ${state.c!.versions.length} · ${(v.bytes / 1024).toFixed(0)} KB${ds ? ` · <span class="doc-state tone-${ds.tone}">${esc(ds.text)}</span>` : ''}</p></div>` : '<div class="doc-title"></div>'}
-    ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol>${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}>${label}</button></li>`).join('')}</ol></nav>` : ''}
+    <a class="brand" href="#" data-act="home" data-key="home">${BrandMark}<span class="brand-name">pdf-check</span></a>
+    ${inCase ? `<div class="doc-title"><p class="doc-name" title="${esc(v.fileName)}">${esc(v.fileName)}</p><p class="doc-sub"><span class="num">Fassung ${state.c!.versions.length}</span> · <span class="num">${(v.bytes / 1024).toFixed(0)} KB</span> · <span class="doc-state" data-signal="${documentSignal(v.state._tag)}">${esc(docText)}</span></p></div>` : '<div class="doc-title"></div>'}
+    ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol style="--i:${Math.max(0, steps.findIndex(([s]) => s === state.screen))};--n:${steps.length}" data-seg="steps">${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="step-label">${label}</span>${s === 'review' && open && v?.state._tag !== 'Blocked' ? `<span class="step-count"><span class="sr-only">, </span>${open} offen</span>` : ''}</button></li>`).join('')}</ol></nav>` : ''}
     <div class="bar-end">
       ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: prefs.list, data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: prefs.inspector, data: { panel: 'inspector' } }) : ''}
       ${IconButton({ icon: 'gear', label: 'Darstellung und Tastenkürzel', act: 'prefs', key: 'prefs' })}
@@ -352,7 +374,7 @@ function openScreen() {
 // B · analyse
 const STAGE_LABEL: Record<string, string> = { done: 'Erledigt', failed: 'Nicht möglich', skipped: 'Übersprungen' }
 function stageList(list: ReadonlyArray<Stage | BuildStage>) {
-  return `<ol class="stages">${list.map(s => `<li class="st-${s.status}"><span class="st-i">${s.status === 'done' ? I.check : s.status === 'failed' ? I.alert : I.minus}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i"><span class="spin" aria-hidden="true"></span></span><div><strong>Nächster Schritt läuft</strong><p>Er erscheint hier, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
+  return `<ol class="stages">${list.map(s => `<li class="st-${s.status}"><span class="st-i">${Mark(stageSignal(s.status))}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i"><span class="spin" aria-hidden="true"></span></span><div><strong>Nächster Schritt läuft</strong><p>Er erscheint hier, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
 }
 function analyseScreen() {
   const v = latest()
@@ -374,7 +396,7 @@ function analyseScreen() {
 }
 function blockedPanel(b: Extract<Version['state'], { _tag: 'Blocked' }>) {
   const label: Record<string, string> = { encrypted: 'Geschützt', signed: 'Signiert', malformed: 'Beschädigt', 'not-pdf': 'Kein PDF', scan: 'Scan', 'too-large': 'Zu gross', unsupported: 'Nicht unterstützt' }
-  return `<section class="blocked" aria-labelledby="bl-h">${StatusIndicator('bad', `${label[b.category]} · keine Kopie`)}<h2 id="bl-h">Diese Datei wird nicht verändert.</h2><p>${esc(b.reason)}</p>
+  return `<section class="blocked" aria-labelledby="bl-h">${StatusIndicator('failed', `${label[b.category]} · keine Kopie`)}<h2 id="bl-h">Diese Datei wird nicht verändert.</h2><p>${esc(b.reason)}</p>
     <dl class="kv"><div><dt>Zuständig</dt><dd>${esc(b.responsible)}</dd></div><div><dt>Nächster Schritt</dt><dd>${esc(b.nextAction)}</dd></div><div><dt>Original</dt><dd>Unverändert gespeichert</dd></div></dl>
     <div class="row">${Button({ label: 'Neue Fassung hochladen', act: 'go', key: 'bl-iter', data: { screen: 'iterate' } })}${Button({ label: 'Andere Datei', act: 'home', key: 'bl-home', kind: 'plain' })}</div></section>`
 }
@@ -394,30 +416,33 @@ function reviewScreen() {
   </div>`
 }
 
+/** One quiet line of counts, the only place the numbers appear. Zero categories are left out, except «offen». */
 function progressTally(v: Version) {
   const t = tally(items())
   const c = counts(v)
-  const order: ReadonlyArray<[ReviewStatus, string]> = [['open', 'Offen'], ['accepted', 'Übernommen'], ['rejected', 'Abgelehnt'], ['manual', 'Manuell prüfen']]
-  return `<div class="tally">${order.map(([k, l]) => `<p class="tally-item tone-${TONE[k]}"><strong>${t[k]}</strong><span>${l}</span></p>`).join('')}
-    <p class="sr-only">${c.pendingDecisions} Entscheidungen offen, ${c.openFindings} Befunde offen. Übernommen heisst noch nicht behoben: Das zeigt erst die Prüfung der Kopie.</p></div>`
+  const deferred = items().filter(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)).length
+  const parts: ReadonlyArray<[Signal, number, string]> = [['open', t.open - deferred, 'offen'], ['deferred', deferred, 'zurückgestellt'], ['accepted', t.accepted, 'übernommen'], ['rejected', t.rejected, 'abgelehnt'], ['manual', t.manual, 'manuell']]
+  return `<p class="tally">${parts.filter(([sig, n]) => n > 0 || sig === 'open').map(([sig, n, l]) => `<span class="tally-item" data-signal="${sig}">${Mark(sig)}<span><span class="num">${n}</span> ${l}</span></span>`).join('<span class="tally-sep" aria-hidden="true">·</span>')}<span class="sr-only">. ${Math.max(0, c.pendingDecisions - deferred)} Entscheidungen offen${deferred ? `, ${deferred} zurückgestellt` : ''}, ${c.openFindings} Befunde offen. Übernommen heisst noch nicht behoben: Das zeigt erst die Prüfung der Kopie.</span></p>`
 }
 
 function findingsList(v: Version, f: Finding | null) {
   const all = items()
-  const shown = all.filter(x => matches(x.f, x.s, state.filter, state.query))
+  const shown = all.filter(x => matches(x.f, x.s, state.filter, state.query, state.deferred.has(x.f.id)))
   const b = currentBuild(v)
-  const verdict = (id: string) => b?.result.findings.find(x => x.id === id)?.state._tag
+  const verdict = (id: string) => b && !b.stale ? b.result.findings.find(x => x.id === id)?.state._tag : undefined
   const groups = CATEGORIES.map(c => ({ c, rows: shown.filter(x => categoryOf(x.f) === c.id) })).filter(g => g.rows.length)
   return `<div class="list-head">
-      ${progressTally(v)}
       <div class="search">${I.search}<label class="sr-only" for="q-find">Befunde durchsuchen</label><input id="q-find" type="search" data-key="q-find" placeholder="Suchen" value="${esc(state.query)}" autocomplete="off" aria-controls="finding-groups"></div>
-      ${SegmentedControl({ label: 'Befunde filtern', act: 'filter', keyPrefix: 'flt', value: state.filter, options: FILTERS.map(x => ({ ...x, count: all.filter(y => matches(y.f, y.s, x.id, '')).length })), cls: 'seg-small seg-fill' })}
+      ${SegmentedControl({ label: 'Befunde filtern', act: 'filter', keyPrefix: 'flt', value: state.filter, options: FILTERS, cls: 'seg-small' })}
     </div>
+    ${progressTally(v)}
+    ${b?.stale ? `<p class="list-note">${Mark('unverified')}<span>Entscheidungen seit der letzten Kopie geändert. Ergebnisse gelten erst nach einer neuen Prüfung.</span></p>` : ''}
     <div class="list-body" id="finding-groups" data-scroll="list">
       <p class="sr-only" role="status">${shown.length} von ${all.length} Befunden angezeigt</p>
       ${groups.map(g => `<section class="group" aria-labelledby="g-${g.c.id}"><h2 id="g-${g.c.id}">${g.c.label}</h2><ul>${g.rows.map(x => {
         const vd = verdict(x.f.id)
-        return FindingRow({ id: x.f.id, title: x.f.title, status: statusText(x.f, x.s, state.deferred.has(x.f.id)) + (vd === 'Resolved' ? ' · geprüft behoben' : vd === 'Persisting' ? ' · weiterhin vorhanden' : ''), tone: rowTone(x.f, x.s), ...(x.f.locator.page !== undefined ? { page: x.f.locator.page } : {}), current: x.f.id === f?.id })
+        const extra = vd === 'Resolved' ? `${Mark('verified')}<span>in der Kopie behoben</span>` : vd === 'Persisting' ? `${Mark('warning')}<span>bleibt bestehen</span>` : ''
+        return FindingRow({ id: x.f.id, title: x.f.title, status: statusText(x.f, x.s, state.deferred.has(x.f.id)), signal: rowSignal(x.f, x.s), extra, ...(x.f.locator.page !== undefined ? { page: x.f.locator.page } : {}), current: x.f.id === f?.id })
       }).join('')}</ul></section>`).join('')}
       ${!shown.length ? `<p class="list-empty">${all.length ? 'Keine Befunde für diese Auswahl.' : 'Keine Befunde in den geprüften Bereichen. Das ist keine Konformitätsbestätigung.'}</p>` : ''}
     </div>
@@ -489,7 +514,7 @@ function structureView(a: Analysis, f: Finding | null) {
     <section class="st-sec ${mark('outline')}" aria-labelledby="sv-outline"><h2 id="sv-outline">Überschriften</h2><p class="st-hint">So gliedert ein Screenreader das Dokument.</p>
       ${a.outline.length ? `<ol class="tree">${a.outline.map(h => {
         const prop = s?.op._tag === 'SetHeadingLevel' && s.op.structRef === h.ref ? s.op.to : null
-        return `<li style="--lvl:${h.level}" class="${h.ref === f?.locator.structRef ? 'is-target' : ''}"><span class="lvl">H${h.level}</span><span class="tree-text">${esc(h.text)}</span>${skipped.has(h.ref) ? StatusIndicator('warn', 'Ebene übersprungen', 'tree-flag') : ''}${prop ? `<span class="tree-prop">Vorschlag H${prop}</span>` : ''}</li>`
+        return `<li style="--lvl:${h.level}" class="${h.ref === f?.locator.structRef ? 'is-target' : ''}"><span class="lvl">H${h.level}</span><span class="tree-text">${esc(h.text)}</span>${skipped.has(h.ref) ? StatusIndicator('warning', 'Ebene übersprungen', 'tree-flag') : ''}${prop ? `<span class="tree-prop">Vorschlag H${prop}</span>` : ''}</li>`
       }).join('')}</ol>` : '<p class="st-hint">Keine Überschriften getaggt.</p>'}</section>
     <section class="st-sec ${mark('order')}" aria-labelledby="sv-order"><h2 id="sv-order">Lesereihenfolge · Seite ${page + 1}</h2><p class="st-hint">In dieser Reihenfolge liest ein Screenreader die Seite vor.</p>
       ${order.length ? `<ol class="reading">${order.map(r => `<li><span class="lvl">${r.n}</span><span class="tree-text"><span class="role">${esc(r.role)}</span> ${esc(r.text.slice(0, 160))}</span></li>`).join('')}</ol>` : '<p class="st-hint">Keine getaggten Inhalte auf dieser Seite.</p>'}</section>
@@ -511,20 +536,21 @@ function inspector(f: Finding, v: Version, a: Analysis) {
       <header class="insp-head">
         <div class="insp-top"><p class="eyebrow">${esc(categoryLabel(categoryOf(f)))} · Befund ${i + 1} von ${list.length}</p><div class="insp-nav">${IconButton({ icon: 'chevronU', label: 'Vorheriger Befund', act: 'step', key: 'prev-f', data: { d: '-1' }, disabled: i <= 0, shortcut: prefs.shortcuts ? 'K' : undefined })}${IconButton({ icon: 'chevronD', label: 'Nächster Befund', act: 'step', key: 'next-f', data: { d: '1' }, disabled: i >= list.length - 1, shortcut: prefs.shortcuts ? 'J' : undefined })}</div></div>
         <h2 tabindex="-1" data-key="decide-h">${esc(f.title)}</h2>
-        ${StatusIndicator(rowTone(f, s), statusText(f, s, state.deferred.has(f.id)))}
+        ${StatusIndicator(rowSignal(f, s), statusText(f, s, state.deferred.has(f.id)))}
       </header>
       ${errorBox()}
       ${comparison(f, s, a)}
-      <dl class="explain">
-        <div><dt>Warum ist das ein Problem?</dt><dd>${esc(f.impact)}</dd></div>
-        <div><dt>Wer ist betroffen?</dt><dd>${esc(affected(f))}</dd></div>
-        ${s ? `<div><dt>Was ändert sich?</dt><dd>${esc(visibleChange(s.op))} Nur in der Kopie: Das Original bleibt unverändert.</dd></div>` : `<div><dt>Was ändert sich?</dt><dd>Nichts. pdf-check schlägt hier keine Änderung vor.</dd></div>`}
-        <div><dt>Wie sicher ist das?</dt><dd><span class="cert cert-${cert.tone}">${esc(cert.label)}</span> ${esc(cert.text)}${s?.originNote ? ` <span class="origin">${esc(s.originNote)}</span>` : ''}</dd></div>
-        <div><dt>Nächster Schritt</dt><dd>${esc(f.nextAction)}</dd></div>
+      <dl class="facts">
+        ${s ? `<div><dt>Beim Übernehmen</dt><dd>${esc(visibleChange(s.op))} Nur die Kopie, das Original bleibt.</dd></div>` : `<div><dt>Nächster Schritt</dt><dd>${esc(f.nextAction)}</dd></div>`}
+        <div><dt>Sicherheit</dt><dd><span class="cert">${esc(cert.label)}</span> ${esc(s?.originNote ?? cert.text)}</dd></div>
       </dl>
-      ${asking ? askForm(f) : `<p class="insp-aside">${Button({ label: 'Autorin oder Autor fragen', act: 'ask', key: 'ask', kind: 'plain', icon: 'person' })}</p>`}
-      ${openQ.length ? `<p class="insp-aside small">${I.question} ${openQ.filter(q => !q.answer).length} offene, ${openQ.filter(q => q.answer).length} beantwortete Rückfrage(n) · <button type="button" class="link" data-act="go" data-screen="iterate" data-key="to-q">ansehen</button></p>` : ''}
-      ${f.validatorRules.length ? `<details class="evidence-details"><summary>Prüfgrundlage für Fachleute</summary><p class="mono small">veraPDF PDF/UA-1 · Regeln ${esc(f.validatorRules.join(', '))}</p><p class="small">Befund-ID <span class="mono">${esc(f.id)}</span>${f.locator.structRef ? ` · Strukturelement <span class="mono">${esc(f.locator.structRef)}</span>` : ''}</p></details>` : ''}
+      ${asking ? askForm(f) : ''}
+      ${openQ.length ? `<p class="insp-aside">${Mark('info')}<span>${openQ.filter(q => !q.answer).length} offene, ${openQ.filter(q => q.answer).length} beantwortete Rückfrage(n) · <button type="button" class="link" data-act="go" data-screen="iterate" data-key="to-q">ansehen</button></span></p>` : ''}
+      <div class="disclosures">
+        <details class="more"><summary>Warum ist das wichtig?</summary><div class="more-body"><p>${esc(f.impact)}</p><p><strong>Betroffen:</strong> ${esc(affected(f))}</p></div></details>
+        ${s ? `<details class="more"><summary>Mehr zum Vorschlag</summary><div class="more-body"><p>${esc(cert.text)}</p>${s.originNote ? `<p>${esc(s.originNote)}</p>` : ''}<p><strong>Nächster Schritt:</strong> ${esc(f.nextAction)}</p></div></details>` : ''}
+        ${f.validatorRules.length ? `<details class="more"><summary>Prüfgrundlage</summary><div class="more-body"><p class="mono">veraPDF PDF/UA-1 · Regeln ${esc(f.validatorRules.join(', '))}</p><p>Befund-ID <span class="mono">${esc(f.id)}</span>${f.locator.structRef ? ` · Strukturelement <span class="mono">${esc(f.locator.structRef)}</span>` : ''}</p></div></details>` : ''}
+      </div>
     </div>
     ${decisionBar(f, s)}`
 }
@@ -533,7 +559,7 @@ function comparison(f: Finding, s: Suggestion | undefined, a: Analysis): string 
   const p = a.properties
   const op = s?.op ?? null
   const afterLabel = s && isApproved(s) ? 'Übernommen' : s?.origin === 'person' ? 'Ihre Fassung' : 'Vorschlag'
-  const kv = (rows: ReadonlyArray<[string, string, boolean?]>) => `<dl class="kv kv-tight">${rows.map(([k, val, diff]) => `<div><dt>${k}</dt><dd class="${diff ? 'diff' : ''}">${val}</dd></div>`).join('')}</dl>`
+  const kv = (rows: ReadonlyArray<[string, string, boolean?]>) => `<dl class="kv kv-tight">${rows.map(([k, val, diff]) => `<div><dt>${k}</dt><dd class="${diff ? 'proposed' : ''}">${val}</dd></div>`).join('')}</dl>`
   const frame = (inner: string, extra = '') => `<section class="compare" aria-label="Vergleich">${inner}${extra}</section>`
   switch (f.kind) {
     case 'title-not-displayed':
@@ -556,14 +582,14 @@ function comparison(f: Finding, s: Suggestion | undefined, a: Analysis): string 
       if (op?._tag !== 'SetHeadingLevel') return ''
       const ch = headingChain(a.outline, op)
       const target = a.outline.find(h => h.ref === op.structRef)
-      const chain = (lvl: number, diff: boolean) => `<p class="chain">${ch.before !== null ? `<span class="lvl">H${ch.before}</span>${I.arrowR}` : ''}<span class="lvl ${diff ? 'diff' : 'warn'}">H${lvl}</span></p>`
+      const chain = (lvl: number, diff: boolean) => `<p class="chain">${ch.before !== null ? `<span class="lvl">H${ch.before}</span>${I.arrowR}` : ''}<span class="lvl ${diff ? 'proposed' : 'warn'}">H${lvl}</span></p>`
       return frame(Comparison({ before: chain(ch.from, false), after: chain(ch.to, true), afterLabel, cls: 'cmp-compact' }), target ? `<p class="cmp-caption">Überschrift «${esc(target.text)}». Die Strukturansicht zeigt die ganze Gliederung.</p>` : '')
     }
     case 'figure-alt-missing': {
       const fig = a.figures.find(x => x.ref === f.locator.structRef)
       const alt = op?._tag === 'SetAltText' ? op.value : null
       return frame(`<figure class="crop-wrap"><canvas class="crop" data-crop="${f.locator.page ?? 0}" data-box="${esc(JSON.stringify(f.locator.box ?? null))}" role="img" aria-label="Ausschnitt der Abbildung auf Seite ${(f.locator.page ?? 0) + 1}"></canvas>${fig?.caption ? `<figcaption>Legende: ${esc(fig.caption)}</figcaption>` : ''}</figure>`
-        + Comparison({ before: `<p class="quote">${fig?.alt ? `«${esc(fig.alt)}»` : '<em>Kein Alternativtext</em>'}</p>`, after: `<p class="quote diff">${alt ? `«${esc(alt)}»` : '<em>unverändert</em>'}</p>`, afterLabel, cls: 'cmp-stack' }))
+        + Comparison({ before: `<p class="quote">${fig?.alt ? `«${esc(fig.alt)}»` : '<em>Kein Alternativtext</em>'}</p>`, after: `<p class="quote proposed">${alt ? `«${esc(alt)}»` : '<em>unverändert</em>'}</p>`, afterLabel, cls: 'cmp-stack' }))
     }
     case 'reading-order': {
       const regions = a.readingOrder.filter(r => r.page === f.locator.page)
@@ -575,7 +601,7 @@ function comparison(f: Finding, s: Suggestion | undefined, a: Analysis): string 
       const hex = (c: readonly number[]) => '#' + c.map(x => x.toString(16).padStart(2, '0')).join('')
       return `<section class="compare cmp" aria-label="Messung"><figure class="crop-wrap"><canvas class="crop" data-crop="${sample.page}" data-box="${esc(JSON.stringify(sample.box))}" role="img" aria-label="Ausschnitt: ${esc(sample.text)}"></canvas></figure>
         ${kv([['Text', `<span class="swatch" style="background:${hex(sample.color)}"></span><span class="mono">${hex(sample.color)}</span>`], ['Hintergrund', `<span class="swatch" style="background:${hex(sample.background)}"></span><span class="mono">${hex(sample.background)}</span>`], ['Kontrast', `<strong>${sample.ratio.toFixed(2)} : 1</strong> · empfohlen ${sample.required} : 1`], ...(sample.nearbyGraphic ? [['Grafik', 'In derselben Farbe wurde eine Grafik erkannt, etwa ein Logo. Für Logos gilt keine Kontrastanforderung.'] as [string, string]] : [])])}
-        <p class="note">${I.info} Nur Hinweis. pdf-check verändert keine Farben von Text, Logos oder Grafiken.</p></section>`
+        <p class="note">${Mark('info')}<span>Nur Hinweis. pdf-check verändert keine Farben von Text, Logos oder Grafiken.</span></p></section>`
     }
     default:
       return ''
@@ -587,18 +613,19 @@ const langLabel = (l: string) => LANGS[l] ?? l
 function decisionBar(f: Finding, s: Suggestion | undefined) {
   const k = (x: string) => (prefs.shortcuts ? x : undefined)
   let main = ''
-  if (!s) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'secondary', trailing: 'arrowR', shortcut: k('N') })}</div>`
+  const ask = state.asking?.findingId === f.id ? '' : Button({ label: 'Autorin oder Autor fragen', act: 'ask', key: 'ask', kind: 'plain', icon: 'person' })
+  if (!s) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'secondary', trailing: 'arrowR', shortcut: k('N') })}</div><div class="row row-quiet">${ask}</div>`
   else if (state.editing?.id === s.id) main = editor(s)
   else if (state.rejecting?.id === s.id) main = `<form class="inline-form" data-form="reject"><label for="reason">Begründung (für die Nachvollziehbarkeit)</label><input id="reason" data-key="reason" value="${esc(state.rejecting!.reason)}" placeholder="z. B. Titel noch nicht freigegeben"><div class="row"><button class="btn btn-danger" type="submit" data-key="reject-save"><span>Ablehnen</span></button><button class="btn btn-plain" type="button" data-act="cancel" data-key="reject-cancel"><span>Abbrechen</span></button></div></form>`
-  else if (s.state._tag === 'Accepted' && isApproved(s)) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Rückgängig', act: 'reopen', key: 'reopen', icon: 'undo', shortcut: k('U') })}${s.op._tag !== 'SetDisplayDocTitle' ? Button({ label: 'Bearbeiten', act: 'edit', key: 'edit', kind: 'plain', icon: 'pencil', shortcut: k('E') }) : ''}</div>`
-  else if (s.state._tag === 'Rejected' || s.state._tag === 'NeedsClarification') main = `${s.state._tag === 'Rejected' ? `<p class="db-reason">Abgelehnt: ${esc(s.state.reason)}. Der Befund bleibt offen.</p>` : ''}<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Rückgängig', act: 'reopen', key: 'reopen', icon: 'undo', shortcut: k('U') })}</div>`
+  else if (s.state._tag === 'Accepted' && isApproved(s)) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Rückgängig', act: 'reopen', key: 'reopen', icon: 'undo', shortcut: k('U') })}${s.op._tag !== 'SetDisplayDocTitle' ? Button({ label: 'Bearbeiten', act: 'edit', key: 'edit', kind: 'plain', icon: 'pencil', shortcut: k('E') }) : ''}</div><div class="row row-quiet">${ask}</div>`
+  else if (s.state._tag === 'Rejected' || s.state._tag === 'NeedsClarification') main = `${s.state._tag === 'Rejected' ? `<p class="db-reason">Abgelehnt: ${esc(s.state.reason)}. Der Befund bleibt offen.</p>` : ''}<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Rückgängig', act: 'reopen', key: 'reopen', icon: 'undo', shortcut: k('U') })}</div><div class="row row-quiet">${ask}</div>`
   else {
     const empty = s.op._tag !== 'SetDisplayDocTitle' && !opValue(s.op)
     const stale = s.state._tag === 'Accepted'
-    main = `${stale ? '<p class="db-reason">Der Vorschlag wurde nach der Freigabe geändert. Bitte erneut übernehmen.</p>' : ''}<div class="row">${Button({ label: s.repairClass === 'safe-automatic' ? 'Änderung übernehmen' : 'Übernehmen', act: 'accept', key: 'accept', kind: 'primary', icon: 'check', disabled: empty, describedby: empty ? 'empty-hint' : undefined, shortcut: k('A') })}
+    main = `${stale ? '<p class="db-reason">Der Vorschlag wurde nach der Freigabe geändert. Bitte erneut übernehmen.</p>' : ''}<div class="row">${Button({ label: s.repairClass === 'safe-automatic' ? 'Änderung übernehmen' : 'Übernehmen', act: 'accept', key: 'accept', kind: 'primary', disabled: empty, describedby: empty ? 'empty-hint' : undefined, shortcut: k('A') })}
       ${s.op._tag !== 'SetDisplayDocTitle' ? Button({ label: 'Bearbeiten', act: 'edit', key: 'edit', icon: 'pencil', shortcut: k('E') }) : ''}
       </div><div class="row row-quiet">${Button({ label: 'Ablehnen', act: 'reject', key: 'reject', kind: 'plain', icon: 'x', shortcut: k('R') })}
-      ${Button({ label: state.deferred.has(f.id) ? 'Nicht mehr zurückstellen' : 'Zurückstellen', act: 'defer', key: 'defer', kind: 'plain', icon: 'clock', shortcut: k('S') })}</div>
+      ${Button({ label: state.deferred.has(f.id) ? 'Nicht mehr zurückstellen' : 'Zurückstellen', act: 'defer', key: 'defer', kind: 'plain', icon: 'pause', shortcut: k('S') })}${ask}</div>
       ${empty ? '<p id="empty-hint" class="small muted">Zuerst einen Wert eintragen.</p>' : ''}`
   }
   return `<div class="decision-bar"><p class="db-question"><span class="sr-only">Frage an Sie: </span>${esc(f.question)}</p><div class="db-main">${main}</div></div>`
@@ -634,7 +661,7 @@ function mobileBar(v: Version, f: Finding | null) {
   return `<nav class="mobile-bar" aria-label="Befundnavigation">${Material('bar', `
     ${IconButton({ icon: 'list', label: `Alle Befunde (${v.findings.length})`, act: 'sheet', key: 'm-list', data: { sheet: 'list' } })}
     ${IconButton({ icon: 'chevronL', label: 'Vorheriger Befund', act: 'step', key: 'm-prev', data: { d: '-1' } })}
-    ${f ? `<button type="button" class="m-current" data-act="sheet" data-sheet="inspector" data-key="m-current" aria-label="Befund ${i} von ${v.findings.length}: ${esc(f.title)}, ${esc(statusText(f, s, state.deferred.has(f.id)))}. Erklärung öffnen"><span class="m-count" aria-hidden="true">${i} von ${v.findings.length}</span><span class="m-title" aria-hidden="true">${esc(f.title)}</span><span aria-hidden="true">${StatusIndicator(rowTone(f, s), statusText(f, s, state.deferred.has(f.id)), 'm-status')}</span></button>` : ''}
+    ${f ? `<button type="button" class="m-current" data-act="sheet" data-sheet="inspector" data-key="m-current" aria-label="Befund ${i} von ${v.findings.length}: ${esc(f.title)}, ${esc(statusText(f, s, state.deferred.has(f.id)))}. Erklärung öffnen"><span class="m-count" aria-hidden="true">${i} von ${v.findings.length}</span><span class="m-title" aria-hidden="true">${esc(f.title)}</span><span class="m-status" aria-hidden="true">${Mark(rowSignal(f, s))}</span></button>` : ''}
     ${IconButton({ icon: 'chevronR', label: 'Nächster Befund', act: 'step', key: 'm-next', data: { d: '1' } })}`, { class: 'mobile-bar-inner' })}</nav>`
 }
 
@@ -674,42 +701,48 @@ function resultScreen() {
   const r = state.build.result, b = state.build
   const v = 'error' in r.validation ? null : r.validation
   const verified = r.state._tag === 'VerifiedCopy'
+  // Decisions changed after this build: its evidence belongs to an earlier copy, not to the current selection.
+  const stale = currentBuild(latest()!)?.stale ?? false
   const resolved = r.findings.filter(f => f.state._tag === 'Resolved')
   const open = r.findings.filter(f => f.state._tag === 'Persisting' || f.state._tag === 'Detected')
   const unverified = r.findings.filter(f => f.state._tag === 'Unverified' || f.state._tag === 'NotComparable')
   const pending = latest()!.suggestions.filter(s => s.state._tag === 'Proposed' || s.state._tag === 'NeedsClarification')
   const source = r.findings.filter(f => f.repairClass === 'source-required' && f.state._tag !== 'Resolved')
+  // Each finding appears once: source-only barriers are listed under manual work, not twice.
+  const openHere = open.filter(f => f.repairClass !== 'source-required')
   const reopen = (f: Finding | undefined) => f && latest()!.findings.some(x => x.id === f.id) ? `<button type="button" class="link small" data-act="reopen-finding" data-id="${esc(f.id)}" data-key="ro-${esc(f.id)}">Befund ansehen<span class="sr-only">: ${esc(f.title)}</span></button>` : ''
   const fItem = (f: Finding) => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : 'reason' in f.state ? esc(f.state.reason) : ''}</span>${f.state._tag !== 'Resolved' ? `<em>${esc(f.nextAction)}</em>` : `<em class="mono">${esc('verifier' in f.state ? f.state.verifier : '')}</em>`}</div>${reopen(f)}</li>`
   let n = 0
-  const block = (title: string, tone: Tone, list: string[], empty: string, icon: keyof typeof I) => { const id = `rb-${++n}`; return `<section class="rblock tone-${tone}" aria-labelledby="${id}"><h2 id="${id}">${I[icon]}<span>${title}</span><span class="count">${list.length}</span></h2>${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
+  const block = (title: string, sig: Signal, list: string[], empty: string) => { const id = `rb-${++n}`; // An empty group is never green or alarming: it was checked and nothing is in it, unless it could not be checked.
+    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
   const worse = v ? [...v.worse.map(d => `<li><div class="r-text"><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></div></li>`), ...r.findings.filter(f => f.state._tag === 'New').map(fItem)] : []
   return `<div class="result">
     <header class="result-head">
-      <div class="result-seal tone-${verified ? 'ok' : 'warn'}" aria-hidden="true">${verified ? I.checkCircle : I.alert}</div>
-      <div><p class="eyebrow">Ergebnis · ${esc(new Date(r.createdAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }))}</p>
-      <h1>${verified ? 'Verifizierte Kopie erstellt' : r.copy ? 'Kopie nicht verifiziert' : 'Keine Kopie erstellt'}</h1>
+      <div class="result-seal" data-signal="${verified ? 'checked' : 'warning'}" aria-hidden="true">${BrandMark}</div>
+      <div><p class="eyebrow">${stale ? 'Frühere Prüfung' : 'Ergebnis'} · ${esc(new Date(r.createdAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }))}</p>
+      <h1>${verified && stale ? 'Frühere Kopie, nachgeprüft' : verified ? 'Kopie erstellt und nachgeprüft' : r.copy ? 'Kopie nicht verifiziert' : 'Keine Kopie erstellt'}</h1>
       <p class="summary">${esc(resultSentence(r))}</p></div>
     </header>
+    ${stale ? Notification({ tone: 'bad', text: 'Ihre Entscheidungen haben sich nach dieser Prüfung geändert. Die Nachweise gelten nur für die frühere Kopie. Erstellen Sie eine neue Kopie, um die aktuelle Auswahl zu prüfen.' }) : ''}
     ${!verified && r.state._tag === 'Draft' ? Notification({ tone: 'bad', text: `Nicht freigegeben: ${r.state.reasons.join(' · ')}. Es wird keine verbesserte Datei angeboten.` }) : ''}
     ${r.skipped.length ? Notification({ tone: 'bad', text: `Gewählt, aber nicht geschrieben: ${r.skipped.map(s => `${describeOp(s.op)} (${s.reason})`).join(' · ')}` }) : ''}
     <p class="scope">Teilprüfung mit ${v ? `${esc(v.tool)} (${esc(v.profile)})` : 'ausgefallenem Prüfer, daher ohne unabhängigen Vergleich,'} und eigenen Erhaltungsprüfungen. ${v && !v.compliantAfter ? 'veraPDF meldet für die Kopie weiterhin Verstösse: Das Dokument erfüllt PDF/UA nicht vollständig.' : ''} Keine Aussage über gesetzliche Konformität.</p>
-    ${Toolbar('Dateien', `${verified ? `<a class="btn btn-primary" href="/api/cases/${state.c!.id}/files/copy/${b.id}" data-act="downloaded" data-key="dl-copy">${I.download}<span>Verbesserte Kopie</span></a>` : ''}
+    ${Toolbar('Dateien', `${verified ? `<a class="btn btn-primary" href="/api/cases/${state.c!.id}/files/copy/${b.id}" data-act="downloaded" data-key="dl-copy">${I.download}<span>${stale ? 'Frühere Kopie' : resolved.length ? 'Verbesserte Kopie' : 'Nachgeprüfte Kopie'}</span></a>` : ''}
       <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/report/${b.id}" target="_blank" rel="noopener" data-key="dl-report">${I.doc}<span>Prüfbericht</span></a>
       <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/evidence/${b.id}" data-key="dl-evidence">${I.download}<span>Nachweis (JSON)</span></a>
       <a class="btn btn-plain" href="/api/cases/${state.c!.id}/files/original/${r.original.sha256}" target="_blank" rel="noopener" data-key="dl-orig">${I.doc}<span>Original</span></a>`, 'downloads')}
     <p id="handed" class="muted small" role="status"></p>
     <div class="rgrid">
-      ${block('Geändert und bestätigt', 'ok', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', 'checkCircle')}
-      ${block('Weiterhin offen', 'warn', open.map(fItem), 'Keine bekannten.', 'alert')}
-      ${v ? block('Verschlechterungen', 'bad', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.', 'alert') : block('Verschlechterungen', 'bad', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.', 'alert')}
-      ${block('Nicht geprüft', 'info', unverified.map(fItem), 'Keine.', 'info')}
-      ${block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.', 'circle')}
-      ${block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.', 'source')}
+      ${block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.')}
+      ${block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.')}
+      ${v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
+      ${block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.')}
+      ${block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : state.deferred.has(s.findingId) ? 'Zurückgestellt' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.')}
+      ${block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : ''}</span><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.')}
     </div>
     ${v && v.unmasked.length ? Notification({ tone: 'info', text: `Neu sichtbar: ${v.unmasked.map(d => d.label).join(', ')}. veraPDF prüft das erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.` }) : ''}
     <details class="evidence"><summary>Erhalt und Nachweis im Detail</summary>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Erhaltungsprüfungen"><table><caption class="sr-only">Erhaltungsprüfungen</caption><thead><tr><th scope="col">Prüfung</th><th scope="col">Ergebnis</th><th scope="col">Umfang</th></tr></thead><tbody>${r.preservation.map(p => `<tr><td>${esc(p.label)}</td><td>${StatusIndicator(p.status === 'passed' ? 'ok' : p.status === 'failed' ? 'bad' : 'info', p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft')}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Erhaltungsprüfungen"><table><caption class="sr-only">Erhaltungsprüfungen</caption><thead><tr><th scope="col">Prüfung</th><th scope="col">Ergebnis</th><th scope="col">Umfang</th></tr></thead><tbody>${r.preservation.map(p => `<tr><td>${esc(p.label)}</td><td>${StatusIndicator(stale && p.status === 'passed' ? 'checked' : preservationSignal(p.status), p.status === 'passed' ? 'Bestanden' : p.status === 'failed' ? 'Nicht bestanden' : 'Nicht geprüft')}</td><td>${esc(p.detail)}</td></tr>`).join('')}</tbody></table></div>
       <dl class="kv"><div><dt>Original</dt><dd class="mono">${r.original.sha256} · unverändert: ${r.original.unchanged ? 'ja' : 'NEIN'}</dd></div><div><dt>Kopie</dt><dd class="mono">${esc(r.copy?.sha256 ?? '–')}</dd></div><div><dt>Geschrieben</dt><dd>${r.applied.map(a => esc(a.description)).join(' · ') || '–'}</dd></div><div><dt>Werkzeuge</dt><dd class="mono">${Object.values(r.tools).map(esc).join(' · ')}</dd></div></dl>
     </details>
     <div class="row result-next">${Button({ label: 'Entscheidungen ändern', act: 'go', key: 'res-review', icon: 'chevronL', data: { screen: 'review' } })}${Button({ label: 'Rückfragen und neue Fassung', act: 'go', key: 'res-iter', trailing: 'arrowR', data: { screen: 'iterate' } })}</div>
@@ -728,7 +761,7 @@ function iterateScreen() {
     const f = versions.find(x => x.sha256 === q.versionSha)?.findings.find(x => x.id === q.findingId)
     const answering = state.answering?.qid === q.id
     return `<li class="question"><p class="eyebrow">Fassung ${v}${q.page !== undefined ? ` · Seite ${q.page + 1}` : ''} · ${esc(f?.title ?? q.findingId)}</p><h3>${esc(q.question)}</h3>${q.context ? `<p>${esc(q.context)}</p>` : ''}<p class="muted small">${esc(q.explanation)}</p>
-      ${q.answer ? `<p>${StatusIndicator('ok', `Beantwortet von ${q.answer.by}: ${answerText(q.answer.answer)}`)}</p>` : answering ? answerForm() : Button({ label: 'Antwort erfassen', act: 'answer', key: `ans-${q.id}`, data: { id: q.id } })}</li>`
+      ${q.answer ? `<p>${StatusIndicator(answerSignal(), `Beantwortet von ${q.answer.by}: ${answerText(q.answer.answer)}`)}</p>` : answering ? answerForm() : Button({ label: 'Antwort erfassen', act: 'answer', key: `ans-${q.id}`, data: { id: q.id } })}</li>`
   }
   return `<div class="iterate">
     <section class="it-col" aria-labelledby="it-h"><p class="eyebrow">Rückfragen an die Quelle</p><h1 id="it-h">Fragen und Antworten</h1>${errorBox()}
@@ -824,7 +857,7 @@ app.addEventListener('click', e => {
   if (act !== 'downloaded') e.preventDefault()
   switch (act) {
     case 'home': state.screen = 'open'; state.c = null; state.build = null; state.stages = []; state.buildStages = []; state.error = null; state.sheet = null; location.hash = ''; void api<State['recent']>('/api/cases').then(r => { state.recent = r; render() }); render(); focusMain(); break
-    case 'go': state.screen = el.dataset.screen as Screen; state.error = null; state.sheet = null; render(); focusMain(); break
+    case 'go': state.screen = el.dataset.screen as Screen; state.error = null; state.sheet = null; render(); window.scrollTo(0, 0); focusMain(); break
     case 'example': void analyseFile(null, true); break
     case 'open-case': void openCase(el.dataset.id!).then(render); break
     case 'select': select(el.dataset.id!, { openSheet: true, focus: `f-${el.dataset.id}` }); break
@@ -906,7 +939,7 @@ document.addEventListener('keydown', e => {
     return
   }
   // Single-key shortcuts: review screen only, switchable off, never in fields or with modifiers.
-  if (!prefs.shortcuts || state.screen !== 'review' || e.ctrlKey || e.metaKey || e.altKey) return
+  if (!prefs.shortcuts || state.screen !== 'review' || state.sheet === 'prefs' || e.ctrlKey || e.metaKey || e.altKey) return
   if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')) return
   const f = selectedFinding(), s = f ? suggestionFor(f) : undefined
   const press = (key: string) => { const b = app.querySelector<HTMLButtonElement>(`[data-key="${key}"]:not([disabled])`); if (b) { e.preventDefault(); b.click() } }

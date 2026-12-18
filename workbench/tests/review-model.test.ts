@@ -38,6 +38,7 @@ describe('review model', () => {
     const f = finding('a', 'heading-skip', 'human-approved', 'Überschrift springt von H1 auf H3')
     const s = sugg('a', { _tag: 'Proposed' })
     expect(matches(f, s, 'open', '')).toBe(true)
+    expect(matches(f, s, 'open', '', true)).toBe(false)
     expect(matches(f, s, 'done', '')).toBe(false)
     expect(matches(f, s, 'all', 'überschrift')).toBe(true)
     expect(matches(f, s, 'all', 'struktur')).toBe(true)

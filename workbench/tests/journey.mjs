@@ -67,6 +67,16 @@ async function desktop() {
   await page.getByRole('button', { name: 'Rückgängig' }).click()
   await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).waitFor()
   check('Rückgängig öffnet den Vorschlag wieder', await page.locator('.insp-head .status').innerText() === 'Offen')
+  // Defer by keyboard: focus stays on the control after the inspector re-renders.
+  await page.locator('[data-key="defer"]').focus()
+  await page.keyboard.press('Enter')
+  await page.locator('.tally', { hasText: 'zurückgestellt' }).waitFor()
+  const fDefer = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
+  check('Fokus bleibt nach Zurückstellen auf dem Knopf', fDefer === 'defer', String(fDefer))
+  await page.screenshot({ path: join(OUT, 'c-review-deferred-desktop.png') })
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(200)
+  check('Zurückstellen ist umkehrbar', !/zurückgestellt/.test(await page.locator('.tally').innerText()))
   await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).click()
   await page.getByRole('button', { name: 'Rückgängig' }).waitFor()
 
@@ -94,10 +104,20 @@ async function desktop() {
     await page.locator('.finding', { hasText: /Kontrast/ }).first().click()
     check('Kontrast: Hinweis, keine Farbänderung', await page.locator('.cmp .note', { hasText: 'pdf-check verändert keine Farben' }).isVisible())
   }
+  // Responsive: desktop -> phone -> desktop keeps the selected finding and every decision.
+  const curBefore = await page.locator('.finding[aria-current="true"] .f-title').innerText()
+  const tallyBefore = await page.locator('.tally').innerText()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.mobile-bar').waitFor()
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.locator('.finding').first().waitFor()
+  const curAfter = await page.locator('.finding[aria-current="true"] .f-title').innerText()
+  const tallyAfter = await page.locator('.tally').innerText()
+  check('Auswahl und Entscheidungen überstehen den Layoutwechsel', curBefore === curAfter && tallyBefore === tallyAfter, `${curAfter} · ${tallyAfter.replace(/\s+/g, ' ')}`)
   await page.getByRole('button', { name: /Kopie erstellen/ }).click()
   await page.getByRole('heading', { name: /Kopie|Verifizierte/ }).waitFor({ timeout: 120_000 })
   const h = await page.getByRole('heading', { level: 1 }).last().innerText()
-  check('Ergebnis: verifizierte Kopie', h === 'Verifizierte Kopie erstellt', h)
+  check('Ergebnis: Kopie nachgeprüft, ohne Erfolgssiegel', h === 'Kopie erstellt und nachgeprüft' && await page.locator('.result-seal[data-signal="checked"]').count() === 1, h)
   const href = await page.getByRole('link', { name: /Verbesserte Kopie/ }).getAttribute('href')
   const dl = await page.request.get(new URL(href, BASE).toString())
   const body = await dl.body()
@@ -127,7 +147,7 @@ async function desktop() {
   await page.getByRole('button', { name: /Befunde prüfen/ }).click({ timeout: 60_000 })
   await page.locator('.tally').waitFor()
   const tally2 = await page.locator('.tally').innerText()
-  check('Neue Fassung: keine Freigabe übernommen', /0\s*Übernommen/.test(tally2), tally2.replace(/\s+/g, ' '))
+  check('Neue Fassung: keine Freigabe übernommen', !/\d+ übernommen/.test(tally2), tally2.replace(/\s+/g, ' '))
   await page.getByRole('button', { name: /Rückfragen/ }).first().click()
   await page.locator('.vdiff').waitFor()
   const vdiff = await page.locator('.vdiff').innerText()
@@ -189,10 +209,88 @@ async function unsupported() {
   await ctx.close()
 }
 
+// Regressions from the independent PX02 review (Codex): no false success, honest counts, visible focus.
+async function regressions() {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'de-CH' })
+  const page = await ctx.newPage()
+  page.on('pageerror', e => errors.push(String(e)))
+  await page.goto(BASE)
+  await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await page.getByRole('button', { name: /Befunde prüfen/ }).click({ timeout: 60_000 })
+  await page.locator('.finding').first().waitFor()
+  // Defer every open suggestion: header and tally agree, N does not promise a copy.
+  for (let i = 0; i < 8; i++) {
+    const d = page.locator('[data-key="defer"]')
+    const st = await page.locator('.insp-head .status').innerText()
+    if (st === 'Offen' && await d.count()) await d.click()
+    await page.keyboard.press('j'); await page.waitForTimeout(120)
+  }
+  const stepCount = await page.locator('.step-count').count()
+  const tallyOpen = await page.locator('.tally-item[data-signal="open"]').innerText()
+  check('Alles zurückgestellt: Kopfzeile und Zähler stimmen überein', stepCount === 0 && /^0 offen/.test(tallyOpen), `${stepCount} · ${tallyOpen}`)
+  await page.locator('body').click({ position: { x: 700, y: 500 } })
+  await page.keyboard.press('n'); await page.waitForTimeout(200)
+  const live = await page.locator('[aria-live]').allInnerTexts()
+  await page.getByRole('button', { name: 'Offen', exact: true }).click()
+  check('Filter «Offen» zeigt keine zurückgestellten', await page.locator('.finding').count() === 0)
+  await page.getByRole('button', { name: 'Alle', exact: true }).click()
+  check('N verspricht keine Kopie ohne Übernahme', live.some(t => /Übernehmen Sie mindestens einen Vorschlag/.test(t)), live.join(' | ').slice(0, 160))
+  // Accept only an edited heading (H4: no verified improvement): no green check, honest download label.
+  await page.locator('.finding', { hasText: 'Überschrift springt' }).click()
+  await page.getByRole('button', { name: 'Bearbeiten' }).click()
+  await page.getByLabel('Überschriftenebene').selectOption('H4')
+  await page.getByRole('button', { name: 'Speichern' }).click()
+  await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).click()
+  await page.getByRole('button', { name: /Kopie erstellen/ }).click()
+  await page.locator('.result h1').waitFor({ timeout: 120_000 })
+  const resolvedCount = await page.locator('.rblock').first().locator('li').count()
+  const greenEmpty = resolvedCount === 0 && await page.locator('.rblock[data-signal="verified"]').count() > 0
+  const alarmEmpty = await page.locator('.rblock[data-signal="failed"]:not(:has(li))').count()
+  check('Leere Gruppen ohne Alarmzeichen', alarmEmpty === 0, String(alarmEmpty))
+  const copyLabel = await page.locator('[data-key="dl-copy"]').count() ? await page.locator('[data-key="dl-copy"]').innerText() : '(keine Kopie)'
+  check('Ohne behobenen Befund kein grüner Haken', !greenEmpty && (resolvedCount > 0 || !/Verbesserte/.test(copyLabel)), `${resolvedCount} behoben · ${copyLabel}`)
+  await page.screenshot({ path: join(OUT, 'd-result-no-improvement.png') })
+  // Undo after building: the list no longer claims the old result.
+  await page.getByRole('button', { name: /Entscheidungen ändern/ }).click()
+  await page.locator('.finding', { hasText: 'Überschrift springt' }).click()
+  await page.getByRole('button', { name: 'Rückgängig' }).click()
+  await page.locator('.list-note').waitFor()
+  check('Nach Änderung gelten alte Ergebnisse nicht mehr', !(await page.locator('.f-extra .mark-verified').count()))
+  await page.getByRole('button', { name: 'Ergebnis' }).click()
+  await page.locator('.result h1').waitFor()
+  const oldH = await page.locator('.result h1').innerText()
+  check('Frühere Prüfung deutlich gekennzeichnet, ohne grünen Haken', /Frühere|nicht verifiziert|Keine Kopie/.test(oldH) && !(await page.locator('.result [data-signal="verified"]').count()), oldH)
+  await ctx.close()
+  // Phone: Tab through the inspector, focus never hides behind the decision bar.
+  const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'de-CH' })
+  const mp = await m.newPage()
+  mp.on('pageerror', e => errors.push(String(e)))
+  await mp.goto(BASE)
+  await mp.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await mp.getByRole('button', { name: /Befunde prüfen/ }).click({ timeout: 60_000 })
+  await mp.locator('[data-key="m-list"]').click()
+  await mp.locator('.finding').first().click()
+  await mp.getByRole('dialog', { name: 'Befund' }).waitFor()
+  let hidden = []
+  for (let i = 0; i < 14; i++) {
+    await mp.keyboard.press('Tab'); await mp.waitForTimeout(60)
+    const r = await mp.evaluate(() => {
+      const a = document.activeElement, bar = document.querySelector('.sheet .decision-bar')
+      if (!a || !bar || bar.contains(a) || !a.closest('.sheet')) return null
+      const ar = a.getBoundingClientRect(), br = bar.getBoundingClientRect()
+      return ar.bottom > br.top + 1 ? (a.textContent || a.tagName).trim().slice(0, 30) : null
+    })
+    if (r) hidden.push(r)
+  }
+  check('Mobil: Fokus nie unter der Entscheidungsleiste', hidden.length === 0, hidden.join(' | '))
+  await m.close()
+}
+
 try {
   await desktop()
   await mobile()
   await unsupported()
+  await regressions()
 } catch (e) { check('Journey ohne Abbruch', false, String(e).slice(0, 300)) }
 check('Keine Konsolenfehler', errors.length === 0, errors.slice(0, 3).join(' | '))
 await browser.close()

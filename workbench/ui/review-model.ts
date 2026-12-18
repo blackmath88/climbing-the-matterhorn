@@ -61,9 +61,10 @@ export type Filter = 'all' | 'open' | 'done' | 'manual'
 export const FILTERS: ReadonlyArray<{ id: Filter; label: string }> = [
   { id: 'all', label: 'Alle' }, { id: 'open', label: 'Offen' }, { id: 'done', label: 'Erledigt' }, { id: 'manual', label: 'Manuell' },
 ]
-export function matches(f: Finding, s: Suggestion | undefined, filter: Filter, query: string): boolean {
+/** «Offen» lists decisions still to make; deferred ones stay under «Alle», matching the «offen» count. */
+export function matches(f: Finding, s: Suggestion | undefined, filter: Filter, query: string, deferred = false): boolean {
   const st = reviewStatus(f, s)
-  if (filter === 'open' && st !== 'open') return false
+  if (filter === 'open' && (st !== 'open' || deferred)) return false
   if (filter === 'done' && st !== 'accepted' && st !== 'rejected') return false
   if (filter === 'manual' && st !== 'manual') return false
   const q = query.trim().toLocaleLowerCase('de-CH')
@@ -109,10 +110,10 @@ export const affected = (f: Pick<Finding, 'kind'>): string => AFFECTED[f.kind]
 export function visibleChange(op: ChangeOp): string {
   switch (op._tag) {
     case 'SetTitle':
-    case 'SetDisplayDocTitle': return 'Die Seiten sehen gleich aus. Sichtbar ändert sich nur der Titel im Fenster des PDF-Programms.'
-    case 'SetLanguage': return 'Das Aussehen des PDF bleibt unverändert. Es ändert sich nur, wie Hilfsmittel den Text vorlesen.'
-    case 'SetAltText': return 'Das Aussehen des PDF bleibt unverändert. Der Text wird nur von Hilfsmitteln vorgelesen.'
-    case 'SetHeadingLevel': return 'Das Aussehen des PDF bleibt unverändert. Schrift und Position der Überschrift bleiben gleich, nur die Gliederung ändert sich.'
+    case 'SetDisplayDocTitle': return 'Die Seiten sehen gleich aus. Nur der Fenstertitel ändert sich.'
+    case 'SetLanguage': return 'Das Aussehen des PDF bleibt unverändert. Nur die Vorlesesprache ändert sich.'
+    case 'SetAltText': return 'Das Aussehen des PDF bleibt unverändert. Den Text lesen nur Hilfsmittel vor.'
+    case 'SetHeadingLevel': return 'Das Aussehen des PDF bleibt unverändert. Nur die Gliederung für Hilfsmittel ändert sich.'
   }
 }
 
