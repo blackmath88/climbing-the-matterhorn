@@ -72,9 +72,49 @@ export function matches(f: Finding, s: Suggestion | undefined, filter: Filter, q
   return [f.title, f.question, f.impact, categoryLabel(categoryOf(f)), ...f.validatorRules].some(x => x.toLocaleLowerCase('de-CH').includes(q))
 }
 
-/** Findings in display order: by category, then in the analysis order inside a category. */
+/**
+ * Findings in display order, by place: first what can be shown on a page, in page and reading position
+ * (top to bottom, then left to right), then what concerns the whole document, by category.
+ * The page comes first because it is what the reviewer looks at; document properties have no place to point to.
+ */
 export function ordered<T extends Finding>(findings: ReadonlyArray<T>): ReadonlyArray<T> {
-  return CATEGORIES.flatMap(c => findings.filter(f => categoryOf(f) === c.id))
+  const idx = new Map(findings.map((f, i) => [f, i]))
+  const onPage = findings.filter(f => f.locator.page !== undefined)
+  const rest = findings.filter(f => f.locator.page === undefined)
+  const pos = (f: T) => [f.locator.page!, f.locator.box ? 0 : 1, f.locator.box?.y ?? 0, f.locator.box?.x ?? 0, idx.get(f)!] as const
+  const byPlace = [...onPage].sort((a, b) => { const pa = pos(a), pb = pos(b); for (let i = 0; i < pa.length; i++) if (pa[i] !== pb[i]) return pa[i]! - pb[i]!; return 0 })
+  return [...byPlace, ...CATEGORIES.flatMap(c => rest.filter(f => categoryOf(f) === c.id))]
+}
+
+/** Where a finding sits for the list: a page (0-based) or the whole document. */
+export type Place = { kind: 'page'; page: number } | { kind: 'document' }
+export const placeOf = (f: Pick<Finding, 'locator'>): Place => f.locator.page !== undefined ? { kind: 'page', page: f.locator.page } : { kind: 'document' }
+export const placeLabel = (p: Place): string => p.kind === 'page' ? `Seite ${p.page + 1}` : 'Ganzes Dokument'
+export const placeKey = (p: Place): string => p.kind === 'page' ? `p${p.page}` : 'doc'
+
+/** Groups of an ordered list by place, keeping the order. */
+export function byPlace<T extends { f: Finding }>(rows: ReadonlyArray<T>): ReadonlyArray<{ place: Place; rows: ReadonlyArray<T> }> {
+  const out: Array<{ place: Place; rows: T[] }> = []
+  for (const r of rows) {
+    const p = placeOf(r.f), last = out.at(-1)
+    if (last && placeKey(last.place) === placeKey(p)) last.rows.push(r); else out.push({ place: p, rows: [r] })
+  }
+  return out
+}
+
+/**
+ * The one-sentence summary for the first look at a document. Plain, factual, no blame.
+ * open: proposals still to decide (deferred excluded); manual: places without a proposal, for the reviewer to judge.
+ */
+export function summarySentence(t: { open: number; manual: number; deferred: number; total: number; proposals?: number }): string {
+  if (!t.total) return 'In den geprüften Bereichen wurde nichts gefunden. Das ist keine Konformitätsbestätigung.'
+  const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`
+  const own = t.manual ? ` ${n(t.manual, 'Stelle prüfen', 'Stellen prüfen')} Sie selbst.` : ''
+  const later = t.deferred ? ` ${n(t.deferred, 'zurückgestellt', 'zurückgestellt')}.` : ''
+  if (t.open) return `${t.open === 1 ? '1 Vorschlag wartet' : `${t.open} Vorschläge warten`} auf Ihre Entscheidung.${own}${later}`
+  if (t.deferred) return `Nur noch ${n(t.deferred, 'zurückgestellter Vorschlag', 'zurückgestellte Vorschläge')}.${own}`
+  if (t.proposals === 0) return `${n(t.manual, 'Stelle prüfen', 'Stellen prüfen')} Sie selbst. Dafür hat pdf-check keinen Vorschlag.`
+  return `Alle Vorschläge sind entschieden.${own}`
 }
 
 /** The next open, not deferred finding after the current one, wrapping around; null when nothing is open. */

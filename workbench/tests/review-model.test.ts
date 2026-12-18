@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { opDigest, type ChangeOp, type Finding, type Suggestion } from '../domain/model.ts'
-import { categoryOf, headingChain, matches, nextOpen, ordered, reviewStatus, skippedLevels, statusText, tally, visibleChange } from '../ui/review-model.ts'
+import { byPlace, categoryOf, headingChain, matches, nextOpen, ordered, placeLabel, summarySentence, reviewStatus, skippedLevels, statusText, tally, visibleChange } from '../ui/review-model.ts'
 
 const finding = (id: string, kind: Finding['kind'], repairClass: Finding['repairClass'], title = id): Finding =>
   ({ id, kind, repairClass, title, question: `Frage ${id}`, impact: 'Wirkung', nextAction: 'Weiter', locator: {}, validatorRules: ['7.1-1'], state: { _tag: 'Detected' } }) as unknown as Finding
@@ -54,6 +54,31 @@ describe('review model', () => {
     expect(nextOpen(items, 'lang', new Set(['h']))).toBe('img')
     expect(nextOpen(items.map(x => ({ ...x, s: undefined })), 'lang', new Set())).toBeNull()
   })
+
+  it('orders by place: page findings in reading position first, document-wide ones last by category', () => {
+    const at = (f: ReturnType<typeof finding>, page: number, y?: number, x = 0) => ({ ...f, locator: { page, ...(y !== undefined ? { box: { x, y, w: 10, h: 10 } } : {}) } })
+    const list = ordered([
+      finding('lang', 'language-missing', 'safe-automatic'),
+      at(finding('img2', 'figure-alt-missing', 'human-approved'), 1, 50),
+      at(finding('h', 'heading-skip', 'human-approved'), 0, 400),
+      finding('ua', 'pdfua-identifier-missing', 'safe-automatic'),
+      at(finding('img', 'figure-alt-missing', 'human-approved'), 0, 100, 300),
+      at(finding('c', 'low-contrast', 'advisory'), 0, 100, 20),
+      at(finding('nobox', 'reading-order', 'advisory'), 0),
+    ])
+    expect(list.map(f => f.id)).toEqual(['c', 'img', 'h', 'nobox', 'img2', 'lang', 'ua'])
+    expect(byPlace(list.map(f => ({ f }))).map(g => placeLabel(g.place))).toEqual(['Seite 1', 'Seite 2', 'Ganzes Dokument'])
+  })
+
+  it('summarises the first look in one plain sentence', () => {
+    expect(summarySentence({ open: 5, manual: 2, deferred: 0, total: 7 })).toBe('5 Vorschläge warten auf Ihre Entscheidung. 2 Stellen prüfen Sie selbst.')
+    expect(summarySentence({ open: 1, manual: 0, deferred: 1, total: 2 })).toBe('1 Vorschlag wartet auf Ihre Entscheidung. 1 zurückgestellt.')
+    expect(summarySentence({ open: 0, manual: 1, deferred: 2, total: 3 })).toBe('Nur noch 2 zurückgestellte Vorschläge. 1 Stelle prüfen Sie selbst.')
+    expect(summarySentence({ open: 0, manual: 0, deferred: 0, total: 3 })).toBe('Alle Vorschläge sind entschieden.')
+    expect(summarySentence({ open: 0, manual: 0, deferred: 0, total: 0 })).toMatch(/keine Konformitätsbestätigung/)
+    expect(summarySentence({ open: 0, manual: 2, deferred: 0, total: 2, proposals: 0 })).toBe('2 Stellen prüfen Sie selbst. Dafür hat pdf-check keinen Vorschlag.')
+  })
+
 
   it('describes heading chains and skipped levels from the real outline', () => {
     const outline = [{ ref: '1', level: 1 }, { ref: '2', level: 3 }, { ref: '3', level: 2 }]

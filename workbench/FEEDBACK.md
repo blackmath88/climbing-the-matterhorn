@@ -144,3 +144,53 @@ Two external critiques of the PX02 screenshots came in, along with a proposed ic
   - the fade dimming the last focus outline.
 - All are fixed and covered by journey checks (45 checks).
 - Codex judged the numbered steps and the keyboard hints to be improvements.
+
+## Round 4 · PX03, document first (2026-12-18)
+
+### Owner feedback
+
+> very clean, but now a touch too grey and silent … all looks the same. I like the structure, but imagine UX: you don't want to work like in Photoshop where there is a learning curve. Open, scan, then understand at one glance what's what and what you need to do, without telling the user he is dumb. Give the centre view of the document even more space, with an overlay of what's wrong and what to fix. We already have that, but because it starts with metadata the overlay is not the first thing you see. All data in layered levels; think of people using this three times a month. Maybe a nice glassy transparent overlay.
+
+### Diagnosis
+
+Findings were ordered by category, with "Dokumentangaben" first. Those findings have no place on a page, so the first screen showed a finding with nothing to point at, and the page looked passive. The PX02 colour rules are correct (green only for verified), but nothing else drew the eye.
+
+### Adopted
+
+- **The scan lands on the document.** When the analysis finishes, the review opens directly. The analysis steps stay one click away under "Analyse". Focus goes to the summary sentence.
+- **One sentence over the page**, on glass: "4 Vorschläge warten auf Ihre Entscheidung. 3 Stellen prüfen Sie selbst." It comes with a small meter of decided proposals and "Alle Stellen (n)". Once nothing is open or deferred, it offers "Kopie erstellen". The copy is factual, never "Sie haben vergessen".
+- **Order by place.** Places on a page come first, by page and then top to bottom and left to right. Whole-document items (title, language, PDF/UA marker, fonts) follow, by category. The list is grouped "Seite 1, Seite 2, Ganzes Dokument".
+- **Every place on the page is marked.** The selected place keeps the highlight. The others are numbered marker buttons that select their place. The outline style follows the kind: solid for images, dashed for structure, dotted for appearance. Open places are coloured; decided places become quiet grey, so the page itself shows progress.
+- **A one-line glass label** sits on the selected place: number, what's wrong, the proposal ("→ H2") and status. Details stay in the inspector. A first attempt used a full glass card, which covered too much of the page and was dropped.
+- **More room for the page.** The findings list is closed by default on desktop and opens with "Alle Stellen" or the sidebar button. The preference key moved to v2: theme, surfaces, shortcuts and inspector carry over, and only the list default resets.
+- **Less grey:** a faint accent light behind the page, accent markers and the meter. Colour still never means "verified" except for the one green.
+- **Layers:**
+  - layer 1 is the sentence plus the markers;
+  - layer 2 is the inspector card (what, proposal, decide);
+  - layer 3 is "Warum?", Prüfgrundlage and certainty, behind disclosures.
+
+### Not changed
+
+The four steps, the decision rules, the approval binding, the engine, the verification and the data model.
+
+### Independent review
+
+- **Claude reviewer** (diff, read-only): 4 P1s and 5 P2s, all fixed.
+  - Focus targets that no longer existed with the list closed: J/K and markers with the inspector hidden.
+  - Questions to the source were counted as decidable proposals.
+  - "Alle Vorschläge sind entschieden" appeared when there were none.
+  - Build offered while items were deferred.
+  - The sentence was read twice after the scan.
+  - Dead code.
+  - Preferences reset by the key change.
+- **Codex gpt-6.3-astra** (running app, adversarial), round 1, FIX-FIRST:
+  - P1: the first place on page 2 left page 1 showing;
+  - P1: marker Enter with the inspector hidden lost focus;
+  - P2: the proposal squeezed the label title to zero at 320 px;
+  - P2: preference reset.
+  - All fixed.
+- **Codex round 2**, FIX-FIRST: J/K onto the first or last place focused a disabled button, and J in the phone list sheet lost focus. Fixed:
+  - focus goes to the explanation heading at the edges, or to the list row inside the list sheet;
+  - checked by a new journey check and a direct 320 px check.
+  - Codex did not re-run after this last fix.
+- **Journey:** 58 checks, axe clean.

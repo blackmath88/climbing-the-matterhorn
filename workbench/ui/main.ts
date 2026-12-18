@@ -11,7 +11,7 @@ import type { BuildResult, BuildStage } from '../engine/build.ts'
 import { BrandMark, Button, Comparison, FindingRow, I, IconButton, Mark, Material, Notification, SegmentedControl, Sheet, StatusIndicator, Toolbar, esc } from './primitives.ts'
 import { answerSignal, documentSignal, findingSignal, preservationSignal, reviewSignal, stageSignal, type Signal } from './signals.ts'
 import {
-  CATEGORIES, FILTERS, affected, categoryLabel, categoryOf, certainty, headingChain, matches, nextOpen, ordered, reviewStatus, skippedLevels,
+  FILTERS, affected, byPlace, placeKey, placeLabel, summarySentence, categoryLabel, categoryOf, certainty, headingChain, matches, nextOpen, ordered, reviewStatus, skippedLevels,
   statusText, tally, visibleChange, type Filter, type ReviewStatus,
 } from './review-model.ts'
 
@@ -20,8 +20,16 @@ pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
 // ---------- preferences (local only) ----------
 
 type Prefs = { theme: 'system' | 'light' | 'dark'; surfaces: 'glass' | 'solid'; shortcuts: boolean; list: boolean; inspector: boolean }
-const PREFS_KEY = 'pdfcheck.prefs.v1'
-const prefs: Prefs = { theme: 'system', surfaces: 'glass', shortcuts: true, list: true, inspector: true, ...(() => { try { return JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') as Partial<Prefs> } catch { return {} } })() }
+const PREFS_KEY = 'pdfcheck.prefs.v2'
+// v2 starts with the list closed (document first); theme, surfaces, shortcuts and inspector carry over from v1.
+const prefs: Prefs = { theme: 'system', surfaces: 'glass', shortcuts: true, list: false, inspector: true, ...(() => {
+  try {
+    const v2 = localStorage.getItem(PREFS_KEY)
+    if (v2) return JSON.parse(v2) as Partial<Prefs>
+    const { list: _drop, ...v1 } = JSON.parse(localStorage.getItem('pdfcheck.prefs.v1') ?? '{}') as Partial<Prefs>
+    return v1
+  } catch { return {} }
+})() }
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)) } catch { /* private mode: preferences last for this visit */ } applyPrefs() }
 function applyPrefs() {
   const root = document.documentElement
@@ -146,6 +154,7 @@ async function openCase(id: string) {
     const r = await api<{ case: ReviewCase; analyses: Record<string, Analysis> }>(`/api/cases/${id}`)
     state.c = r.case; state.analyses = r.analyses; state.screen = 'review'; state.selected = null; state.build = null; state.page = 0; state.view = 'page'
     loadDeferred()
+    showFirstPlace()
     const last = r.case.builds.at(-1)
     if (last && last.versionSha === r.case.versions.at(-1)!.sha256) {
       const ev = await fetch(`/api/cases/${id}/files/evidence/${last.id}`).then(x => x.json()).catch(() => null)
@@ -173,10 +182,14 @@ async function analyseFile(file: File | null, example = false, versionOf: string
     })
   } catch (e) { state.error = (e as Error).message }
   state.running = null; state.selected = null; state.build = null; state.page = 0; state.view = 'page'; state.filter = 'all'; state.query = ''
-  if (state.c) loadDeferred()
-  render()
+  if (state.c) { loadDeferred(); showFirstPlace() }
   const v = latest()
-  if (v && !state.error) announce(v.state._tag === 'Blocked' ? 'Analyse beendet. Die Datei kann nicht verändert werden.' : `Analyse beendet: ${v.findings.length} Befunde.`)
+  // Straight to the document: the first look is the page with its marked places, not a list of steps.
+  // The steps stay one click away under «Analyse».
+  if (v && !state.error && v.state._tag !== 'Blocked') { state.screen = 'review'; pendingFocus = 'sum-h'; window.scrollTo(0, 0) }
+  render()
+  // Focus lands on the summary sentence, which the screen reader reads; the announcement stays short.
+  if (v && !state.error) announce(v.state._tag === 'Blocked' ? 'Analyse beendet. Die Datei kann nicht verändert werden.' : 'Analyse beendet.')
 }
 
 let pendingFocus: string | null = null
@@ -248,11 +261,13 @@ async function aiSuggest(f: Finding) {
   render()
 }
 
+/** Opening a case shows the page of the first place, so its highlight is the first thing seen. */
+function showFirstPlace() { const p = selectedFinding()?.locator.page; if (p !== undefined) { state.page = p; state.view = 'page' } }
 function select(id: string, opts: { focus?: string; openSheet?: boolean } = {}) {
   state.error = null; state.selected = id; state.editing = null; state.rejecting = null; state.asking = null
   const f = selectedFinding()
   if (f?.locator.page !== undefined) { state.page = f.locator.page; state.view = 'page' } else state.view = 'structure'
-  if (narrow() && opts.openSheet) { state.sheet = 'inspector'; pendingFocus = 'decide-h' }
+  if (narrow() && opts.openSheet) { state.sheet = 'inspector'; state.sheetReturn ??= 'm-current'; pendingFocus = 'decide-h' }
   else if (opts.focus) pendingFocus = opts.focus
   scrollToHighlight = true
   render()
@@ -261,7 +276,12 @@ function select(id: string, opts: { focus?: string; openSheet?: boolean } = {}) 
 function step(d: 1 | -1) {
   const list = orderedFindings(), i = list.findIndex(x => x.id === selectedFinding()?.id)
   const next = list[Math.min(list.length - 1, Math.max(0, i + d))]
-  if (next && next.id !== selectedFinding()?.id) select(next.id, { focus: narrow() ? (state.sheet ? 'decide-h' : (d > 0 ? 'm-next' : 'm-prev')) : `f-${next.id}` })
+  // Focus follows to a control that exists: the list row when the list is open, else the inspector's own step button.
+  if (!next || next.id === selectedFinding()?.id) return
+  const ni = list.indexOf(next), atEdge = d > 0 ? ni >= list.length - 1 : ni <= 0
+  const own = state.sheet === 'list' || (!narrow() && prefs.list) ? `f-${next.id}` : null
+  const button = narrow() ? (d > 0 ? 'm-next' : 'm-prev') : atEdge ? 'decide-h' : (d > 0 ? 'next-f' : 'prev-f')
+  select(next.id, { focus: own ?? (state.sheet === 'inspector' ? 'decide-h' : button) })
 }
 function goNextOpen() {
   const id = nextOpen(items(), selectedFinding()?.id ?? null, state.deferred)
@@ -270,9 +290,10 @@ function goNextOpen() {
     const v = latest(), canBuild = !!v && counts(v).approved > 0, deferred = items().some(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id))
     announce(`Keine offenen Befunde mehr${deferred ? ' ausser zurückgestellten' : ''}. ${canBuild ? 'Sie können die Kopie erstellen.' : 'Übernehmen Sie mindestens einen Vorschlag, um eine Kopie zu erstellen.'}`)
     if (canBuild) {
-      // The build action lives in the findings list: reveal it before moving focus there.
-      if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!prefs.list) { prefs.list = true; savePrefs() }
-      pendingFocus = 'build'; render()
+      // The summary above the page offers the build once nothing is open; with deferred ones left, the list does.
+      if (!deferred) { state.sheet = null; state.view = 'page' }
+      else if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!prefs.list) { prefs.list = true; savePrefs() }
+      pendingFocus = deferred ? 'build' : 'sum-build'; render()
     }
   }
 }
@@ -440,7 +461,7 @@ function findingsList(v: Version, f: Finding | null) {
   const shown = all.filter(x => matches(x.f, x.s, state.filter, state.query, state.deferred.has(x.f.id)))
   const b = currentBuild(v)
   const verdict = (id: string) => b && !b.stale ? b.result.findings.find(x => x.id === id)?.state._tag : undefined
-  const groups = CATEGORIES.map(c => ({ c, rows: shown.filter(x => categoryOf(x.f) === c.id) })).filter(g => g.rows.length)
+  const groups = byPlace(shown).map(g => ({ id: placeKey(g.place), label: placeLabel(g.place), rows: g.rows }))
   return `<div class="list-head">
       <div class="search">${I.search}<label class="sr-only" for="q-find">Befunde durchsuchen</label><input id="q-find" type="search" data-key="q-find" placeholder="Suchen" value="${esc(state.query)}" autocomplete="off" aria-controls="finding-groups"></div>
       ${SegmentedControl({ label: 'Befunde filtern', act: 'filter', keyPrefix: 'flt', value: state.filter, options: FILTERS, cls: 'seg-small' })}
@@ -449,10 +470,10 @@ function findingsList(v: Version, f: Finding | null) {
     ${b?.stale ? `<p class="list-note">${Mark('unverified')}<span>Entscheidungen seit der letzten Kopie geändert. Ergebnisse gelten erst nach einer neuen Prüfung.</span></p>` : ''}
     <div class="list-body" id="finding-groups" data-scroll="list">
       <p class="sr-only" role="status">${shown.length} von ${all.length} Befunden angezeigt</p>
-      ${groups.map(g => `<section class="group" aria-labelledby="g-${g.c.id}"><h2 id="g-${g.c.id}">${g.c.label}</h2><ul>${g.rows.map(x => {
+      ${groups.map(g => `<section class="group" aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${g.label}</h2><ul>${g.rows.map(x => {
         const vd = verdict(x.f.id)
         const extra = vd === 'Resolved' ? `${Mark('verified')}<span>in der Kopie behoben</span>` : vd === 'Persisting' ? `${Mark('warning')}<span>bleibt bestehen</span>` : ''
-        return FindingRow({ id: x.f.id, title: x.f.title, status: statusText(x.f, x.s, state.deferred.has(x.f.id)), signal: rowSignal(x.f, x.s), extra, ...(x.f.locator.page !== undefined ? { page: x.f.locator.page } : {}), current: x.f.id === f?.id })
+        return FindingRow({ id: x.f.id, title: x.f.title, status: statusText(x.f, x.s, state.deferred.has(x.f.id)), signal: rowSignal(x.f, x.s), extra, current: x.f.id === f?.id })
       }).join('')}</ul></section>`).join('')}
       ${!shown.length ? `<p class="list-empty">${all.length ? 'Keine Befunde für diese Auswahl.' : 'Keine Befunde in den geprüften Bereichen. Das ist keine Konformitätsbestätigung.'}</p>` : ''}
     </div>
@@ -462,6 +483,32 @@ function findingsList(v: Version, f: Finding | null) {
 function buildButton(v: Version) {
   const c = counts(v)
   return `<p class="build-note" id="build-note">${c.approved ? `${c.approved} übernommene Änderung${c.approved > 1 ? 'en' : ''} werden in eine Kopie geschrieben und unabhängig geprüft.` : 'Übernehmen Sie mindestens einen Vorschlag.'}</p>${Button({ label: 'Kopie erstellen und prüfen', act: 'build', key: 'build', kind: 'primary', disabled: !c.approved, describedby: 'build-note', trailing: 'arrowR' })}`
+}
+
+/** The counts behind the first-look sentence. */
+function summaryCounts() {
+  const all = items()
+  const open = all.filter(x => reviewStatus(x.f, x.s) === 'open' && !state.deferred.has(x.f.id)).length
+  const deferred = all.filter(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)).length
+  const manual = all.filter(x => reviewStatus(x.f, x.s) === 'manual').length
+  // A proposal the reviewer can decide; one waiting on a question to the source counts as manual, not as a proposal.
+  const proposals = all.filter(x => x.s && reviewStatus(x.f, x.s) !== 'manual').length
+  const decided = all.filter(x => x.s && (reviewStatus(x.f, x.s) === 'accepted' || reviewStatus(x.f, x.s) === 'rejected')).length
+  return { open, deferred, manual, proposals, decided, total: all.length }
+}
+
+/** First look: one sentence, how far along, the way to all places, and the build once everything is decided. */
+function summaryBar(v: Version) {
+  const c = summaryCounts()
+  const ready = !c.open && !c.deferred && counts(v).approved > 0
+  const n = narrow()
+  const meter = c.proposals ? `<span class="sum-meter" aria-hidden="true"><span style="--p:${c.decided / c.proposals}"></span></span><span class="sum-frac num" aria-hidden="true">${c.decided}/${c.proposals}</span>` : ''
+  const listBtn = n ? '' : `<button type="button" class="sum-list" data-act="toggle-panel" data-panel="list" data-key="sum-list" aria-pressed="${prefs.list}">${I.list}<span>Alle Stellen</span><span class="num sum-n">${c.total}</span></button>`
+  return `<div class="vp-summary">${Material('bar', `
+    ${meter}
+    <h2 class="sum-text" tabindex="-1" data-key="sum-h">${esc(summarySentence(c))}${c.proposals ? `<span class="sr-only"> ${c.decided} von ${c.proposals} Vorschlägen entschieden.</span>` : ''}</h2>
+    ${ready ? Button({ label: 'Kopie erstellen', act: 'build', key: 'sum-build', kind: 'primary', trailing: 'arrowR' }) : ''}
+    ${listBtn}`, { class: 'sum-inner' })}</div>`
 }
 
 // Document viewport: the PDF page with highlights, or the structure the page cannot show.
@@ -487,16 +534,37 @@ function documentViewport(a: Analysis, f: Finding | null) {
       ${IconButton({ icon: 'minus', label: 'Verkleinern', act: 'zoom', key: 'zoom-out', data: { d: '-0.25' }, cls: 'tb-zoom-part' })}
       <button type="button" class="tb-zoom tb-zoom-part" data-act="fit" data-key="zoom-fit" aria-label="An Breite anpassen, aktuell ${zoomLabel}" aria-pressed="${state.zoom === 'fit'}">${zoomLabel}</button>
       ${IconButton({ icon: 'plus', label: 'Vergrössern', act: 'zoom', key: 'zoom-in', data: { d: '0.25' }, cls: 'tb-zoom-part' })}` : ''}`), { class: 'vp-toolbar' })
-  if (state.view === 'structure' || !size) return `<div class="viewport">${note}<div class="vp-scroll" data-scroll="structure">${structureView(a, f)}</div>${toolbar}</div>`
+  const n = narrow()
+  const top = (inner: string) => n ? inner : `<div class="vp-top">${inner}</div>`
+  const sum = summaryBar(v)
+  if (state.view === 'structure' || !size) return `<div class="viewport ${note ? 'has-note' : ''}">${n ? note : top(sum + note)}<div class="vp-scroll" data-scroll="structure">${n ? sum : ''}${structureView(a, f)}</div>${toolbar}</div>`
+  // Every place on this page, in reading order. The selected one is the highlight; the others are quiet markers.
+  const list = orderedFindings()
+  const others = list.filter(x => x.locator.page === page && x.locator.box && x.id !== f?.id)
+  const marker = (x: Finding) => {
+    const sx = suggestionFor(x), sig = rowSignal(x, sx), no = list.indexOf(x) + 1
+    return `<button type="button" class="mk" data-act="mark" data-id="${esc(x.id)}" data-key="mk-${esc(x.id)}" data-signal="${sig}" data-cat="${categoryOf(x)}" style="${pct(x.locator.box!)}" aria-label="Stelle ${no}: ${esc(x.title)}, ${esc(statusText(x, sx, state.deferred.has(x.id)))}"><span class="mk-badge num" aria-hidden="true">${no}</span></button>`
+  }
+  // One line on the page, tied to the highlight: number, what is wrong, and the proposal. Details stay in the inspector.
+  const callout = () => {
+    if (!box || !size || !f) return ''
+    const s = suggestionFor(f), st = reviewStatus(f, s), sig = rowSignal(f, s)
+    const val = s && st === 'open' ? opValue(s.op) : ''
+    const above = box.y / size.height > 0.06
+    const pos = above ? `bottom:calc(${(1 - box.y / size.height) * 100}% + 8px)` : `top:calc(${((box.y + box.h) / size.height) * 100}% + 8px)`
+    return `<div class="callout ${above ? 'is-above' : 'is-below'}" data-act="callout" data-signal="${sig}" style="--x:${(box.x / size.width) * 100}%;${pos}" aria-hidden="true"><span class="co-no num">${list.indexOf(f) + 1}</span><span class="co-title">${esc(f.title)}</span>${val ? `<span class="co-prop">→ ${esc(val.length > 40 ? val.slice(0, 38) + '…' : val)}</span>` : ''}${Mark(sig)}</div>`
+  }
   const fitStyle = state.zoom === 'fit' ? '' : `width:${Math.round(size.width * (96 / 72) * state.zoom)}px;`
-  return `<div class="viewport">${note}
+  return `<div class="viewport ${note ? 'has-note' : ''}">${n ? note : top(sum + note)}
     <div class="vp-scroll" data-scroll="page" tabindex="0" role="region" aria-label="Seite ${page + 1}, visuelle Ansicht">
+      ${n ? sum : ''}
       <div class="paper ${state.zoom === 'fit' ? 'is-fit' : ''}" style="aspect-ratio:${size.width}/${size.height};${fitStyle}">
         <canvas data-page="${page}" aria-hidden="true"></canvas>
-        ${box ? `<div class="hl" style="${pct(box)}"><span class="hl-badge" aria-hidden="true">${orderedFindings().indexOf(f!) + 1}</span></div>` : ''}
+        ${others.map(marker).join('')}
+        ${box ? `<div class="hl" data-cat="${categoryOf(f!)}" style="${pct(box)}"></div>${callout()}` : ''}
         ${regions.map(r => `<div class="region" style="${pct(r.box)}"><span>${r.n}</span></div>`).join('')}
       </div>
-      <p class="sr-only">${box ? `Markiert: ${esc(f!.title)}.` : ''} Die Seitenansicht ist eine visuelle Hilfe. Alle Angaben stehen in der Erklärung.</p>
+      <p class="sr-only">${box ? `Ausgewählt: ${esc(f!.title)}.` : ''}${others.length ? ` ${others.length} weitere Stelle${others.length > 1 ? 'n' : ''} auf dieser Seite als Knöpfe.` : ''} Die Seitenansicht ist eine visuelle Hilfe. Alle Angaben stehen in der Erklärung.</p>
     </div>${toolbar}</div>`
 }
 
@@ -546,7 +614,7 @@ function inspector(f: Finding, v: Version, a: Analysis) {
   const openQ = state.c!.questions.filter(q => q.findingId === f.id && q.versionSha === v.sha256)
   return `<div class="insp-scroll" data-scroll="inspector">
       <header class="insp-head">
-        <div class="insp-top"><p class="eyebrow">${esc(categoryLabel(categoryOf(f)))} · Befund ${i + 1} von ${list.length}</p><div class="insp-nav">${IconButton({ icon: 'chevronU', label: 'Vorheriger Befund', act: 'step', key: 'prev-f', data: { d: '-1' }, disabled: i <= 0, shortcut: prefs.shortcuts ? 'K' : undefined })}${IconButton({ icon: 'chevronD', label: 'Nächster Befund', act: 'step', key: 'next-f', data: { d: '1' }, disabled: i >= list.length - 1, shortcut: prefs.shortcuts ? 'J' : undefined })}</div></div>
+        <div class="insp-top"><p class="eyebrow">${esc(categoryLabel(categoryOf(f)))} · Stelle ${i + 1} von ${list.length}</p><div class="insp-nav">${IconButton({ icon: 'chevronU', label: 'Vorheriger Befund', act: 'step', key: 'prev-f', data: { d: '-1' }, disabled: i <= 0, shortcut: prefs.shortcuts ? 'K' : undefined })}${IconButton({ icon: 'chevronD', label: 'Nächster Befund', act: 'step', key: 'next-f', data: { d: '1' }, disabled: i >= list.length - 1, shortcut: prefs.shortcuts ? 'J' : undefined })}</div></div>
         <h2 tabindex="-1" data-key="decide-h">${esc(f.title)}</h2>
         ${StatusIndicator(rowSignal(f, s), statusText(f, s, state.deferred.has(f.id)))}
       </header>
@@ -877,6 +945,8 @@ app.addEventListener('click', e => {
     case 'example': void analyseFile(null, true); break
     case 'open-case': void openCase(el.dataset.id!).then(render); break
     case 'select': select(el.dataset.id!, { openSheet: true, focus: `f-${el.dataset.id}` }); break
+    case 'mark': if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
+    case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!prefs.inspector) { prefs.inspector = true; savePrefs() } pendingFocus = 'decide-h'; render() } break
     case 'step': step(Number(el.dataset.d) as 1 | -1); break
     case 'next-open': goNextOpen(); break
     case 'filter': state.filter = el.dataset.v as Filter; render(); break
@@ -884,7 +954,7 @@ app.addEventListener('click', e => {
     case 'page': state.page = Math.max(0, state.page + Number(el.dataset.d)); render(); break
     case 'zoom': { const z = state.zoom === 'fit' ? 1 : state.zoom; state.zoom = Math.min(3, Math.max(0.5, z + Number(el.dataset.d))); render(); announce(`Zoom ${Math.round(state.zoom * 100)} Prozent`) } break
     case 'fit': state.zoom = 'fit'; render(); announce('An Breite angepasst'); break
-    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; prefs[p] = !prefs[p]; savePrefs(); render() } break
+    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; prefs[p] = !prefs[p]; savePrefs(); if (p === 'list' && prefs.list) pendingFocus = 'q-find'; render() } break
     case 'sheet': openSheet(el.dataset.sheet as 'list' | 'inspector', el.dataset.key!); break
     case 'sheet-close': closeSheet(); break
     case 'recent-all': showAllRecent = true; pendingFocus = state.recent[3] ? `recent-${state.recent[3].id}` : null; render(); break

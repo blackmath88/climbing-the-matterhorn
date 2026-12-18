@@ -17,9 +17,8 @@ const steady = page => { const shoot = page.screenshot.bind(page); page.screensh
 const setup = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 await setup.goto(BASE)
 await setup.getByRole('button', { name: 'Beispiel öffnen' }).click()
-await setup.getByRole('button', { name: /Befunde prüfen/ }).waitFor({ timeout: 90_000 })
-await setup.waitForTimeout(300)
-await setup.getByRole('button', { name: /Befunde prüfen/ }).click()
+// The analysis lands straight in the review once it is done.
+await setup.locator('.sum-text').waitFor({ timeout: 90_000 })
 await setup.waitForTimeout(500)
 const caseUrl = setup.url()
 await setup.close()
@@ -37,7 +36,7 @@ for (const [w, h] of VIEWPORTS) {
   // Select the heading finding: a structural comparison.
   const heading = page.locator('[data-act="select"]', { hasText: /Überschrift/ }).first()
   if (!(await heading.isVisible().catch(() => false))) {
-    await page.locator('[data-act="pane"][data-pane="list"], [data-act="sheet"][data-sheet="list"]').first().click().catch(() => {})
+    await page.locator('[data-key="sum-list"], [data-act="sheet"][data-sheet="list"]').first().click().catch(() => {})
     await page.waitForTimeout(400)
     if (mobile) await page.screenshot({ path: join(OUT, `${w}x${h}-list-${SCHEME}.png`) })
   }
