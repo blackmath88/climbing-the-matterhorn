@@ -16,7 +16,7 @@ const block = (category: BlockCategory, reason: string, responsible: string, nex
 /** Decide before any write attempt whether this file may be changed at all. */
 export async function gate(path: string): Promise<Gate> {
   const size = (await stat(path)).size
-  if (size > MAX_BYTES) return block('too-large', 'Die Datei ist grösser als 40 MB. Passhöhe verändert sie nicht.', 'Redaktion', 'Datei in der Quelle verkleinern oder aufteilen')
+  if (size > MAX_BYTES) return block('too-large', 'Die Datei ist grösser als 40 MB. pdf-check verändert sie nicht.', 'Redaktion', 'Datei in der Quelle verkleinern oder aufteilen')
   const head = (await readFile(path)).subarray(0, 1024).toString('latin1')
   if (!head.includes('%PDF-')) return block('not-pdf', 'Die Datei ist kein PDF.', 'Hochladende Person', 'Richtige Datei wählen')
   const enc = await qpdf(['--show-encryption', path])
@@ -27,7 +27,7 @@ export async function gate(path: string): Promise<Gate> {
   if (check.code !== 0)
     return block('malformed', 'Die Datei ist beschädigt. qpdf musste sie reparieren, um sie zu lesen. Eine sichere Kopie ist so nicht möglich.', 'Herausgebende Stelle', 'Datei neu aus der Quelle exportieren', check.stderr.split('\n').filter(Boolean).slice(0, 3).join(' · '))
   const doc = await readJson(path)
-  if (isSigned(doc)) return block('signed', 'Die Datei enthält eine Signatur oder Signaturfelder. Jede Änderung macht eine Signatur ungültig. Passhöhe prüft Signaturen nicht.', 'Unterzeichnende Stelle', 'In der Quelle korrigieren und neu signieren')
+  if (isSigned(doc)) return block('signed', 'Die Datei enthält eine Signatur oder Signaturfelder. Jede Änderung macht eine Signatur ungültig. pdf-check prüft Signaturen nicht.', 'Unterzeichnende Stelle', 'In der Quelle korrigieren und neu signieren')
   if (doc.pages.length > MAX_PAGES) return block('too-large', `Die Datei hat mehr als ${MAX_PAGES} Seiten. Der Prototyp prüft nur kleinere Dateien.`, 'Redaktion', 'Datei aufteilen oder später erneut prüfen')
   return { ok: true, warnings: [] }
 }

@@ -85,7 +85,7 @@ export async function preservation(original: string, copy: string, ops: Readonly
     checks.push({ id: 'text', label: 'Text jeder Seite unverändert', status: 'not-run', detail: `Nicht geprüft: ${(e as Error).message.slice(0, 120)}` })
   }
 
-  // XMP: every property of the original must still be in the copy, except a title Passhöhe was asked to set.
+  // XMP: every property of the original must still be in the copy, except a title pdf-check was asked to set.
   const xmp = (d: QpdfDoc) => { const m = dict(d, d.trailer['/Root'])?.['/Metadata']; return isRef(m) ? streamTextOf(d, m) : null }
   const xa = xmp(a), xb = xmp(b)
   const lost = xa === null ? [] : xb === null ? ['XMP-Paket entfernt'] : lostXmpFacts(xa, xb, wanted.has('SetTitle'))
@@ -99,7 +99,7 @@ export async function preservation(original: string, copy: string, ops: Readonly
 
 async function renderCompare(a: string, b: string, pages: number): Promise<Check> {
   const label = 'Darstellung pixelgleich'
-  const dir = await mkdtemp(join(tmpdir(), 'passhoehe-render-'))
+  const dir = await mkdtemp(join(tmpdir(), 'pdf-check-render-'))
   try {
     const last = Math.min(pages, RENDER_PAGE_LIMIT)
     const render = (file: string, prefix: string) => new Promise<void>((ok, fail) =>

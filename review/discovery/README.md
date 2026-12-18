@@ -1,4 +1,4 @@
-# Passhöhe · Discovery für die eigenständige PDF-App
+# pdf-check · Discovery für die eigenständige PDF-App
 
 Stand 17. Dezember 2026 · Nur Recherche und Versuchsplanung. Die [bestehende Demo](../README.md) bleibt unverändert. Keine Umsetzung, Freischaltung oder Tests an Fremdsystemen beauftragt.
 

@@ -1,4 +1,4 @@
-// Passhöhe workbench UI. One state object, one render function, delegated events.
+// pdf-check workbench UI. One state object, one render function, delegated events.
 // Screens: Öffnen → Analyse → Prüfen → Ergebnis → Rückfragen.
 import './styles.css'
 import * as pdfjs from 'pdfjs-dist'
@@ -251,9 +251,9 @@ function header() {
   const steps: ReadonlyArray<[Screen, string]> = [['open', 'Öffnen'], ['analyse', 'Analyse'], ['review', 'Prüfen'], ['result', 'Ergebnis'], ['iterate', 'Rückfragen']]
   const enabled = (s: Screen) => s === 'open' || (!!state.c && !state.running) || s === state.screen
   return `<header class="top">
-    <a class="brand" href="#" data-act="home" data-key="home"><svg viewBox="0 0 24 16" width="22" height="14" aria-hidden="true"><path d="M1 15 9 3l5 7 3-4 6 9z" fill="currentColor"/></svg>Passhöhe</a>
+    <a class="brand" href="#" data-act="home" data-key="home">pdf-check</a>
     <nav class="steps" aria-label="Arbeitsschritte"><ol>${steps.map(([s, label], i) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="n">${i + 1}</span>${label}</button></li>`).join('')}</ol></nav>
-    <p class="where">${I.local}<span>PDF lokal verarbeitet · ${!state.ai.enabled ? 'ohne KI' : state.ai.remote ? `KI entfernt: ${esc(state.ai.endpoint)}` : `KI lokal: ${esc(state.ai.model)}`}</span></p>
+    <p class="where">${I.local}<span>PDF lokal verarbeitet · ${!state.ai.enabled ? 'ohne KI' : state.ai.remote ? `KI extern: ${esc(state.ai.endpoint)}` : `KI lokal: ${esc(state.ai.model)}`}</span></p>
   </header>${v && state.screen !== 'open' ? docbar(v) : ''}`
 }
 
@@ -295,20 +295,20 @@ function errorBox() { return state.error ? `<p class="error" role="alert">${I.al
 // A · open
 function openScreen() {
   return `<section class="open">
-    <div class="open-head"><p class="kicker">PDF-Barrierefreiheit · Werkbank</p><h1>PDF prüfen</h1><p class="lead">Passhöhe findet Barrieren, schlägt nachvollziehbare Korrekturen vor und prüft jede Kopie unabhängig. Sie entscheiden, was sich ändert.</p></div>
+    <div class="open-head"><p class="kicker">Barrierefreiheit</p><h1>PDF prüfen</h1><p class="lead">Vergleichen Sie den Befund mit dem Vorschlag. Nur freigegebene Änderungen kommen in die geprüfte Kopie. Das Original bleibt unverändert.</p></div>
     ${errorBox()}
     <div class="drop" data-drop>
       <div class="drop-mark" aria-hidden="true">${I.file}</div>
       <div><label class="btn primary big" for="file" data-key="file-label">PDF auswählen</label><input id="file" class="sr-only" type="file" accept="application/pdf,.pdf" data-key="file"><p class="muted">oder Datei hierher ziehen · bis 40 MB</p></div>
     </div>
     <dl class="facts">
-      <div><dt>${I.local} Verarbeitung</dt><dd>Auf diesem Rechner. Die Datei verlässt das Gerät nicht.</dd></div>
+      <div><dt>${I.local} Verarbeitung</dt><dd>PDF und Prüfergebnisse werden auf diesem Rechner gespeichert.</dd></div>
       <div><dt>${I.person} Konto</dt><dd>Nicht nötig.</dd></div>
-      <div><dt>${I.info} KI</dt><dd>${state.ai.enabled ? `Optional aktiv (${esc(state.ai.model)}), nur für Entwürfe` : 'Nicht nötig. Alle Prüfungen laufen regelbasiert.'}</dd></div>
+      <div><dt>${I.info} KI</dt><dd>${state.ai.enabled ? state.ai.remote ? `Nur nach Bestätigung gehen ${esc(state.ai.sends)} für einen Alternativtext an ${esc(state.ai.endpoint)}.` : `Lokale Entwürfe für Alternativtexte (${esc(state.ai.model)}).` : 'Nicht nötig. Alle Prüfungen laufen regelbasiert.'}</dd></div>
     </dl>
     <div class="secondary">
       <button type="button" class="btn" data-act="example" data-key="example">Beispiel öffnen</button>
-      <p class="muted">Synthetischer Jahresbericht mit Titel-, Sprach-, Überschriften-, Bild- und Kontrastbefunden. Frei erfunden.</p>
+      <p class="muted">Testen Sie die Prüfung mit einem erfundenen Jahresbericht.</p>
     </div>
     ${state.recent.length ? `<section class="recent" aria-labelledby="recent-h"><h2 id="recent-h" class="kicker">Zuletzt geprüft</h2><ul>${state.recent.map(r => `<li><button type="button" class="link" data-act="open-case" data-id="${r.id}" data-key="recent-${r.id}">${esc(r.title)}</button><span class="mono muted">${r.versions} Fassung${r.versions > 1 ? 'en' : ''} · ${esc(r.addedAt?.slice(0, 16).replace('T', ' '))}</span></li>`).join('')}</ul></section>` : ''}
   </section>`
@@ -414,7 +414,7 @@ function comparison(f: Finding, v: Version, a: Analysis): string {
       const hex = (c: readonly number[]) => '#' + c.map(x => x.toString(16).padStart(2, '0')).join('')
       return `<div class="cmp">${head}<div class="figure-row"><canvas class="crop" data-crop="${sample.page}" data-box="${esc(JSON.stringify(sample.box))}" role="img" aria-label="Ausschnitt: ${esc(sample.text)}"></canvas>
         <dl class="props"><dt>Text</dt><dd><span class="swatch" style="background:${hex(sample.color)}"></span><span class="mono">${hex(sample.color)}</span></dd><dt>Hintergrund</dt><dd><span class="swatch" style="background:${hex(sample.background)}"></span><span class="mono">${hex(sample.background)}</span> · ${esc(sample.backgroundBasis)}</dd><dt>Kontrast</dt><dd><strong>${sample.ratio.toFixed(2)} : 1</strong> · empfohlen ${sample.required} : 1</dd>${sample.nearbyGraphic ? '<dt>Grafik</dt><dd>Eine Grafik in derselben Farbe wurde erkannt (z. B. ein Logo). Für Logos gilt keine Kontrastanforderung.</dd>' : ''}</dl></div>
-        <p class="note">${I.info} Nur Hinweis. Passhöhe verändert keine Farben von Text, Logos oder Grafiken.</p></div>`
+        <p class="note">${I.info} Nur Hinweis. pdf-check verändert keine Farben von Text, Logos oder Grafiken.</p></div>`
     }
     default:
       return `<div class="cmp">${head}<p class="note">${esc(f.impact)}</p>${f.validatorRules.length ? `<p class="mono muted">veraPDF-Regeln: ${f.validatorRules.join(', ')}</p>` : ''}</div>`
@@ -467,7 +467,7 @@ function decisionPanel(f: Finding, v: Version) {
           ? `<button type="button" class="btn" data-act="reopen" data-key="reopen">${I.undo} Wieder öffnen</button>`
           : `<button type="button" class="btn primary" data-act="accept" data-key="accept" ${empty ? 'disabled aria-describedby="empty-hint"' : ''}>${s.repairClass === 'safe-automatic' ? 'Änderung übernehmen' : 'Übernehmen'}</button>${editable ? '<button type="button" class="btn" data-act="edit" data-key="edit">Bearbeiten</button>' : ''}<button type="button" class="btn quiet" data-act="reject" data-key="reject">Verwerfen</button>${empty ? '<p id="empty-hint" class="muted small">Zuerst einen Wert eintragen.</p>' : ''}`}</div>`}`
   } else {
-    body = `<p class="note">${f.repairClass === 'advisory' ? `${I.info} Hinweis. Passhöhe ändert hier nichts.` : `${I.source} Nicht im PDF reparierbar.`}</p>`
+    body = `<p class="note">${f.repairClass === 'advisory' ? `${I.info} Hinweis. pdf-check ändert hier nichts.` : `${I.source} Nicht im PDF reparierbar.`}</p>`
   }
   return `<div class="decide-inner">${errorBox()}
     <p class="kicker cls-${f.repairClass}">${esc(cls.label)}</p>

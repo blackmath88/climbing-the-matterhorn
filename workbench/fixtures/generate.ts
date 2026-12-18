@@ -121,7 +121,7 @@ function build(doc: Doc): Buffer {
   }
   const xmpTitle = doc.xmpTitle === false ? undefined : doc.xmpTitle ?? doc.title
   const metadata = xmpTitle || doc.pdfua ? b.stream({ Type: 'Metadata', Subtype: 'XML' }, Buffer.from(xmpPacket({ ...(xmpTitle ? { title: xmpTitle } : {}), pdfua: !!doc.pdfua }), 'utf8'), false) : null
-  const info = b.add({ Producer: text('Passhöhe Testvorlagen (synthetisch)'), ...(doc.title ? { Title: text(doc.title) } : {}) })
+  const info = b.add({ Producer: text('pdf-check Testvorlagen (synthetisch)'), ...(doc.title ? { Title: text(doc.title) } : {}) })
   b.set(catalog, {
     Type: 'Catalog', Pages: pagesRef,
     ...(doc.tagged ? { StructTreeRoot: structRoot!, MarkInfo: { Marked: true } } : {}),

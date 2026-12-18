@@ -1,4 +1,4 @@
-# Passhöhe · Vom PDF-Fund zur geprüften Kopie
+# pdf-check · Vom PDF-Fund zur geprüften Kopie
 
 [Discovery](README.md) · [Aktueller Umsetzungsplan](ROADMAP.md) · [Produktvergleich](ASKEM.md) · [UI-Quellen](UI.md) · [Versuchsprotokoll](PILOT.md)
 

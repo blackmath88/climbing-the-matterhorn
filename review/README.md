@@ -1,10 +1,10 @@
-# Passhöhe · PDF-Prüfung
+# pdf-check · PDF-Prüfung
 
 [**index.html**](index.html) über den Download-Button herunterladen und lokal öffnen. Keine Installation, keine Anmeldung. Die Beispieldaten sind frei erfunden. Das Beispiel ist unabhängig vom Forschungsstand und zählt keine Matterhorn-Bedingungen.
 
 ## Eine Minute zum Ausprobieren
 
-1. Vergleiche die graue Zeile mit dem Logo. Der geringe Kontrast ist nur ein Hinweis. Passhöhe färbt keinen Text, kein Logo und keine Grafik um. Ein dunklerer Ton gehört in die Quelldatei.
+1. Vergleiche die graue Zeile mit dem Logo. Der geringe Kontrast ist nur ein Hinweis. pdf-check färbt keinen Text, kein Logo und keine Grafik um. Ein dunklerer Ton gehört in die Quelldatei.
 2. Wähle **Überschrift**. Das Bild bleibt gleich. Die Struktur wechselt von H3 auf H2. Verwirf die Änderung, wenn die Hierarchie ungeklärt ist.
 3. Bearbeite den Alternativtext und übernimm ihn. Lade das Original, das PDF mit deiner Auswahl und das JSON-Protokoll herunter. Prüfe die Tags mit einem unabhängigen PDF-Werkzeug.
 4. Öffne die Aufwandsschätzung. Ersetze die fiktiven Werte durch gemessene Zeiten und vollständige Kosten.

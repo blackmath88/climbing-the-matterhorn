@@ -1,4 +1,4 @@
-// Passhöhe domain model. Three independent dimensions per document version:
+// pdf-check domain model. Three independent dimensions per document version:
 //   Suggestion (what a person decided) · Finding (what verification established) · Document (what file exists).
 // Runs in the browser and in Node. No I/O here.
 import { Schema } from 'effect'

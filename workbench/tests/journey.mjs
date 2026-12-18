@@ -27,6 +27,7 @@ async function desktop() {
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.getByRole('heading', { name: 'PDF prüfen' }).waitFor()
+  check('pdf-check title and home link', (await page.title()).startsWith('pdf-check') && await page.getByRole('link', { name: 'pdf-check', exact: true }).isVisible())
   await page.screenshot({ path: join(OUT, 'a-open-desktop.png') })
   await axe(page, 'Öffnen')
 
@@ -64,7 +65,7 @@ async function desktop() {
   const contrastNote = await page.locator('.finding', { hasText: /Kontrast/ }).count()
   if (contrastNote) {
     await page.locator('.finding', { hasText: /Kontrast/ }).first().click()
-    check('Kontrast: Hinweis, keine Farbänderung', await page.locator('.cmp .note', { hasText: 'Passhöhe verändert keine Farben' }).isVisible())
+    check('Kontrast: Hinweis, keine Farbänderung', await page.locator('.cmp .note', { hasText: 'pdf-check verändert keine Farben' }).isVisible())
   }
   await page.getByRole('button', { name: /Kopie erstellen/ }).click()
   await page.getByRole('heading', { name: /Kopie|Verifizierte/ }).waitFor({ timeout: 120_000 })

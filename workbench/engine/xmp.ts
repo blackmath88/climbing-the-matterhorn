@@ -61,7 +61,7 @@ export const newXmp = (title: string) =>
 
 /**
  * Every leaf value and simple attribute property in the packet, keyed by namespace-resolved path.
- * Used to prove that a copy keeps all properties except the ones Passhöhe was asked to change.
+ * Used to prove that a copy keeps all properties except the ones pdf-check was asked to change.
  */
 export const xmpFacts = (xml: string): string[] => parseXmp(xml).facts
 

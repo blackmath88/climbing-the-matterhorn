@@ -285,14 +285,14 @@ function recommend(doc: QpdfDoc, props: Properties, tree: StructNode | null, con
     contrast.push(sample)
     findings.push(finding('low-contrast', `${p.index}-${short(sample.text)}`, 'advisory', `Geringer Kontrast ${ratio.toFixed(1)} : 1`, `Ist «${sample.text.slice(0, 60)}» ein Hinweis, der gut lesbar sein muss?`,
       `Gemessen ${ratio.toFixed(2)} : 1, empfohlen mindestens ${required} : 1. Menschen mit Sehbeeinträchtigung lesen den Text schwer.`,
-      'In der Quelle eine dunklere Textfarbe wählen. Passhöhe verändert keine Farben.', { page: p.index, box: run.box }, []))
+      'In der Quelle eine dunklere Textfarbe wählen. pdf-check verändert keine Farben.', { page: p.index, box: run.box }, []))
   }
 
   // Fonts and validator rules without own analysis
   if (hasUnembeddedFonts(doc)) findings.push(finding('font-not-embedded', 'document', 'source-required', 'Schriften nicht eingebettet', 'Kann die Quelle mit eingebetteten Schriften exportiert werden?',
     'Die Darstellung hängt vom Gerät ab. Zeichen können falsch angezeigt oder vorgelesen werden.', 'In der Quelle beim Export «Schriften einbetten» wählen', {}, failed(['7.21.4.1-1'])))
   if (!props.pdfuaPart) findings.push(finding('pdfua-identifier-missing', 'document', 'advisory', 'Keine PDF/UA-Kennung', 'Erfüllt das Dokument PDF/UA vollständig?',
-    'Die Kennung ist eine Konformitätserklärung. Passhöhe setzt sie nicht, weil eine Teilprüfung keine Konformität belegt.', 'Erst nach vollständiger Prüfung in der Quelle setzen', {}, failed(['5-1'])))
+    'Die Kennung ist eine Konformitätserklärung. pdf-check setzt sie nicht, weil eine Teilprüfung keine Konformität belegt.', 'Erst nach vollständiger Prüfung in der Quelle setzen', {}, failed(['5-1'])))
   if (report) {
     const covered = new Set(findings.flatMap(f => f.validatorRules))
     // Every failing rule appears somewhere: either on an own finding or as its own entry.

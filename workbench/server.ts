@@ -1,4 +1,4 @@
-// Passhöhe local server. Loopback only, no telemetry, no external requests unless a model adapter is configured.
+// pdf-check local server. Loopback only, no telemetry, no external requests unless a model adapter is configured.
 //   node workbench/server.ts        → http://127.0.0.1:8740
 import { createHash, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
@@ -244,7 +244,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     if (origin && origin !== `http://${HOST}:${PORT}` && origin !== `http://localhost:${PORT}`) throw new HttpError(403, 'Fremde Herkunft')
   }
 
-  if (p === '/api/health') return json(res, 200, { ai: aiStatus(), dataDir: 'lokal', version: 'passhoehe-workbench/0.1' })
+  if (p === '/api/health') return json(res, 200, { ai: aiStatus(), dataDir: 'lokal', version: 'pdf-check-workbench/0.1' })
   if (p === '/api/cases' && req.method === 'GET') {
     const ids = existsSync(join(DATA, 'cases')) ? await readdir(join(DATA, 'cases')) : []
     const list = (await Promise.all(ids.filter(validId).map(id => loadCase(id).catch(() => null)))).filter((c): c is ReviewCase => !!c)
@@ -300,7 +300,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     }
     if (rest === 'export' && req.method === 'GET') {
       const c = await loadCase(id)
-      res.writeHead(200, { ...SECURITY, 'content-type': 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="passhoehe-fall-${id.slice(0, 8)}.json"` })
+      res.writeHead(200, { ...SECURITY, 'content-type': 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="pdf-check-fall-${id.slice(0, 8)}.json"` })
       return res.end(JSON.stringify(c, null, 1))
     }
     const file = rest.match(/^files\/(original|copy|report|evidence)\/([a-f0-9-]{36}|[a-f0-9]{64})$/)
@@ -346,4 +346,4 @@ createServer((req, res) => {
     if (!res.headersSent) json(res, status, { error: status === 500 ? `Interner Fehler: ${String((e as Error).message).slice(0, 160)}` : (e as Error).message })
     else res.end()
   })
-}).listen(PORT, HOST, () => console.log(`Passhöhe: http://${HOST}:${PORT}  (Daten: ${DATA})`))
+}).listen(PORT, HOST, () => console.log(`pdf-check: http://${HOST}:${PORT}  (Daten: ${DATA})`))

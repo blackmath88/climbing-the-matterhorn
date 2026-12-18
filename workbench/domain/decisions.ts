@@ -60,7 +60,7 @@ export function describeOp(op: ChangeOp): string {
 }
 
 /**
- * Compare the findings of two analysed versions by fingerprint. This is Passhöhe's own analysis,
+ * Compare the findings of two analysed versions by fingerprint. This is pdf-check’s own analysis,
  * so the result says "persisting" or "not found again", never "verified fixed".
  */
 export function compareVersions(previous: ReadonlyArray<Finding>, next: ReadonlyArray<Finding>) {

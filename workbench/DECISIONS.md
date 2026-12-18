@@ -1,4 +1,4 @@
-# Passhöhe Workbench · Entscheidungen und Verlauf
+# pdf-check Workbench · Entscheidungen und Verlauf
 
 Mission vom 17. Dezember 2026 auf Branch `feat/passhoehe-workbench` (Basis `5ab8658`). Lead: Opus. Unabhängige Prüfung: Codex gpt-6.3-astra.
 

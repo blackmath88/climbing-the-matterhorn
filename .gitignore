@@ -33,7 +33,7 @@ __pycache__/
 # Generated public research report
 /public-report/
 
-# Passhöhe workbench
+# pdf-check workbench
 workbench/.data/
 workbench/**/*.tmp.ts
 workbench/dist/

@@ -97,7 +97,7 @@ export async function writeRepair(input: string, output: string, ops: ReadonlyAr
   }
   if (applied.length === 0) return { applied, skipped }
 
-  const dir = await mkdtemp(join(tmpdir(), 'passhoehe-'))
+  const dir = await mkdtemp(join(tmpdir(), 'pdf-check-'))
   try {
     const update = join(dir, 'update.json')
     await writeFile(update, JSON.stringify({ qpdf: [{ jsonversion: 2, pushedinheritedpageresources: false, calledgetallpages: false, maxobjectid: nextId }, updates] }))

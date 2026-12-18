@@ -1,6 +1,6 @@
-# Passhöhe · PDF-Werkbank
+# pdf-check · PDF-Werkbank
 
-Lokale Open-Source-Werkbank für die Barrierefreiheit von PDF-Dateien. Passhöhe findet Barrieren, schlägt nachvollziehbare Korrekturen vor, schreibt nur, was eine Person freigibt, und prüft jede Kopie unabhängig. Es ist eine Teilprüfung, keine Konformitätsbescheinigung.
+Lokale Open-Source-Werkbank für die Barrierefreiheit von PDF-Dateien. pdf-check findet Barrieren, schlägt nachvollziehbare Korrekturen vor, schreibt nur, was eine Person freigibt, und prüft jede Kopie unabhängig. Es ist eine Teilprüfung, keine Konformitätsbescheinigung.
 
 ## Starten
 

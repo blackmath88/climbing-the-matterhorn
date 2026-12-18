@@ -1,4 +1,4 @@
-/* Passhöhe workbench. Warm-grey workspace, fine grid, ink and one signal colour. */
+/* pdf-check workbench. Warm-grey workspace, fine grid, ink and one signal colour. */
 :root {
   --bg: #efede8; --panel: #fbfaf7; --paper: #fff; --line: #d8d5cd; --line-2: #c4c0b5;
   --ink: #1b1a17; --ink-2: #55524b; --ink-3: #75716a;
@@ -248,3 +248,5 @@ details summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
 .drop:has(input:focus-visible) label.btn, label.btn:has(+ input:focus-visible) { outline: 2px solid var(--signal); outline-offset: 2px; }
 .decide-inner h2:focus { outline: none; box-shadow: inset 3px 0 0 var(--signal); padding-left: 8px; }
 @media (max-width: 900px) { .evidence .props { grid-template-columns: minmax(0, 1fr); } }
+
+.facts dd, .where span { overflow-wrap: anywhere; }
