@@ -52,11 +52,8 @@ if __name__ == '__main__':
         raw = export('#original')
         t.click('#no')
         assert export('#save') == raw
-        t.click('#yes')
-        corrected = pixels(export('#save'))
-        original = pixels(raw)
-        assert original.crop((0,0,450,100)) == corrected.crop((0,0,450,100))
-        assert original != corrected
+        assert t.locator('#yes').is_disabled()  # contrast: advice only, no recolouring
+        corrected = original = pixels(raw)
         t.locator('nav button').nth(1).click()
         t.click('#yes')
         assert pixels(export('#save')) == corrected

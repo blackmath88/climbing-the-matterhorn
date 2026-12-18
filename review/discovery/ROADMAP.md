@@ -1,4 +1,4 @@
-# Passhöhe · Vom Beispiel zur einsatzfähigen PDF-Prüfung
+# pdf-check · Vom Beispiel zur einsatzfähigen PDF-Prüfung
 
 [Discovery](README.md) · [Bedienkonzept](CONCEPT.md) · [Abnahmeszenarien](PILOT.md) · 17. Dezember 2026
 
@@ -86,7 +86,7 @@ Eingabe und Kopie unter gleichem Prüfprofil und gleicher Werkzeugversion vergle
 
 ## 7 · Woran wir den Vergleich entscheiden
 
-Zuerst die [sechs Kontrollfälle](PILOT.md), danach zehn bisher ungesehene Dokumente mit denselben Aufgaben für den bisherigen Weg, Passhöhe und bei autorisiertem Zugang Askem. Reihenfolge wechseln, Ausgaben ohne Produktnamen bewerten. Für die UI festhalten, ob eine Redaktion ohne Hilfe den ersten Befund findet, eine Ablehnung rückgängig macht, eine Rückfrage übergibt und korrekt erklärt, was im Download enthalten ist.
+Zuerst die [sechs Kontrollfälle](PILOT.md), danach zehn bisher ungesehene Dokumente mit denselben Aufgaben für den bisherigen Weg, pdf-check und bei autorisiertem Zugang Askem. Reihenfolge wechseln, Ausgaben ohne Produktnamen bewerten. Für die UI festhalten, ob eine Redaktion ohne Hilfe den ersten Befund findet, eine Ablehnung rückgängig macht, eine Rückfrage übergibt und korrekt erklärt, was im Download enthalten ist.
 
 Je Dokument Personenminuten, Übergaben, Wartezeit, erfolgreiche Leseraufgabe, Fehlkorrekturen, Restarbeit und Kosten festhalten. Gesperrte Fälle und abgebrochene Versuche gehören in den Nenner. Ein korrekt erkannter Ausnahmefall ist ein Erfolg der Erkennung und bleibt für die Reparaturquote offen. Null unbeabsichtigte Änderungen und null fälschlich freigegebene Dateien sind Mindestbedingungen der Testserie.
 

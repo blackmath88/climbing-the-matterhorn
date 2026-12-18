@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Passhöhe · PDF-Prüfung</title>
+<title>pdf-check · PDF-Prüfung</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff1ee;color:#172420;font:16px/1.45 Arial,sans-serif}
 header,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -27,8 +27,9 @@ textarea{width:100%;resize:vertical}hr{width:100%;border:0;border-top:1px solid 
 @media(max-width:1020px){.grid{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}nav button{flex-basis:30%}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}nav{gap:6px}nav button{flex-basis:100%}header .push{margin:0}main{padding:16px}aside{padding:16px}}
 </style>
-<header><svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true"><path fill="#b9efbb" d="M0 26 16 0l5 8-11 18zm14 0L24 10l11 16z"/></svg><strong>Passhöhe</strong> PDF-Prüfung <small class="push">Synthetisches Beispiel</small></header>
+<header><strong>pdf-check</strong> PDF-Prüfung <small class="push">Synthetisches Beispiel</small></header>
 <main>
+<p class="muted" role="note">Frühes Beispiel ohne PDF-Import. Die Werkbank mit echter PDF-Prüfung liegt unter <code>workbench/</code>.</p>
 <div class="row"><h1>Veloverkehr 2026.pdf</h1><span class="push" id="progress" role="status"></span></div>
 <nav aria-label="Befunde" id="tabs"></nav>
 <div class="grid">
@@ -44,7 +45,7 @@ textarea{width:100%;resize:vertical}hr{width:100%;border:0;border-top:1px solid 
 <details><summary>Aufwand und Nutzen berechnen</summary>
 <p>Rechenbeispiel für ein Jahr. Beide Verfahren müssen dieselbe Qualitätsprüfung bestehen. Alle Zeiten inklusive Nacharbeit.</p>
 <div class="row" id="inputs"></div><output id="result"></output><p class="muted">Zeitgewinn bewertet zum Stundensatz. Frei werdende Arbeitszeit ist keine garantierte Budgeteinsparung.</p></details>
-<footer>Lokale Beispieldatei · Kein PDF/UA-Nachweis <span class="push">Passhöhe / 01</span></footer>
+<footer>Lokale Beispieldatei · Kein PDF/UA-Nachweis <span class="push">pdf-check / 01</span></footer>
 </main>
 <script>
 'use strict'
@@ -62,7 +63,7 @@ let dark=153
 while(ratio('#'+dark.toString(16).repeat(3))<4.5)dark--
 const fix='#'+dark.toString(16).repeat(3)
 const findings=[
- ['Textkontrast','Hinweis lesbar machen','Die kleine graue Zeile auf Weiss ist schwer zu lesen. Wir suchen den hellsten Grauton, der 4,5 zu 1 erreicht.','Nur die Textzeile ändert sich. Das Logo und die Grafik bleiben unverändert.',gray+' · '+ratio(gray).toFixed(2)+' : 1',()=>fix+' · '+ratio(fix).toFixed(2)+' : 1'],
+ ['Textkontrast','Hinweis: geringer Kontrast','Die kleine graue Zeile auf Weiss erreicht nur '+ratio(gray).toFixed(2)+' zu 1. Empfohlen sind 4,5 zu 1. Ein dunklerer Ton, etwa '+fix+', müsste in der Quelldatei gesetzt werden.','Nur Hinweis. pdf-check verändert keine Farben von Text, Logos oder Grafiken.',gray+' · '+ratio(gray).toFixed(2)+' : 1',()=>gray+' · unverändert'],
  ['Überschrift','Sprung von H1 auf H3','Wer über Überschriften navigiert, könnte einen fehlenden Abschnitt vermuten. Gehört «Fahrten pro Tag» direkt zum Haupttitel?','Die Schrift bleibt gleich. Im Strukturbaum wird H3 zu H2.','H1 → H3 · Fahrten pro Tag',()=>'H1 → H2 · Fahrten pro Tag'],
  ['Alternativtext','Was zeigt die Grafik?','Die Abbildung hat keinen Alternativtext. Vergleiche den Entwurf mit den sechs Balken.','Der lokale Entwurf kommt direkt aus den Beispieldaten.','Figure · kein Alternativtext',()=>'Figure · '+$('alt').value.trim()]]
 let active=0
@@ -85,7 +86,7 @@ function page(flags,canvas){
  for(let i=0;i<3;i++)rect(32+i*9,40-i*6,7,10+i*6,gray)
  label(docs[0],68,48,15,green,true);rect(32,69,386,1,ink);ops+='EMC\n'
  group('H1',0,()=>label(docs[1],32,120,36,ink,true))
- group('P',1,()=>label(docs[2],33,149,16,flags[0]?fix:gray))
+ group('P',1,()=>label(docs[2],33,149,16,gray))
  group(flags[1]?'H2':'H3',2,()=>label(docs[3],32,215,21,ink,true))
  group('Figure',3,()=>{
  rect(32,439,386,1,ink)
@@ -129,9 +130,9 @@ function render(){
  $('step').textContent='0'+(active+1)+' / '+states[active]
  ;['title','why','note','old','next'].forEach((k,i)=>$(k).textContent=i===4?f[5]():f[i+1])
  $('altbox').hidden=active!==2
- $('yes').disabled=active===2&&!$('alt').value.trim()
+ $('yes').disabled=active===0||(active===2&&!$('alt').value.trim())
 }
-for(const [id,s] of Object.entries({yes:'übernommen',no:'verworfen',reset:'offen'}))$(id).onclick=()=>{states[active]=s;if(active===2&&id==='reset')$('alt').value=description;render()}
+for(const [id,s] of Object.entries({yes:'übernommen',no:'verworfen',reset:'offen'}))$(id).onclick=()=>{if(active===0&&id==='yes')return;states[active]=s;if(active===2&&id==='reset')$('alt').value=description;render()}
 $('alt').oninput=()=>{states[2]='offen';render()}
 if(location.protocol==='http:'&&location.hostname==='127.0.0.1'){
  fetch('/mode').then(r=>r.json()).then(m=>{if(m.ai){

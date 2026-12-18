@@ -42,11 +42,9 @@ if __name__ == '__main__':
         tags = doc.root_object['/StructTreeRoot']['/K'][0].get_object()['/K']
         assert tags[2].get_object()['/S'] == ('/H2' if data in (heading, full) else '/H3')
         assert tags[3].get_object().get('/Alt') == ('Prüfung (2026) 🏔' if data == full else None)
-    original, corrected = pixels(raw), pixels(contrast)
-    assert original != corrected
-    for box in [(0,0,450,128), (0,158,450,510)]:
-        assert original.crop(box) == corrected.crop(box)
-    assert corrected == pixels(heading) == pixels(full)
+    # Contrast is advisory only: no recolouring, so every export renders identically.
+    assert raw == contrast
+    assert pixels(raw) == pixels(heading) == pixels(full)
     base = 'http://127.0.0.1:8717'
     assert b'fake-example' not in urllib.request.urlopen(base).read()
     req = urllib.request.Request(base+'/suggest', data=b'')

@@ -32,3 +32,8 @@ __pycache__/
 
 # Generated public research report
 /public-report/
+
+# pdf-check workbench
+workbench/.data/
+workbench/**/*.tmp.ts
+workbench/dist/
