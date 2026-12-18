@@ -12,6 +12,8 @@ await mkdir(OUT, { recursive: true })
 const results = []
 const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` · ${detail}` : ''}`) }
 const browser = await chromium.launch()
+// Screenshots wait until finite animations (sheet rise, thumb travel, settle) have finished, so captures never show a mid-transition frame.
+const steady = page => { const shoot = page.screenshot.bind(page); page.screenshot = async o => { await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {}); return shoot(o) }; return page }
 const errors = []
 
 async function axe(page, label) {
@@ -22,13 +24,14 @@ async function axe(page, label) {
 
 async function desktop() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-CH' })
-  const page = await ctx.newPage()
+  const page = steady(await ctx.newPage())
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) })
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.getByRole('heading', { name: 'PDF prüfen' }).waitFor()
   check('pdf-check title and home link', (await page.title()).startsWith('pdf-check') && await page.getByRole('link', { name: 'pdf-check', exact: true }).isVisible())
   await page.screenshot({ path: join(OUT, 'a-open-desktop.png') })
+  check('Zuletzt geprüft: höchstens drei', await page.locator('.recent-row').count() <= 3)
   await axe(page, 'Öffnen')
 
   await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
@@ -43,6 +46,7 @@ async function desktop() {
   await page.waitForTimeout(800)
   const tally = await page.locator('.tally').innerText()
   check('Zähler getrennt angezeigt', /Entscheidungen offen/.test(tally) && /Befunde offen/.test(tally), tally.replace(/\s+/g, ' '))
+  check('Tastenhinweis sichtbar am Desktop', await page.locator('.kbd').count() > 0 && await page.locator('.kbd').first().isVisible())
   check('Kopie-Knopf ohne Freigabe gesperrt', await page.getByRole('button', { name: /Kopie erstellen/ }).isDisabled())
   await page.screenshot({ path: join(OUT, 'c-review-desktop.png') })
   await axe(page, 'Prüfen')
@@ -97,6 +101,7 @@ async function desktop() {
   check('Suche filtert die Befunde', await page.locator('.finding').count() === 1)
   await page.getByLabel('Befunde durchsuchen').fill('')
   await page.locator('.finding', { hasText: 'Dokumentsprache fehlt' }).click()
+  check('Strukturansicht nennt den betroffenen Abschnitt in Worten', await page.locator('.st-sec.is-focus .st-here').count() === 1)
   check('Unsichtbare Angaben: Strukturansicht mit Dokumentangaben', await page.locator('.structure .st-sec.is-focus', { hasText: 'Dokumentangaben' }).isVisible())
   await page.screenshot({ path: join(OUT, 'c-structure-desktop.png') })
   const contrastNote = await page.locator('.finding', { hasText: /Kontrast/ }).count()
@@ -161,7 +166,7 @@ async function desktop() {
 
 async function mobile() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'de-CH' })
-  const page = await ctx.newPage()
+  const page = steady(await ctx.newPage())
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.getByRole('heading', { name: 'PDF prüfen' }).waitFor()
@@ -189,6 +194,7 @@ async function mobile() {
   await page.getByRole('button', { name: 'Rückgängig' }).click()
   await acceptM.click()
   await page.getByRole('button', { name: 'Rückgängig' }).waitFor()
+  check('Mobil: Blatt blendet nach Entscheidung nicht erneut ein', !(await page.locator('.sheet.sheet-enter').count()))
   check('Mobil: Übernehmen und Rückgängig im Blatt', await page.locator('.sheet .insp-head .status').innerText() === 'Übernommen')
   await page.screenshot({ path: join(OUT, 'c-review-mobile-accepted.png') })
   await page.keyboard.press('Escape')
@@ -199,7 +205,7 @@ async function mobile() {
 
 async function unsupported() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'de-CH' })
-  const page = await ctx.newPage()
+  const page = steady(await ctx.newPage())
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.locator('#file').setInputFiles(join(import.meta.dirname, '../fixtures/adversarial/large-scan.pdf'))
@@ -212,7 +218,7 @@ async function unsupported() {
 // Regressions from the independent PX02 review (Codex): no false success, honest counts, visible focus.
 async function regressions() {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'de-CH' })
-  const page = await ctx.newPage()
+  const page = steady(await ctx.newPage())
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
@@ -225,9 +231,17 @@ async function regressions() {
     if (st === 'Offen' && await d.count()) await d.click()
     await page.keyboard.press('j'); await page.waitForTimeout(120)
   }
-  const stepCount = await page.locator('.step-count').count()
+  const stepOpen = await page.locator('.step-count > .num').innerText()
+  const stepParked = await page.locator('.step-parked .num').innerText()
   const tallyOpen = await page.locator('.tally-item[data-signal="open"]').innerText()
-  check('Alles zurückgestellt: Kopfzeile und Zähler stimmen überein', stepCount === 0 && /^0 offen/.test(tallyOpen), `${stepCount} · ${tallyOpen}`)
+  const tallyParked = await page.locator('.tally-item[data-signal="deferred"]').innerText()
+  check('Alles zurückgestellt: Kopfzeile und Zähler stimmen überein', stepOpen === '0' && /^0 offen/.test(tallyOpen) && tallyParked.startsWith(stepParked + ' '), `${stepOpen}/${stepParked} · ${tallyOpen} · ${tallyParked}`)
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.waitForTimeout(300)
+  const clipped = await page.evaluate(() => [...document.querySelectorAll('.steps button')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent.trim()))
+  check('320 px: Schrittleiste ohne abgeschnittene Zähler', clipped.length === 0, clipped.join(' | '))
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.waitForTimeout(300)
   await page.locator('body').click({ position: { x: 700, y: 500 } })
   await page.keyboard.press('n'); await page.waitForTimeout(200)
   const live = await page.locator('[aria-live]').allInnerTexts()
@@ -263,7 +277,7 @@ async function regressions() {
   await ctx.close()
   // Phone: Tab through the inspector, focus never hides behind the decision bar.
   const m = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'de-CH' })
-  const mp = await m.newPage()
+  const mp = steady(await m.newPage())
   mp.on('pageerror', e => errors.push(String(e)))
   await mp.goto(BASE)
   await mp.getByRole('button', { name: 'Beispiel öffnen' }).click()

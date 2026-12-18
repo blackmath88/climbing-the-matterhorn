@@ -135,3 +135,35 @@ The PDF engine, verification rules, the binding of approvals to a specific chang
   - Should advisories get their own colour?
 
 Full log: `workbench/FEEDBACK.md` (round 2). Every screenshot: `before/`, `after/light`, `after/dark`, `after/journey`.
+
+---
+
+## PX02b · polish round after two outside design critiques
+
+Two external critiques and an icon catalogue came in after PX02. Every point was checked against the code before any change. The full reasoning, including what was declined and why, is in `workbench/FEEDBACK.md` (round 3). New screenshots: `after-02b/{light,dark,journey}`.
+
+| PX02 | PX02b |
+|---|---|
+| ![](after/journey/c-review-mobile-accepted.png) | ![](after-02b/journey/c-review-mobile-accepted.png) |
+| ![](after/journey/b-analyse-desktop.png) | ![](after-02b/journey/b-analyse-desktop.png) |
+| ![](after/journey/b-blocked-desktop.png) | ![](after-02b/journey/b-blocked-desktop.png) |
+| ![](after/journey/d-result-desktop.png) | ![](after-02b/journey/d-result-desktop.png) |
+| ![](after/journey/c-structure-desktop.png) | ![](after-02b/journey/c-structure-desktop.png) |
+
+- **Mobile sheet:** the see-through text was the entry fade replaying on every re-render. Glass opacity was not the cause. The sheet now animates only when it opens.
+- **Analysis:** finished steps show quiet numbers instead of six grey rings.
+- **Blocked card and structure section:** a hairline border with a lock icon or words ("Betrifft diesen Befund"); no coloured left edge.
+- **Result page:** one column, with the verifier named once.
+- **Inspector:**
+  - a fade above the decision bar;
+  - the certainty shown as a badge;
+  - keyboard hints on desktop.
+- **Step bar:** the open count shows at every size; a deferred count appears when above zero.
+- **Icons:** four adopted from the catalogue (report, json, no-account, lock), redrawn on the 20 px grid.
+- **Declined:** the catalogue's signal marks, which would make 7 of 11 marks circles.
+
+**Review:**
+- A Claude reviewer found 8 P2s, all fixed.
+- Codex (adversarial, on the running app) returned FIX-FIRST twice: first 3 P1s and 2 P2s, then one P1 left, the server capping the case list.
+- All are fixed. The full list now matches the number of stored cases: 124 = 124.
+- Journey 45/45, workbench tests 77/77, root tests 8/8, typecheck passes.

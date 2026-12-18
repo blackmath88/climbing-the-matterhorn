@@ -187,6 +187,7 @@ async function decide(s: Suggestion, decision: { _tag: string; [k: string]: unkn
     state.editing = null; state.rejecting = null; state.error = null
     if (decision._tag !== 'Reopen') { state.deferred.delete(s.findingId); saveDeferred() }
     pendingFocus = focusAfter
+    settleId = s.findingId
     announce(msg)
   } catch (e) { state.error = (e as Error).message; pendingFocus = 'decide-h'; await refreshCase() }
   render()
@@ -281,17 +282,25 @@ function closeSheet() { const back = state.sheetReturn; state.sheet = null; stat
 // ---------- rendering ----------
 
 let lastFocusKey: string | null = null
+// Sheets animate in only when they open, not on every re-render (a replayed fade made the sheet flash on each decision).
+let renderedSheet: SheetName = null, sheetEnter = false
+// The finding whose decision just changed: its mark settles in once.
+let settleId: string | null = null
+let showAllRecent = false
 let scrollToHighlight = false
 function render() {
   const active = document.activeElement as HTMLElement | null
   lastFocusKey = active?.dataset.key ?? lastFocusKey
   const scrollers = [...app.querySelectorAll<HTMLElement>('[data-scroll]')].map(el => [el.dataset.scroll!, el.scrollTop, el.scrollLeft] as const)
   const sheetOpen = state.sheet !== null
+  sheetEnter = sheetOpen && state.sheet !== renderedSheet
+  renderedSheet = state.sheet
   app.innerHTML = `${header()}<main id="main" tabindex="-1" class="screen screen-${state.screen}" ${sheetOpen ? 'inert' : ''}>${screen()}</main>${sheetOpen ? sheetLayer() : ''}`
   for (const [k, top, left] of scrollers) { const el = app.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (el) { el.scrollTop = top; el.scrollLeft = left } }
   travelThumbs()
+  if (settleId) { for (const m of app.querySelectorAll(`[data-key="f-${CSS.escape(settleId)}"] .mark${selectedFinding()?.id === settleId ? ', .insp-head .status .mark' : ''}`)) m.classList.add('settle'); settleId = null }
   const db = app.querySelector<HTMLElement>('.sheet-inspector .decision-bar')
-  if (db) app.querySelector<HTMLElement>('.sheet-body')?.style.setProperty('--db-h', `${db.offsetHeight + 16}px`)
+  if (db) app.querySelector<HTMLElement>('.sheet-body')?.style.setProperty('--db-h', `${db.offsetHeight + 36}px`)
   const had = !!active && active !== document.body
   const want = pendingFocus ?? lastFocusKey
   pendingFocus = null
@@ -323,10 +332,11 @@ function header() {
   const inCase = !!v && state.screen !== 'open'
   const docText = v ? DOC_STATE[v.state._tag] : ''
   const open = v ? items().filter(x => reviewStatus(x.f, x.s) === 'open' && !state.deferred.has(x.f.id)).length : 0
+  const parked = v ? items().filter(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)).length : 0
   return `<header class="topbar" ${state.sheet ? 'inert' : ''}>${Material('bar', `
     <a class="brand" href="#" data-act="home" data-key="home">${BrandMark}<span class="brand-name">pdf-check</span></a>
     ${inCase ? `<div class="doc-title"><p class="doc-name" title="${esc(v.fileName)}">${esc(v.fileName)}</p><p class="doc-sub"><span class="num">Fassung ${state.c!.versions.length}</span> · <span class="num">${(v.bytes / 1024).toFixed(0)} KB</span> · <span class="doc-state" data-signal="${documentSignal(v.state._tag)}">${esc(docText)}</span></p></div>` : '<div class="doc-title"></div>'}
-    ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol style="--i:${Math.max(0, steps.findIndex(([s]) => s === state.screen))};--n:${steps.length}" data-seg="steps">${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="step-label">${label}</span>${s === 'review' && open && v?.state._tag !== 'Blocked' ? `<span class="step-count"><span class="sr-only">, </span>${open} offen</span>` : ''}</button></li>`).join('')}</ol></nav>` : ''}
+    ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol style="--i:${Math.max(0, steps.findIndex(([s]) => s === state.screen))};--n:${steps.length}" data-seg="steps">${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="step-label">${label}</span>${s === 'review' && (open || parked) && v?.state._tag !== 'Blocked' ? `<span class="step-count"><span class="sr-only">, </span><span class="num">${open}</span><span class="step-word"> offen</span>${parked ? `<span class="step-parked"><span class="sr-only">, </span>${Mark('deferred')}<span class="num">${parked}</span><span class="sr-only"> zurückgestellt</span></span>` : ''}</span>` : ''}</button></li>`).join('')}</ol></nav>` : ''}
     <div class="bar-end">
       ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: prefs.list, data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: prefs.inspector, data: { panel: 'inspector' } }) : ''}
       ${IconButton({ icon: 'gear', label: 'Darstellung und Tastenkürzel', act: 'prefs', key: 'prefs' })}
@@ -363,18 +373,18 @@ function openScreen() {
       </div>
       <ul class="trust" aria-label="Datenschutz">
         <li>${I.local}<div><strong>Lokal</strong><span>PDF und Ergebnisse bleiben auf diesem Rechner.</span></div></li>
-        <li>${I.person}<div><strong>Ohne Konto</strong><span>Keine Anmeldung, keine Nutzungsdaten.</span></div></li>
+        <li>${I.noAccount}<div><strong>Ohne Konto</strong><span>Keine Anmeldung, keine Nutzungsdaten.</span></div></li>
         <li>${I.sparkle}<div><strong>KI</strong><span>${esc(aiText)}</span></div></li>
       </ul>
     </section>
-    ${state.recent.length ? `<section class="recent" aria-labelledby="recent-h"><h2 id="recent-h">Zuletzt geprüft</h2><ul class="grouped">${state.recent.slice(0, 6).map(r => `<li><button type="button" class="recent-row" data-act="open-case" data-id="${esc(r.id)}" data-key="recent-${esc(r.id)}">${I.doc}<span class="recent-text"><span class="recent-title">${esc(r.title)}</span><span class="recent-meta">${r.versions} Fassung${r.versions > 1 ? 'en' : ''} · ${esc(r.addedAt ? new Date(r.addedAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }) : '')}</span></span>${I.chevronR}</button></li>`).join('')}</ul></section>` : ''}
+    ${state.recent.length ? `<section class="recent" aria-labelledby="recent-h"><h2 id="recent-h">Zuletzt geprüft</h2><ul class="grouped">${state.recent.slice(0, showAllRecent ? state.recent.length : 3).map(r => `<li><button type="button" class="recent-row" data-act="open-case" data-id="${esc(r.id)}" data-key="recent-${esc(r.id)}">${I.doc}<span class="recent-text"><span class="recent-title">${esc(r.title)}</span><span class="recent-meta">${r.versions} Fassung${r.versions > 1 ? 'en' : ''} · ${esc(r.addedAt ? new Date(r.addedAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }) : '')}</span></span>${I.chevronR}</button></li>`).join('')}</ul>${state.recent.length > 3 && !showAllRecent ? Button({ label: `Alle anzeigen (${state.recent.length})`, act: 'recent-all', key: 'recent-all', kind: 'plain' }) : ''}</section>` : ''}
   </div>`
 }
 
 // B · analyse
 const STAGE_LABEL: Record<string, string> = { done: 'Erledigt', failed: 'Nicht möglich', skipped: 'Übersprungen' }
 function stageList(list: ReadonlyArray<Stage | BuildStage>) {
-  return `<ol class="stages">${list.map(s => `<li class="st-${s.status}"><span class="st-i">${Mark(stageSignal(s.status))}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i"><span class="spin" aria-hidden="true"></span></span><div><strong>Nächster Schritt läuft</strong><p>Er erscheint hier, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
+  return `<ol class="stages">${list.map((s, i) => `<li class="st-${s.status}"><span class="st-i">${s.status === 'done' ? `<span class="st-n num" aria-hidden="true">${i + 1}</span>` : Mark(stageSignal(s.status))}</span><div><strong>${esc(s.label)}</strong><span class="st-s">${STAGE_LABEL[s.status]}</span><p>${esc(s.detail)}</p></div></li>`).join('')}${state.running ? `<li class="st-run"><span class="st-i"><span class="spin" aria-hidden="true"></span></span><div><strong>Nächster Schritt läuft</strong><p>Er erscheint hier, sobald er abgeschlossen ist.</p></div></li>` : ''}</ol>`
 }
 function analyseScreen() {
   const v = latest()
@@ -396,9 +406,9 @@ function analyseScreen() {
 }
 function blockedPanel(b: Extract<Version['state'], { _tag: 'Blocked' }>) {
   const label: Record<string, string> = { encrypted: 'Geschützt', signed: 'Signiert', malformed: 'Beschädigt', 'not-pdf': 'Kein PDF', scan: 'Scan', 'too-large': 'Zu gross', unsupported: 'Nicht unterstützt' }
-  return `<section class="blocked" aria-labelledby="bl-h">${StatusIndicator('failed', `${label[b.category]} · keine Kopie`)}<h2 id="bl-h">Diese Datei wird nicht verändert.</h2><p>${esc(b.reason)}</p>
+  return `<section class="blocked" aria-labelledby="bl-h"><span class="blocked-icon" aria-hidden="true">${I.lock}</span><div class="blocked-body">${StatusIndicator('failed', `${label[b.category]} · keine Kopie`)}<h2 id="bl-h">Diese Datei wird nicht verändert.</h2><p>${esc(b.reason)}</p>
     <dl class="kv"><div><dt>Zuständig</dt><dd>${esc(b.responsible)}</dd></div><div><dt>Nächster Schritt</dt><dd>${esc(b.nextAction)}</dd></div><div><dt>Original</dt><dd>Unverändert gespeichert</dd></div></dl>
-    <div class="row">${Button({ label: 'Neue Fassung hochladen', act: 'go', key: 'bl-iter', data: { screen: 'iterate' } })}${Button({ label: 'Andere Datei', act: 'home', key: 'bl-home', kind: 'plain' })}</div></section>`
+    <div class="row">${Button({ label: 'Neue Fassung hochladen', act: 'go', key: 'bl-iter', data: { screen: 'iterate' } })}${Button({ label: 'Andere Datei', act: 'home', key: 'bl-home', kind: 'plain' })}</div></div></section>`
 }
 
 // C · review
@@ -501,8 +511,10 @@ function structureView(a: Analysis, f: Finding | null) {
   const order = a.readingOrder.filter(r => r.page === page)
   const yesNo = (b: boolean | undefined) => b ? 'Ja' : 'Nein'
   const mark = (k: string) => (focus === k ? 'is-focus' : '')
+  // The section for the selected finding says so in words, so it survives forced colours and needs no colour.
+  const here = (k: string) => (focus === k ? `<span class="st-here">${Mark('open')}Betrifft diesen Befund</span>` : '')
   return `<div class="structure">
-    <section class="st-sec ${mark('props')}" aria-labelledby="sv-props"><h2 id="sv-props">Dokumentangaben</h2><p class="st-hint">Unsichtbar auf der Seite. Hilfsmittel und PDF-Programme lesen diese Angaben.</p>
+    <section class="st-sec ${mark('props')}" aria-labelledby="sv-props"><h2 id="sv-props">Dokumentangaben${here('props')}</h2><p class="st-hint">Unsichtbar auf der Seite. Hilfsmittel und PDF-Programme lesen diese Angaben.</p>
       <dl class="kv">
         <div><dt>Titel</dt><dd>${esc(p?.infoTitle ?? p?.xmpTitle ?? '— fehlt —')}</dd></div>
         <div><dt>Im Fenster angezeigt</dt><dd>${p?.displayDocTitle ? 'Titel' : 'Dateiname'}</dd></div>
@@ -511,14 +523,14 @@ function structureView(a: Analysis, f: Finding | null) {
         <div><dt>PDF/UA-Kennung</dt><dd>${esc(p?.pdfuaPart ? `Teil ${p.pdfuaPart}` : '— keine —')}</dd></div>
         <div><dt>Seiten</dt><dd>${a.pages.length}</dd></div>
       </dl></section>
-    <section class="st-sec ${mark('outline')}" aria-labelledby="sv-outline"><h2 id="sv-outline">Überschriften</h2><p class="st-hint">So gliedert ein Screenreader das Dokument.</p>
+    <section class="st-sec ${mark('outline')}" aria-labelledby="sv-outline"><h2 id="sv-outline">Überschriften${here('outline')}</h2><p class="st-hint">So gliedert ein Screenreader das Dokument.</p>
       ${a.outline.length ? `<ol class="tree">${a.outline.map(h => {
         const prop = s?.op._tag === 'SetHeadingLevel' && s.op.structRef === h.ref ? s.op.to : null
         return `<li style="--lvl:${h.level}" class="${h.ref === f?.locator.structRef ? 'is-target' : ''}"><span class="lvl">H${h.level}</span><span class="tree-text">${esc(h.text)}</span>${skipped.has(h.ref) ? StatusIndicator('warning', 'Ebene übersprungen', 'tree-flag') : ''}${prop ? `<span class="tree-prop">Vorschlag H${prop}</span>` : ''}</li>`
       }).join('')}</ol>` : '<p class="st-hint">Keine Überschriften getaggt.</p>'}</section>
-    <section class="st-sec ${mark('order')}" aria-labelledby="sv-order"><h2 id="sv-order">Lesereihenfolge · Seite ${page + 1}</h2><p class="st-hint">In dieser Reihenfolge liest ein Screenreader die Seite vor.</p>
+    <section class="st-sec ${mark('order')}" aria-labelledby="sv-order"><h2 id="sv-order">Lesereihenfolge · Seite ${page + 1}${here('order')}</h2><p class="st-hint">In dieser Reihenfolge liest ein Screenreader die Seite vor.</p>
       ${order.length ? `<ol class="reading">${order.map(r => `<li><span class="lvl">${r.n}</span><span class="tree-text"><span class="role">${esc(r.role)}</span> ${esc(r.text.slice(0, 160))}</span></li>`).join('')}</ol>` : '<p class="st-hint">Keine getaggten Inhalte auf dieser Seite.</p>'}</section>
-    <section class="st-sec ${mark('figures')}" aria-labelledby="sv-fig"><h2 id="sv-fig">Abbildungen</h2>
+    <section class="st-sec ${mark('figures')}" aria-labelledby="sv-fig"><h2 id="sv-fig">Abbildungen${here('figures')}</h2>
       ${a.figures.length ? `<ul class="figs">${a.figures.map(x => `<li class="${x.ref === f?.locator.structRef ? 'is-target' : ''}"><span class="fig-page">${x.page !== null ? `S. ${x.page + 1}` : ''}</span><span>${x.alt ? `«${esc(x.alt)}»` : '<em>Kein Alternativtext</em>'}</span></li>`).join('')}</ul>` : '<p class="st-hint">Keine Abbildungen getaggt.</p>'}</section>
     <p class="st-foot">Fassung ${state.c!.versions.length} · SHA-256 <span class="mono">${v.sha256.slice(0, 12)}</span></p>
   </div>`
@@ -542,7 +554,7 @@ function inspector(f: Finding, v: Version, a: Analysis) {
       ${comparison(f, s, a)}
       <dl class="facts">
         ${s ? `<div><dt>Beim Übernehmen</dt><dd>${esc(visibleChange(s.op))} Nur die Kopie, das Original bleibt.</dd></div>` : `<div><dt>Nächster Schritt</dt><dd>${esc(f.nextAction)}</dd></div>`}
-        <div><dt>Sicherheit</dt><dd><span class="cert">${esc(cert.label)}</span> ${esc(s?.originNote ?? cert.text)}</dd></div>
+        <div><dt>Sicherheit</dt><dd class="cert-dd"><span class="cert">${esc(cert.label)}</span><span>${esc(s?.originNote ?? cert.text)}</span></dd></div>
       </dl>
       ${asking ? askForm(f) : ''}
       ${openQ.length ? `<p class="insp-aside">${Mark('info')}<span>${openQ.filter(q => !q.answer).length} offene, ${openQ.filter(q => q.answer).length} beantwortete Rückfrage(n) · <button type="button" class="link" data-act="go" data-screen="iterate" data-key="to-q">ansehen</button></span></p>` : ''}
@@ -671,13 +683,13 @@ function sheetLayer() {
   if (!v) return ''
   const f = selectedFinding()
   const a = analysis()
-  if (state.sheet === 'list') return Sheet({ id: 'list-sheet', title: 'Befunde', closeKey: 'list-sheet-first', inner: `<div class="sheet-list">${findingsList(v, f)}</div>` })
-  if (state.sheet === 'inspector' && f && a) return Sheet({ id: 'insp-sheet', title: 'Befund', closeKey: 'insp-sheet-first', inner: `<div class="sheet-inspector">${inspector(f, v, a)}</div>` })
+  if (state.sheet === 'list') return Sheet({ enter: sheetEnter, id: 'list-sheet', title: 'Befunde', closeKey: 'list-sheet-first', inner: `<div class="sheet-list">${findingsList(v, f)}</div>` })
+  if (state.sheet === 'inspector' && f && a) return Sheet({ enter: sheetEnter, scrollKey: f.id, id: 'insp-sheet', title: 'Befund', closeKey: 'insp-sheet-first', inner: `<div class="sheet-inspector">${inspector(f, v, a)}</div>` })
   return ''
 }
 
 function prefsDialog() {
-  return `<div class="sheet-scrim scrim-light" data-act="sheet-close" aria-hidden="true"></div>${Material('sheet', `
+  return `<div class="sheet-scrim scrim-light${sheetEnter ? ' sheet-enter' : ''}" data-act="sheet-close" aria-hidden="true"></div>${Material('sheet', `
     <header class="sheet-head"><h2 id="prefs-h">Darstellung</h2>${IconButton({ icon: 'x', label: 'Schliessen', act: 'sheet-close', key: 'prefs-sheet-first' })}</header>
     <div class="sheet-body prefs">
       <p class="pref-label">Erscheinungsbild</p>${SegmentedControl({ label: 'Erscheinungsbild', act: 'pref-theme', keyPrefix: 'theme', value: prefs.theme, options: [{ id: 'system', label: 'System' }, { id: 'light', label: 'Hell' }, { id: 'dark', label: 'Dunkel' }], cls: 'seg-fill' })}
@@ -685,7 +697,7 @@ function prefsDialog() {
       <p class="small muted">Deckende Flächen erhöhen den Kontrast. Ist im System «Transparenz reduzieren» aktiv, sind sie immer deckend.</p>
       <p class="pref-label">Tastenkürzel</p>${SegmentedControl({ label: 'Tastenkürzel', act: 'pref-shortcuts', keyPrefix: 'sc', value: prefs.shortcuts ? 'on' : 'off', options: [{ id: 'on', label: 'Ein' }, { id: 'off', label: 'Aus' }], cls: 'seg-fill' })}
       ${prefs.shortcuts ? `<dl class="shortcuts">${([['J / K', 'Nächster / vorheriger Befund'], ['N', 'Nächster offener Befund'], ['A', 'Übernehmen'], ['E', 'Bearbeiten'], ['R', 'Ablehnen'], ['S', 'Zurückstellen'], ['U', 'Rückgängig'], ['F', 'An Breite anpassen'], ['+ / −', 'Zoom'], ['Esc', 'Dialog schliessen']] as const).map(([key, l]) => `<div><dt><kbd>${key}</kbd></dt><dd>${l}</dd></div>`).join('')}</dl><p class="small muted">Kürzel wirken nur in der Prüfansicht und nie in Eingabefeldern.</p>` : ''}
-    </div>`, { id: 'prefs-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'prefs-h', class: 'sheet prefs-sheet' })}`
+    </div>`, { id: 'prefs-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'prefs-h', class: `sheet prefs-sheet${sheetEnter ? ' sheet-enter' : ''}` })}`
 }
 
 // D · result
@@ -711,10 +723,14 @@ function resultScreen() {
   // Each finding appears once: source-only barriers are listed under manual work, not twice.
   const openHere = open.filter(f => f.repairClass !== 'source-required')
   const reopen = (f: Finding | undefined) => f && latest()!.findings.some(x => x.id === f.id) ? `<button type="button" class="link small" data-act="reopen-finding" data-id="${esc(f.id)}" data-key="ro-${esc(f.id)}">Befund ansehen<span class="sr-only">: ${esc(f.title)}</span></button>` : ''
-  const fItem = (f: Finding) => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : 'reason' in f.state ? esc(f.state.reason) : ''}</span>${f.state._tag !== 'Resolved' ? `<em>${esc(f.nextAction)}</em>` : `<em class="mono">${esc('verifier' in f.state ? f.state.verifier : '')}</em>`}</div>${reopen(f)}</li>`
+  const verifierOf = (f: Finding) => 'verifier' in f.state ? String(f.state.verifier) : ''
+  // Name the most common verifier once in the group header; only differing ones stay on their card.
+  const tallyV = new Map<string, number>(); for (const f of resolved) { const x = verifierOf(f); if (x) tallyV.set(x, (tallyV.get(x) ?? 0) + 1) }
+  const shared = [...tallyV].sort((p, q) => q[1] - p[1])[0]?.[0] ?? ''
+  const fItem = (f: Finding) => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : 'reason' in f.state ? esc(f.state.reason) : ''}</span>${f.state._tag !== 'Resolved' ? `<em>${esc(f.nextAction)}</em>` : verifierOf(f) && verifierOf(f) !== shared ? `<em class="mono">${esc(verifierOf(f))}</em>` : ''}</div>${reopen(f)}</li>`
   let n = 0
-  const block = (title: string, sig: Signal, list: string[], empty: string) => { const id = `rb-${++n}`; // An empty group is never green or alarming: it was checked and nothing is in it, unless it could not be checked.
-    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
+  const block = (title: string, sig: Signal, list: string[], empty: string, note = '') => { const id = `rb-${++n}`; // An empty group is never green or alarming: it was checked and nothing is in it, unless it could not be checked.
+    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${note && list.length && !stale ? `<p class="rblock-note mono">Nachgeprüft mit ${esc(note)}</p>` : ''}${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
   const worse = v ? [...v.worse.map(d => `<li><div class="r-text"><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></div></li>`), ...r.findings.filter(f => f.state._tag === 'New').map(fItem)] : []
   return `<div class="result">
     <header class="result-head">
@@ -728,12 +744,12 @@ function resultScreen() {
     ${r.skipped.length ? Notification({ tone: 'bad', text: `Gewählt, aber nicht geschrieben: ${r.skipped.map(s => `${describeOp(s.op)} (${s.reason})`).join(' · ')}` }) : ''}
     <p class="scope">Teilprüfung mit ${v ? `${esc(v.tool)} (${esc(v.profile)})` : 'ausgefallenem Prüfer, daher ohne unabhängigen Vergleich,'} und eigenen Erhaltungsprüfungen. ${v && !v.compliantAfter ? 'veraPDF meldet für die Kopie weiterhin Verstösse: Das Dokument erfüllt PDF/UA nicht vollständig.' : ''} Keine Aussage über gesetzliche Konformität.</p>
     ${Toolbar('Dateien', `${verified ? `<a class="btn btn-primary" href="/api/cases/${state.c!.id}/files/copy/${b.id}" data-act="downloaded" data-key="dl-copy">${I.download}<span>${stale ? 'Frühere Kopie' : resolved.length ? 'Verbesserte Kopie' : 'Nachgeprüfte Kopie'}</span></a>` : ''}
-      <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/report/${b.id}" target="_blank" rel="noopener" data-key="dl-report">${I.doc}<span>Prüfbericht</span></a>
-      <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/evidence/${b.id}" data-key="dl-evidence">${I.download}<span>Nachweis (JSON)</span></a>
+      <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/report/${b.id}" target="_blank" rel="noopener" data-key="dl-report">${I.report}<span>Prüfbericht</span></a>
+      <a class="btn btn-secondary" href="/api/cases/${state.c!.id}/files/evidence/${b.id}" data-key="dl-evidence">${I.json}<span>Nachweis (JSON)</span></a>
       <a class="btn btn-plain" href="/api/cases/${state.c!.id}/files/original/${r.original.sha256}" target="_blank" rel="noopener" data-key="dl-orig">${I.doc}<span>Original</span></a>`, 'downloads')}
     <p id="handed" class="muted small" role="status"></p>
     <div class="rgrid">
-      ${block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.')}
+      ${block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', shared)}
       ${block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.')}
       ${v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
       ${block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.')}
@@ -871,6 +887,7 @@ app.addEventListener('click', e => {
     case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; prefs[p] = !prefs[p]; savePrefs(); render() } break
     case 'sheet': openSheet(el.dataset.sheet as 'list' | 'inspector', el.dataset.key!); break
     case 'sheet-close': closeSheet(); break
+    case 'recent-all': showAllRecent = true; pendingFocus = state.recent[3] ? `recent-${state.recent[3].id}` : null; render(); break
     case 'prefs': openSheet('prefs', 'prefs'); break
     case 'pref-theme': prefs.theme = el.dataset.v as Prefs['theme']; savePrefs(); render(); break
     case 'pref-surfaces': prefs.surfaces = el.dataset.v as Prefs['surfaces']; savePrefs(); render(); break

@@ -10,6 +10,8 @@ const SCHEME = process.env.SCHEME ?? 'light'
 await mkdir(OUT, { recursive: true })
 const VIEWPORTS = [[1440, 1000], [1280, 800], [768, 1024], [390, 844], [320, 700]]
 const browser = await chromium.launch()
+// Screenshots wait until finite animations (sheet rise, thumb travel, settle) have finished, so captures never show a mid-transition frame.
+const steady = page => { const shoot = page.screenshot.bind(page); page.screenshot = async o => { await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 5000 }).catch(() => {}); return shoot(o) }; return page }
 
 // One case for all viewports: open the example once and reuse its URL.
 const setup = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
@@ -25,7 +27,7 @@ await setup.close()
 for (const [w, h] of VIEWPORTS) {
   const mobile = w < 800
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, locale: 'de-CH', colorScheme: SCHEME })
-  const page = await ctx.newPage()
+  const page = steady(await ctx.newPage())
   await page.goto(BASE)
   await page.waitForTimeout(400)
   await page.screenshot({ path: join(OUT, `${w}x${h}-open-${SCHEME}.png`) })

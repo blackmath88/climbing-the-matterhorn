@@ -104,3 +104,43 @@ The reviewer inspected the running app with Playwright at desktop and phone size
 **Round 3: SHIP.** No P0 or P1 left. A stale result has no green marks, and all preservation rows are neutral. A fresh result shows green only for the four evidenced fixes and the eight passed checks. The result heading clears the sticky navigation at 1440 and 390 px. Deferred items are labelled. N is ignored inside settings.
 
 Not asserted by the automated suite (checked manually by the reviewer): colour contrast in dark mode, forced-colours rendering, focus on the upload labels, and step-button widths.
+
+## Round 3 · 18 December 2026 · PX02b, response to two outside design critiques
+
+Two external critiques of the PX02 screenshots came in, along with a proposed icon catalogue (42 icons on a 24 px grid). Each point was checked against the code and the screenshots before anything changed.
+
+### Adopted
+
+- **Sheets animate only when they open.** The "see-through sheet" in the phone screenshots was not caused by glass opacity. The entry fade replayed on every re-render, so the sheet flashed after each decision. The settings dialog had the same problem.
+- **A scroll cue above the decision bar.** Content fades into the bar instead of stopping mid-sentence. Padding and focus scroll margin keep the last line and the last focus outline clear of the fade.
+- **No coloured left-edge cards.** The blocked card now has a hairline border and a lock icon. The structure section for the selected finding says "Betrifft diesen Befund" in words, and gets a Highlight outline in forced colours.
+- **Floating note and phone bar** use the 14 px surface radius. The document toolbar remains the only capsule.
+- **Analysis steps:** finished steps show a quiet number instead of six identical grey rings. Only failed and skipped steps carry a mark.
+- **Result:** one column. The most common verifier is named once under "Nachweislich behoben", not on every card.
+- **"Sicherheit":** the label is a small badge on its own line.
+- **Step bar:** the open count stays on every screen size as a number. A deferred count appears when it is above zero; it is read by screen readers at 320 px but not shown there.
+- **Visible keyboard hints** on desktop buttons (fine pointer, at least 1000 px, shortcuts on).
+- **A decision "settle":** the changed mark scales in once over 200 ms. This is the one motion that confirms an action. It is off under reduced motion.
+- **Recent cases:** the three latest, with "Alle anzeigen (n)". The server lists cases by their latest version and no longer cuts the list at eight.
+- **Icons:** from the catalogue, `report`, `json`, `no-account` and `lock` were redrawn on our 20 px grid. Prüfbericht and Original no longer share an icon, and "Ohne Konto" no longer uses the "Autorin fragen" person.
+- **Screenshot scripts** wait for finite animations to finish, so captures never show a frame mid-transition.
+
+### Declined, and why
+
+- **The catalogue's signal marks.** Deferred and rejected become circles as well, so 7 of 11 marks would be circles, which is harder to tell apart at 16 px than today. The rule stays: **a check mark appears only on `verified`**. That keeps "Übernommen" as the square with a filled core.
+- **The catalogue's structure icon** (an "E" with a dot) is not legible. We keep ours.
+- **Higher sheet opacity.** It would hide the replay bug instead of fixing it.
+- **A count that "ticks over".** Motion on a number people read is decoration.
+- **A bundled font.** On Linux the fallback has only regular and bold, so 500 and 600 collapse. That is a real weakness, but bundling a font adds an asset and needs the owner's decision.
+
+### Independent review
+
+- A Claude reviewer (diff, read-only) found 8 P2s. All are fixed.
+- Codex gpt-6.3-astra (running app, adversarial) first returned FIX-FIRST with 3 P1s and 2 P2s:
+  - deferred count clipped at 320 px;
+  - the recent list capped at eight by the server;
+  - the current structure section invisible in forced colours;
+  - a delayed response animating the wrong inspector;
+  - the fade dimming the last focus outline.
+- All are fixed and covered by journey checks (45 checks).
+- Codex judged the numbered steps and the keyboard hints to be improvements.

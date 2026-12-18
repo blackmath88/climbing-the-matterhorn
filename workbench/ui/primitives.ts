@@ -25,6 +25,10 @@ export const I = {
   pencil: svg('M12.75 3.75l3.5 3.5L7.5 16H4v-3.5zM11 5.5l3.5 3.5'),
   x: svg('M5 5l10 10M15 5L5 15'),
   pause: svg('M7.5 5v10M12.5 5v10'),
+  report: svg('M5 2.5h6.5L15 6v11.5H5zM11.5 2.5V6H15M8 14.5v-2.5M10.5 14.5v-5M13 14.5v-3.5'),
+  json: svg('M7.5 3.5c-1.75 0-2.25.75-2.25 2v2.25c0 1-.5 1.75-1.75 2.25 1.25.5 1.75 1.25 1.75 2.25v2.25c0 1.25.5 2 2.25 2M12.5 3.5c1.75 0 2.25.75 2.25 2v2.25c0 1 .5 1.75 1.75 2.25-1.25.5-1.75 1.25-1.75 2.25v2.25c0 1.25-.5 2-2.25 2'),
+  noAccount: svg('M10 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 17c.5-3.5 2.75-5.25 6-5.25S15.5 13.5 16 17M3.5 3.5l13 13'),
+  lock: svg('M5 9h10v8H5zM7 9V6.5a3 3 0 0 1 6 0V9'),
   download: svg('M10 3v10M5.5 9L10 13.5 14.5 9M3.5 16.75h13'),
   plus: svg('M10 4v12M4 10h12'),
   minus: svg('M4 10h12'),
@@ -80,7 +84,7 @@ export const IconButton = (o: { icon: IconName; label: string; act: string; key:
   `<button type="button" ${attr({ class: `icon-btn ${o.cls ?? ''}`, 'data-act': o.act, 'data-key': o.key, 'aria-label': o.label, title: o.shortcut ? `${o.label} (${o.shortcut})` : o.label, disabled: o.disabled, 'aria-pressed': o.pressed === undefined ? undefined : String(o.pressed), 'aria-keyshortcuts': o.shortcut, ...data(o.data) })}>${I[o.icon]}</button>`
 
 export const Button = (o: { label: string; act: string; key: string; kind?: 'primary' | 'secondary' | 'plain' | 'danger'; icon?: IconName; disabled?: boolean; data?: Record<string, string>; shortcut?: string | undefined; describedby?: string | undefined; trailing?: IconName }) =>
-  `<button type="button" ${attr({ class: `btn btn-${o.kind ?? 'secondary'}`, 'data-act': o.act, 'data-key': o.key, disabled: o.disabled, 'aria-keyshortcuts': o.shortcut, title: o.shortcut ? `Taste ${o.shortcut}` : undefined, 'aria-describedby': o.describedby, ...data(o.data) })}>${o.icon ? I[o.icon] : ''}<span>${esc(o.label)}</span>${o.trailing ? I[o.trailing] : ''}</button>`
+  `<button type="button" ${attr({ class: `btn btn-${o.kind ?? 'secondary'}`, 'data-act': o.act, 'data-key': o.key, disabled: o.disabled, 'aria-keyshortcuts': o.shortcut, title: o.shortcut ? `Taste ${o.shortcut}` : undefined, 'aria-describedby': o.describedby, ...data(o.data) })}>${o.icon ? I[o.icon] : ''}<span>${esc(o.label)}</span>${o.trailing ? I[o.trailing] : ''}${o.shortcut ? `<kbd class="kbd" aria-hidden="true">${esc(o.shortcut)}</kbd>` : ''}</button>`
 
 /**
  * Mutually exclusive options as toggle buttons (aria-pressed). Equal columns, so the thumb can travel
@@ -104,8 +108,8 @@ export const Comparison = (o: { before: string; after: string; afterLabel?: stri
   `<div class="cmp-pair ${o.cls ?? ''}"><section class="cmp-side cmp-before"><h4>Bisher</h4>${o.before}</section><span class="cmp-arrow" aria-hidden="true">${I.arrowR}</span><section class="cmp-side cmp-after"><h4>${esc(o.afterLabel ?? 'Vorschlag')}</h4>${o.after}</section></div>`
 
 /** A bottom sheet on narrow screens. Content behind it is made inert by the caller. */
-export const Sheet = (o: { id: string; title: string; inner: string; closeKey: string }) =>
-  `<div class="sheet-scrim" data-act="sheet-close" aria-hidden="true"></div>${Material('sheet', `<div class="sheet-grip" aria-hidden="true"></div><header class="sheet-head"><h2 id="${o.id}-h">${esc(o.title)}</h2>${IconButton({ icon: 'x', label: 'Schliessen', act: 'sheet-close', key: o.closeKey })}</header><div class="sheet-body">${o.inner}</div>`, { id: o.id, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': `${o.id}-h`, class: 'sheet' })}`
+export const Sheet = (o: { id: string; title: string; inner: string; closeKey: string; enter?: boolean; scrollKey?: string }) =>
+  `<div class="sheet-scrim${o.enter ? ' sheet-enter' : ''}" data-act="sheet-close" aria-hidden="true"></div>${Material('sheet', `<div class="sheet-grip" aria-hidden="true"></div><header class="sheet-head"><h2 id="${o.id}-h">${esc(o.title)}</h2>${IconButton({ icon: 'x', label: 'Schliessen', act: 'sheet-close', key: o.closeKey })}</header><div class="sheet-body" data-scroll="sheet-${o.id}${o.scrollKey ? `-${o.scrollKey}` : ''}">${o.inner}</div>`, { id: o.id, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': `${o.id}-h`, class: `sheet${o.enter ? ' sheet-enter' : ''}` })}`
 
 export const Notification = (o: { tone: 'bad' | 'info'; text: string; key?: string }) =>
   `<p class="notice notice-${o.tone}" role="${o.tone === 'bad' ? 'alert' : 'status'}" ${o.key ? `data-key="${o.key}" tabindex="-1"` : ''}>${Mark(o.tone === 'bad' ? 'failed' : 'info')}<span>${esc(o.text)}</span></p>`
