@@ -37,3 +37,7 @@ See [review](../review/README.md). Synthetic only, outside the evidence ledger a
 ## pdf-check · 18 December 2026
 
 The workbench and standalone review use pdf-check. Keep the v1 schema identifiers and PASSHOEHE_* settings compatible with 60dea27. Earlier screenshots and evidence retain the original name. The opening screen explains local storage and optional external text sharing before file selection.
+
+## pdf-check · product experience 01 (18 December 2026)
+
+Branch `feat/pdf-check-product-experience` from `e2a3d26`. UI layer only: `workbench/ui/` (new `review-model.ts`, `primitives.ts`, rewritten `main.ts` and `styles.css`), `workbench/tests/review-model.test.ts`, `workbench/tests/screens.mjs`, extended `workbench/tests/journey.mjs`. Engine, server, approval digests and post-write validation are unchanged. Evidence: `workbench/evidence/screens/` (journey), `viewports/` (five sizes, light and dark), `baseline/` (before). Checks: typecheck, `npm test` 8/8, build, `workbench:build`, `workbench:test` 67/67, `workbench:journey` 29/29. The outstanding XMP default-namespace fix from 60dea27 was not re-reviewed in this session.

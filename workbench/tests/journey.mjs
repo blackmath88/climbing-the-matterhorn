@@ -59,9 +59,36 @@ async function desktop() {
     if (await accept.count() && await accept.isEnabled()) {
       await accept.click(); await page.getByText('Übernommen', { exact: true }).first().waitFor()
       const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
-      if (!focusChecked) { check('Fokus nach Übernehmen auf «Zurücknehmen»', focused === 'reopen', String(focused)); focusChecked = true }
+      if (!focusChecked) { check('Fokus nach Übernehmen auf «Rückgängig»', focused === 'reopen', String(focused)); focusChecked = true }
     }
   }
+  // Undo: take back the first approval, see it open again, approve again.
+  await page.locator('.finding').first().click()
+  await page.getByRole('button', { name: 'Rückgängig' }).click()
+  await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).waitFor()
+  check('Rückgängig öffnet den Vorschlag wieder', await page.locator('.insp-head .status').innerText() === 'Offen')
+  await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).click()
+  await page.getByRole('button', { name: 'Rückgängig' }).waitFor()
+
+  // Edit an approved suggestion: the approval lapses until the new text is approved again.
+  await page.locator('.finding', { hasText: 'Abbildung ohne Alternativtext' }).click()
+  await page.getByRole('button', { name: 'Bearbeiten' }).click()
+  await page.getByLabel('Alternativtext').fill('Balkendiagramm: Anfragen 2022 bis 2026, Anstieg von 1200 auf 2100 pro Jahr')
+  await page.getByRole('button', { name: 'Speichern' }).click()
+  await page.getByRole('button', { name: 'Übernehmen', exact: true }).waitFor()
+  const lapsed = await page.locator('.insp-head .status').innerText()
+  check('Bearbeiten hebt die Freigabe auf', lapsed !== 'Übernommen', lapsed)
+  check('Vergleich zeigt die eigene Fassung', /Balkendiagramm/.test(await page.locator('.compare').innerText()))
+  await page.getByRole('button', { name: 'Übernehmen', exact: true }).click()
+  await page.getByRole('button', { name: 'Rückgängig' }).waitFor()
+
+  // Search and structure view.
+  await page.getByLabel('Befunde durchsuchen').fill('Kontrast')
+  check('Suche filtert die Befunde', await page.locator('.finding').count() === 1)
+  await page.getByLabel('Befunde durchsuchen').fill('')
+  await page.locator('.finding', { hasText: 'Dokumentsprache fehlt' }).click()
+  check('Unsichtbare Angaben: Strukturansicht mit Dokumentangaben', await page.locator('.structure .st-sec.is-focus', { hasText: 'Dokumentangaben' }).isVisible())
+  await page.screenshot({ path: join(OUT, 'c-structure-desktop.png') })
   const contrastNote = await page.locator('.finding', { hasText: /Kontrast/ }).count()
   if (contrastNote) {
     await page.locator('.finding', { hasText: /Kontrast/ }).first().click()
@@ -97,9 +124,10 @@ async function desktop() {
   check('Antwort erfasst, keine Freigabe', await page.getByText(/Beantwortet von Fachstelle Kommunikation/).isVisible())
   const revised = join(import.meta.dirname, '../evidence/example/verbessert.pdf')
   await page.locator('#version-file').setInputFiles(revised)
-  await page.getByRole('button', { name: /Befunde prüfen/ }).waitFor({ timeout: 60_000 })
+  await page.getByRole('button', { name: /Befunde prüfen/ }).click({ timeout: 60_000 })
+  await page.locator('.tally').waitFor()
   const tally2 = await page.locator('.tally').innerText()
-  check('Neue Fassung: keine Freigabe übernommen', /0\s*übernommen/.test(tally2), tally2.replace(/\s+/g, ' '))
+  check('Neue Fassung: keine Freigabe übernommen', /0\s*Übernommen/.test(tally2), tally2.replace(/\s+/g, ' '))
   await page.getByRole('button', { name: /Rückfragen/ }).first().click()
   await page.locator('.vdiff').waitFor()
   const vdiff = await page.locator('.vdiff').innerText()
@@ -111,32 +139,60 @@ async function desktop() {
   return url
 }
 
-async function mobile(url) {
+async function mobile() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'de-CH' })
   const page = await ctx.newPage()
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(BASE)
   await page.getByRole('heading', { name: 'PDF prüfen' }).waitFor()
   await page.screenshot({ path: join(OUT, 'a-open-mobile.png'), fullPage: true })
-  await page.goto(url); await page.reload()
-  await page.locator('.panes-switch').waitFor()
+  // The full workflow again on the phone, on a fresh example case.
+  await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await page.getByRole('button', { name: /Befunde prüfen/ }).click({ timeout: 60_000 })
+  await page.locator('.mobile-bar').waitFor()
   await page.waitForTimeout(800)
-  await page.screenshot({ path: join(OUT, 'c-review-mobile-doc.png'), fullPage: true })
-  await page.getByRole('button', { name: 'Befunde', exact: true }).click()
-  await page.screenshot({ path: join(OUT, 'c-review-mobile-list.png'), fullPage: true })
+  await page.screenshot({ path: join(OUT, 'c-review-mobile-doc.png') })
+  await page.locator('[data-key="m-list"]').click()
+  await page.getByRole('dialog', { name: 'Befunde' }).waitFor()
+  await page.screenshot({ path: join(OUT, 'c-review-mobile-list.png') })
   await page.locator('.finding').first().click()
-  await page.screenshot({ path: join(OUT, 'c-review-mobile-decide.png'), fullPage: true })
+  await page.getByRole('dialog', { name: 'Befund' }).waitFor()
+  await page.screenshot({ path: join(OUT, 'c-review-mobile-decide.png') })
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   check('Mobil: kein horizontales Scrollen', !overflow)
   const focusedMobile = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
   check('Mobil: Fokus auf der Entscheidung nach Auswahl', focusedMobile === 'decide-h', String(focusedMobile))
   await axe(page, 'Prüfen mobil')
+  // Decide on the phone (version 2 has no approvals yet): approve, undo, approve again, close the sheet.
+  const acceptM = page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ })
+  await acceptM.click()
+  await page.getByRole('button', { name: 'Rückgängig' }).click()
+  await acceptM.click()
+  await page.getByRole('button', { name: 'Rückgängig' }).waitFor()
+  check('Mobil: Übernehmen und Rückgängig im Blatt', await page.locator('.sheet .insp-head .status').innerText() === 'Übernommen')
+  await page.screenshot({ path: join(OUT, 'c-review-mobile-accepted.png') })
+  await page.keyboard.press('Escape')
+  const back = await page.evaluate(() => document.activeElement?.getAttribute('data-key'))
+  check('Mobil: Esc schliesst das Blatt, Fokus zurück', !(await page.locator('.sheet').count()) && back === 'm-list', String(back))
+  await ctx.close()
+}
+
+async function unsupported() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'de-CH' })
+  const page = await ctx.newPage()
+  page.on('pageerror', e => errors.push(String(e)))
+  await page.goto(BASE)
+  await page.locator('#file').setInputFiles(join(import.meta.dirname, '../fixtures/adversarial/large-scan.pdf'))
+  await page.getByRole('heading', { name: 'Diese Datei wird nicht verändert.' }).waitFor({ timeout: 60_000 })
+  check('Nicht unterstützte Datei: gesperrt mit nächstem Schritt', await page.getByText('Nächster Schritt').isVisible())
+  await page.screenshot({ path: join(OUT, 'b-blocked-desktop.png') })
   await ctx.close()
 }
 
 try {
-  const url = await desktop()
-  await mobile(url)
+  await desktop()
+  await mobile()
+  await unsupported()
 } catch (e) { check('Journey ohne Abbruch', false, String(e).slice(0, 300)) }
 check('Keine Konsolenfehler', errors.length === 0, errors.slice(0, 3).join(' | '))
 await browser.close()
