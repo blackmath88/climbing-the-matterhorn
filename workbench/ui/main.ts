@@ -83,6 +83,13 @@ const live = document.getElementById('live')!
 const announce = (msg: string) => { live.textContent = ''; window.setTimeout(() => { live.textContent = msg }, 40) }
 const narrowQuery = window.matchMedia('(max-width: 819px)')
 const narrow = () => narrowQuery.matches
+// Below 1100 px there is room for the page and one panel: list and explanation take turns, the last one opened wins.
+const tightQuery = window.matchMedia('(max-width: 1099px)')
+let tightPrefer: 'list' | 'inspector' = 'inspector'
+const listShown = () => !narrow() && prefs.list && !(tightQuery.matches && prefs.inspector && tightPrefer === 'inspector')
+const inspectorShown = () => !narrow() && prefs.inspector && !(tightQuery.matches && prefs.list && tightPrefer === 'list')
+/** Show a panel and make it the one that stays when space is short. */
+function showPanel(p: 'list' | 'inspector') { tightPrefer = p; if (!prefs[p]) { prefs[p] = true; savePrefs() } }
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- api ----------
@@ -288,15 +295,15 @@ function step(d: 1 | -1) {
   // Focus follows to a control that exists: the list row when the list is open, else the inspector's own step button.
   if (!next || next.id === selectedFinding()?.id) return
   const ni = list.indexOf(next), atEdge = d > 0 ? ni >= list.length - 1 : ni <= 0
-  const own = state.sheet === 'list' || (!narrow() && prefs.list) ? `f-${next.id}` : null
+  const own = state.sheet === 'list' || listShown() ? `f-${next.id}` : null
   const button = narrow() ? (d > 0 ? 'm-next' : 'm-prev') : atEdge ? 'decide-h' : (d > 0 ? 'next-f' : 'prev-f')
   // Keyboard stepping with the explanation hidden brings it back, so focus always has a place to land.
-  if (!own && !narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() }
+  if (!own && !narrow() && !inspectorShown()) showPanel('inspector')
   select(next.id, { focus: own ?? (state.sheet === 'inspector' ? 'decide-h' : button) })
 }
 function goNextOpen() {
   const id = nextOpen(items(), selectedFinding()?.id ?? null, state.deferred)
-  if (id && !narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() }
+  if (id && !narrow() && !inspectorShown()) showPanel('inspector')
   // On the phone the explanation opens as its sheet, also from inside the list sheet.
   if (id) select(id, { focus: 'decide-h', openSheet: narrow() })
   else {
@@ -306,7 +313,7 @@ function goNextOpen() {
     if (canBuild) {
       // The summary above the page offers the build once nothing is open; with deferred ones left, the list does.
       if (!deferred) { state.sheet = null; state.view = 'page' }
-      else if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!prefs.list) { prefs.list = true; savePrefs() }
+      else if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!listShown()) showPanel('list')
       pendingFocus = deferred ? 'build' : 'sum-build'; render()
     }
   }
@@ -375,7 +382,7 @@ function header() {
     ${inCase ? `<div class="doc-title"><p class="doc-name" title="${esc(v.fileName)}">${esc(v.fileName)}</p><p class="doc-sub"><span class="num">Fassung ${state.c!.versions.length}</span> · <span class="num">${(v.bytes / 1024).toFixed(0)} KB</span> · <span class="doc-state" data-signal="${documentSignal(v.state._tag)}">${esc(docText)}</span></p></div>` : '<div class="doc-title"></div>'}
     ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol style="--i:${Math.max(0, steps.findIndex(([s]) => s === state.screen))};--n:${steps.length}" data-seg="steps">${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="step-label">${label}</span>${s === 'review' && (open || parked) && v?.state._tag !== 'Blocked' ? `<span class="step-count"><span class="sr-only">, </span><span class="num">${open}</span><span class="step-word"> offen</span>${parked ? `<span class="step-parked"><span class="sr-only">, </span>${Mark('deferred')}<span class="num">${parked}</span><span class="sr-only"> zurückgestellt</span></span>` : ''}</span>` : ''}</button></li>`).join('')}</ol></nav>` : ''}
     <div class="bar-end">
-      ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: prefs.list, data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: prefs.inspector, data: { panel: 'inspector' } }) : ''}
+      ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: listShown(), data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: inspectorShown(), data: { panel: 'inspector' } }) : ''}
       ${IconButton({ icon: 'gear', label: 'Darstellung und Tastenkürzel', act: 'prefs', key: 'prefs' })}
     </div>`, { class: 'topbar-inner' })}</header>`
 }
@@ -456,10 +463,10 @@ function reviewScreen() {
   if (v.state._tag === 'Blocked') return `<div class="analyse"><section class="analyse-main">${blockedPanel(v.state)}</section></div>`
   const f = selectedFinding()
   const n = narrow()
-  return `<div class="review ${!n && prefs.list ? 'has-list' : ''} ${!n && prefs.inspector ? 'has-inspector' : ''}">
-    ${!n && prefs.list ? `<nav class="findings-panel" aria-label="Befunde">${Material('panel', findingsList(v, f), { class: 'panel-inner' })}</nav>` : ''}
+  return `<div class="review ${listShown() ? 'has-list' : ''} ${inspectorShown() ? 'has-inspector' : ''}">
+    ${listShown() ? `<nav class="findings-panel" aria-label="Befunde">${Material('panel', findingsList(v, f), { class: 'panel-inner' })}</nav>` : ''}
     <section class="stage" aria-label="Dokument">${documentViewport(a, f)}</section>
-    ${!n && prefs.inspector ? `<aside class="inspector" aria-label="Erklärung und Entscheidung">${Material('panel', f ? inspector(f, v, a) : '', { class: 'panel-inner' })}</aside>` : ''}
+    ${inspectorShown() ? `<aside class="inspector" aria-label="Erklärung und Entscheidung">${Material('panel', f ? inspector(f, v, a) : '', { class: 'panel-inner' })}</aside>` : ''}
     ${n ? mobileBar(v, f) : ''}
   </div>`
 }
@@ -521,7 +528,7 @@ function summaryBar(v: Version) {
   const ready = !c.open && !c.deferred && counts(v).approved > 0
   const n = narrow()
   const meter = c.proposals ? `<span class="sum-meter" aria-hidden="true"><span style="--p:${c.decided / c.proposals}"></span></span><span class="sum-frac num" aria-hidden="true">${c.decided}/${c.proposals}</span>` : ''
-  const listBtn = n ? '' : `<button type="button" class="sum-list" data-act="toggle-panel" data-panel="list" data-key="sum-list" aria-pressed="${prefs.list}">${I.list}<span>Alle Stellen</span><span class="num sum-n">${c.total}</span></button>`
+  const listBtn = n ? '' : `<button type="button" class="sum-list" data-act="toggle-panel" data-panel="list" data-key="sum-list" aria-pressed="${listShown()}">${I.list}<span>Alle Stellen</span><span class="num sum-n">${c.total}</span></button>`
   return `<div class="vp-summary">${Material('bar', `
     ${meter}
     <h2 class="sum-text" tabindex="-1" data-key="sum-h">${esc(summarySentence(c))}${c.proposals ? `<span class="sr-only"> ${c.decided} von ${c.proposals} Vorschlägen entschieden.</span>` : ''}</h2>
@@ -985,9 +992,9 @@ app.addEventListener('click', e => {
     case 'select': select(el.dataset.id!, { openSheet: true, focus: `f-${el.dataset.id}` }); break
     case 'note': if (f && !s) { state.noted.set(f.id, el.dataset.note as 'ok' | 'issue'); saveNoted(); settleId = f.id; announce(`${f.title}: ${NOTE_LABEL[el.dataset.note as 'ok' | 'issue']}`); pendingFocus = 'next-open'; render() } break
     case 'unnote': if (f) { state.noted.delete(f.id); saveNoted(); announce(`${f.title}: Notiz entfernt`); pendingFocus = 'note-ok'; render() } break
-    case 'first-deferred': { const d = items().find(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)); if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } if (d) select(d.f.id, { openSheet: true, focus: 'decide-h' }) } break
-    case 'mark': if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
-    case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!prefs.inspector) { prefs.inspector = true; savePrefs() } pendingFocus = 'decide-h'; render() } break
+    case 'first-deferred': { const d = items().find(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)); if (!narrow() && !inspectorShown()) showPanel('inspector'); if (d) select(d.f.id, { openSheet: true, focus: 'decide-h' }) } break
+    case 'mark': if (!narrow() && !inspectorShown()) showPanel('inspector'); select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
+    case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!inspectorShown()) showPanel('inspector'); pendingFocus = 'decide-h'; render() } break
     case 'step': step(Number(el.dataset.d) as 1 | -1); break
     case 'next-open': goNextOpen(); break
     case 'filter': state.filter = el.dataset.v as Filter; render(); break
@@ -996,7 +1003,7 @@ app.addEventListener('click', e => {
     case 'page-go': { state.page = Number(el.dataset.p); state.view = 'page'; const first = orderedFindings().find(x => x.locator.page === state.page); pendingFocus = `pg-${state.page}`; if (first) select(first.id, { focus: `pg-${state.page}` }); else render() } break
     case 'zoom': { const z = state.zoom === 'fit' ? 1 : state.zoom; state.zoom = Math.min(3, Math.max(0.5, z + Number(el.dataset.d))); render(); announce(`Zoom ${Math.round(state.zoom * 100)} Prozent`) } break
     case 'fit': state.zoom = 'fit'; render(); announce('An Breite angepasst'); break
-    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; prefs[p] = !prefs[p]; savePrefs(); if (p === 'list' && prefs.list) pendingFocus = 'q-find'; render() } break
+    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; const shown = p === 'list' ? listShown() : inspectorShown(); if (shown) { prefs[p] = false; savePrefs() } else showPanel(p); if (p === 'list' && prefs.list) pendingFocus = 'q-find'; render() } break
     case 'sheet': openSheet(el.dataset.sheet as 'list' | 'inspector', el.dataset.key!); break
     case 'sheet-close': closeSheet(); break
     case 'recent-all': showAllRecent = true; pendingFocus = state.recent[3] ? `recent-${state.recent[3].id}` : null; render(); break
@@ -1087,7 +1094,8 @@ document.addEventListener('keydown', e => {
   }
 })
 let resizeTimer = 0
+let wasTight = tightQuery.matches
 let wasNarrow = narrow()
-window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); if (!wasNarrow) state.sheet = null; render() } else void paintPages() }, 150) })
+window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); if (!wasNarrow) state.sheet = null; render() } else if (tightQuery.matches !== wasTight) { wasTight = tightQuery.matches; render() } else void paintPages() }, 150) })
 
 void boot()

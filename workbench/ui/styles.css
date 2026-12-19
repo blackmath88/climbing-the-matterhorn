@@ -380,7 +380,7 @@ label:has(+ #file:focus-visible), label:has(+ #version-file:focus-visible) { out
 }
 .vp-note .i { width: 16px; height: 16px; color: var(--text-2); }
 .vp-note .link { white-space: nowrap; }
-.vp-toolbar { position: absolute; z-index: 3; left: 50%; bottom: var(--s4); transform: translateX(-50%); border-radius: var(--r-capsule); padding: var(--s1); max-width: calc(100% - 24px); }
+.vp-toolbar { position: absolute; z-index: 3; left: 50%; bottom: var(--s4); transform: translateX(-50%); border-radius: var(--r-capsule); padding: var(--s1); max-width: calc(100% - 24px); width: max-content; }
 .vp-toolbar .toolbar { display: flex; align-items: center; gap: 2px; }
 .vp-toolbar .seg { border-radius: var(--r-capsule); flex: none; }
 .vp-toolbar .seg::before, .vp-toolbar .seg button { border-radius: var(--r-capsule); }
@@ -733,9 +733,23 @@ body[data-screen="review"] .topbar-inner, body[data-screen="iterate"] .topbar-in
 }
 
 /* narrow tablets: with list and explanation both open, the list floats over the page instead of squeezing it */
-@media (max-width: 1099px) and (min-width: 820px) {
-  .review { position: relative; }
-  .review.has-list.has-inspector { grid-template-columns: minmax(0, 1fr) 340px; }
-  .review.has-list.has-inspector .findings-panel { position: absolute; z-index: 6; left: 0; top: 0; bottom: 0; width: 300px; }
-}
 @media (max-width: 1099px) { .pages { display: none; } .viewport.has-rail .vp-scroll { padding-left: var(--s4); } }
+
+/* The toolbar follows the width of the page area, not the window: with both panels open the stage can be narrow on a wide screen. */
+.viewport { container: vp / inline-size; }
+@container vp (max-width: 400px) { .tb-zoom-part { display: none; } }
+@container vp (max-width: 600px) {
+  .vp-toolbar .seg .seg-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vp-toolbar .seg button { padding: 0 10px; }
+}
+/* A narrow page area keeps the page itself: the thumbnail rail gives way, and the taller summary gets room above the page. */
+@container vp (max-width: 640px) {
+  .pages { display: none; }
+  .viewport.has-rail .vp-scroll { padding-left: var(--s4); }
+}
+@media (min-width: 820px) {
+  @container vp (max-width: 600px) {
+    .vp-scroll { padding-top: 136px; scroll-padding-top: 160px; }
+    .sum-text { font-size: 14px; }
+  }
+}

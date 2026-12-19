@@ -376,16 +376,52 @@ async function regressions() {
 
 // Phone widths with touch: the layout keeps its width and the navigation stays reachable.
 async function tablet820() {
-  const ctx = await browser.newContext({ viewport: { width: 820, height: 1100 }, locale: 'de-CH' })
-  const page = steady(await ctx.newPage())
-  await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
-  await page.locator('.sum-text').waitFor({ timeout: 60_000 })
-  if (!(await page.locator('.findings-panel').count())) await page.locator('[data-key="tg-list"]').click()
-  await page.locator('.paper.painted').waitFor({ timeout: 15_000 })
-  const paperW = (await page.locator('.paper').boundingBox())?.width ?? 0
-  const sum = await page.locator('.vp-summary').boundingBox(), insp = await page.locator('.inspector').boundingBox()
-  check('820 px, Liste und Erklärung offen: Seite bleibt lesbar, nichts überlappt', paperW >= 300 && !!sum && !!insp && sum.x + sum.width <= insp.x + 1, `Seite ${Math.round(paperW)} px`)
-  await ctx.close()
+  // Below 1100 px list and explanation take turns: the last one opened stays, the page keeps its room.
+  for (const [w, h] of [[820, 1100], [1024, 768]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'de-CH' })
+    const page = steady(await ctx.newPage())
+    await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+    await page.locator('.sum-text').waitFor({ timeout: 60_000 })
+    await page.locator('.paper.painted').waitFor({ timeout: 15_000 })
+    const panels = async () => [await page.locator('.findings-panel').count(), await page.locator('.inspector').count()].join('/')
+    if (await page.locator('.findings-panel').count()) await page.locator('[data-key="tg-list"]').click()
+    if (!(await page.locator('.inspector').count())) await page.locator('[data-key="tg-inspector"]').click()
+    await page.locator('[data-key="tg-list"]').click(); await page.waitForTimeout(300)
+    const listTurn = await panels()
+    await page.locator('[data-key="tg-inspector"]').click(); await page.waitForTimeout(300)
+    const inspTurn = await panels()
+    check(`${w} px: Liste und Erklärung wechseln sich ab`, listTurn === '1/0' && inspTurn === '0/1', `Liste ${listTurn} · Erklärung ${inspTurn}`)
+    const paperW = (await page.locator('.paper').boundingBox())?.width ?? 0
+    // The selected marker is visible: the topmost element at its centre belongs to the marker, nothing covers it.
+    await page.locator('.mk').first().scrollIntoViewIfNeeded()
+    const covered = await page.evaluate(() => { const m = document.querySelector('.mk'); if (!m) return 'keine Markierung'; const r = m.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 6)); return t && (m.contains(t) || t.closest('.paper')) ? '' : (t?.className || t?.tagName || 'nichts') })
+    const sum = await page.locator('.vp-summary').boundingBox(), insp = await page.locator('.inspector').boundingBox()
+    check(`${w} px: Seite lesbar, Markierung frei, nichts überlappt`, paperW >= 300 && !covered && !!sum && !!insp && sum.x + sum.width <= insp.x + 1, `Seite ${Math.round(paperW)} px ${covered}`)
+    await ctx.close()
+  }
+  // From 1100 px both panels fit; the page toolbar follows the width of the page area and stays inside it.
+  for (const [w, h] of [[1100, 800], [1200, 800], [1440, 900]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'de-CH' })
+    const page = steady(await ctx.newPage())
+    await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+    await page.locator('.sum-text').waitFor({ timeout: 60_000 })
+    if (!(await page.locator('.findings-panel').count())) await page.locator('[data-key="tg-list"]').click()
+    if (!(await page.locator('.inspector').count())) await page.locator('[data-key="tg-inspector"]').click()
+    await page.waitForTimeout(400)
+    const bad = await page.evaluate(() => {
+      const t = document.querySelector('.vp-toolbar')?.getBoundingClientRect(), vp = document.querySelector('.viewport')?.getBoundingClientRect()
+      if (!t || !vp) return ['keine Leiste']
+      const out = [...document.querySelectorAll('.vp-toolbar button')].filter(b => getComputedStyle(b).display !== 'none').filter(b => { const r = b.getBoundingClientRect(); return r.right > t.right + 1 || r.left < t.left - 1 || r.right > vp.right + 1 || r.left < vp.left - 1 }).map(b => b.getAttribute('aria-label') ?? b.textContent)
+      if (t.left < vp.left - 1 || t.right > vp.right + 1) out.push('Leiste ragt aus der Seitenfläche')
+      return out
+    })
+    const both = (await page.locator('.findings-panel').count()) + (await page.locator('.inspector').count())
+    check(`${w} px, beide Bereiche offen: Seitenleiste passt in die Seitenfläche`, both === 2 && bad.length === 0, `${both} Bereiche ${bad.join(' | ')}`)
+    await page.locator('.paper.painted').waitFor({ timeout: 15_000 })
+    const sumBox = await page.locator('.vp-summary').boundingBox(), paperBox = await page.locator('.paper').boundingBox()
+    check(`${w} px, beide Bereiche offen: Zusammenfassung lässt die Seite frei, Seite ≥ 300 px`, !!sumBox && !!paperBox && sumBox.y + sumBox.height <= paperBox.y + 1 && paperBox.width >= 300, sumBox && paperBox ? `Abstand ${Math.round(paperBox.y - sumBox.y - sumBox.height)} px · Seite ${Math.round(paperBox.width)} px` : '')
+    await ctx.close()
+  }
 }
 
 async function narrow320() {

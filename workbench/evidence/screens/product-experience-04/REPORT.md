@@ -89,19 +89,21 @@ The references are blackmath88/foldkit-ui-agent Glass 06/07 (`f5afa3c`). Lichtbi
 ## Tests
 
 - `npm run typecheck` passes.
-- Journey: 64/64, axe clean. New checks: manual note (no green, focus, undo), page rail moves document and selection, all-deferred way back, and no impossible instruction without proposals (fixture 03).
-- Unit tests: see `CHECKPOINTS.md` for the run that belongs to the final commit.
+- Journey: 87/87 on the final commit, axe clean. Checks added during PX04: manual note (no green, focus, undo), page rail moves document and selection, all-deferred way back, no impossible instruction without proposals (fixtures 03 and 07), touch widths 320/401/412/430/600 (layout width, navigation, toolbar), list and explanation taking turns at 820/1024 px, and the toolbar inside the page area at 1100/1200/1440 px with both panels.
+- Unit tests 79/79 (workbench), typecheck clean. Screens light and dark at five widths, no horizontal overflow.
 
 ## Independent review (Astra, GPT-6.3)
 
 - **Baseline (PX03):** 76/100, no P0. Three P1s: an impossible instruction without proposals, no way to record a manual judgement, and XMP preservation blind spots. Astra independently confirmed the PX03 focus fixes and confirmed that the XMP retest-3 items are implemented.
 - **Visual selection:** C. Details above.
-- **Implementation review and final acceptance:** see `CHECKPOINTS.md`.
+- **Implementation reviews:** 84 → 87 → 87 → 86, each REJECT for responsive P1s (phone toolbar widths, narrow tablet panels), all fixed and re-tested; details and verified fixes in `CHECKPOINTS.md`. Trust boundaries held in every round: original hashes matched, stale or mismatched approvals and empty builds return 409, no external requests, no false green.
+- **Final acceptance:** see the last row of `CHECKPOINTS.md`.
 
 ## Remaining limitations
 
 - **XMP residual risk (engine, not changed here):** the custom parser loses the link between language and value, ignores metadata attached under a title during comparison, and misses an unbound Unicode prefix. Preservation is incomplete; see Astra's baseline report.
 - **Manual notes are local** (localStorage, like "Zurückstellen"). They are not in the case history and not in the report.
+- **Below 1100 px only one side panel at a time.** List and explanation take turns; with a narrow page area the zoom buttons give way to the +/− keys.
 - **The margin lane appears only from 1240 px of document width.** Below that, the label sits above the place and steps aside under the pointer.
 - **Browsers:** Chromium only (Playwright). No screen-reader run with real assistive technology.
 - **The fallback font on Linux** still collapses weights 500 and 600. Bundling a font needs the owner's decision.
