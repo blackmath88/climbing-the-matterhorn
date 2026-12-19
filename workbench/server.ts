@@ -335,7 +335,7 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
   const target = resolve(UI, rel)
   const file = target.startsWith(UI + '/') && existsSync(target) ? target : join(UI, 'index.html')
   if (!existsSync(file)) return json(res, 503, { error: 'Oberfläche nicht gebaut: npm run workbench:build' })
-  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' }
+  const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp' }
   res.writeHead(200, { ...SECURITY, 'content-type': types[extname(file)] ?? 'application/octet-stream' })
   res.end(await readFile(file))
 }

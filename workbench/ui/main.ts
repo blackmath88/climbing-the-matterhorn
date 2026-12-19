@@ -2,6 +2,7 @@
 // Screens: Öffnen → Analyse → Prüfen → Ergebnis → Rückfragen. Review rules live in review-model.ts,
 // interface primitives in primitives.ts; this file owns state, server calls and screen composition.
 import './styles.css'
+import './studies.css'
 import * as pdfjs from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { counts, describeOp, isApproved, compareVersions } from '../domain/decisions.ts'
@@ -37,6 +38,7 @@ function applyPrefs() {
   root.dataset.surfaces = prefs.surfaces
 }
 applyPrefs()
+{ const st = new URLSearchParams(location.search).get('study'); if (st) document.documentElement.dataset.study = st }
 
 // ---------- state ----------
 
@@ -316,6 +318,8 @@ function render() {
   const sheetOpen = state.sheet !== null
   sheetEnter = sheetOpen && state.sheet !== renderedSheet
   renderedSheet = state.sheet
+  // The backdrop reads the screen: photography is prominent when opening, subtle in review, deliberate at completion.
+  document.body.dataset.screen = state.screen
   app.innerHTML = `${header()}<main id="main" tabindex="-1" class="screen screen-${state.screen}" ${sheetOpen ? 'inert' : ''}>${screen()}</main>${sheetOpen ? sheetLayer() : ''}`
   for (const [k, top, left] of scrollers) { const el = app.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (el) { el.scrollTop = top; el.scrollLeft = left } }
   travelThumbs()
