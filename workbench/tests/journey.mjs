@@ -41,6 +41,8 @@ async function desktop() {
   check('Erster Blick: Dokument zuerst, Liste zu', !(await page.locator('.findings-panel').count()) && await page.locator('.paper canvas').isVisible())
   check('Erster Blick: ein Satz sagt, was zu tun ist', /Vorschläge? warte|Stellen? prüfen/.test(await page.locator('.sum-text').innerText()), await page.locator('.sum-text').innerText())
   check('Fokus nach der Analyse auf der Zusammenfassung', await page.evaluate(() => document.activeElement?.getAttribute('data-key')) === 'sum-h')
+  // Markers and label appear with their page (never over a blank sheet): wait for the page to be drawn.
+  await page.locator('.paper.painted').waitFor({ timeout: 15_000 })
   check('Erster Befund liegt auf der Seite', await page.locator('.hl').count() === 1 && await page.locator('.callout').isVisible())
   const marks = await page.locator('.mk').count()
   check('Weitere Stellen der Seite als Knöpfe markiert', marks >= 1, `${marks} Marker`)
@@ -151,7 +153,10 @@ async function desktop() {
   if (await page.locator('.pages .pg').count() > 1) {
     await page.locator('[data-key="pg-1"]').click(); await page.waitForTimeout(400)
     const pageLabel = await page.locator('.tb-label').innerText()
-    check('Seitenleiste: Seite 2 zeigt Seite 2 und wählt ihre erste Stelle', /Seite 2/.test(pageLabel) && await page.locator('.finding[aria-current="true"] .f-page, .finding[aria-current="true"]').count() === 1, pageLabel)
+    const inPage2 = await page.locator('#finding-groups section', { has: page.locator('#g-p1') }).locator('.finding[aria-current="true"]').count()
+    const hasPlaces = await page.locator('#g-p1').count() > 0
+    const honest = hasPlaces ? inPage2 === 1 && await page.locator('.hl').count() === 1 : /keine markierten Stellen/.test(await page.locator('.vp-note').innerText().catch(() => ''))
+    check('Seitenleiste: Seite 2 zeigt Seite 2, Auswahl und Hinweis stimmen', /Seite 2/.test(pageLabel) && honest, `${pageLabel} · Stellen auf Seite 2: ${hasPlaces ? 'ja' : 'nein'} · gewählt dort: ${inPage2}`)
     await page.locator('[data-key="pg-0"]').click(); await page.waitForTimeout(300)
   }
   // Responsive: desktop -> phone -> desktop keeps the selected finding and every decision.
@@ -269,7 +274,9 @@ async function unsupported() {
     await page.locator('body').click({ position: { x: 600, y: 500 } })
     await page.keyboard.press('n'); await page.waitForTimeout(300)
     const said = (await page.locator('[aria-live]').allInnerTexts()).join(' ')
-    check(`Ohne Vorschläge (${fx}): klarer nächster Schritt, keine unmögliche Anweisung`, !/Übernehmen Sie mindestens/.test(said) && (await page.locator('[data-key="sum-iterate"]').isVisible() || /nichts gefunden/.test(sentence)), `${sentence} · ${said.slice(0, 120)}`)
+    await page.locator('[data-key="sum-list"]').click(); await page.waitForTimeout(200)
+    const buildNote = await page.locator('#build-note').innerText()
+    check(`Ohne Vorschläge (${fx}): klarer nächster Schritt, keine unmögliche Anweisung`, !/Übernehmen Sie mindestens/.test(said + buildNote) && (await page.locator('[data-key="sum-iterate"]').isVisible() || /nichts gefunden/.test(sentence)), `${sentence} · ${said.slice(0, 120)}`)
     await page.screenshot({ path: join(OUT, 'c-no-proposals-desktop.png') })
     break
   }
@@ -297,6 +304,11 @@ async function regressions() {
   const tallyOpen = await page.locator('.tally-item[data-signal="open"]').innerText()
   const tallyParked = await page.locator('.tally-item[data-signal="deferred"]').innerText()
   check('Alles zurückgestellt: die Zusammenfassung zeigt den Weg zurück', await page.locator('[data-key="sum-deferred"]').isVisible() && !(await page.locator('[data-key="sum-build"]').count()))
+  // Both panels hidden: the way back still lands on the explanation, never on <main>.
+  await page.locator('[data-key="tg-list"]').click(); await page.locator('[data-key="tg-inspector"]').click(); await page.waitForTimeout(200)
+  await page.locator('[data-key="sum-deferred"]').click(); await page.waitForTimeout(300)
+  check('Alles zurückgestellt, beide Bereiche zu: Fokus auf der Erklärung', await page.evaluate(() => document.activeElement?.getAttribute('data-key')) === 'decide-h' && await page.locator('.inspector').isVisible())
+  await page.locator('[data-key="tg-list"]').click(); await page.waitForTimeout(200)
   check('Alles zurückgestellt: Kopfzeile und Zähler stimmen überein', stepOpen === '0' && /^0 offen/.test(tallyOpen) && tallyParked.startsWith(stepParked + ' '), `${stepOpen}/${stepParked} · ${tallyOpen} · ${tallyParked}`)
   await page.setViewportSize({ width: 320, height: 700 })
   await page.waitForTimeout(300)
@@ -319,7 +331,7 @@ async function regressions() {
   await page.getByRole('button', { name: /^(Übernehmen|Änderung übernehmen)$/ }).click()
   await page.locator('[data-key="build"]').click()
   await page.locator('.result h1').waitFor({ timeout: 120_000 })
-  const resolvedCount = await page.locator('.rblock').first().locator('li').count()
+  const resolvedCount = await page.locator('.rblock', { has: page.getByRole('heading', { name: /Nachweislich behoben/ }) }).locator('li').count()
   const greenEmpty = resolvedCount === 0 && await page.locator('.rblock[data-signal="verified"]').count() > 0
   const alarmEmpty = await page.locator('.rblock[data-signal="failed"]:not(:has(li))').count()
   check('Leere Gruppen ohne Alarmzeichen', alarmEmpty === 0, String(alarmEmpty))
@@ -362,8 +374,24 @@ async function regressions() {
   await m.close()
 }
 
+// 320 px touch: the layout stays 320 px wide and the navigation stays reachable.
+async function narrow320() {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'de-CH' })
+  const page = steady(await ctx.newPage())
+  page.on('pageerror', e => errors.push(String(e)))
+  await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await page.locator('.sum-text').waitFor({ timeout: 60_000 }); await page.waitForTimeout(600)
+  const width = await page.evaluate(() => document.documentElement.scrollWidth)
+  const bar = await page.locator('[data-key="m-list"]').boundingBox()
+  check('320 px Touch: Layout bleibt 320 px breit, Navigation erreichbar', width <= 320 && !!bar && bar.y + bar.height <= 700, `${width}px · Leiste ${bar ? Math.round(bar.y) : '–'}`)
+  await page.locator('[data-key="m-list"]').tap(); await page.locator('.sheet .finding').first().waitFor({ timeout: 5000 })
+  check('320 px Touch: Liste öffnet als Blatt', await page.locator('.sheet .finding').count() > 0)
+  await ctx.close()
+}
+
 try {
   await desktop()
+  await narrow320()
   await mobile()
   await unsupported()
   await regressions()

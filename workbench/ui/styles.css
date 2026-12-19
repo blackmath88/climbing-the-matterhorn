@@ -624,6 +624,8 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .screen-result, .screen-iterate, .screen-open { padding: 0 var(--s4) 48px; }
 }
 @media (max-width: 400px) {
+  .tb-zoom-part { display: none; }
+  .vp-toolbar { overflow: hidden; }
   .step-parked { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .steps li { min-width: 0; } .steps button { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
   .vp-toolbar .seg .seg-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -659,7 +661,7 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
 /* ---------- PX04 · editorial photographic workspace ----------
    Photography is atmosphere only: a framed plate when opening, a veiled trace behind the review, a plate at completion.
    The document, the inspector and all text sit on opaque surfaces. Photos: photos/PHOTOS.md. */
-.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
 .bd-photo, .bd-veil { position: absolute; inset: 0; }
 .bd-photo { opacity: 0; background: url('./photos/gipfel-nacht.webp') center 40% / cover no-repeat; transition: opacity 600ms var(--spring); }
 body:is([data-screen="review"], [data-screen="iterate"]) .bd-photo { opacity: .5; filter: blur(48px) saturate(140%); transform: scale(1.1); }

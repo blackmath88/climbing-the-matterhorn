@@ -194,3 +194,25 @@ The four steps, the decision rules, the approval binding, the engine, the verifi
   - checked by a new journey check and a direct 320 px check.
   - Codex did not re-run after this last fix.
 - **Journey:** 58 checks, axe clean.
+
+## Round 5 · PX04, editorial photographic workspace (2026-12-19)
+
+**Mission (owner):** a visually distinctive app that ordinary Swiss administration staff can use without training. Three visual studies, an independent judge (Astra, GPT-6.3) picks the winner, then implement only the winner. Photography is prominent when opening, subtle in review and deliberate at completion. Dark purple accent, Swiss German, system sans.
+
+**Adopted:** study C (editorial, floating modules), plus the points from the baseline review:
+- next steps without proposals;
+- manual judgement as a local note;
+- the all-deferred way back;
+- plain-language headings;
+- the empty alt-text hint;
+- markers waiting for their page;
+- the page rail;
+- the label stepping aside;
+- unresolved items first in the result.
+
+**Declined:**
+- **Shipping several themes:** only C ships.
+- **Glass over photography for text surfaces:** the document, inspector and lists stay opaque.
+- **Photography during review beyond a veiled trace:** it would compete with the document.
+
+**Details:** `evidence/screens/product-experience-04/REPORT.md` and `CHECKPOINTS.md`.

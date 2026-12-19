@@ -495,7 +495,8 @@ function findingsList(v: Version, f: Finding | null) {
 
 function buildButton(v: Version) {
   const c = counts(v)
-  return `<p class="build-note" id="build-note">${c.approved ? `${c.approved} übernommene Änderung${c.approved > 1 ? 'en' : ''} werden in eine Kopie geschrieben und unabhängig geprüft.` : 'Übernehmen Sie mindestens einen Vorschlag.'}</p>${Button({ label: 'Kopie erstellen und prüfen', act: 'build', key: 'build', kind: 'primary', disabled: !c.approved, describedby: 'build-note', trailing: 'arrowR' })}`
+  const anyProposal = items().some(x => x.s && reviewStatus(x.f, x.s) !== 'manual')
+  return `<p class="build-note" id="build-note">${c.approved ? `${c.approved} übernommene Änderung${c.approved > 1 ? 'en' : ''} werden in eine Kopie geschrieben und unabhängig geprüft.` : anyProposal ? 'Übernehmen Sie mindestens einen Vorschlag.' : 'Keine Vorschläge zum Übernehmen. Eine Kopie entsteht nur aus übernommenen Änderungen.'}</p>${Button({ label: 'Kopie erstellen und prüfen', act: 'build', key: 'build', kind: 'primary', disabled: !c.approved, describedby: 'build-note', trailing: 'arrowR' })}`
 }
 
 /** The counts behind the first-look sentence. */
@@ -536,7 +537,9 @@ function documentViewport(a: Analysis, f: Finding | null) {
   const regions = f?.kind === 'reading-order' ? a.readingOrder.filter(r => r.page === page) : []
   const pct = (b: { x: number; y: number; w: number; h: number }) => size ? `left:${(b.x / size.width) * 100}%;top:${(b.y / size.height) * 100}%;width:${(b.w / size.width) * 100}%;height:${(b.h / size.height) * 100}%` : ''
   const zoomLabel = state.zoom === 'fit' ? 'Breite' : `${Math.round(state.zoom * 100)} %`
-  const note = !f || state.view !== 'page' ? '' : f.locator.page === undefined
+  const nothingHere = state.view === 'page' && !orderedFindings().some(x => x.locator.page === page)
+  const note = nothingHere && f?.locator.page !== undefined ? `<p class="vp-note" role="status">${I.info}<span>Auf Seite ${page + 1} gibt es keine markierten Stellen. Ausgewählt bleibt Stelle ${orderedFindings().indexOf(f) + 1} auf Seite ${f.locator.page + 1}.</span></p>`
+    : !f || state.view !== 'page' ? '' : f.locator.page === undefined
     ? `<div class="vp-note">${I.tree}<span>${f.kind.startsWith('title') || f.kind === 'language-missing' || f.kind === 'pdfua-identifier-missing' ? 'Unsichtbar auf der Seite: Dokumentangaben.' : 'Betrifft das ganze Dokument.'}</span><button type="button" class="link" data-act="view" data-v="structure" data-key="note-structure">Struktur zeigen</button></div>`
     : !box && f.kind !== 'reading-order' ? `<p class="vp-note">${I.info}<span>Für diesen Befund ist keine genaue Position bekannt.</span></p>` : ''
   const toolbar = Material('bar', Toolbar('Ansicht', `
@@ -822,7 +825,7 @@ function resultScreen() {
   const fItem = (f: Finding) => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : 'reason' in f.state ? esc(f.state.reason) : ''}</span>${f.state._tag !== 'Resolved' ? `<em>${esc(f.nextAction)}</em>` : verifierOf(f) && verifierOf(f) !== shared ? `<em class="mono">${esc(verifierOf(f))}</em>` : ''}</div>${reopen(f)}</li>`
   let n = 0
   const block = (title: string, sig: Signal, list: string[], empty: string, note = '') => { const id = `rb-${++n}`; // An empty group is never green or alarming: it was checked and nothing is in it, unless it could not be checked.
-    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${note && list.length && !stale ? `<p class="rblock-note mono">Nachgeprüft mit ${esc(note)}</p>` : ''}${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
+    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" ${!list.length && sig !== 'unverified' ? 'data-empty="true"' : ''} aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${note && list.length && !stale ? `<p class="rblock-note mono">Nachgeprüft mit ${esc(note)}</p>` : ''}${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
   const worse = v ? [...v.worse.map(d => `<li><div class="r-text"><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></div></li>`), ...r.findings.filter(f => f.state._tag === 'New').map(fItem)] : []
   return `<div class="result">
     <div class="plate plate-lake result-plate" aria-hidden="true"></div>
@@ -842,12 +845,15 @@ function resultScreen() {
       <a class="btn btn-plain" href="/api/cases/${state.c!.id}/files/original/${r.original.sha256}" target="_blank" rel="noopener" data-key="dl-orig">${I.doc}<span>Original</span></a>`, 'downloads')}
     <p id="handed" class="muted small" role="status"></p>
     <div class="rgrid">
-      ${v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
-      ${block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.')}
-      ${block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : ''}</span><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.')}
-      ${block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', shared)}
-      ${block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.')}
-      ${block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : state.deferred.has(s.findingId) ? 'Zurückgestellt' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.')}
+      ${/* groups with content first, in this order; checked-and-empty groups follow. A failed comparison is never empty: it stays up. */''}
+      ${[
+      v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.'),
+      block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.'),
+      block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : ''}</span><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.'),
+      block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', shared),
+      block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.'),
+      block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : state.deferred.has(s.findingId) ? 'Zurückgestellt' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.')
+      ].sort((x, y) => Number(x.includes('data-empty')) - Number(y.includes('data-empty'))).join('')}
     </div>
     ${v && v.unmasked.length ? Notification({ tone: 'info', text: `Neu sichtbar: ${v.unmasked.map(d => d.label).join(', ')}. veraPDF prüft das erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.` }) : ''}
     <details class="evidence"><summary>Erhalt und Nachweis im Detail</summary>
@@ -975,7 +981,7 @@ app.addEventListener('click', e => {
     case 'select': select(el.dataset.id!, { openSheet: true, focus: `f-${el.dataset.id}` }); break
     case 'note': if (f && !s) { state.noted.set(f.id, el.dataset.note as 'ok' | 'issue'); saveNoted(); settleId = f.id; announce(`${f.title}: ${NOTE_LABEL[el.dataset.note as 'ok' | 'issue']}`); pendingFocus = 'next-open'; render() } break
     case 'unnote': if (f) { state.noted.delete(f.id); saveNoted(); announce(`${f.title}: Notiz entfernt`); pendingFocus = 'note-ok'; render() } break
-    case 'first-deferred': { const d = items().find(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)); if (d) select(d.f.id, { openSheet: true, focus: 'decide-h' }) } break
+    case 'first-deferred': { const d = items().find(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)); if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } if (d) select(d.f.id, { openSheet: true, focus: 'decide-h' }) } break
     case 'mark': if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
     case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!prefs.inspector) { prefs.inspector = true; savePrefs() } pendingFocus = 'decide-h'; render() } break
     case 'step': step(Number(el.dataset.d) as 1 | -1); break
@@ -1070,7 +1076,7 @@ document.addEventListener('keydown', e => {
     case 'e': if (s) press('edit'); break
     case 'r': if (s) press('reject'); break
     case 's': if (f) press('defer'); break
-    case 'u': if (s) press('reopen'); break
+    case 'u': if (s) press('reopen'); else if (f && state.noted.has(f.id)) press('unnote'); break
     case 'f': e.preventDefault(); state.zoom = 'fit'; render(); break
     case '+': press('zoom-in'); break
     case '-': press('zoom-out'); break
