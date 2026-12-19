@@ -60,6 +60,8 @@ type State = {
   filter: Filter
   query: string
   deferred: Set<string>
+  /** The reviewer's own judgement on a place without a proposal. Local note only: changes no state and verifies nothing. */
+  noted: Map<string, 'ok' | 'issue'>
   editing: { id: string; value: string } | null
   rejecting: { id: string; reason: string } | null
   asking: { findingId: string; question: string; context: string } | null
@@ -72,7 +74,7 @@ type State = {
 }
 const state: State = {
   screen: 'open', ai: { enabled: false }, recent: [], stages: [], buildStages: [], running: null, runTitle: '', localPreview: null, c: null, analyses: {},
-  selected: null, page: 0, zoom: 'fit', view: 'page', filter: 'all', query: '', deferred: new Set(), editing: null, rejecting: null, asking: null, answering: null,
+  selected: null, page: 0, zoom: 'fit', view: 'page', filter: 'all', query: '', deferred: new Set(), noted: new Map(), editing: null, rejecting: null, asking: null, answering: null,
   build: null, error: null, sheet: null, sheetReturn: null, aiDraft: null,
 }
 
@@ -81,6 +83,13 @@ const live = document.getElementById('live')!
 const announce = (msg: string) => { live.textContent = ''; window.setTimeout(() => { live.textContent = msg }, 40) }
 const narrowQuery = window.matchMedia('(max-width: 819px)')
 const narrow = () => narrowQuery.matches
+// Below 1100 px there is room for the page and one panel: list and explanation take turns, the last one opened wins.
+const tightQuery = window.matchMedia('(max-width: 1099px)')
+let tightPrefer: 'list' | 'inspector' = 'inspector'
+const listShown = () => !narrow() && prefs.list && !(tightQuery.matches && prefs.inspector && tightPrefer === 'inspector')
+const inspectorShown = () => !narrow() && prefs.inspector && !(tightQuery.matches && prefs.list && tightPrefer === 'list')
+/** Show a panel and make it the one that stays when space is short. */
+function showPanel(p: 'list' | 'inspector') { tightPrefer = p; if (!prefs[p]) { prefs[p] = true; savePrefs() } }
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // ---------- api ----------
@@ -117,10 +126,17 @@ const items = () => ordered(latest()?.findings ?? []).map(f => ({ f, s: suggesti
 const orderedFindings = (): ReadonlyArray<Finding> => items().map(x => x.f)
 const selectedFinding = (): Finding | null => orderedFindings().find(f => f.id === state.selected) ?? orderedFindings()[0] ?? null
 const deferKey = () => `pdfcheck.deferred.${state.c?.id}.${latest()?.sha256}`
-function loadDeferred() { try { state.deferred = new Set(JSON.parse(localStorage.getItem(deferKey()) ?? '[]') as string[]) } catch { state.deferred = new Set() } }
+function loadDeferred() {
+  try { state.deferred = new Set(JSON.parse(localStorage.getItem(deferKey()) ?? '[]') as string[]) } catch { state.deferred = new Set() }
+  try { state.noted = new Map(JSON.parse(localStorage.getItem(`${deferKey()}.noted`) ?? '[]') as Array<[string, 'ok' | 'issue']>) } catch { state.noted = new Map() }
+}
+function saveNoted() { try { localStorage.setItem(`${deferKey()}.noted`, JSON.stringify([...state.noted])) } catch { /* visit only */ } }
+const NOTE_LABEL = { ok: 'Ihre Notiz: in Ordnung', issue: 'Ihre Notiz: bleibt offen' } as const
+/** Status line with the reviewer's note appended, so list, marker and inspector say the same thing. */
+const statusLine = (f: Finding, s: Suggestion | undefined) => { const n = !s ? state.noted.get(f.id) : undefined; return statusText(f, s, state.deferred.has(f.id)) + (n ? ` · ${NOTE_LABEL[n]}` : '') }
 function saveDeferred() { try { localStorage.setItem(deferKey(), JSON.stringify([...state.deferred])) } catch { /* visit only */ } }
 
-const rowSignal = (f: Finding, s: Suggestion | undefined): Signal => reviewSignal(reviewStatus(f, s), state.deferred.has(f.id))
+const rowSignal = (f: Finding, s: Suggestion | undefined): Signal => !s && state.noted.has(f.id) ? 'checked' : reviewSignal(reviewStatus(f, s), state.deferred.has(f.id))
 
 /** Open findings come from the last verified check of this version when there is one, otherwise from the analysis. */
 function currentBuild(v: Version): { result: BuildResult; stale: boolean } | null {
@@ -271,7 +287,7 @@ function select(id: string, opts: { focus?: string; openSheet?: boolean } = {}) 
   else if (opts.focus) pendingFocus = opts.focus
   scrollToHighlight = true
   render()
-  if (f) announce(`${f.title}. ${statusText(f, suggestionFor(f), state.deferred.has(f.id))}.`)
+  if (f) announce(`${f.title}. ${statusLine(f, suggestionFor(f))}.`)
 }
 function step(d: 1 | -1) {
   const list = orderedFindings(), i = list.findIndex(x => x.id === selectedFinding()?.id)
@@ -279,20 +295,25 @@ function step(d: 1 | -1) {
   // Focus follows to a control that exists: the list row when the list is open, else the inspector's own step button.
   if (!next || next.id === selectedFinding()?.id) return
   const ni = list.indexOf(next), atEdge = d > 0 ? ni >= list.length - 1 : ni <= 0
-  const own = state.sheet === 'list' || (!narrow() && prefs.list) ? `f-${next.id}` : null
+  const own = state.sheet === 'list' || listShown() ? `f-${next.id}` : null
   const button = narrow() ? (d > 0 ? 'm-next' : 'm-prev') : atEdge ? 'decide-h' : (d > 0 ? 'next-f' : 'prev-f')
+  // Keyboard stepping with the explanation hidden brings it back, so focus always has a place to land.
+  if (!own && !narrow() && !inspectorShown()) showPanel('inspector')
   select(next.id, { focus: own ?? (state.sheet === 'inspector' ? 'decide-h' : button) })
 }
 function goNextOpen() {
   const id = nextOpen(items(), selectedFinding()?.id ?? null, state.deferred)
-  if (id) select(id, { focus: 'decide-h' })
+  if (id && !narrow() && !inspectorShown()) showPanel('inspector')
+  // On the phone the explanation opens as its sheet, also from inside the list sheet.
+  if (id) select(id, { focus: 'decide-h', openSheet: narrow() })
   else {
     const v = latest(), canBuild = !!v && counts(v).approved > 0, deferred = items().some(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id))
-    announce(`Keine offenen Befunde mehr${deferred ? ' ausser zurückgestellten' : ''}. ${canBuild ? 'Sie können die Kopie erstellen.' : 'Übernehmen Sie mindestens einen Vorschlag, um eine Kopie zu erstellen.'}`)
+    const anyProposal = items().some(x => x.s && reviewStatus(x.f, x.s) !== 'manual')
+    announce(`Keine offenen Befunde mehr${deferred ? ' ausser zurückgestellten' : ''}. ${canBuild ? 'Sie können die Kopie erstellen.' : anyProposal ? 'Übernehmen Sie mindestens einen Vorschlag, um eine Kopie zu erstellen.' : 'Für dieses PDF gibt es keine Vorschläge zum Übernehmen. Die Stellen werden in der Quelle behoben; Rückfragen gehen an die Autorin oder den Autor.'}`)
     if (canBuild) {
       // The summary above the page offers the build once nothing is open; with deferred ones left, the list does.
       if (!deferred) { state.sheet = null; state.view = 'page' }
-      else if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!prefs.list) { prefs.list = true; savePrefs() }
+      else if (narrow()) { state.sheet = 'list'; state.sheetReturn = 'm-list' } else if (!listShown()) showPanel('list')
       pendingFocus = deferred ? 'build' : 'sum-build'; render()
     }
   }
@@ -316,6 +337,8 @@ function render() {
   const sheetOpen = state.sheet !== null
   sheetEnter = sheetOpen && state.sheet !== renderedSheet
   renderedSheet = state.sheet
+  // The backdrop reads the screen: photography is prominent when opening, subtle in review, deliberate at completion.
+  document.body.dataset.screen = state.screen
   app.innerHTML = `${header()}<main id="main" tabindex="-1" class="screen screen-${state.screen}" ${sheetOpen ? 'inert' : ''}>${screen()}</main>${sheetOpen ? sheetLayer() : ''}`
   for (const [k, top, left] of scrollers) { const el = app.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (el) { el.scrollTop = top; el.scrollLeft = left } }
   travelThumbs()
@@ -359,7 +382,7 @@ function header() {
     ${inCase ? `<div class="doc-title"><p class="doc-name" title="${esc(v.fileName)}">${esc(v.fileName)}</p><p class="doc-sub"><span class="num">Fassung ${state.c!.versions.length}</span> · <span class="num">${(v.bytes / 1024).toFixed(0)} KB</span> · <span class="doc-state" data-signal="${documentSignal(v.state._tag)}">${esc(docText)}</span></p></div>` : '<div class="doc-title"></div>'}
     ${inCase ? `<nav class="steps" aria-label="Arbeitsschritte"><ol style="--i:${Math.max(0, steps.findIndex(([s]) => s === state.screen))};--n:${steps.length}" data-seg="steps">${steps.map(([s, label]) => `<li><button type="button" data-act="go" data-screen="${s}" data-key="step-${s}" ${state.screen === s ? 'aria-current="step"' : ''} ${enabled(s) ? '' : 'disabled'}><span class="step-label">${label}</span>${s === 'review' && (open || parked) && v?.state._tag !== 'Blocked' ? `<span class="step-count"><span class="sr-only">, </span><span class="num">${open}</span><span class="step-word"> offen</span>${parked ? `<span class="step-parked"><span class="sr-only">, </span>${Mark('deferred')}<span class="num">${parked}</span><span class="sr-only"> zurückgestellt</span></span>` : ''}</span>` : ''}</button></li>`).join('')}</ol></nav>` : ''}
     <div class="bar-end">
-      ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: prefs.list, data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: prefs.inspector, data: { panel: 'inspector' } }) : ''}
+      ${state.screen === 'review' && !narrow() && v?.state._tag !== 'Blocked' ? IconButton({ icon: 'sidebar', label: 'Befundliste', act: 'toggle-panel', key: 'tg-list', pressed: listShown(), data: { panel: 'list' } }) + IconButton({ icon: 'inspector', label: 'Erklärung und Entscheidung', act: 'toggle-panel', key: 'tg-inspector', pressed: inspectorShown(), data: { panel: 'inspector' } }) : ''}
       ${IconButton({ icon: 'gear', label: 'Darstellung und Tastenkürzel', act: 'prefs', key: 'prefs' })}
     </div>`, { class: 'topbar-inner' })}</header>`
 }
@@ -382,7 +405,7 @@ function openScreen() {
   return `<div class="open">
     <section class="open-main" aria-labelledby="open-h">
       <h1 id="open-h">PDF prüfen</h1>
-      <p class="lead">Sehen Sie, was an einem PDF nicht barrierefrei ist, vergleichen Sie Vorschläge mit dem Original und entscheiden Sie selbst. Das Original bleibt unverändert.</p>
+      <p class="lead">Barrieren im PDF finden, Vorschläge prüfen, selbst entscheiden. Das Original bleibt unverändert.</p>
       ${errorBox()}
       <div class="drop" data-drop>
         <div class="drop-sheet" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -398,6 +421,7 @@ function openScreen() {
         <li>${I.sparkle}<div><strong>KI</strong><span>${esc(aiText)}</span></div></li>
       </ul>
     </section>
+    <div class="plate plate-summit open-plate" aria-hidden="true"></div>
     ${state.recent.length ? `<section class="recent" aria-labelledby="recent-h"><h2 id="recent-h">Zuletzt geprüft</h2><ul class="grouped">${state.recent.slice(0, showAllRecent ? state.recent.length : 3).map(r => `<li><button type="button" class="recent-row" data-act="open-case" data-id="${esc(r.id)}" data-key="recent-${esc(r.id)}">${I.doc}<span class="recent-text"><span class="recent-title">${esc(r.title)}</span><span class="recent-meta">${r.versions} Fassung${r.versions > 1 ? 'en' : ''} · ${esc(r.addedAt ? new Date(r.addedAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }) : '')}</span></span>${I.chevronR}</button></li>`).join('')}</ul>${state.recent.length > 3 && !showAllRecent ? Button({ label: `Alle anzeigen (${state.recent.length})`, act: 'recent-all', key: 'recent-all', kind: 'plain' }) : ''}</section>` : ''}
   </div>`
 }
@@ -439,10 +463,10 @@ function reviewScreen() {
   if (v.state._tag === 'Blocked') return `<div class="analyse"><section class="analyse-main">${blockedPanel(v.state)}</section></div>`
   const f = selectedFinding()
   const n = narrow()
-  return `<div class="review ${!n && prefs.list ? 'has-list' : ''} ${!n && prefs.inspector ? 'has-inspector' : ''}">
-    ${!n && prefs.list ? `<nav class="findings-panel" aria-label="Befunde">${Material('panel', findingsList(v, f), { class: 'panel-inner' })}</nav>` : ''}
+  return `<div class="review ${listShown() ? 'has-list' : ''} ${inspectorShown() ? 'has-inspector' : ''}">
+    ${listShown() ? `<nav class="findings-panel" aria-label="Befunde">${Material('panel', findingsList(v, f), { class: 'panel-inner' })}</nav>` : ''}
     <section class="stage" aria-label="Dokument">${documentViewport(a, f)}</section>
-    ${!n && prefs.inspector ? `<aside class="inspector" aria-label="Erklärung und Entscheidung">${Material('panel', f ? inspector(f, v, a) : '', { class: 'panel-inner' })}</aside>` : ''}
+    ${inspectorShown() ? `<aside class="inspector" aria-label="Erklärung und Entscheidung">${Material('panel', f ? inspector(f, v, a) : '', { class: 'panel-inner' })}</aside>` : ''}
     ${n ? mobileBar(v, f) : ''}
   </div>`
 }
@@ -473,7 +497,7 @@ function findingsList(v: Version, f: Finding | null) {
       ${groups.map(g => `<section class="group" aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${g.label}</h2><ul>${g.rows.map(x => {
         const vd = verdict(x.f.id)
         const extra = vd === 'Resolved' ? `${Mark('verified')}<span>in der Kopie behoben</span>` : vd === 'Persisting' ? `${Mark('warning')}<span>bleibt bestehen</span>` : ''
-        return FindingRow({ id: x.f.id, title: x.f.title, status: statusText(x.f, x.s, state.deferred.has(x.f.id)), signal: rowSignal(x.f, x.s), extra, current: x.f.id === f?.id })
+        return FindingRow({ id: x.f.id, title: x.f.title, status: statusLine(x.f, x.s), signal: rowSignal(x.f, x.s), extra, current: x.f.id === f?.id })
       }).join('')}</ul></section>`).join('')}
       ${!shown.length ? `<p class="list-empty">${all.length ? 'Keine Befunde für diese Auswahl.' : 'Keine Befunde in den geprüften Bereichen. Das ist keine Konformitätsbestätigung.'}</p>` : ''}
     </div>
@@ -482,7 +506,8 @@ function findingsList(v: Version, f: Finding | null) {
 
 function buildButton(v: Version) {
   const c = counts(v)
-  return `<p class="build-note" id="build-note">${c.approved ? `${c.approved} übernommene Änderung${c.approved > 1 ? 'en' : ''} werden in eine Kopie geschrieben und unabhängig geprüft.` : 'Übernehmen Sie mindestens einen Vorschlag.'}</p>${Button({ label: 'Kopie erstellen und prüfen', act: 'build', key: 'build', kind: 'primary', disabled: !c.approved, describedby: 'build-note', trailing: 'arrowR' })}`
+  const anyProposal = items().some(x => x.s && reviewStatus(x.f, x.s) !== 'manual')
+  return `<p class="build-note" id="build-note">${c.approved ? `${c.approved} übernommene Änderung${c.approved > 1 ? 'en' : ''} werden in eine Kopie geschrieben und unabhängig geprüft.` : anyProposal ? 'Übernehmen Sie mindestens einen Vorschlag.' : 'Keine Vorschläge zum Übernehmen. Eine Kopie entsteht nur aus übernommenen Änderungen.'}</p>${Button({ label: 'Kopie erstellen und prüfen', act: 'build', key: 'build', kind: 'primary', disabled: !c.approved, describedby: 'build-note', trailing: 'arrowR' })}`
 }
 
 /** The counts behind the first-look sentence. */
@@ -490,7 +515,7 @@ function summaryCounts() {
   const all = items()
   const open = all.filter(x => reviewStatus(x.f, x.s) === 'open' && !state.deferred.has(x.f.id)).length
   const deferred = all.filter(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)).length
-  const manual = all.filter(x => reviewStatus(x.f, x.s) === 'manual').length
+  const manual = all.filter(x => reviewStatus(x.f, x.s) === 'manual' && !(!x.s && state.noted.has(x.f.id))).length
   // A proposal the reviewer can decide; one waiting on a question to the source counts as manual, not as a proposal.
   const proposals = all.filter(x => x.s && reviewStatus(x.f, x.s) !== 'manual').length
   const decided = all.filter(x => x.s && (reviewStatus(x.f, x.s) === 'accepted' || reviewStatus(x.f, x.s) === 'rejected')).length
@@ -503,11 +528,13 @@ function summaryBar(v: Version) {
   const ready = !c.open && !c.deferred && counts(v).approved > 0
   const n = narrow()
   const meter = c.proposals ? `<span class="sum-meter" aria-hidden="true"><span style="--p:${c.decided / c.proposals}"></span></span><span class="sum-frac num" aria-hidden="true">${c.decided}/${c.proposals}</span>` : ''
-  const listBtn = n ? '' : `<button type="button" class="sum-list" data-act="toggle-panel" data-panel="list" data-key="sum-list" aria-pressed="${prefs.list}">${I.list}<span>Alle Stellen</span><span class="num sum-n">${c.total}</span></button>`
+  const listBtn = n ? '' : `<button type="button" class="sum-list" data-act="toggle-panel" data-panel="list" data-key="sum-list" aria-pressed="${listShown()}">${I.list}<span>Alle Stellen</span><span class="num sum-n">${c.total}</span></button>`
   return `<div class="vp-summary">${Material('bar', `
     ${meter}
     <h2 class="sum-text" tabindex="-1" data-key="sum-h">${esc(summarySentence(c))}${c.proposals ? `<span class="sr-only"> ${c.decided} von ${c.proposals} Vorschlägen entschieden.</span>` : ''}</h2>
-    ${ready ? Button({ label: 'Kopie erstellen', act: 'build', key: 'sum-build', kind: 'primary', trailing: 'arrowR' }) : ''}
+    ${ready ? Button({ label: 'Kopie erstellen', act: 'build', key: 'sum-build', kind: 'primary', trailing: 'arrowR' })
+      : !c.open && c.deferred ? Button({ label: 'Zurückgestellte ansehen', act: 'first-deferred', key: 'sum-deferred', kind: 'secondary' })
+      : !c.proposals && c.total ? Button({ label: 'Rückfragen an die Quelle', act: 'go', key: 'sum-iterate', kind: 'secondary', trailing: 'arrowR', data: { screen: 'iterate' } }) : ''}
     ${listBtn}`, { class: 'sum-inner' })}</div>`
 }
 
@@ -521,7 +548,9 @@ function documentViewport(a: Analysis, f: Finding | null) {
   const regions = f?.kind === 'reading-order' ? a.readingOrder.filter(r => r.page === page) : []
   const pct = (b: { x: number; y: number; w: number; h: number }) => size ? `left:${(b.x / size.width) * 100}%;top:${(b.y / size.height) * 100}%;width:${(b.w / size.width) * 100}%;height:${(b.h / size.height) * 100}%` : ''
   const zoomLabel = state.zoom === 'fit' ? 'Breite' : `${Math.round(state.zoom * 100)} %`
-  const note = !f || state.view !== 'page' ? '' : f.locator.page === undefined
+  const nothingHere = state.view === 'page' && !orderedFindings().some(x => x.locator.page === page)
+  const note = nothingHere && f?.locator.page !== undefined ? `<p class="vp-note" role="status">${I.info}<span>Auf Seite ${page + 1} gibt es keine markierten Stellen. Ausgewählt bleibt Stelle ${orderedFindings().indexOf(f) + 1} auf Seite ${f.locator.page + 1}.</span></p>`
+    : !f || state.view !== 'page' ? '' : f.locator.page === undefined
     ? `<div class="vp-note">${I.tree}<span>${f.kind.startsWith('title') || f.kind === 'language-missing' || f.kind === 'pdfua-identifier-missing' ? 'Unsichtbar auf der Seite: Dokumentangaben.' : 'Betrifft das ganze Dokument.'}</span><button type="button" class="link" data-act="view" data-v="structure" data-key="note-structure">Struktur zeigen</button></div>`
     : !box && f.kind !== 'reading-order' ? `<p class="vp-note">${I.info}<span>Für diesen Befund ist keine genaue Position bekannt.</span></p>` : ''
   const toolbar = Material('bar', Toolbar('Ansicht', `
@@ -543,7 +572,7 @@ function documentViewport(a: Analysis, f: Finding | null) {
   const others = list.filter(x => x.locator.page === page && x.locator.box && x.id !== f?.id)
   const marker = (x: Finding) => {
     const sx = suggestionFor(x), sig = rowSignal(x, sx), no = list.indexOf(x) + 1
-    return `<button type="button" class="mk" data-act="mark" data-id="${esc(x.id)}" data-key="mk-${esc(x.id)}" data-signal="${sig}" data-cat="${categoryOf(x)}" style="${pct(x.locator.box!)}" aria-label="Stelle ${no}: ${esc(x.title)}, ${esc(statusText(x, sx, state.deferred.has(x.id)))}"><span class="mk-badge num" aria-hidden="true">${no}</span></button>`
+    return `<button type="button" class="mk" data-act="mark" data-id="${esc(x.id)}" data-key="mk-${esc(x.id)}" data-signal="${sig}" data-cat="${categoryOf(x)}" style="${pct(x.locator.box!)}" aria-label="Stelle ${no}: ${esc(x.title)}, ${esc(statusLine(x, sx))}"><span class="mk-badge num" aria-hidden="true">${no}</span></button>`
   }
   // One line on the page, tied to the highlight: number, what is wrong, and the proposal. Details stay in the inspector.
   const callout = () => {
@@ -552,13 +581,19 @@ function documentViewport(a: Analysis, f: Finding | null) {
     const val = s && st === 'open' ? opValue(s.op) : ''
     const above = box.y / size.height > 0.06
     const pos = above ? `bottom:calc(${(1 - box.y / size.height) * 100}% + 8px)` : `top:calc(${((box.y + box.h) / size.height) * 100}% + 8px)`
-    return `<div class="callout ${above ? 'is-above' : 'is-below'}" data-act="callout" data-signal="${sig}" style="--x:${(box.x / size.width) * 100}%;${pos}" aria-hidden="true"><span class="co-no num">${list.indexOf(f) + 1}</span><span class="co-title">${esc(f.title)}</span>${val ? `<span class="co-prop">→ ${esc(val.length > 40 ? val.slice(0, 38) + '…' : val)}</span>` : ''}${Mark(sig)}</div>`
+    return `<div class="callout ${above ? 'is-above' : 'is-below'}" data-act="callout" data-signal="${sig}" style="--x:${(box.x / size.width) * 100}%;--y:${(box.y / size.height) * 100}%;${pos}" aria-hidden="true"><span class="co-no num">${list.indexOf(f) + 1}</span><span class="co-title">${esc(f.title)}</span>${val ? `<span class="co-prop">→ ${esc(val.length > 40 ? val.slice(0, 38) + '…' : val)}</span>` : ''}${Mark(sig)}</div>`
   }
   const fitStyle = state.zoom === 'fit' ? '' : `width:${Math.round(size.width * (96 / 72) * state.zoom)}px;`
-  return `<div class="viewport ${note ? 'has-note' : ''}">${n ? note : top(sum + note)}
+  const src = `/api/cases/${state.c!.id}/files/original/${v.sha256}`
+  const rail = !n && a.pages.length > 1 ? `<nav class="pages" aria-label="Seiten">${a.pages.map((pg, i) => {
+    const here = orderedFindings().filter(x => x.locator.page === i)
+    const open = here.filter(x => { const sx = suggestionFor(x); return (reviewStatus(x, sx) === 'open' && !state.deferred.has(x.id)) || (!sx && !state.noted.has(x.id)) }).length
+    return `<button type="button" class="pg ${i === page ? 'is-current' : ''}" data-act="page-go" data-p="${i}" data-key="pg-${i}" ${i === page ? 'aria-current="page"' : ''} aria-label="Seite ${i + 1}${here.length ? `, ${open} von ${here.length} Stellen offen` : ', keine Stellen'}"><span class="pg-sheet" style="aspect-ratio:${pg.width}/${pg.height}"><canvas data-pthumb="${i}" data-src="${esc(src)}" aria-hidden="true"></canvas></span><span class="pg-meta" aria-hidden="true"><span class="num">${i + 1}</span>${open ? `<span class="pg-open num">${open}</span>` : ''}</span></button>`
+  }).join('')}</nav>` : ''
+  return `<div class="viewport ${note ? 'has-note' : ''} ${rail ? 'has-rail' : ''}">${n ? note : top(sum + note)}${rail}
     <div class="vp-scroll" data-scroll="page" tabindex="0" role="region" aria-label="Seite ${page + 1}, visuelle Ansicht">
       ${n ? sum : ''}
-      <div class="paper ${state.zoom === 'fit' ? 'is-fit' : ''}" style="aspect-ratio:${size.width}/${size.height};${fitStyle}">
+      <div class="paper ${state.zoom === 'fit' ? 'is-fit' : ''} ${painted.has(`/api/cases/${state.c!.id}/files/original/${v.sha256}#${page + 1}`) ? 'painted' : ''}" style="aspect-ratio:${size.width}/${size.height};${fitStyle}">
         <canvas data-page="${page}" aria-hidden="true"></canvas>
         ${others.map(marker).join('')}
         ${box ? `<div class="hl" data-cat="${categoryOf(f!)}" style="${pct(box)}"></div>${callout()}` : ''}
@@ -616,19 +651,16 @@ function inspector(f: Finding, v: Version, a: Analysis) {
       <header class="insp-head">
         <div class="insp-top"><p class="eyebrow">${esc(categoryLabel(categoryOf(f)))} · Stelle ${i + 1} von ${list.length}</p><div class="insp-nav">${IconButton({ icon: 'chevronU', label: 'Vorheriger Befund', act: 'step', key: 'prev-f', data: { d: '-1' }, disabled: i <= 0, shortcut: prefs.shortcuts ? 'K' : undefined })}${IconButton({ icon: 'chevronD', label: 'Nächster Befund', act: 'step', key: 'next-f', data: { d: '1' }, disabled: i >= list.length - 1, shortcut: prefs.shortcuts ? 'J' : undefined })}</div></div>
         <h2 tabindex="-1" data-key="decide-h">${esc(f.title)}</h2>
-        ${StatusIndicator(rowSignal(f, s), statusText(f, s, state.deferred.has(f.id)))}
+        ${StatusIndicator(rowSignal(f, s), statusLine(f, s))}
       </header>
       ${errorBox()}
       ${comparison(f, s, a)}
-      <dl class="facts">
-        ${s ? `<div><dt>Beim Übernehmen</dt><dd>${esc(visibleChange(s.op))} Nur die Kopie, das Original bleibt.</dd></div>` : `<div><dt>Nächster Schritt</dt><dd>${esc(f.nextAction)}</dd></div>`}
-        <div><dt>Sicherheit</dt><dd class="cert-dd"><span class="cert">${esc(cert.label)}</span><span>${esc(s?.originNote ?? cert.text)}</span></dd></div>
-      </dl>
+      <p class="effect">${s ? `${esc(visibleChange(s.op))} Nur die Kopie, das Original bleibt.` : esc(f.nextAction)}</p>
       ${asking ? askForm(f) : ''}
       ${openQ.length ? `<p class="insp-aside">${Mark('info')}<span>${openQ.filter(q => !q.answer).length} offene, ${openQ.filter(q => q.answer).length} beantwortete Rückfrage(n) · <button type="button" class="link" data-act="go" data-screen="iterate" data-key="to-q">ansehen</button></span></p>` : ''}
       <div class="disclosures">
         <details class="more"><summary>Warum ist das wichtig?</summary><div class="more-body"><p>${esc(f.impact)}</p><p><strong>Betroffen:</strong> ${esc(affected(f))}</p></div></details>
-        ${s ? `<details class="more"><summary>Mehr zum Vorschlag</summary><div class="more-body"><p>${esc(cert.text)}</p>${s.originNote ? `<p>${esc(s.originNote)}</p>` : ''}<p><strong>Nächster Schritt:</strong> ${esc(f.nextAction)}</p></div></details>` : ''}
+        <details class="more"><summary>Wie sicher ist das?</summary><div class="more-body"><p><span class="cert">${esc(cert.label)}</span></p><p>${esc(cert.text)}</p>${s?.originNote ? `<p>${esc(s.originNote)}</p>` : ''}${s ? `<p><strong>Nächster Schritt:</strong> ${esc(f.nextAction)}</p>` : ''}</div></details>
         ${f.validatorRules.length ? `<details class="more"><summary>Prüfgrundlage</summary><div class="more-body"><p class="mono">veraPDF PDF/UA-1 · Regeln ${esc(f.validatorRules.join(', '))}</p><p>Befund-ID <span class="mono">${esc(f.id)}</span>${f.locator.structRef ? ` · Strukturelement <span class="mono">${esc(f.locator.structRef)}</span>` : ''}</p></div></details>` : ''}
       </div>
     </div>
@@ -663,13 +695,14 @@ function comparison(f: Finding, s: Suggestion | undefined, a: Analysis): string 
       const ch = headingChain(a.outline, op)
       const target = a.outline.find(h => h.ref === op.structRef)
       const chain = (lvl: number, diff: boolean) => `<p class="chain">${ch.before !== null ? `<span class="lvl">H${ch.before}</span>${I.arrowR}` : ''}<span class="lvl ${diff ? 'proposed' : 'warn'}">H${lvl}</span></p>`
-      return frame(Comparison({ before: chain(ch.from, false), after: chain(ch.to, true), afterLabel, cls: 'cmp-compact' }), target ? `<p class="cmp-caption">Überschrift «${esc(target.text)}». Die Strukturansicht zeigt die ganze Gliederung.</p>` : '')
+      const plain = ch.before !== null ? `Nach einer Überschrift der Ebene ${ch.before} folgt «${esc(target?.text ?? '')}» direkt auf Ebene ${ch.from}. ${ch.from - ch.before > 1 ? `Ebene ${ch.before + 1} fehlt dazwischen.` : ''} Vorschlag: Ebene ${ch.to}.` : `«${esc(target?.text ?? '')}»: Ebene ${ch.from}, Vorschlag Ebene ${ch.to}.`
+      return frame(Comparison({ before: chain(ch.from, false), after: chain(ch.to, true), afterLabel, cls: 'cmp-compact' }), `<p class="cmp-caption">${plain} Screenreader springen mit solchen Ebenen durchs Dokument. Die Strukturansicht zeigt die ganze Gliederung.</p>`)
     }
     case 'figure-alt-missing': {
       const fig = a.figures.find(x => x.ref === f.locator.structRef)
       const alt = op?._tag === 'SetAltText' ? op.value : null
       return frame(`<figure class="crop-wrap"><canvas class="crop" data-crop="${f.locator.page ?? 0}" data-box="${esc(JSON.stringify(f.locator.box ?? null))}" role="img" aria-label="Ausschnitt der Abbildung auf Seite ${(f.locator.page ?? 0) + 1}"></canvas>${fig?.caption ? `<figcaption>Legende: ${esc(fig.caption)}</figcaption>` : ''}</figure>`
-        + Comparison({ before: `<p class="quote">${fig?.alt ? `«${esc(fig.alt)}»` : '<em>Kein Alternativtext</em>'}</p>`, after: `<p class="quote proposed">${alt ? `«${esc(alt)}»` : '<em>unverändert</em>'}</p>`, afterLabel, cls: 'cmp-stack' }))
+        + Comparison({ before: `<p class="quote">${fig?.alt ? `«${esc(fig.alt)}»` : '<em>Kein Alternativtext</em>'}</p>`, after: alt ? `<p class="quote proposed">«${esc(alt)}»</p>` : `<p class="quote"><em>${op ? 'Noch kein Text. Mit «Bearbeiten» eine kurze Beschreibung eintragen.' : 'Kein Vorschlag'}</em></p>`, afterLabel, cls: 'cmp-stack' }))
     }
     case 'reading-order': {
       const regions = a.readingOrder.filter(r => r.page === f.locator.page)
@@ -694,7 +727,12 @@ function decisionBar(f: Finding, s: Suggestion | undefined) {
   const k = (x: string) => (prefs.shortcuts ? x : undefined)
   let main = ''
   const ask = state.asking?.findingId === f.id ? '' : Button({ label: 'Autorin oder Autor fragen', act: 'ask', key: 'ask', kind: 'plain', icon: 'person' })
-  if (!s) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'secondary', trailing: 'arrowR', shortcut: k('N') })}</div><div class="row row-quiet">${ask}</div>`
+  if (!s) {
+    const n = state.noted.get(f.id)
+    main = n
+      ? `<p class="db-reason">${esc(NOTE_LABEL[n])}. Eine Notiz für Sie, nicht nachgeprüft.</p><div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Notiz entfernen', act: 'unnote', key: 'unnote', icon: 'undo', shortcut: k('U') })}</div><div class="row row-quiet">${ask}</div>`
+      : `<div class="row">${Button({ label: 'In Ordnung', act: 'note', key: 'note-ok', kind: 'secondary', data: { note: 'ok' } })}${Button({ label: 'Bleibt offen', act: 'note', key: 'note-issue', kind: 'secondary', data: { note: 'issue' } })}</div><div class="row row-quiet">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'plain', trailing: 'arrowR', shortcut: k('N') })}${ask}</div><p class="small muted">pdf-check ändert hier nichts. Ihre Einschätzung bleibt als Notiz auf diesem Rechner.</p>`
+  }
   else if (state.editing?.id === s.id) main = editor(s)
   else if (state.rejecting?.id === s.id) main = `<form class="inline-form" data-form="reject"><label for="reason">Begründung (für die Nachvollziehbarkeit)</label><input id="reason" data-key="reason" value="${esc(state.rejecting!.reason)}" placeholder="z. B. Titel noch nicht freigegeben"><div class="row"><button class="btn btn-danger" type="submit" data-key="reject-save"><span>Ablehnen</span></button><button class="btn btn-plain" type="button" data-act="cancel" data-key="reject-cancel"><span>Abbrechen</span></button></div></form>`
   else if (s.state._tag === 'Accepted' && isApproved(s)) main = `<div class="row">${Button({ label: 'Nächster offener Befund', act: 'next-open', key: 'next-open', kind: 'primary', trailing: 'arrowR', shortcut: k('N') })}${Button({ label: 'Rückgängig', act: 'reopen', key: 'reopen', icon: 'undo', shortcut: k('U') })}${s.op._tag !== 'SetDisplayDocTitle' ? Button({ label: 'Bearbeiten', act: 'edit', key: 'edit', kind: 'plain', icon: 'pencil', shortcut: k('E') }) : ''}</div><div class="row row-quiet">${ask}</div>`
@@ -741,7 +779,7 @@ function mobileBar(v: Version, f: Finding | null) {
   return `<nav class="mobile-bar" aria-label="Befundnavigation">${Material('bar', `
     ${IconButton({ icon: 'list', label: `Alle Befunde (${v.findings.length})`, act: 'sheet', key: 'm-list', data: { sheet: 'list' } })}
     ${IconButton({ icon: 'chevronL', label: 'Vorheriger Befund', act: 'step', key: 'm-prev', data: { d: '-1' } })}
-    ${f ? `<button type="button" class="m-current" data-act="sheet" data-sheet="inspector" data-key="m-current" aria-label="Befund ${i} von ${v.findings.length}: ${esc(f.title)}, ${esc(statusText(f, s, state.deferred.has(f.id)))}. Erklärung öffnen"><span class="m-count" aria-hidden="true">${i} von ${v.findings.length}</span><span class="m-title" aria-hidden="true">${esc(f.title)}</span><span class="m-status" aria-hidden="true">${Mark(rowSignal(f, s))}</span></button>` : ''}
+    ${f ? `<button type="button" class="m-current" data-act="sheet" data-sheet="inspector" data-key="m-current" aria-label="Befund ${i} von ${v.findings.length}: ${esc(f.title)}, ${esc(statusLine(f, s))}. Erklärung öffnen"><span class="m-count" aria-hidden="true">${i} von ${v.findings.length}</span><span class="m-title" aria-hidden="true">${esc(f.title)}</span><span class="m-status" aria-hidden="true">${Mark(rowSignal(f, s))}</span></button>` : ''}
     ${IconButton({ icon: 'chevronR', label: 'Nächster Befund', act: 'step', key: 'm-next', data: { d: '1' } })}`, { class: 'mobile-bar-inner' })}</nav>`
 }
 
@@ -798,9 +836,10 @@ function resultScreen() {
   const fItem = (f: Finding) => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : 'reason' in f.state ? esc(f.state.reason) : ''}</span>${f.state._tag !== 'Resolved' ? `<em>${esc(f.nextAction)}</em>` : verifierOf(f) && verifierOf(f) !== shared ? `<em class="mono">${esc(verifierOf(f))}</em>` : ''}</div>${reopen(f)}</li>`
   let n = 0
   const block = (title: string, sig: Signal, list: string[], empty: string, note = '') => { const id = `rb-${++n}`; // An empty group is never green or alarming: it was checked and nothing is in it, unless it could not be checked.
-    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${note && list.length && !stale ? `<p class="rblock-note mono">Nachgeprüft mit ${esc(note)}</p>` : ''}${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
+    const signal: Signal = (!list.length && sig !== 'unverified') || (stale && sig === 'verified') ? 'checked' : sig; return `<section class="rblock" data-signal="${signal}" ${!list.length && sig !== 'unverified' ? 'data-empty="true"' : ''} aria-labelledby="${id}"><h2 id="${id}">${Mark(signal)}<span>${title}</span><span class="count num">${list.length}</span></h2>${note && list.length && !stale ? `<p class="rblock-note mono">Nachgeprüft mit ${esc(note)}</p>` : ''}${list.length ? `<ul class="grouped">${list.join('')}</ul>` : `<p class="muted">${empty}</p>`}</section>` }
   const worse = v ? [...v.worse.map(d => `<li><div class="r-text"><strong>${esc(d.label)}</strong><span class="mono">Regel ${esc(d.rule)}: ${d.before} → ${d.after}</span><em>Ursache prüfen, Änderung zurücknehmen oder ergänzen</em></div></li>`), ...r.findings.filter(f => f.state._tag === 'New').map(fItem)] : []
   return `<div class="result">
+    <div class="plate plate-lake result-plate" aria-hidden="true"></div>
     <header class="result-head">
       <div class="result-seal" data-signal="${verified ? 'checked' : 'warning'}" aria-hidden="true">${BrandMark}</div>
       <div><p class="eyebrow">${stale ? 'Frühere Prüfung' : 'Ergebnis'} · ${esc(new Date(r.createdAt).toLocaleString('de-CH', { dateStyle: 'medium', timeStyle: 'short' }))}</p>
@@ -817,12 +856,15 @@ function resultScreen() {
       <a class="btn btn-plain" href="/api/cases/${state.c!.id}/files/original/${r.original.sha256}" target="_blank" rel="noopener" data-key="dl-orig">${I.doc}<span>Original</span></a>`, 'downloads')}
     <p id="handed" class="muted small" role="status"></p>
     <div class="rgrid">
-      ${block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', shared)}
-      ${block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.')}
-      ${v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.')}
-      ${block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.')}
-      ${block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : state.deferred.has(s.findingId) ? 'Zurückgestellt' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.')}
-      ${block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : ''}</span><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.')}
+      ${/* groups with content first, in this order; checked-and-empty groups follow. A failed comparison is never empty: it stays up. */''}
+      ${[
+      v ? block('Verschlechterungen', 'failed', worse, 'Keine. veraPDF und die eigene Strukturanalyse melden nichts Neues.') : block('Verschlechterungen', 'unverified', [], 'Nicht vergleichbar: Die unabhängige Prüfung ist ausgefallen. Verschlechterungen sind nicht ausgeschlossen.'),
+      block('Weiterhin offen', 'warning', openHere.map(fItem), 'Keine bekannten im geprüften Umfang.'),
+      block('Manuell in der Quelle beheben', 'manual', source.map(f => `<li><div class="r-text"><strong>${esc(f.title)}</strong><span>${'evidence' in f.state ? esc(f.state.evidence) : ''}</span><em>${esc(f.nextAction)}</em></div>${reopen(f)}</li>`), 'Nichts.'),
+      block('Nachweislich behoben', 'verified', resolved.map(fItem), 'Keine. Eine Zustimmung allein gilt nicht als Nachweis.', shared),
+      block('Nicht geprüft', 'unverified', unverified.map(fItem), 'Keine.'),
+      block('Offene Entscheidungen', 'open', pending.map(s => `<li><div class="r-text"><strong>${esc(describeOp(s.op))}</strong><span>${s.state._tag === 'NeedsClarification' ? 'Rückfrage offen' : state.deferred.has(s.findingId) ? 'Zurückgestellt' : 'Nicht entschieden'}</span></div>${reopen(latest()!.findings.find(f => f.id === s.findingId))}</li>`), 'Keine.')
+      ].sort((x, y) => Number(x.includes('data-empty')) - Number(y.includes('data-empty'))).join('')}
     </div>
     ${v && v.unmasked.length ? Notification({ tone: 'info', text: `Neu sichtbar: ${v.unmasked.map(d => d.label).join(', ')}. veraPDF prüft das erst, seit die Kopie XMP-Metadaten enthält. Der Mangel bestand schon im Original.` }) : ''}
     <details class="evidence"><summary>Erhalt und Nachweis im Detail</summary>
@@ -879,21 +921,23 @@ const docs = new Map<string, Promise<pdfjs.PDFDocumentProxy>>()
 const loadDoc = (src: string) => { if (!docs.has(src)) docs.set(src, pdfjs.getDocument({ url: src, isEvalSupported: false }).promise); return docs.get(src)! }
 // Rendered pages are kept per page and pixel width, so a re-render after a decision does not flash.
 const bitmaps = new Map<string, HTMLCanvasElement>()
+/** Pages drawn at least once: markers wait for their page, so they never float over a blank sheet. */
+const painted = new Set<string>()
 let paintToken = 0
 async function paintPages() {
   const token = ++paintToken
-  const canvases = [...app.querySelectorAll<HTMLCanvasElement>('canvas[data-page], canvas[data-crop], canvas[data-thumb]')]
+  const canvases = [...app.querySelectorAll<HTMLCanvasElement>('canvas[data-page], canvas[data-crop], canvas[data-thumb], canvas[data-pthumb]')]
   if (!canvases.length) return
   const v = latest()
   for (const cv of canvases) {
     if (token !== paintToken) return
     try {
-      const src = cv.dataset.thumb ?? (v && state.c ? `/api/cases/${state.c.id}/files/original/${v.sha256}` : null)
+      const src = cv.dataset.thumb ?? cv.dataset.src ?? (v && state.c ? `/api/cases/${state.c.id}/files/original/${v.sha256}` : null)
       if (!src) continue
       const doc = await loadDoc(src)
       const dpr = window.devicePixelRatio || 1
       const crop = cv.dataset.crop !== undefined
-      const pageNo = cv.dataset.thumb !== undefined ? 1 : Number(crop ? cv.dataset.crop : cv.dataset.page) + 1
+      const pageNo = cv.dataset.thumb !== undefined ? 1 : Number(crop ? cv.dataset.crop : cv.dataset.pthumb ?? cv.dataset.page) + 1
       const page = await doc.getPage(pageNo)
       const base = page.getViewport({ scale: 1 })
       if (crop) {
@@ -921,6 +965,7 @@ async function paintPages() {
         }
         cv.width = bmp.width; cv.height = bmp.height
         cv.getContext('2d')!.drawImage(bmp, 0, 0)
+        if (cv.dataset.page !== undefined) { painted.add(`${src}#${pageNo}`); cv.closest('.paper')?.classList.add('painted') }
       }
     } catch { /* the page image is optional; every decision works without it */ }
   }
@@ -945,16 +990,20 @@ app.addEventListener('click', e => {
     case 'example': void analyseFile(null, true); break
     case 'open-case': void openCase(el.dataset.id!).then(render); break
     case 'select': select(el.dataset.id!, { openSheet: true, focus: `f-${el.dataset.id}` }); break
-    case 'mark': if (!narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() } select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
-    case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!prefs.inspector) { prefs.inspector = true; savePrefs() } pendingFocus = 'decide-h'; render() } break
+    case 'note': if (f && !s) { state.noted.set(f.id, el.dataset.note as 'ok' | 'issue'); saveNoted(); settleId = f.id; announce(`${f.title}: ${NOTE_LABEL[el.dataset.note as 'ok' | 'issue']}`); pendingFocus = 'next-open'; render() } break
+    case 'unnote': if (f) { state.noted.delete(f.id); saveNoted(); announce(`${f.title}: Notiz entfernt`); pendingFocus = 'note-ok'; render() } break
+    case 'first-deferred': { const d = items().find(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id)); if (!narrow() && !inspectorShown()) showPanel('inspector'); if (d) select(d.f.id, { openSheet: true, focus: 'decide-h' }) } break
+    case 'mark': if (!narrow() && !inspectorShown()) showPanel('inspector'); select(el.dataset.id!, { openSheet: true, focus: 'decide-h' }); break
+    case 'callout': if (narrow()) openSheet('inspector', 'm-current'); else { if (!inspectorShown()) showPanel('inspector'); pendingFocus = 'decide-h'; render() } break
     case 'step': step(Number(el.dataset.d) as 1 | -1); break
     case 'next-open': goNextOpen(); break
     case 'filter': state.filter = el.dataset.v as Filter; render(); break
     case 'view': state.view = el.dataset.v as State['view']; render(); break
     case 'page': state.page = Math.max(0, state.page + Number(el.dataset.d)); render(); break
+    case 'page-go': { state.page = Number(el.dataset.p); state.view = 'page'; const first = orderedFindings().find(x => x.locator.page === state.page); pendingFocus = `pg-${state.page}`; if (first) select(first.id, { focus: `pg-${state.page}` }); else render() } break
     case 'zoom': { const z = state.zoom === 'fit' ? 1 : state.zoom; state.zoom = Math.min(3, Math.max(0.5, z + Number(el.dataset.d))); render(); announce(`Zoom ${Math.round(state.zoom * 100)} Prozent`) } break
     case 'fit': state.zoom = 'fit'; render(); announce('An Breite angepasst'); break
-    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; prefs[p] = !prefs[p]; savePrefs(); if (p === 'list' && prefs.list) pendingFocus = 'q-find'; render() } break
+    case 'toggle-panel': { const p = el.dataset.panel as 'list' | 'inspector'; const shown = p === 'list' ? listShown() : inspectorShown(); if (shown) { prefs[p] = false; savePrefs() } else showPanel(p); if (p === 'list' && prefs.list) pendingFocus = 'q-find'; render() } break
     case 'sheet': openSheet(el.dataset.sheet as 'list' | 'inspector', el.dataset.key!); break
     case 'sheet-close': closeSheet(); break
     case 'recent-all': showAllRecent = true; pendingFocus = state.recent[3] ? `recent-${state.recent[3].id}` : null; render(); break
@@ -1038,14 +1087,15 @@ document.addEventListener('keydown', e => {
     case 'e': if (s) press('edit'); break
     case 'r': if (s) press('reject'); break
     case 's': if (f) press('defer'); break
-    case 'u': if (s) press('reopen'); break
+    case 'u': if (s) press('reopen'); else if (f && state.noted.has(f.id)) press('unnote'); break
     case 'f': e.preventDefault(); state.zoom = 'fit'; render(); break
     case '+': press('zoom-in'); break
     case '-': press('zoom-out'); break
   }
 })
 let resizeTimer = 0
+let wasTight = tightQuery.matches
 let wasNarrow = narrow()
-window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); if (!wasNarrow) state.sheet = null; render() } else void paintPages() }, 150) })
+window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { const nowNarrow = narrow(), nowTight = tightQuery.matches; const changed = nowNarrow !== wasNarrow || nowTight !== wasTight; if (nowNarrow !== wasNarrow && !nowNarrow) state.sheet = null; wasNarrow = nowNarrow; wasTight = nowTight; if (changed) render(); else void paintPages() }, 150) })
 
 void boot()

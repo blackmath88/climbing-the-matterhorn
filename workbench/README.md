@@ -54,6 +54,9 @@ Entscheidungen und Verlauf: [DECISIONS.md](DECISIONS.md).
 
 - `ui/review-model.ts`: reine Regeln für die Prüfansicht (Themen, Prüfstatus, Filter, nächster offener Befund, Erklärungen), getestet in `tests/review-model.test.ts`.
 - `ui/primitives.ts`: Material, Toolbar, SegmentedControl, IconButton, Button, StatusIndicator, FindingRow, Comparison, Sheet, Notification.
+- **Gestaltung (PX04):** redaktioneller Arbeitsplatz mit Fotografie: beim Öffnen eine gerahmte Bildtafel, in der Prüfung nur eine verschleierte Spur hinter der Seite, beim Ergebnis eine zweite Tafel. Dokument, Erklärung und Listen bleiben deckend; «Flächen: Deckend», «Transparenz reduzieren» und erzwungene Farben blenden die Fotografie aus. Bilder lokal, Herkunft in `ui/photos/PHOTOS.md`.
+- **Seitenleiste:** Vorschaubilder aller Seiten mit der Zahl offener Stellen; ein Klick zeigt die Seite und wählt ihre erste Stelle.
+- **Manuelle Stellen:** «In Ordnung» oder «Bleibt offen» als lokale Notiz (wie «Zurückstellen»), nie als Nachweis.
 - `ui/styles.css`: Gestaltungsgrundlagen als CSS-Variablen, helles und dunkles Erscheinungsbild. Durchscheinende Flächen nur für Navigation, Bedienleisten, Inspektor und Blätter. Deckend bei «Transparenz reduzieren», ohne `backdrop-filter` und auf Wunsch (Darstellung → Flächen: Deckend). Erzwungene Farben, reduzierte Bewegung, Systemschriften, keine externen Schriften.
 - `tests/screens.mjs`: Bildschirmfotos in 1440 × 1000, 1280 × 800, 768 × 1024, 390 × 844 und 320 × 700, hell und dunkel (`SCHEME=dark`). Ergebnisse in `evidence/screens/viewports`, Ausgangslage vor der Überarbeitung in `evidence/screens/baseline`.
 
