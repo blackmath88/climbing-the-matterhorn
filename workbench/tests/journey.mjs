@@ -140,6 +140,19 @@ async function desktop() {
   if (contrastNote) {
     await page.locator('.finding', { hasText: /Kontrast/ }).first().click()
     check('Kontrast: Hinweis, keine Farbänderung', await page.locator('.cmp .note', { hasText: 'pdf-check verändert keine Farben' }).isVisible())
+    // A manual place can be judged: a local note, never a verification, and undoable.
+    await page.locator('[data-key="note-ok"]').click(); await page.waitForTimeout(200)
+    check('Manuelle Stelle: Notiz «in Ordnung», ohne grünen Haken', /Ihre Notiz: in Ordnung/.test(await page.locator('.insp-head .status').innerText()) && !(await page.locator('.insp-head .mark-verified').count()), await page.locator('.insp-head .status').innerText())
+    check('Manuelle Stelle: Fokus nach der Notiz auf «Nächster»', await page.evaluate(() => document.activeElement?.getAttribute('data-key')) === 'next-open')
+    await page.locator('[data-key="unnote"]').click(); await page.waitForTimeout(200)
+    check('Notiz ist umkehrbar', await page.locator('[data-key="note-ok"]').isVisible())
+  }
+  // Pages: the rail shows every page with its open places and moves the document and the selection together.
+  if (await page.locator('.pages .pg').count() > 1) {
+    await page.locator('[data-key="pg-1"]').click(); await page.waitForTimeout(400)
+    const pageLabel = await page.locator('.tb-label').innerText()
+    check('Seitenleiste: Seite 2 zeigt Seite 2 und wählt ihre erste Stelle', /Seite 2/.test(pageLabel) && await page.locator('.finding[aria-current="true"] .f-page, .finding[aria-current="true"]').count() === 1, pageLabel)
+    await page.locator('[data-key="pg-0"]').click(); await page.waitForTimeout(300)
   }
   // Responsive: desktop -> phone -> desktop keeps the selected finding and every decision.
   const curBefore = await page.locator('.finding[aria-current="true"] .f-title').innerText()
@@ -245,6 +258,21 @@ async function unsupported() {
   await page.getByRole('heading', { name: 'Diese Datei wird nicht verändert.' }).waitFor({ timeout: 60_000 })
   check('Nicht unterstützte Datei: gesperrt mit nächstem Schritt', await page.getByText('Nächster Schritt').isVisible())
   await page.screenshot({ path: join(OUT, 'b-blocked-desktop.png') })
+  // A PDF without writable proposals: no impossible instruction, a concrete next step instead.
+  for (const fx of ['03-gueltige-struktur.pdf', '07-logo-und-kontrast.pdf']) {
+    await page.goto(BASE); await page.reload()
+    await page.locator('#file').setInputFiles(join(import.meta.dirname, '../fixtures/pdf', fx))
+    await page.locator('.sum-text, .blocked').first().waitFor({ timeout: 60_000 })
+    const proposals = await page.locator('.sum-frac').count()
+    if (proposals) continue
+    const sentence = await page.locator('.sum-text').innerText()
+    await page.locator('body').click({ position: { x: 600, y: 500 } })
+    await page.keyboard.press('n'); await page.waitForTimeout(300)
+    const said = (await page.locator('[aria-live]').allInnerTexts()).join(' ')
+    check(`Ohne Vorschläge (${fx}): klarer nächster Schritt, keine unmögliche Anweisung`, !/Übernehmen Sie mindestens/.test(said) && (await page.locator('[data-key="sum-iterate"]').isVisible() || /nichts gefunden/.test(sentence)), `${sentence} · ${said.slice(0, 120)}`)
+    await page.screenshot({ path: join(OUT, 'c-no-proposals-desktop.png') })
+    break
+  }
   await ctx.close()
 }
 
@@ -268,6 +296,7 @@ async function regressions() {
   const stepParked = await page.locator('.step-parked .num').innerText()
   const tallyOpen = await page.locator('.tally-item[data-signal="open"]').innerText()
   const tallyParked = await page.locator('.tally-item[data-signal="deferred"]').innerText()
+  check('Alles zurückgestellt: die Zusammenfassung zeigt den Weg zurück', await page.locator('[data-key="sum-deferred"]').isVisible() && !(await page.locator('[data-key="sum-build"]').count()))
   check('Alles zurückgestellt: Kopfzeile und Zähler stimmen überein', stepOpen === '0' && /^0 offen/.test(tallyOpen) && tallyParked.startsWith(stepParked + ' '), `${stepOpen}/${stepParked} · ${tallyOpen} · ${tallyParked}`)
   await page.setViewportSize({ width: 320, height: 700 })
   await page.waitForTimeout(300)

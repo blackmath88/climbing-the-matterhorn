@@ -26,7 +26,7 @@
   --spring: cubic-bezier(.25, 1, .35, 1);
 
   /* light */
-  --bg-top: #f2f3f5; --bg-bottom: #e7e9ed;
+  --bg-top: #f5f4f0; --bg-bottom: #f5f4f0;
   --text: #1c1c1e; --text-2: #55565c; --text-3: #6c6d73;
   --line: rgba(60, 60, 67, .14); --line-strong: rgba(60, 60, 67, .26);
   --fill: rgba(118, 118, 128, .09); --fill-2: rgba(118, 118, 128, .15);
@@ -47,7 +47,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-top: #141518; --bg-bottom: #0d0e10;
+    --bg-top: #100e14; --bg-bottom: #100e14;
     --text: #f2f2f4; --text-2: #b4b5bc; --text-3: #9a9ba3;
     --line: rgba(235, 235, 245, .13); --line-strong: rgba(235, 235, 245, .24);
     --fill: rgba(118, 118, 128, .2); --fill-2: rgba(118, 118, 128, .28);
@@ -63,7 +63,7 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-top: #141518; --bg-bottom: #0d0e10;
+  --bg-top: #100e14; --bg-bottom: #100e14;
   --text: #f2f2f4; --text-2: #b4b5bc; --text-3: #9a9ba3;
   --line: rgba(235, 235, 245, .13); --line-strong: rgba(235, 235, 245, .24);
   --fill: rgba(118, 118, 128, .2); --fill-2: rgba(118, 118, 128, .28);
@@ -604,7 +604,7 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .sum-text { font-size: 14px; flex: 1 1 200px; }
   .callout { font-size: 12px; }
   .stage { border-radius: 0; }
-  .tb-zoom-part { display: none; }
+  .tb-zoom-part.tb-sep, .tb-zoom { display: none; }
   .tb-label { font-size: 12px; }
   .open { padding-top: var(--s6); gap: 28px; }
   .trust { grid-template-columns: 1fr; gap: 14px; }
@@ -654,4 +654,78 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .callout, .sum-inner { background: Canvas !important; border: 1px solid CanvasText; } .co-no { forced-color-adjust: none; background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
   .sum-meter { border: 1px solid CanvasText; } .sum-meter span { background: Highlight; forced-color-adjust: none; }
   .mark { color: CanvasText; } .mark .m-knock { stroke: Canvas; }
+}
+
+/* ---------- PX04 · editorial photographic workspace ----------
+   Photography is atmosphere only: a framed plate when opening, a veiled trace behind the review, a plate at completion.
+   The document, the inspector and all text sit on opaque surfaces. Photos: photos/PHOTOS.md. */
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.bd-photo, .bd-veil { position: absolute; inset: 0; }
+.bd-photo { opacity: 0; background: url('./photos/gipfel-nacht.webp') center 40% / cover no-repeat; transition: opacity 600ms var(--spring); }
+body:is([data-screen="review"], [data-screen="iterate"]) .bd-photo { opacity: .5; filter: blur(48px) saturate(140%); transform: scale(1.1); }
+body:is([data-screen="review"], [data-screen="iterate"]) .bd-veil { background: color-mix(in srgb, var(--bg-bottom) 68%, transparent); }
+:root[data-surfaces="solid"] .backdrop { display: none; }
+@media (prefers-reduced-transparency: reduce) { .backdrop { display: none; } }
+.plate { border-radius: var(--r-mark); background: var(--plate) center 40% / cover no-repeat; box-shadow: var(--shadow-paper); }
+.plate-summit { --plate: url('./photos/gipfel-nacht.webp'); }
+.plate-lake { --plate: url('./photos/see-morgen.webp'); background-position: center 58%; }
+
+.open { max-width: 1240px; padding: clamp(28px, 7vh, 72px) var(--s6) 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 56px; align-items: start; }
+.open-main { text-align: left; justify-items: start; gap: 28px; }
+.open h1 { font-size: clamp(56px, 7.4vw, 104px); line-height: .92; letter-spacing: -.07em; }
+.open .lead { font-size: 17px; max-width: 42ch; }
+.open-plate { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; min-height: 520px; }
+.drop { justify-items: start; border: 1px solid var(--line); background: var(--solid-strong); box-shadow: var(--shadow-surface); }
+.drop.over { border-color: var(--accent); }
+.drop-sheet { display: none; }
+.drop-actions { justify-content: flex-start; }
+.trust { grid-template-columns: 1fr; gap: 10px; }
+.recent { grid-column: 1; }
+.topbar-inner { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body[data-screen="review"] .topbar-inner, body[data-screen="iterate"] .topbar-inner { background: color-mix(in srgb, var(--bg-bottom) 70%, transparent); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.screen-review { padding: var(--s2) var(--s5) var(--s5); }
+.review { gap: 20px; }
+.review .panel-inner { box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 18px 44px -22px rgba(16, 24, 40, .28); border-radius: var(--r-float); }
+.stage { background: none; }
+
+.result { max-width: 1240px; padding: 48px var(--s6) 64px; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 56px; }
+.result > * { grid-column: 1; }
+.result-plate { grid-column: 2; grid-row: 1 / span 8; align-self: start; position: sticky; top: 90px; height: min(560px, 70vh); }
+.result h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1; letter-spacing: -.05em; }
+.result-seal { display: none; }
+.rblock h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-family: var(--mono); font-weight: 500; }
+@media (max-width: 899px) {
+  .open, .result { grid-template-columns: 1fr; padding-inline: var(--s4); }
+  .open-plate { grid-column: 1; grid-row: 1; min-height: 0; aspect-ratio: 16 / 7; }
+  .result-plate { grid-column: 1; grid-row: 1; position: static; height: auto; aspect-ratio: 16 / 6; }
+  .open h1 { font-size: clamp(44px, 13vw, 64px); }
+}
+@media (forced-colors: active) { .plate, .backdrop { display: none; } }
+
+/* markers and label appear with their page, never over a blank sheet */
+.paper:not(.painted) :is(.mk, .hl, .callout) { visibility: hidden; }
+.effect { font-size: 13px; line-height: 1.45; color: var(--text-2); }
+
+/* page rail: every page with its open places, the current one marked */
+.pages { position: absolute; z-index: 3; left: var(--s3); top: 88px; bottom: 96px; width: 72px; display: grid; align-content: start; gap: 12px; overflow-y: auto; padding: 4px; }
+.viewport.has-rail .vp-scroll { padding-left: 108px; }
+.pg { display: grid; gap: 4px; justify-items: center; padding: 4px; border: 0; border-radius: var(--r-inner); background: transparent; color: var(--text-2); }
+.pg:hover { background: var(--fill); }
+.pg-sheet { display: block; width: 56px; border-radius: 2px; overflow: hidden; background: var(--paper); box-shadow: var(--shadow-paper); outline: 2px solid transparent; outline-offset: 2px; }
+.pg-sheet canvas { display: block; width: 100%; height: auto; }
+.pg.is-current .pg-sheet { outline-color: var(--accent); }
+.pg-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.pg.is-current .pg-meta { color: var(--text); font-weight: 600; }
+.pg-open { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--r-mark); background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 600; }
+@media (forced-colors: active) { .pg.is-current .pg-sheet { outline: 3px solid Highlight; } .pg-open { forced-color-adjust: none; background: Canvas; color: CanvasText; border: 1px solid CanvasText; } }
+
+/* the label never hides what it points at: it steps aside under the pointer, and moves into the margin when there is room */
+.callout:hover { opacity: .12; }
+.vp-scroll { container-type: inline-size; }
+@container (min-width: 1240px) {
+  .paper.is-fit { width: min(calc(100% - 300px), 900px); margin-left: max(0px, calc((100% - 300px - 900px) / 2)); }
+  .callout { left: calc(100% + 16px); right: auto; top: var(--y); bottom: auto; width: 252px; max-width: 252px; flex-wrap: wrap; row-gap: 4px; white-space: normal; align-items: flex-start; padding: 8px 10px 8px 8px; }
+  .callout .co-title { flex: 1 1 160px; min-width: 0; overflow: visible; }
+  .callout .co-prop { flex-basis: 100%; padding-left: 28px; white-space: normal; }
+  .callout::before { content: ''; position: absolute; right: 100%; top: 14px; width: 16px; border-top: 1px solid var(--accent-line); }
 }
