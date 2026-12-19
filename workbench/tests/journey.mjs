@@ -375,8 +375,21 @@ async function regressions() {
 }
 
 // Phone widths with touch: the layout keeps its width and the navigation stays reachable.
+async function tablet820() {
+  const ctx = await browser.newContext({ viewport: { width: 820, height: 1100 }, locale: 'de-CH' })
+  const page = steady(await ctx.newPage())
+  await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+  await page.locator('.sum-text').waitFor({ timeout: 60_000 })
+  if (!(await page.locator('.findings-panel').count())) await page.locator('[data-key="tg-list"]').click()
+  await page.locator('.paper.painted').waitFor({ timeout: 15_000 })
+  const paperW = (await page.locator('.paper').boundingBox())?.width ?? 0
+  const sum = await page.locator('.vp-summary').boundingBox(), insp = await page.locator('.inspector').boundingBox()
+  check('820 px, Liste und Erklärung offen: Seite bleibt lesbar, nichts überlappt', paperW >= 300 && !!sum && !!insp && sum.x + sum.width <= insp.x + 1, `Seite ${Math.round(paperW)} px`)
+  await ctx.close()
+}
+
 async function narrow320() {
-  for (const [w, h] of [[320, 700], [412, 915], [430, 932], [600, 960]]) {
+  for (const [w, h] of [[320, 700], [401, 880], [412, 915], [430, 932], [600, 960]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'de-CH' })
     const page = steady(await ctx.newPage())
     page.on('pageerror', e => errors.push(String(e)))
@@ -385,6 +398,9 @@ async function narrow320() {
     const width = await page.evaluate(() => document.documentElement.scrollWidth)
     const bar = await page.locator('[data-key="m-list"]').boundingBox()
     check(`${w} px Touch: Layout bleibt ${w} px breit, Navigation erreichbar`, width <= w && !!bar && bar.y + bar.height <= h, `${width}px · Leiste ${bar ? Math.round(bar.y) : '–'}`)
+    // Every toolbar control is fully inside the toolbar (nothing clipped away).
+    const clippedTb = await page.evaluate(() => { const t = document.querySelector('.vp-toolbar')?.getBoundingClientRect(); return t ? [...document.querySelectorAll('.vp-toolbar button')].filter(b => getComputedStyle(b).display !== 'none' && (b.getBoundingClientRect().right > t.right + 1 || b.getBoundingClientRect().left < t.left - 1)).map(b => b.getAttribute('aria-label') ?? b.textContent) : ['keine Leiste'] })
+    check(`${w} px Touch: alle Knöpfe der Seitenleiste sichtbar`, clippedTb.length === 0, clippedTb.join(' | '))
     if (w === 320) {
       await page.locator('[data-key="m-list"]').tap(); await page.locator('.sheet .finding').first().waitFor({ timeout: 5000 })
       check('320 px Touch: Liste öffnet als Blatt', await page.locator('.sheet .finding').count() > 0)
@@ -399,6 +415,7 @@ async function narrow320() {
 try {
   await desktop()
   await narrow320()
+  await tablet820()
   await mobile()
   await unsupported()
   await regressions()

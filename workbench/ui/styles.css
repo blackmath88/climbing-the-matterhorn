@@ -605,7 +605,8 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .callout { font-size: 12px; }
   .stage { border-radius: 0; }
   .tb-zoom-part { display: none; }
-  .vp-toolbar { overflow: hidden; }
+  .vp-toolbar .seg .seg-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vp-toolbar .seg button { padding: 0 10px; }
   .tb-label { font-size: 12px; }
   .open { padding-top: var(--s6); gap: 28px; }
   .trust { grid-template-columns: 1fr; gap: 14px; }
@@ -730,3 +731,11 @@ body[data-screen="review"] .topbar-inner, body[data-screen="iterate"] .topbar-in
   .callout .co-prop { flex-basis: 100%; padding-left: 28px; white-space: normal; }
   .callout::before { content: ''; position: absolute; right: 100%; top: 14px; width: 16px; border-top: 1px solid var(--accent-line); }
 }
+
+/* narrow tablets: with list and explanation both open, the list floats over the page instead of squeezing it */
+@media (max-width: 1099px) and (min-width: 820px) {
+  .review { position: relative; }
+  .review.has-list.has-inspector { grid-template-columns: minmax(0, 1fr) 340px; }
+  .review.has-list.has-inspector .findings-panel { position: absolute; z-index: 6; left: 0; top: 0; bottom: 0; width: 300px; }
+}
+@media (max-width: 1099px) { .pages { display: none; } .viewport.has-rail .vp-scroll { padding-left: var(--s4); } }

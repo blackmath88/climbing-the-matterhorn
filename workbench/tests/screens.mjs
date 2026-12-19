@@ -31,7 +31,8 @@ for (const [w, h] of VIEWPORTS) {
   await page.waitForTimeout(400)
   await page.screenshot({ path: join(OUT, `${w}x${h}-open-${SCHEME}.png`) })
   await page.goto(caseUrl); await page.reload()
-  await page.locator('.paper.painted').waitFor({ timeout: 15_000 }).catch(() => {})
+  // Fail loudly rather than capture an undrawn page.
+  await page.locator('.paper.painted').waitFor({ timeout: 30_000 })
   await page.waitForTimeout(300)
   await page.screenshot({ path: join(OUT, `${w}x${h}-review-${SCHEME}.png`) })
   // Select the heading finding: a structural comparison.
