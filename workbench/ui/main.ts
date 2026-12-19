@@ -290,11 +290,15 @@ function step(d: 1 | -1) {
   const ni = list.indexOf(next), atEdge = d > 0 ? ni >= list.length - 1 : ni <= 0
   const own = state.sheet === 'list' || (!narrow() && prefs.list) ? `f-${next.id}` : null
   const button = narrow() ? (d > 0 ? 'm-next' : 'm-prev') : atEdge ? 'decide-h' : (d > 0 ? 'next-f' : 'prev-f')
+  // Keyboard stepping with the explanation hidden brings it back, so focus always has a place to land.
+  if (!own && !narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() }
   select(next.id, { focus: own ?? (state.sheet === 'inspector' ? 'decide-h' : button) })
 }
 function goNextOpen() {
   const id = nextOpen(items(), selectedFinding()?.id ?? null, state.deferred)
-  if (id) select(id, { focus: 'decide-h' })
+  if (id && !narrow() && !prefs.inspector) { prefs.inspector = true; savePrefs() }
+  // On the phone the explanation opens as its sheet, also from inside the list sheet.
+  if (id) select(id, { focus: 'decide-h', openSheet: narrow() })
   else {
     const v = latest(), canBuild = !!v && counts(v).approved > 0, deferred = items().some(x => reviewStatus(x.f, x.s) === 'open' && state.deferred.has(x.f.id))
     const anyProposal = items().some(x => x.s && reviewStatus(x.f, x.s) !== 'manual')

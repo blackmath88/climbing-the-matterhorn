@@ -374,19 +374,26 @@ async function regressions() {
   await m.close()
 }
 
-// 320 px touch: the layout stays 320 px wide and the navigation stays reachable.
+// Phone widths with touch: the layout keeps its width and the navigation stays reachable.
 async function narrow320() {
-  const ctx = await browser.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'de-CH' })
-  const page = steady(await ctx.newPage())
-  page.on('pageerror', e => errors.push(String(e)))
-  await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
-  await page.locator('.sum-text').waitFor({ timeout: 60_000 }); await page.waitForTimeout(600)
-  const width = await page.evaluate(() => document.documentElement.scrollWidth)
-  const bar = await page.locator('[data-key="m-list"]').boundingBox()
-  check('320 px Touch: Layout bleibt 320 px breit, Navigation erreichbar', width <= 320 && !!bar && bar.y + bar.height <= 700, `${width}px · Leiste ${bar ? Math.round(bar.y) : '–'}`)
-  await page.locator('[data-key="m-list"]').tap(); await page.locator('.sheet .finding').first().waitFor({ timeout: 5000 })
-  check('320 px Touch: Liste öffnet als Blatt', await page.locator('.sheet .finding').count() > 0)
-  await ctx.close()
+  for (const [w, h] of [[320, 700], [412, 915], [430, 932], [600, 960]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, locale: 'de-CH' })
+    const page = steady(await ctx.newPage())
+    page.on('pageerror', e => errors.push(String(e)))
+    await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+    await page.locator('.sum-text').waitFor({ timeout: 60_000 }); await page.waitForTimeout(600)
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    const bar = await page.locator('[data-key="m-list"]').boundingBox()
+    check(`${w} px Touch: Layout bleibt ${w} px breit, Navigation erreichbar`, width <= w && !!bar && bar.y + bar.height <= h, `${width}px · Leiste ${bar ? Math.round(bar.y) : '–'}`)
+    if (w === 320) {
+      await page.locator('[data-key="m-list"]').tap(); await page.locator('.sheet .finding').first().waitFor({ timeout: 5000 })
+      check('320 px Touch: Liste öffnet als Blatt', await page.locator('.sheet .finding').count() > 0)
+      // N inside the list sheet opens the next place's explanation; focus never drops to the page body.
+      await page.keyboard.press('n'); await page.waitForTimeout(400)
+      check('320 px: N im Listenblatt öffnet die Erklärung', await page.evaluate(() => document.activeElement?.getAttribute('data-key')) === 'decide-h', await page.evaluate(() => document.activeElement?.getAttribute('data-key') ?? document.activeElement?.tagName ?? ''))
+    }
+    await ctx.close()
+  }
 }
 
 try {

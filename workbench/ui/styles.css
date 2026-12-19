@@ -604,7 +604,8 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .sum-text { font-size: 14px; flex: 1 1 200px; }
   .callout { font-size: 12px; }
   .stage { border-radius: 0; }
-  .tb-zoom-part.tb-sep, .tb-zoom { display: none; }
+  .tb-zoom-part { display: none; }
+  .vp-toolbar { overflow: hidden; }
   .tb-label { font-size: 12px; }
   .open { padding-top: var(--s6); gap: 28px; }
   .trust { grid-template-columns: 1fr; gap: 14px; }
@@ -624,8 +625,6 @@ th { font-size: 11px; color: var(--text-2); font-weight: 600; letter-spacing: .0
   .screen-result, .screen-iterate, .screen-open { padding: 0 var(--s4) 48px; }
 }
 @media (max-width: 400px) {
-  .tb-zoom-part { display: none; }
-  .vp-toolbar { overflow: hidden; }
   .step-parked { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .steps li { min-width: 0; } .steps button { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
   .vp-toolbar .seg .seg-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
