@@ -394,9 +394,28 @@ async function tablet820() {
     const paperW = (await page.locator('.paper').boundingBox())?.width ?? 0
     // The selected marker is visible: the topmost element at its centre belongs to the marker, nothing covers it.
     await page.locator('.mk').first().scrollIntoViewIfNeeded()
-    const covered = await page.evaluate(() => { const m = document.querySelector('.mk'); if (!m) return 'keine Markierung'; const r = m.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 6)); return t && (m.contains(t) || t.closest('.paper')) ? '' : (t?.className || t?.tagName || 'nichts') })
+    const covered = await page.evaluate(() => { const m = document.querySelector('.mk'); const g = m?.querySelector('.mk-badge') ?? m; if (!m || !g) return 'keine Markierung'; const r = g.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && m.contains(t) ? '' : (t?.className || t?.tagName || 'nichts') })
     const sum = await page.locator('.vp-summary').boundingBox(), insp = await page.locator('.inspector').boundingBox()
     check(`${w} px: Seite lesbar, Markierung frei, nichts überlappt`, paperW >= 300 && !covered && !!sum && !!insp && sum.x + sum.width <= insp.x + 1, `Seite ${Math.round(paperW)} px ${covered}`)
+    await ctx.close()
+  }
+  // Crossing breakpoints by resizing re-lays the panels: phone → wide with both panels → narrow tablet → wide again.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'de-CH' })
+    const page = steady(await ctx.newPage())
+    await page.goto(BASE); await page.getByRole('button', { name: 'Beispiel öffnen' }).click()
+    await page.locator('.sum-text').waitFor({ timeout: 60_000 })
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(500)
+    if (!(await page.locator('.findings-panel').count())) await page.locator('[data-key="tg-list"]').click()
+    if (!(await page.locator('.inspector').count())) await page.locator('[data-key="tg-inspector"]').click()
+    const wide = (await page.locator('.findings-panel').count()) + (await page.locator('.inspector').count())
+    await page.setViewportSize({ width: 820, height: 1100 }); await page.waitForTimeout(500)
+    const tight = (await page.locator('.findings-panel').count()) + (await page.locator('.inspector').count())
+    const paperW = (await page.locator('.paper').boundingBox())?.width ?? 0
+    const clipped = await page.evaluate(() => { const vp = document.querySelector('.viewport')?.getBoundingClientRect(); return vp ? [...document.querySelectorAll('.vp-toolbar button')].filter(b => getComputedStyle(b).display !== 'none' && (b.getBoundingClientRect().right > vp.right + 1 || b.getBoundingClientRect().left < vp.left - 1)).length : 99 })
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(500)
+    const back = (await page.locator('.findings-panel').count()) + (await page.locator('.inspector').count())
+    check('Grösse ändern 390 → 1440 → 820 → 1440: ein Bereich bei 820, beide wieder bei 1440', wide === 2 && tight === 1 && paperW >= 300 && clipped === 0 && back === 2, `${wide}/${tight}/${back} Bereiche · Seite ${Math.round(paperW)} px · ${clipped} Knöpfe ausserhalb`)
     await ctx.close()
   }
   // From 1100 px both panels fit; the page toolbar follows the width of the page area and stays inside it.

@@ -1096,6 +1096,6 @@ document.addEventListener('keydown', e => {
 let resizeTimer = 0
 let wasTight = tightQuery.matches
 let wasNarrow = narrow()
-window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); if (!wasNarrow) state.sheet = null; render() } else if (tightQuery.matches !== wasTight) { wasTight = tightQuery.matches; render() } else void paintPages() }, 150) })
+window.addEventListener('resize', () => { window.clearTimeout(resizeTimer); resizeTimer = window.setTimeout(() => { const nowNarrow = narrow(), nowTight = tightQuery.matches; const changed = nowNarrow !== wasNarrow || nowTight !== wasTight; if (nowNarrow !== wasNarrow && !nowNarrow) state.sheet = null; wasNarrow = nowNarrow; wasTight = nowTight; if (changed) render(); else void paintPages() }, 150) })
 
 void boot()

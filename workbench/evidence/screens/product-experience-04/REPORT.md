@@ -89,14 +89,14 @@ The references are blackmath88/foldkit-ui-agent Glass 06/07 (`f5afa3c`). Lichtbi
 ## Tests
 
 - `npm run typecheck` passes.
-- Journey: 87/87 on the final commit, axe clean. Checks added during PX04: manual note (no green, focus, undo), page rail moves document and selection, all-deferred way back, no impossible instruction without proposals (fixtures 03 and 07), touch widths 320/401/412/430/600 (layout width, navigation, toolbar), list and explanation taking turns at 820/1024 px, and the toolbar inside the page area at 1100/1200/1440 px with both panels.
+- Journey: 88/88 on the final commit, axe clean. Checks added during PX04: manual note (no green, focus, undo), page rail moves document and selection, all-deferred way back, no impossible instruction without proposals (fixtures 03 and 07), touch widths 320/401/412/430/600 (layout width, navigation, toolbar), list and explanation taking turns at 820/1024 px, and the toolbar inside the page area at 1100/1200/1440 px with both panels, and a resize across breakpoints (390 → 1440 → 820 → 1440).
 - Unit tests 79/79 (workbench), typecheck clean. Screens light and dark at five widths, no horizontal overflow.
 
 ## Independent review (Astra, GPT-6.3)
 
 - **Baseline (PX03):** 76/100, no P0. Three P1s: an impossible instruction without proposals, no way to record a manual judgement, and XMP preservation blind spots. Astra independently confirmed the PX03 focus fixes and confirmed that the XMP retest-3 items are implemented.
 - **Visual selection:** C. Details above.
-- **Implementation reviews:** 84 → 87 → 87 → 86, each REJECT for responsive P1s (phone toolbar widths, narrow tablet panels), all fixed and re-tested; details and verified fixes in `CHECKPOINTS.md`. Trust boundaries held in every round: original hashes matched, stale or mismatched approvals and empty builds return 409, no external requests, no false green.
+- **Implementation reviews:** 84 → 87 → 87 → 86 → 88, each REJECT for responsive P1s (phone toolbar widths, narrow tablet panels), all fixed and re-tested; details and verified fixes in `CHECKPOINTS.md`. Trust boundaries held in every round: original hashes matched, stale or mismatched approvals and empty builds return 409, no external requests, no false green.
 - **Final acceptance:** see the last row of `CHECKPOINTS.md`.
 
 ## Remaining limitations
