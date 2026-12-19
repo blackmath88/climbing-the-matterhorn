@@ -96,13 +96,14 @@ The references are blackmath88/foldkit-ui-agent Glass 06/07 (`f5afa3c`). Lichtbi
 
 - **Baseline (PX03):** 76/100, no P0. Three P1s: an impossible instruction without proposals, no way to record a manual judgement, and XMP preservation blind spots. Astra independently confirmed the PX03 focus fixes and confirmed that the XMP retest-3 items are implemented.
 - **Visual selection:** C. Details above.
-- **Implementation reviews:** 84 → 87 → 87 → 86 → 88, each REJECT for responsive P1s (phone toolbar widths, narrow tablet panels), all fixed and re-tested; details and verified fixes in `CHECKPOINTS.md`. Trust boundaries held in every round: original hashes matched, stale or mismatched approvals and empty builds return 409, no external requests, no false green.
-- **Final acceptance:** see the last row of `CHECKPOINTS.md`.
+- **Implementation reviews:** 84 → 87 → 87 → 86 → 88 → accepted at 92, each REJECT for responsive P1s (phone toolbar widths, narrow tablet panels), all fixed and re-tested; details and verified fixes in `CHECKPOINTS.md`. Trust boundaries held in every round: original hashes matched, stale or mismatched approvals and empty builds return 409, no external requests, no false green.
+- **Final acceptance (re-review 5 on `1dd7e1d`): ACCEPT, 92/100, no P0/P1** (Visual 18, Clarity 19, Workflow 19, A11y 13, Correctness 15, Responsive 8). Astra re-ran journey 88/88, unit 79/79 and typecheck itself.
 
 ## Remaining limitations
 
 - **XMP residual risk (engine, not changed here):** the custom parser loses the link between language and value, ignores metadata attached under a title during comparison, and misses an unbound Unicode prefix. Preservation is incomplete; see Astra's baseline report.
 - **Manual notes are local** (localStorage, like "Zurückstellen"). They are not in the case history and not in the report.
+- **At 320 px the fitted page is 256 px wide** (Astra P2). Readable with pinch-zoom; navigation stays usable.
 - **Below 1100 px only one side panel at a time.** List and explanation take turns; with a narrow page area the zoom buttons give way to the +/− keys.
 - **The margin lane appears only from 1240 px of document width.** Below that, the label sits above the place and steps aside under the pointer.
 - **Browsers:** Chromium only (Playwright). No screen-reader run with real assistive technology.
