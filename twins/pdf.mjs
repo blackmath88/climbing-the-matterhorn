@@ -59,7 +59,8 @@ function loadFont(style, prefix) {
 const fonts = {R: loadFont('Regular', 'NOLREG'), B: loadFont('Bold', 'NOLBLD')}
 export const pageSize = [595, 842]
 export const palette = {ink:'0.105 0.153 0.184', accent:'0.027 0.314 0.349', muted:'0.255 0.31 0.34',
-                        wash:'0.919 0.961 0.956', line:'0.72 0.81 0.81'}
+                        wash:'0.919 0.961 0.956', line:'0.72 0.81 0.81',
+                        green:'0.078 0.37 0.20', burgundy:'0.59 0.12 0.25'}
 
 export function textBox(lines, x, y, {size, lead, font}) {
   const f = fonts[font]
@@ -146,6 +147,10 @@ export function render(doc, tree, slots) {
   const [catalog, pages, page, contents, metadata, root, parentTree, info] =
     Array.from({length: 8}, () => pdf.reserve())
   const tags = Object.fromEntries(slots.map(id => [id, pdf.reserve()]))
+  const annotationSpecs = Object.entries(doc.annotations??{})
+  const annotations = Object.fromEntries(annotationSpecs.map(([id,a],i)=>[id,{
+    object:pdf.reserve(),key:i+1,subtype:a.subtype,
+  }]))
   const sources = Object.fromEntries(doc.blocks.map((b,i) => [b.id, i]))
   const used = {R: new Map(), B: new Map()}
   const links = Object.create(null), containers = Object.create(null)
@@ -157,6 +162,13 @@ export function render(doc, tree, slots) {
     containers[id] = {node: id, object: tags[id], path, role:n.role}
     const kids = n.kids.map((k,i) => {
       const p = path + '/K[' + i + ']'
+      if (k.startsWith('!')) {
+        const a=annotations[k.slice(1)]
+        if (!a || a.element) throw Error('Invalid or repeated annotation: '+k)
+        a.element=tags[id]
+        a.path=p
+        return '<< /Type /OBJR /Pg '+ref(page)+' /Obj '+ref(a.object)+' >>'
+      }
       if (k.startsWith('@')) {
         const block = k.slice(1), mcid = sources[block]
         if (mcid === undefined || links[block]) throw Error('Invalid or repeated tagged block: ' + block)
@@ -168,21 +180,27 @@ export function render(doc, tree, slots) {
       return ref(tags[k])
     })
     const attr = n.scope ? ' /A << /O /Table /Scope /' + n.scope + ' >>' :
-      n.numbering ? ' /A << /O /List /ListNumbering /' + n.numbering + ' >>' : ''
+      n.numbering ? ' /A << /O /List /ListNumbering /' + n.numbering + ' >>' :
+      n.printField ? ' /A << /O /PrintField /Role /' + n.printField.role +
+        ' /Desc ' + pdfString(n.printField.desc) +
+        (n.printField.checked ? ' /checked /' + n.printField.checked : '') + ' >>' : ''
     if(n.noteId) namedElements.push([pdfString(n.noteId),ref(tags[id])])
     pdf.put(tags[id], '<< /Type /StructElem /S /' + n.role + ' /P ' + ref(parent) + ' /Pg ' + ref(page) +
       ' /K ' + array(kids) + attr + (n.alt ? ' /Alt ' + pdfString(n.alt) : '') +
+      (n.actual ? ' /ActualText ' + pdfString(n.actual) : '') +
+      (n.lang ? ' /Lang ' + pdfString(n.lang) : '') +
       (n.noteId ? ' /ID ' + pdfString(n.noteId) : '') + ' >>')
   }
   walk('document', root, 'StructTreeRoot/K[0]')
   if (Object.keys(tree.nodes).length !== Object.keys(containers).length) throw Error('Orphan structure node')
   const drawing = doc.blocks.map((b,i) => {
     const linked = links[b.id]
-    const type = b.artifact ?? 'Layout'
+    const type = tree.artifactOverride?.block===b.id ? tree.artifactOverride.type : b.artifact ?? 'Layout'
+    const subtype = type === 'Pagination' ? b.artifactSubtype ?? 'Footer' : null
     if (!linked) links[b.id] = {node:null, object:null, path:null, role:'Artifact',
       mcid:null, markedIndex:i, contentObject:contents, artifactType:type}
     const mark = linked ? '/Span << /MCID ' + i + ' >> BDC' :
-      '/Artifact << /Type /' + type + (type === 'Pagination' ? ' /Subtype /Footer' : '') + ' >> BDC'
+      '/Artifact << /Type /' + type + (subtype ? ' /Subtype /' + subtype : '') + ' >> BDC'
     const paint = b.lines ? b.lines.map((l,i) => 'BT /F' + b.font + ' ' + b.size + ' Tf ' +
       palette[b.color] + ' rg 1 0 0 1 ' + b.x + ' ' + (b.y - i * b.lead) + ' Tm <' +
       fonts[b.font].encode(l, used[b.font]) + '> Tj ET').join('\n') : b.draw
@@ -191,16 +209,33 @@ export function render(doc, tree, slots) {
   pdf.stream(contents, '', drawing)
   const ff = Object.entries(fonts).filter(([id]) => used[id].size)
     .map(([id,f]) => '/F' + id + ' ' + ref(embed(pdf, f, used[id]))).join(' ')
+  for (const [id,a] of annotationSpecs) {
+    const item=annotations[id]
+    if (!item.element) throw Error('Untagged annotation: '+id)
+    const base='<< /Type /Annot /Subtype /'+a.subtype+' /Rect '+array(a.rect)+' /P '+ref(page)+
+      ' /F 4 /StructParent '+item.key+' /Contents '+pdfString(a.contents)
+    if (a.subtype==='Link') {
+      pdf.put(item.object,base+' /Border [0 0 0] /Dest ['+ref(page)+' /XYZ null '+a.target+' null] >>')
+    } else if (a.subtype==='Text') {
+      const appearance=pdf.stream(pdf.reserve(), '/Type /XObject /Subtype /Form /BBox [0 0 16 16] /Resources << >>',
+        'q\n0.027 0.314 0.349 RG 1 w 1 4 14 11 re S 4 11 m 12 11 l 4 8 m 10 8 l 5 4 m 5 1 l 9 4 l S\nQ\n')
+      pdf.put(item.object,base+' /Name /Comment /AP << /N '+ref(appearance)+' >> >>')
+    } else throw Error('Unsupported annotation: '+a.subtype)
+  }
+  const annotationValues=Object.values(annotations)
   pdf.put(page, '<< /Type /Page /Parent ' + ref(pages) + ' /MediaBox [0 0 ' + pageSize.join(' ') +
     '] /Resources << /Font << ' + ff + ' >> >> /Contents ' + ref(contents) +
-    ' /StructParents 0 /Tabs /S >>')
+    ' /StructParents 0 /Tabs /S' +
+    (annotationValues.length ? ' /Annots '+array(annotationValues.map(a=>ref(a.object))) : '') + ' >>')
   pdf.put(pages, '<< /Type /Pages /Count 1 /Kids [' + ref(page) + '] >>')
-  pdf.put(parentTree, '<< /Nums [0 ' + array(Array.from(parentEntries, el => el ?? 'null')) + '] >>')
+  pdf.put(parentTree, '<< /Nums [0 ' + array(Array.from(parentEntries, el => el ?? 'null')) +
+    annotationValues.map(a=>' '+a.key+' '+ref(a.element)).join('')+'] >>')
   namedElements.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
   const idTree = namedElements.length ? ' /IDTree ' +
       ref(pdf.add('<< /Names ' + array(namedElements.flat()) + ' >>')) : ''
   pdf.put(root, '<< /Type /StructTreeRoot /K [' + ref(tags.document) + '] /ParentTree ' + ref(parentTree) +
-    ' /ParentTreeNextKey 1' + idTree + ' >>')
+    ' /ParentTreeNextKey '+(annotationValues.length+1) + idTree +
+    (tree.roleMap ? ' /RoleMap << '+Object.entries(tree.roleMap).map(([k,v])=>'/'+k+' /'+v).join(' ')+' >>' : '')+' >>')
   pdf.put(catalog, '<< /Type /Catalog /Pages ' + ref(pages) + ' /StructTreeRoot ' + ref(root) +
     ' /MarkInfo << /Marked true >> /Lang ' + pdfString(doc.lang) +
     ' /ViewerPreferences << /DisplayDocTitle true >> /Metadata ' + ref(metadata) + ' >>')
@@ -211,9 +246,9 @@ export function render(doc, tree, slots) {
     '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">',
     '<rdf:Description rdf:about="" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '<pdfuaid:part>1</pdfuaid:part>',
-    '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">' + xml(doc.title) + '</rdf:li></rdf:Alt></dc:title>',
+    '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">' + xml(tree.xmpTitle??doc.title) + '</rdf:li></rdf:Alt></dc:title>',
     '<dc:creator><rdf:Seq><rdf:li>' + author + '</rdf:li></rdf:Seq></dc:creator>',
     '</rdf:Description></rdf:RDF></x:xmpmeta>', '<?xpacket end="w"?>', '',
   ].join('\n'))
-  return {bytes:pdf.finish(catalog,info), links, containers}
+  return {bytes:pdf.finish(catalog,info), links, containers, annotations, root, metadata}
 }

@@ -7,13 +7,34 @@ import {pageSize, render} from './pdf.mjs'
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const opaque = (prefix,s) => prefix + '-' + sha('notice-lab/v1/' + prefix + '/' + s).slice(0,16)
+export const predictionIdFor = (doc,fail) => opaque('p',fileIdFor(doc,fail))
+const fileIdFor = (doc,fail) => doc.id + (doc.control ? '' : fail ? '-bad' : '-good')
 const lexical = (a,b) => a < b ? -1 : a > b ? 1 : 0
 const json = (output, value) => writeFileSync(output, JSON.stringify(value,null,2) + '\n')
 export function treeFor(doc, fail) {
   const nodes = structuredClone(doc.nodes)
-  if (!fail) return {nodes}
+  const tree = {nodes,roleMap:doc.roleMap}
+  if (!fail) return tree
   const d = doc.decision
-  if (d.kind === 'swap') {
+  if (d.kind === 'artifact') return {...tree,artifactOverride:{block:d.block,type:d.badType}}
+  if (d.kind === 'title') return {...tree,xmpTitle:d.badTitle}
+  if (d.kind === 'mapping') return {...tree,roleMap:{...tree.roleMap,[d.custom]:d.badRole}}
+  if (d.kind === 'field') {
+    if (d.badValue === undefined) delete nodes[d.node][d.key]
+    else nodes[d.node][d.key]=d.badValue
+  } else if (d.kind === 'subtree') {
+    for (const [id,changes] of Object.entries(d.changes))
+      for (const [k,v] of Object.entries(changes)) {
+        if (v===null) delete nodes[id][k]
+        else nodes[id][k]=structuredClone(v)
+      }
+  } else if (d.kind === 'nest') {
+    const siblings=nodes[d.parent].kids
+    const at=siblings.indexOf(d.node)
+    if (at<0 || siblings[at-1]!==d.into) throw Error('Nesting must retain order')
+    siblings.splice(at,1)
+    nodes[d.into].kids.push(d.node)
+  } else if (d.kind === 'swap') {
     const kids = nodes[d.parent].kids
     const [a,b] = d.nodes.map(id => kids.indexOf(id))
     if (a < 0 || b < 0 || a === b) throw Error('Swap needs distinct sibling nodes')
@@ -42,18 +63,22 @@ export function treeFor(doc, fail) {
     kids.splice(at,1)
     delete nodes[d.node]
   } else throw Error('Unknown decision: ' + d.kind)
-  return {nodes}
+  return tree
 }
 
 export function reading(tree, start='document') {
   return start.startsWith('@') ? [start.slice(1)] :
-    tree.nodes[start].kids.flatMap(id=>reading(tree,id))
+    start.startsWith('!') ? [] : tree.nodes[start].kids.flatMap(id=>reading(tree,id))
 }
 
 function involvement(doc,good) {
   const d = doc.decision
   if (d.kind === 'swap') return {nodes:[d.parent,...d.nodes], blocks:d.nodes.flatMap(id=>reading(good,id))}
-  if (d.kind === 'role' || d.kind === 'control')
+  if (d.kind === 'artifact') return {nodes:[],blocks:[d.block]}
+  if (d.kind === 'title') return {nodes:[],blocks:[]}
+  if (d.kind === 'nest') return {nodes:[d.parent,d.into,d.node],blocks:reading(good,d.node)}
+  if (d.kind === 'subtree') return {nodes:Object.keys(d.changes),blocks:reading(good,d.node)}
+  if (['role','control','field','mapping'].includes(d.kind))
     return {nodes:[d.node],blocks:d.blocks ?? reading(good,d.node)}
   if (d.kind === 'flatten-list') {
     const items = good.nodes[d.node].kids
@@ -75,8 +100,8 @@ export function build(output) {
     for (const fail of (doc.control ? [false] : [false,true])) {
       const tree = treeFor(doc,fail)
       const result = render(doc,tree,slots)
-      const id = doc.id + (doc.control ? '' : fail ? '-bad' : '-good')
-      const predictionId = opaque('p',id)
+      const id = fileIdFor(doc,fail)
+      const predictionId = predictionIdFor(doc,fail)
       const file = id + '.pdf'
       const actual = reading(tree)
       if (intended.some(i=>!byId[i].candidate)) throw Error('Intended content missing from geometry inventory: '+id)
@@ -89,6 +114,9 @@ export function build(output) {
           elements:affected.nodes.flatMap(n=>result.containers[n] ? [result.containers[n]] : []),
           absentElements:affected.nodes.filter(n=>!result.containers[n]),
           markedContent:affected.blocks.map(b=>({blockId:b,predictionBlockId:alias(b),...result.links[b]})),
+          ...(d.kind==='title'?{metadata:{object:result.metadata,path:'dc:title/rdf:Alt/rdf:li[@xml:lang="x-default"]'}}:{}),
+          ...(d.kind==='mapping'?{roleMap:{object:result.root,path:'StructTreeRoot/RoleMap/'+d.custom}}:{}),
+          ...(doc.annotations?{annotations:Object.values(result.annotations)}:{}),
         },
         intendedReadingOrder:intended.map(i=>({blockId:i,predictionBlockId:alias(i),page:1,box:byId[i].box,
           text:byId[i].text,kind:byId[i].lines ? 'text' : 'graphic',actual:result.links[i]})),
@@ -96,6 +124,7 @@ export function build(output) {
         predictionBlockIds:Object.fromEntries(doc.blocks.filter(b=>b.candidate).map(b=>[b.id,alias(b.id)])),
         screenReaderExperience:doc.experience[fail ? 'fail' : 'pass'],
         ambiguous:Boolean(doc.ambiguity), ambiguityReason:doc.ambiguity,
+        ...(doc.wave ? {wave:doc.wave,alsoArguable:doc.alsoArguable} : {}),
       })
       inputs.push({id:predictionId,pages:[{page:1,width:pageSize[0],height:pageSize[1]}],
         blocks:doc.blocks.filter(b=>b.candidate).map(b=>({id:alias(b.id),page:1,box:b.box}))

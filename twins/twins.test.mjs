@@ -5,10 +5,13 @@ import {createHash} from 'node:crypto'
 import {mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {runInNewContext} from 'node:vm'
 import {build} from './generate.mjs'
 import {cases,conditions} from './cases.mjs'
+import {waveTwoConditions} from './wave-two.mjs'
 import {predict} from './baseline.mjs'
 import {score} from './score.mjs'
+import {reviewerSheet} from './reviewer-sheet.mjs'
 import {parsePDF,markedSequences,isRef,refId} from './pdf-test-parser.mjs'
 
 const sha=b=>createHash('sha256').update(b).digest('hex')
@@ -22,6 +25,7 @@ const boxes=JSON.parse(readFileSync(join(first,'boxes.json'),'utf8'))
 const specs=new Map(cases().map(c=>[c.id,c]))
 const readPDF=f=>parsePDF(readFileSync(join(first,f.file)))
 const obj=(pdf,r)=>pdf.deref(r).value
+const ps=s=>'<FEFF'+Buffer.from(s,'utf16le').swap16().toString('hex').toUpperCase()+'>'
 
 test.after(()=>{rmSync(first,{recursive:true,force:true});rmSync(second,{recursive:true,force:true})})
 
@@ -31,9 +35,10 @@ test('all generated data are byte-identical across output directories; condition
   for(const name of readdirSync(first))
     assert.deepEqual(readFileSync(join(first,name)),readFileSync(join(second,name)),name)
   for(const f of files) assert.equal(sha(readFileSync(join(first,f.file))),f.sha256)
-  assert.equal(files.length,58)
-  assert.equal(files.filter(f=>f.control).length,4)
-  for(const condition of Object.keys(conditions)) {
+  const original=files.filter(f=>!f.wave)
+  assert.equal(original.length,58)
+  assert.equal(original.filter(f=>f.control).length,4)
+  for(const condition of Object.keys(conditions).filter(c=>!(c in waveTwoConditions))) {
     const cohort=files.filter(f=>f.condition===condition && f.expected==='fail')
     assert.equal(cohort.length,condition==='09-001'?6:3)
     assert.deepEqual(new Set(cohort.map(f=>f.language)),new Set(['de-CH','fr-CH','en-CH']))
@@ -43,6 +48,39 @@ test('all generated data are byte-identical across output directories; condition
   for(const char of ['ä','ö','ü','ß','é','è','à','ç']) assert.ok(allText.includes(char),char)
 })
 
+test('pinned original bytes, exact second-wave coverage and independent layouts/languages',()=>{
+  const hashes=readFileSync(new URL('./original.sha256',import.meta.url),'utf8').trim().split('\n')
+  assert.equal(hashes.length,58)
+  const originals=new Map(files.filter(f=>!f.wave).map(f=>[f.file,f.sha256]))
+  for(const entry of hashes) {
+    const [checksum,file]=entry.split('  ')
+    assert.equal(originals.get(file),checksum,file)
+    originals.delete(file)
+  }
+  assert.equal(originals.size,0)
+  const wave=files.filter(f=>f.wave===2)
+  assert.equal(wave.length,83)
+  assert.equal(wave.filter(f=>f.control).length,7)
+  const bins=new Set()
+  for(const [condition,conditionText] of Object.entries(waveTwoConditions)) {
+    const cohort=wave.filter(f=>f.condition===condition && f.expected==='fail')
+    assert.equal(cohort.length,2,condition)
+    assert.equal(new Set(cohort.map(f=>f.language)).size,2,condition)
+    assert.equal(new Set(cohort.map(f=>f.layout)).size,2,condition)
+    for (const f of cohort) {
+      bins.add(f.language)
+      assert.equal(f.conditionText,conditionText)
+      assert.ok(f.alsoArguable.every(c=>c!==condition && c in conditions))
+      const peer=wave.find(g=>g.pairId===f.pairId && g.expected==='pass')
+      assert.deepEqual(peer.alsoArguable,f.alsoArguable)
+      assert.equal(peer.ambiguityReason,f.ambiguityReason)
+    }
+  }
+  assert.deepEqual([...bins].sort(),['de-CH','en-CH','fr-CH'])
+  assert.deepEqual(JSON.parse(readFileSync(new URL('./key.json',import.meta.url),'utf8')),key)
+  assert.deepEqual(JSON.parse(readFileSync(new URL('./boxes.json',import.meta.url),'utf8')),boxes)
+})
+
 function document(pdf) {
   const catalog=obj(pdf,pdf.trailer['/Root'])
   const pages=obj(pdf,catalog['/Pages'])
@@ -50,7 +88,7 @@ function document(pdf) {
   const rootRef=catalog['/StructTreeRoot'], root=obj(pdf,rootRef)
   const contents=pdf.deref(page['/Contents'])
   const sequences=markedSequences(contents.stream)
-  const links=new Map(), locations=new Map(), order=[], visited=new Set()
+  const links=new Map(), locations=new Map(), order=[], visited=new Set(), annotations=new Map()
   function walk(r,parent,path) {
     assert.ok(!visited.has(r),'Structure node visited twice: '+r)
     visited.add(r)
@@ -62,7 +100,16 @@ function document(pdf) {
     locations.set(path,{object:refId(r),role})
     for(const [i,k] of item['/K'].entries()) {
       if(isRef(k)) walk(k,r,path+'/K['+i+']')
-      else {
+      else if(k?.['/Type']==='/OBJR') {
+        assert.equal(k['/Pg'],pageRef)
+        const a=obj(pdf,k['/Obj'])
+        assert.equal(a['/Type'],'/Annot')
+        assert.equal(a['/P'],pageRef)
+        assert.ok(!annotations.has(k['/Obj']))
+        assert.ok(a['/Contents'])
+        annotations.set(k['/Obj'],{object:refId(k['/Obj']),subtype:a['/Subtype'].slice(1),
+          key:a['/StructParent'],element:refId(r),path:path+'/K['+i+']'})
+      } else {
         assert.ok(Number.isInteger(k) && !links.has(k))
         order.push(k)
         links.set(k,{object:refId(r),path,role})
@@ -71,7 +118,7 @@ function document(pdf) {
   }
   root['/K'].forEach((r,i)=>walk(r,rootRef,'StructTreeRoot/K['+i+']'))
   assert.equal(visited.size,pdf.objects.filter(o=>o?.value?.['/Type']==='/StructElem').length)
-  return {catalog,pages,page,pageRef,root,contents,sequences,links,locations,order}
+  return {catalog,pages,page,pageRef,root,contents,sequences,links,locations,order,annotations}
 }
 
 function fontMapping(pdf,fontRef) {
@@ -99,7 +146,7 @@ function fontMapping(pdf,fontRef) {
 test('all xrefs, lengths, references, reciprocal structure links, font mappings and key locators resolve',()=>{
   for(const f of files) {
     const pdf=readPDF(f), spec=specs.get(f.pairId??f.id)
-    const {catalog,pages,page,pageRef,root,sequences,links,locations,order}=document(pdf)
+    const {catalog,pages,page,pageRef,root,sequences,links,locations,order,annotations}=document(pdf)
     assert.equal(catalog['/Type'],'/Catalog')
     assert.equal(catalog['/MarkInfo']['/Marked'],true)
     assert.equal(catalog['/ViewerPreferences']['/DisplayDocTitle'],true)
@@ -114,9 +161,29 @@ test('all xrefs, lengths, references, reciprocal structure links, font mappings 
     assert.deepEqual(page['/MediaBox'],[0,0,...f.pageSize])
     assert.equal(page['/Tabs'],'/S')
     assert.equal(page['/StructParents'],0)
-    assert.equal(root['/ParentTreeNextKey'],1)
-    const [pageKey, parents]=obj(pdf,root['/ParentTree'])['/Nums']
+    assert.equal(root['/ParentTreeNextKey'],1+annotations.size)
+    const [pageKey, parents,...annotParents]=obj(pdf,root['/ParentTree'])['/Nums']
     assert.equal(pageKey,0)
+    assert.equal(annotParents.length,annotations.size*2)
+    assert.equal((page['/Annots']??[]).length,annotations.size)
+    assert.equal((f.evidence.annotations??[]).length,annotations.size)
+    for(const annotation of f.evidence.annotations??[]) {
+      const r=R(annotation.object), a=obj(pdf,r)
+      assert.deepEqual(annotations.get(r),annotation)
+      assert.ok(page['/Annots'].includes(r))
+      assert.deepEqual(annotParents.slice((annotation.key-1)*2,annotation.key*2),[annotation.key,R(annotation.element)])
+      assert.equal(a['/F'],4)
+      if(a['/Subtype']==='/Link') assert.deepEqual(a['/Dest'].slice(0,2),[pageRef,'/XYZ'])
+      else assert.ok(obj(pdf,a['/AP']['/N'])['/Subtype']==='/Form')
+    }
+    if(f.evidence.metadata) {
+      assert.equal(R(f.evidence.metadata.object),catalog['/Metadata'])
+      assert.ok(xmp.includes('<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'))
+    }
+    if(f.evidence.roleMap) {
+      assert.equal(R(f.evidence.roleMap.object),catalog['/StructTreeRoot'])
+      assert.ok(root['/RoleMap']['/'+f.decision.custom])
+    }
     assert.equal(parents.length,Math.max(...links.keys())+1)
     const fonts=Object.fromEntries(Object.entries(page['/Resources']['/Font']).map(([n,r])=>[n,fontMapping(pdf,r)]))
     for(const [i,s] of sequences.entries()) {
@@ -126,7 +193,8 @@ test('all xrefs, lengths, references, reciprocal structure links, font mappings 
         assert.equal(parents[i],R(links.get(i).object))
       } else {
         assert.ok(['/Pagination','/Layout'].includes(s.properties['/Type']))
-        if(s.properties['/Type']==='/Pagination') assert.equal(s.properties['/Subtype'],'/Footer')
+        if(s.properties['/Type']==='/Pagination')
+          assert.equal(s.properties['/Subtype'],'/'+(spec.blocks[i].artifactSubtype??'Footer'))
         assert.ok(!links.has(i))
         assert.ok(parents[i]==null)
       }
@@ -145,6 +213,7 @@ test('all xrefs, lengths, references, reciprocal structure links, font mappings 
     assert.equal(sequences.length,spec.blocks.length)
     assert.deepEqual(order.map(i=>spec.blocks[i].id),f.taggedReadingOrder)
     for(const e of f.evidence.elements) assert.deepEqual(locations.get(e.path),{object:e.object,role:e.role})
+    for(const node of f.evidence.absentElements) assert.ok(!f.evidence.elements.some(e=>e.node===node))
     const locators=[...f.evidence.markedContent,...f.intendedReadingOrder.map(b=>({blockId:b.blockId,...b.actual}))]
     for(const locator of locators) {
       const {blockId,markedIndex,contentObject,mcid,role,object,path}=locator
@@ -193,12 +262,26 @@ test('each twin has identical paint and exactly the declared decision delta in p
       const [i,j]=d.nodes.map(n=>parent['/K'].indexOf(R(evidence[n].object)))
       assert.ok(i>=0 && j>=0 && i!==j)
       ;[parent['/K'][i],parent['/K'][j]]=[parent['/K'][j],parent['/K'][i]]
-      assert.notDeepEqual(da.order,db.order)
+      if(good.condition==='28-001') {
+        assert.deepEqual(da.order,db.order)
+        assert.notDeepEqual([...da.annotations.values()],[...db.annotations.values()])
+      } else assert.notDeepEqual(da.order,db.order)
     } else if(d.kind==='role') {
       const target=el(d.node)
-      const wanted={'14-001':'/H2','13-001':'/Figure','15-001':'/TH','15-002':'/TH'}[good.condition]
+      const wanted={'14-001':'/H2','13-001':'/Figure','15-001':'/TH','15-002':'/TH',
+        '19-001':'/Note','13-003':'/Caption',
+        '09-003':d.node==='action'?'/DeskInstruction':'/VerbatimExcerpt',
+        '17-001':'/Formula','19-002':'/Reference'}[good.condition]
       assert.equal(target['/S'],wanted)
-      assert.equal(d.badRole,wanted==='/TH'?'TD':'P')
+      assert.equal(d.badRole,({'/TH':'TD','/Note':'Div','/VerbatimExcerpt':'DeskInstruction','/DeskInstruction':'VerbatimExcerpt',
+        '/Formula':'Span','/Reference':'Span'})[wanted]??'P')
+      if(good.condition==='09-003') assert.deepEqual(da.root['/RoleMap'],
+        {'/VerbatimExcerpt':'/BlockQuote','/DeskInstruction':'/P'})
+      if(wanted==='/Note') {
+        const [id,r]=obj(a,da.root['/IDTree'])['/Names']
+        assert.equal(r,R(evidence[d.node].object))
+        assert.equal(target['/ID'],id)
+      }
       if(wanted==='/Figure') assert.ok(text(target['/Alt']).length>20)
       target['/S']='/'+d.badRole
       if(wanted==='/TH') {
@@ -232,6 +315,112 @@ test('each twin has identical paint and exactly the declared decision delta in p
       }
       a.deref(listRef).value=null
       assert.deepEqual(da.order,db.order)
+    } else if(d.kind==='nest') {
+      assert.equal(good.condition,'09-002')
+      const parent=el(d.parent), wrapper=el(d.into), target=el(d.node)
+      const r=R(evidence[d.node].object), wr=R(evidence[d.into].object)
+      assert.equal(target['/S'],'/P')
+      assert.ok(['/BlockQuote','/Note'].includes(wrapper['/S']))
+      const i=parent['/K'].indexOf(r)
+      assert.ok(i>0 && parent['/K'][i-1]===wr)
+      parent['/K'].splice(i,1)
+      wrapper['/K'].push(r)
+      target['/P']=wr
+      assert.deepEqual(da.order,db.order)
+    } else if(d.kind==='mapping') {
+      assert.equal(good.condition,'02-002')
+      assert.equal(el(d.node)['/S'],'/'+d.custom)
+      assert.equal(da.root['/RoleMap']['/'+d.custom],'/BlockQuote')
+      assert.ok(['P','Code'].includes(d.badRole))
+      da.root['/RoleMap']['/'+d.custom]='/'+d.badRole
+    } else if(d.kind==='title') {
+      assert.equal(good.condition,'06-004')
+      const metadata=a.deref(da.catalog['/Metadata'])
+      const xml=metadata.stream.toString()
+      const tag='<dc:title><rdf:Alt><rdf:li xml:lang="x-default">'
+      const finish='</rdf:li></rdf:Alt></dc:title>'
+      assert.ok(xml.includes(tag+specs.get(good.pairId).title+finish))
+      assert.ok(['Mitteilung','Untitled document'].includes(d.badTitle))
+      metadata.stream=Buffer.from(xml.replace(/(<dc:title><rdf:Alt><rdf:li xml:lang="x-default">)[^<]*(<\/rdf:li><\/rdf:Alt><\/dc:title>)/,
+        (_m,prefix,suffix)=>prefix+d.badTitle+suffix))
+      metadata.value['/Length']=metadata.stream.length
+    } else if(d.kind==='field') {
+      const target=el(d.node)
+      if(good.condition==='01-006') {
+        assert.equal(target['/S'],'/L')
+        assert.deepEqual(target['/A'],{'/O':'/List','/ListNumbering':'/Decimal'})
+        target['/A']['/ListNumbering']='/Disc'
+      } else if(good.condition==='04-001' || good.condition==='13-008') {
+        assert.equal(target['/S'],good.condition==='04-001'?'/Span':'/Figure')
+        assert.ok(text(target['/ActualText']).length>=2)
+        delete target['/ActualText']
+      } else if(good.condition==='11-007') {
+        assert.equal(target['/S'],'/P')
+        assert.notEqual(text(target['/Lang']),d.badValue)
+        target['/Lang']=ps(d.badValue)
+      } else if(good.condition==='13-002') {
+        assert.equal(target['/S'],'/Link')
+        assert.ok(text(target['/Alt']).startsWith(d.badValue))
+        assert.ok(text(target['/Alt']).length>d.badValue.length)
+        target['/Alt']=ps(d.badValue)
+      } else {
+        assert.equal(good.condition,'24-001')
+        assert.equal(target['/S'],'/Form')
+        assert.equal(target['/A']['/O'],'/PrintField')
+        assert.ok(['/tv','/cb'].includes(target['/A']['/Role']))
+        assert.ok(text(target['/A']['/Desc']).length>4)
+        if(target['/A']['/Role']==='/cb') assert.equal(target['/A']['/checked'],'/off')
+        delete target['/A']
+      }
+    } else if(d.kind==='subtree') {
+      if(good.condition==='13-005') {
+        const figure=el(d.node)
+        assert.equal(figure['/S'],'/Figure')
+        assert.ok(figure['/Alt'] && !figure['/ActualText'])
+        figure['/ActualText']=figure['/Alt']
+        delete figure['/Alt']
+      } else if(good.condition==='13-006') {
+        const figure=el('symbol')
+        assert.equal(figure['/S'],'/Figure')
+        assert.deepEqual(figure['/K'],['stem','head'].map(id=>R(evidence[id].object)))
+        figure['/S']='/Div'
+        delete figure['/Alt']
+        for(const [id,loc] of good.evidence.markedContent.map(m=>[m.blockId,m])) {
+          const part=el(id)
+          assert.equal(part['/S'],'/Span')
+          assert.deepEqual(part['/K'],[loc.mcid])
+          const component=good.intendedReadingOrder.find(o=>o.blockId===id)
+          part['/S']='/Figure'
+          part['/Alt']=ps(component.text)
+        }
+      } else {
+        assert.equal(good.condition,'15-004')
+        const panel=el('panel')
+        assert.equal(panel['/S'],'/Div')
+        panel['/S']='/Table'
+        for(const [i,r] of panel['/K'].entries()) {
+          const row=obj(a,r)
+          assert.equal(row['/S'],'/Div')
+          assert.equal(row['/K'].length,1)
+          const cell=obj(a,row['/K'][0])
+          assert.equal(cell['/S'],'/P')
+          row['/S']='/TR'
+          cell['/S']=i?'/TD':'/TH'
+          if(!i) cell['/A']={'/O':'/Table','/Scope':'/Column'}
+        }
+      }
+      assert.deepEqual(da.order,db.order)
+    } else if(d.kind==='artifact') {
+      assert.equal(good.condition,'18-001')
+      const [{markedIndex:i}]=good.evidence.markedContent
+      const {properties}=da.sequences[i]
+      assert.equal(properties['/Type'],'/Pagination')
+      assert.ok(['/Header','/Footer'].includes(properties['/Subtype']))
+      const before='/Artifact << /Type /Pagination /Subtype '+properties['/Subtype']+' >> BDC'
+      const old=da.contents.stream.toString()
+      assert.equal(old.split(before).length,2)
+      da.contents.stream=Buffer.from(old.replace(before,'/Artifact << /Type /Layout >> BDC'))
+      da.contents.value['/Length']=da.contents.stream.length
     } else {
       const [locA]=good.evidence.markedContent, [locB]=bad.evidence.markedContent
       const i=locA.markedIndex
@@ -272,6 +461,7 @@ test('each twin has identical paint and exactly the declared decision delta in p
         '\n'+s.drawing.join('\n')+'\nEMC\n').join(''))
       da.contents.value['/Length']=da.contents.stream.length
     }
+    assert.notDeepEqual(readPDF(good).objects,b.objects,good.id+' has no planted difference')
     assert.deepEqual(a.objects,b.objects,good.id+' contains a change outside the allowed decision delta')
   }
 })
@@ -309,7 +499,7 @@ test('scoring detects honest baseline misses, vacuous verdicts and unresolved bl
   assert.equal(report.files.find(f=>f.id==='09-001-paper-form-bad').readingOrder.derivedVerdict,'pass')
   assert.equal(report.files.find(f=>f.id==='control-priority-callouts').readingOrder.derivedVerdict,'fail')
   const allBad=score(key,{schemaVersion:1,files:files.map(f=>({id:f.predictionId,verdict:'fail'}))})
-  assert.equal(allBad.documentVerdicts.fp,31)
+  assert.equal(allBad.documentVerdicts.fp,files.filter(f=>f.expected==='pass').length)
   assert.equal(allBad.documentVerdicts.balancedAccuracy,.5)
   assert.equal(allBad.readingOrder.fileCalls.fp,7)
   assert.equal(allBad.readingOrder.plantedSwaps.noOrderEvidence,6)
@@ -328,6 +518,66 @@ test('scoring detects honest baseline misses, vacuous verdicts and unresolved bl
   assert.equal(oracle.readingOrder.blockPairInversions.missed,0)
 })
 
+test('blind HTML is reproducible, embeds exactly the opaque PDFs, and exports answers the scorer accepts',async()=>{
+  const sheet=reviewerSheet()
+  assert.equal(sheet,reviewerSheet())
+  const byId=new Map(files.map(f=>[f.predictionId,f]))
+  const sections=[...sheet.matchAll(/<section id="row-\d+" data-id="(p-[0-9a-f]{16})"[^>]*>([\s\S]*?)<\/section>/g)]
+  assert.equal(sections.length,files.length)
+  assert.notDeepEqual(sections.map(s=>s[1]),files.map(f=>f.predictionId))
+  const markup=sheet.replaceAll(/<template>[^<]+<\/template>/g,'')
+  assert.doesNotMatch(markup,/\b\d\d-\d\d\d\b|\b(?:expected|ambiguityReason|alsoArguable|pairId|sha256)\b/)
+  assert.doesNotMatch(markup,/(?:good|bad)\.pdf|<script\s+src|https?:\/\//i)
+  for (const [,id,html] of sections) {
+    const file=byId.get(id)
+    assert.ok(file,id)
+    byId.delete(id)
+    const embedded=Buffer.from(html.match(/<template>([^<]+)<\/template>/)[1],'base64')
+    assert.equal(sha(embedded),file.sha256)
+    assert.match(html,/<summary>Tags in structure order<\/summary>/)
+    assert.match(html,/<label class="question"/)
+    assert.match(html,/<option value="">Not answered/)
+    assert.ok(!html.includes(file.file))
+    if(file.pairId) {
+      const peer=files.find(g=>g.pairId===file.pairId && g.id!==file.id)
+      const other=sections.find(s=>s[1]===peer.predictionId)[2]
+      const question=body=>body.match(/<label class="question"[^>]*>([^<]+)<\/label>/)[1]
+      assert.equal(question(html),question(other))
+    }
+  }
+  assert.equal(byId.size,0)
+  const rows=sections.map(([,id,body],i)=>{
+    const choose={value:['yes','no','unsure',''][i]??'',addEventListener(){}}
+    const button={addEventListener(_event,handler){this.click=handler}}
+    return {dataset:{id},button,querySelector(q) {
+      if(q==='select') return choose
+      if(q==='button') return button
+      if(q==='template') return {content:{textContent:body.match(/<template>([^<]+)<\/template>/)[1]}}
+      throw Error('Unexpected selector '+q)
+    }}
+  })
+  const downloads=[],blobs=new Map(),count={},
+    button={addEventListener(_event,handler){this.click=handler}}
+  runInNewContext(sheet.match(/<script>([\s\S]+)<\/script>/)[1],{
+    setTimeout(){},Blob,atob,Uint8Array,
+    URL:{createObjectURL(blob){const url='blob:'+blobs.size;blobs.set(url,blob);return url}},
+    document:{
+      querySelectorAll:()=>rows,getElementById:id=>id==='count'?count:button,body:{append(){}},
+      createElement:()=>({click(){downloads.push([this.download,blobs.get(this.href)])},remove(){}}),
+    },
+  })
+  button.click()
+  rows[0].button.click()
+  assert.equal(count.textContent,'3 of 141 answered.')
+  const [answers,pdf]=downloads
+  assert.equal(answers[0],'reviewer-answers.json')
+  const response=JSON.parse(await answers[1].text())
+  assert.deepEqual(response,{schemaVersion:1,files:['pass','fail','abstain'].map((verdict,i)=>({id:rows[i].dataset.id,verdict}))})
+  assert.deepEqual(score(key,response).unknownDocumentIds,[])
+  assert.equal(pdf[0],rows[0].dataset.id+'.pdf')
+  assert.equal(sha(Buffer.from(await pdf[1].arrayBuffer())),files.find(f=>f.predictionId===rows[0].dataset.id).sha256)
+})
+
 test('external QA: qpdf opens all files and Poppler rasters match per pair', {skip:!process.env.TWINS_EXTERNAL_QA},()=>{
   const rasters=new Map()
   for(const f of files) {
@@ -343,4 +593,14 @@ test('external QA: qpdf opens all files and Poppler rasters match per pair', {sk
       else rasters.set(f.pairId,sha(raster))
     }
   }
+})
+
+test('optional external PDF/UA-1 profile check for every pass fixture', {skip:!process.env.TWINS_UA_QA},()=>{
+  const pass=files.filter(f=>f.expected==='pass')
+  const program=process.env.TWINS_VERAPDF||'verapdf'
+  const xml=execFileSync(program,['-f','ua1','--format','xml',...pass.map(f=>join(first,f.file))],
+    {encoding:'utf8',maxBuffer:24*1024*1024})
+  const verdicts=[...xml.matchAll(/<validationReport\b[^>]*\bisCompliant="(true|false)"/g)].map(m=>m[1])
+  assert.equal(verdicts.length,pass.length,'Expected an explicit machine result per pass fixture')
+  assert.ok(verdicts.every(v=>v==='true'),'At least one pass fixture did not pass the installed PDF/UA-1 profile')
 })

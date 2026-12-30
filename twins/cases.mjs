@@ -1,4 +1,5 @@
 import {pageSize, palette, textBox} from './pdf.mjs'
+import {waveTwoCases, waveTwoConditions} from './wave-two.mjs'
 
 export const conditions = {
   '09-001':'Tags are not in logical reading order',
@@ -9,6 +10,7 @@ export const conditions = {
   '13-001':'Graphics objects other than text objects and artifacts are not tagged with a Figure tag',
   '01-001':'Artifact is tagged as real content',
   '01-002':'Real content is marked as artifact',
+  ...waveTwoConditions,
 }
 const B = id => '@' + id
 const rectangle = (x,y,w,h,color='wash') => palette[color] + ' rg ' + [x,y,w,h].join(' ') + ' re f'
@@ -18,9 +20,9 @@ function notice(condition, slug, lang, place, title, layout, control = false) {
   const id = (control ? 'control-' : condition + '-') + slug
   const blocks = [], nodes = Object.create(null)
   const doc = {id, condition, lang, title:place + ' | ' + title, layout, control, blocks, nodes}
-  const t = (id, text, x, y, {size=12, lead=17, font='R', color='ink', artifact} = {}) => {
+  const t = (id, text, x, y, {size=12, lead=17, font='R', color='ink', artifact, artifactSubtype} = {}) => {
     const lines = Array.isArray(text) ? text : [text]
-    blocks.push({id, text:lines.join(' '), lines, x,y,size,lead,font,color,artifact,
+    blocks.push({id, text:lines.join(' '), lines, x,y,size,lead,font,color,artifact,artifactSubtype,
       box:textBox(lines,x,y,{size,lead,font}), candidate:true})
     return B(id)
   }
@@ -449,4 +451,5 @@ export const cases = () => [
   ...headings.map(headingCase), ...tables.map((v,i)=>tableCase(v,i,true)),
   ...columnTables.map((v,i)=>tableCase(v,i,false)), ...lists.map(listCase),
   ...figures.map(figureCase), ...promote.map(promoteCase), ...demote.map(demoteCase), ...controls(),
+  ...waveTwoCases(notice),
 ]
