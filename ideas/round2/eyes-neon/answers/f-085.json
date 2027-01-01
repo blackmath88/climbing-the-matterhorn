@@ -1,0 +1,9 @@
+{
+  "fileId": "f-085",
+  "picId": "pic-071",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<THead><TR><TD> \"Material\"",
+  "reason": "The first column header \"Material\" is tagged as <TD> instead of <TH Scope=Column>.",
+  "confidence": "sure"
+}

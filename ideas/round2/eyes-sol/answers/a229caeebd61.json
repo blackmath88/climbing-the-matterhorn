@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "quote_role",
+  "place": "What to do today, right column",
+  "confidence": "sure",
+  "reason": "The direct handover instruction is marked as a block quotation even though the permit quotation is a separate left-hand passage."
+}

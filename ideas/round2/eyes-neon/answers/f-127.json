@@ -1,0 +1,9 @@
+{
+  "fileId": "f-127",
+  "picId": "pic-025",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<TBody><TR><TD> \"Erwachsene\"",
+  "reason": "The first row header \"Erwachsene\" is tagged as <TD> instead of <TH Scope=Row>.",
+  "confidence": "sure"
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_alt_field",
+  "place": "Shore path diagram",
+  "confidence": "sure",
+  "reason": "A description of the plotted route is put in replacement text rather than in the figure's alternative description."
+}

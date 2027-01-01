@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "link_equivalent",
+  "place": "Voir le chemin, wheelchair/ramp icon",
+  "confidence": "unsure",
+  "reason": "The link's own replacement text omits the step-free access communicated by its icon, which is described only in the nested figure."
+}

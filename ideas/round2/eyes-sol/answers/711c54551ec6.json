@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reading_order",
+  "place": "Four numbered refund-slip prompts",
+  "confidence": "sure",
+  "reason": "The tag order is 1, 3, 2, 4 rather than the numbered order visible on the form."
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-102",
+  "picId": "pic-021",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "<Annot> \"Pour la première étape...\" placed after step 2",
+  "reason": "The comment annotation belongs to step 1 visually and by text, but is placed after step 2 in the tag tree.",
+  "confidence": "sure"
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "visual_encoding",
+  "place": "Right card, Jardin du dépôt",
+  "confidence": "sure",
+  "reason": "The burgundy text means the garden is closed, but the available text for that garden omits its status."
+}

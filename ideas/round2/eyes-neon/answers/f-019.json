@@ -1,0 +1,9 @@
+{
+  "fileId": "f-019",
+  "picId": "pic-012",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Div><P> \"(2) Le dernier lot est réservé aux jardins scolaires.\"",
+  "reason": "The footnote is tagged as a generic <Div><P> instead of a <Note>.",
+  "confidence": "sure"
+}

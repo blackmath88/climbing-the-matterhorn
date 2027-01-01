@@ -1,0 +1,9 @@
+{
+  "fileId": "f-027",
+  "picId": "pic-062",
+  "verdict": "wrong",
+  "condition": "color-only-information",
+  "place": "<Span> \"Jardin du dépôt\" without ActualText",
+  "reason": "The closed status of \"Jardin du dépôt\" is conveyed only by burgundy text color and is missing from the tag tree.",
+  "confidence": "sure"
+}

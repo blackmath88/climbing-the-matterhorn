@@ -1,0 +1,9 @@
+{
+  "fileId": "f-062",
+  "picId": "pic-008",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<P> \"Figure 2: return cabinet\"",
+  "reason": "The figure caption \"Figure 2: return cabinet\" is tagged as <P> instead of <Caption>.",
+  "confidence": "sure"
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-002",
+  "picId": "pic-040",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<P Alt=\"Dans ce couloir, nagez vers la droite en haut du dessin et revenez vers la gauche en bas.\"> [graphic]",
+  "reason": "The swimming-lane direction diagram is tagged as a paragraph (<P>) instead of a <Figure>.",
+  "confidence": "sure"
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-092",
+  "picId": "pic-036",
+  "verdict": "wrong",
+  "condition": "list-tagged-as-paragraphs",
+  "place": "Three <P> elements starting with \"•\"",
+  "reason": "The bulleted list is flattened into plain <P> paragraphs instead of an <L><LI><Lbl><LBody> list structure.",
+  "confidence": "sure"
+}

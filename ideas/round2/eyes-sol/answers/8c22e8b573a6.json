@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "layout_table",
+  "place": "Evening interruption notice panel",
+  "confidence": "sure",
+  "reason": "Three consecutive prose paragraphs are encoded as a data table with the first paragraph as its header."
+}

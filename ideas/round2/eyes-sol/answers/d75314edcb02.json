@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "language_mismatch",
+  "place": "English instructions heading",
+  "confidence": "unsure",
+  "reason": "The heading itself is English but has no English override and inherits the document's French."
+}

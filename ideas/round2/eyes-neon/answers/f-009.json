@@ -1,0 +1,9 @@
+{
+  "fileId": "f-009",
+  "picId": "pic-053",
+  "verdict": "wrong",
+  "condition": "wrong-nesting",
+  "place": "<P> \"Office instruction: call the desk to rebook your slot.\" inside <BlockQuote>",
+  "reason": "The office instruction paragraph is visually outside the quoted closure-order box but is nested inside <BlockQuote>.",
+  "confidence": "sure"
+}

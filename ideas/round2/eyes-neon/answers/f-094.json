@@ -1,0 +1,9 @@
+{
+  "fileId": "f-094",
+  "picId": "pic-013",
+  "verdict": "wrong",
+  "condition": "heading-tagged-as-p",
+  "place": "<P> \"Abendschalter\"",
+  "reason": "The section heading \"Abendschalter\" is visually an H2 matching \"Reguläre Zeiten\" but is tagged as <P>.",
+  "confidence": "sure"
+}

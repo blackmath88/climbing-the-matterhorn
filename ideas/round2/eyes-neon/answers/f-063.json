@@ -1,0 +1,9 @@
+{
+  "fileId": "f-063",
+  "picId": "pic-047",
+  "verdict": "wrong",
+  "condition": "inaccurate-alt-text",
+  "place": "<Div> with <Figure Alt=\"Trait vertical.\"> and <Figure Alt=\"Angle ouvert.\">",
+  "reason": "The single upward exit arrow is split into two figures with meaningless geometric descriptions instead of one arrow figure.",
+  "confidence": "sure"
+}

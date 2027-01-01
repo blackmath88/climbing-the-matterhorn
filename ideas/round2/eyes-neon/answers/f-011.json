@@ -1,0 +1,9 @@
+{
+  "fileId": "f-011",
+  "picId": "pic-061",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "<Sect> \"Après le retrait\" before <Sect> \"Pour retirer votre badge\"",
+  "reason": "The tag tree puts \"Après le retrait\" before \"Pour retirer votre badge\", reversing the logical reading order.",
+  "confidence": "sure"
+}

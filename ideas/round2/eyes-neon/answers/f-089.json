@@ -1,0 +1,9 @@
+{
+  "fileId": "f-089",
+  "picId": "pic-010",
+  "verdict": "wrong",
+  "condition": "missing-printfield-attributes",
+  "place": "<Form> [graphic] \"Ersatzsack gewünscht\"",
+  "reason": "The non-interactive print checkbox <Form> lacks PrintField attributes (Role=cb, Desc, checked).",
+  "confidence": "sure"
+}

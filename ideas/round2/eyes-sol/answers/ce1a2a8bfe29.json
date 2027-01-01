@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reading_order",
+  "place": "Numbered collection cards",
+  "confidence": "sure",
+  "reason": "The tag order reads step 2 before step 1 even though the page specifies a two-step process in numeric order."
+}

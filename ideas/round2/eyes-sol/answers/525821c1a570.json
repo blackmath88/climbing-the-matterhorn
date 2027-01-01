@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "annotation_order",
+  "place": "Annotation beside step 1 in the left card",
+  "confidence": "sure",
+  "reason": "The tag order places the note for stacking after the second instruction about the receipt."
+}

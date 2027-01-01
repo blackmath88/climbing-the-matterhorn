@@ -1,0 +1,9 @@
+{
+  "fileId": "f-126",
+  "picId": "pic-016",
+  "verdict": "wrong",
+  "condition": "real-content-tagged-as-artifact",
+  "place": "Artifacts: [Layout] \"Apportez le verre cassé dans une boîte rigide.\"",
+  "reason": "The highlighted safety instruction is real content on the page but is marked as a Layout artifact and omitted from the tag tree.",
+  "confidence": "sure"
+}

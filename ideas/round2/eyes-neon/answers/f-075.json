@@ -1,0 +1,9 @@
+{
+  "fileId": "f-075",
+  "picId": "pic-075",
+  "verdict": "wrong",
+  "condition": "wrong-role-mapping",
+  "place": "RoleMap: OrderExtract -> P",
+  "reason": "The custom role OrderExtract wrapping the quoted closure-order extract is mapped to P instead of BlockQuote.",
+  "confidence": "sure"
+}

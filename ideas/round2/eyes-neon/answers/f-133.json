@@ -1,0 +1,9 @@
+{
+  "fileId": "f-133",
+  "picId": "pic-023",
+  "verdict": "wrong",
+  "condition": "wrong-list-numbering",
+  "place": "<L ListNumbering=Disc>",
+  "reason": "The numbered ordered list (1., 2., 3.) has ListNumbering=Disc instead of Decimal.",
+  "confidence": "sure"
+}

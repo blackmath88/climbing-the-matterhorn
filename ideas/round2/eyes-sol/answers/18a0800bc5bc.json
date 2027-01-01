@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "decoration_tagged",
+  "place": "Bottom-right page number 1",
+  "confidence": "sure",
+  "reason": "The running page number is read as a body paragraph."
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "quote_role",
+  "place": "Extrait du règlement",
+  "confidence": "sure",
+  "reason": "The actual regulation quotation is mapped to Code rather than a block quotation."
+}

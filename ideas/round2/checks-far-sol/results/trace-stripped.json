@@ -1,0 +1,1211 @@
+{
+  "seed": "matterhorn-paired-holdout-v1:2027-01-01",
+  "totals": {
+    "tuning": {
+      "bad": 32,
+      "finds": 11,
+      "misses": 21,
+      "alarms": 0,
+      "offTarget": 0,
+      "badAbstentions": 3,
+      "unsupportedBad": 18
+    },
+    "holdout": {
+      "bad": 33,
+      "finds": 3,
+      "misses": 30,
+      "alarms": 0,
+      "offTarget": 0,
+      "badAbstentions": 12,
+      "unsupportedBad": 18
+    },
+    "controls": {
+      "bad": 0,
+      "finds": 0,
+      "misses": 0,
+      "alarms": 0,
+      "offTarget": 0,
+      "badAbstentions": 0,
+      "unsupportedBad": 0
+    }
+  },
+  "conditions": {
+    "tuning": {
+      "01-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-002": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-006": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "02-002": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "04-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "06-004": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-001": {
+        "bad": 3,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 3,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 3,
+        "unsupportedCorrect": 32
+      },
+      "09-002": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-003": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "11-007": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "13-002": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-003": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-005": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "13-006": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-008": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "14-001": {
+        "bad": 2,
+        "correctFiles": 32,
+        "finds": 2,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "15-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "15-002": {
+        "bad": 2,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 2,
+        "unsupportedCorrect": 32
+      },
+      "15-004": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "16-003": {
+        "bad": 2,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 2,
+        "unsupportedCorrect": 32
+      },
+      "17-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "18-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 32,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "19-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "19-002": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "24-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      },
+      "28-001": {
+        "bad": 1,
+        "correctFiles": 32,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 32
+      }
+    },
+    "holdout": {
+      "01-001": {
+        "bad": 2,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 2,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-002": {
+        "bad": 2,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 2,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-006": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "02-002": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "04-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "06-004": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-001": {
+        "bad": 3,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 3,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 3,
+        "unsupportedCorrect": 33
+      },
+      "09-002": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-003": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "11-007": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-001": {
+        "bad": 2,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 2,
+        "unsupportedCorrect": 33
+      },
+      "13-002": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-003": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-005": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "13-006": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-008": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "14-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 1,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "15-001": {
+        "bad": 2,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 2,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 2,
+        "unsupportedCorrect": 33
+      },
+      "15-002": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "15-004": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "16-003": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "17-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "18-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 1,
+        "correctAbstentions": 33,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "19-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "19-002": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "24-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      },
+      "28-001": {
+        "bad": 1,
+        "correctFiles": 33,
+        "finds": 0,
+        "misses": 1,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 1,
+        "unsupportedCorrect": 33
+      }
+    },
+    "controls": {
+      "01-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "01-006": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "02-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "04-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "06-004": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "09-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "09-003": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "11-007": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "13-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-003": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-005": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "13-006": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "13-008": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "14-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "15-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "15-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "15-004": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "16-003": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "17-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "18-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 11,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 0
+      },
+      "19-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "19-002": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "24-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      },
+      "28-001": {
+        "bad": 0,
+        "correctFiles": 11,
+        "finds": 0,
+        "misses": 0,
+        "alarms": 0,
+        "offTarget": 0,
+        "badAbstentions": 0,
+        "correctAbstentions": 0,
+        "unsupportedBad": 0,
+        "unsupportedCorrect": 11
+      }
+    }
+  },
+  "errors": [],
+  "findingLog": [
+    {
+      "file": "e58a8dd1cfaec9645d10.pdf",
+      "bucket": "holdout",
+      "expected": "fail",
+      "keyCondition": "14-001",
+      "findings": [
+        {
+          "condition": "14-001",
+          "object": 13,
+          "page": 1,
+          "why": "This paragraph introduces a body block with the same display style and spacing as nearby H2 object 11."
+        }
+      ]
+    },
+    {
+      "file": "54e8b33098aedb72fe4d.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "14-001",
+      "findings": [
+        {
+          "condition": "14-001",
+          "object": 13,
+          "page": 1,
+          "why": "This paragraph introduces a body block with the same display style and spacing as nearby H2 object 11."
+        }
+      ]
+    },
+    {
+      "file": "e534f507b4eff3852524.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "14-001",
+      "findings": [
+        {
+          "condition": "14-001",
+          "object": 13,
+          "page": 1,
+          "why": "This paragraph introduces a body block with the same display style and spacing as nearby H2 object 11."
+        }
+      ]
+    },
+    {
+      "file": "366dd18c0233f93ed8d6.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "18-001",
+      "findings": [
+        {
+          "condition": "18-001",
+          "object": 19,
+          "page": 1,
+          "why": "The isolated folio agrees with the physical page sequence, but its artifact type is Layout rather than Pagination."
+        }
+      ]
+    },
+    {
+      "file": "f57c8650d4683feae55d.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "13-003",
+      "findings": [
+        {
+          "condition": "13-003",
+          "object": 12,
+          "page": 1,
+          "why": "A numbered caption beside Figure object 11 is tagged P instead of Caption."
+        }
+      ]
+    },
+    {
+      "file": "37de9f57612c3247ba8d.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "09-003",
+      "findings": [
+        {
+          "condition": "09-003",
+          "object": 11,
+          "page": 1,
+          "why": "A source-labeled inset contains only a delimited quotation, but neither this P nor an ancestor identifies it as a quote."
+        }
+      ]
+    },
+    {
+      "file": "16beb35d1132639544ae.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "09-002",
+      "findings": [
+        {
+          "condition": "09-002",
+          "object": 13,
+          "page": 1,
+          "why": "This independently labeled instruction is outside the visible sourced quotation, but its tag is still inside BlockQuote."
+        }
+      ]
+    },
+    {
+      "file": "3460349382812335c48d.pdf",
+      "bucket": "holdout",
+      "expected": "fail",
+      "keyCondition": "04-001",
+      "findings": [
+        {
+          "condition": "04-001",
+          "object": 11,
+          "page": 1,
+          "why": "A named color in the visible legend assigns “cleared” to this label; the comparable label has a textual readback but this one does not."
+        }
+      ]
+    },
+    {
+      "file": "d0250c887323ce2feddd.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "04-001",
+      "findings": [
+        {
+          "condition": "04-001",
+          "object": 12,
+          "page": 1,
+          "why": "A named color in the visible legend assigns “accès fermé” to this label; the comparable label has a textual readback but this one does not."
+        }
+      ]
+    },
+    {
+      "file": "4dcd3e73daa6cfea613d.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "11-007",
+      "findings": [
+        {
+          "condition": "11-007",
+          "object": 12,
+          "page": 1,
+          "why": "The declared language is de; the visible passage strongly favors en and the adjacent heading identifies that language."
+        }
+      ]
+    },
+    {
+      "file": "829665449f83d3eaf700.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "13-002",
+      "findings": [
+        {
+          "condition": "13-002",
+          "object": 12,
+          "page": 1,
+          "why": "The link alternative repeats its label only; a graphic inside the same link panel describes an additional accessibility or wayfinding function."
+        }
+      ]
+    },
+    {
+      "file": "41536fc87f3ad2b5ea4f.pdf",
+      "bucket": "holdout",
+      "expected": "fail",
+      "keyCondition": "13-006",
+      "findings": [
+        {
+          "condition": "13-006",
+          "object": 11,
+          "page": 1,
+          "why": "A referenced arrow has one painted shaft and one aligned arrowhead, but the two strokes are separate Figure objects (other object 12)."
+        }
+      ]
+    },
+    {
+      "file": "eb322f41a6108d05e6ae.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "13-006",
+      "findings": [
+        {
+          "condition": "13-006",
+          "object": 11,
+          "page": 1,
+          "why": "A referenced arrow has one painted shaft and one aligned arrowhead, but the two strokes are separate Figure objects (other object 12)."
+        }
+      ]
+    },
+    {
+      "file": "5dc68889cd69dfbf15be.pdf",
+      "bucket": "tuning",
+      "expected": "fail",
+      "keyCondition": "17-001",
+      "findings": [
+        {
+          "condition": "17-001",
+          "object": 11,
+          "page": 1,
+          "why": "A standalone symbolic equation with explicit calculation context is tagged Span instead of Formula."
+        }
+      ]
+    }
+  ]
+}

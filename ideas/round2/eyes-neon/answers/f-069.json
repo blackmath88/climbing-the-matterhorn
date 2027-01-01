@@ -1,0 +1,9 @@
+{
+  "fileId": "f-069",
+  "picId": "pic-011",
+  "verdict": "wrong",
+  "condition": "list-tagged-as-paragraphs",
+  "place": "Three <P> elements starting with \"1.\", \"2.\", \"3.\"",
+  "reason": "The numbered ordered list is flattened into plain <P> paragraphs instead of an <L><LI><Lbl><LBody> list structure.",
+  "confidence": "sure"
+}

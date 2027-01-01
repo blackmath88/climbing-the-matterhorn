@@ -1,0 +1,9 @@
+{
+  "fileId": "f-015",
+  "picId": "pic-030",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "<Annot> \"For step 1: the bin must be empty so staff can lift it safely.\" placed after step 2",
+  "reason": "The comment annotation belongs to step 1 visually and by text, but is placed after step 2 in the tag tree.",
+  "confidence": "sure"
+}

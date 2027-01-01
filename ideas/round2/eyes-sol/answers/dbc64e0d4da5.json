@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_role",
+  "place": "Bag sorting diagram",
+  "confidence": "sure",
+  "reason": "The diagram that assigns shapes to racks is represented as a paragraph rather than a figure."
+}

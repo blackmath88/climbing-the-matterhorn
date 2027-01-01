@@ -1,0 +1,9 @@
+{
+  "fileId": "f-096",
+  "picId": "pic-049",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<P Alt=\"Vom Start führt der Umweg...\"> [graphic]",
+  "reason": "The detour diagram is tagged as a paragraph (<P>) instead of <Figure>.",
+  "confidence": "sure"
+}

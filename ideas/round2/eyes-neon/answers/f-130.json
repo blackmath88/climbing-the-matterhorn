@@ -1,0 +1,9 @@
+{
+  "fileId": "f-130",
+  "picId": "pic-024",
+  "verdict": "wrong",
+  "condition": "alt-overrides-child-figure-meaning",
+  "place": "<Link Alt=\"Voir le chemin jusqu’au pavillon.\">",
+  "reason": "The Link Alt attribute overrides its child wheelchair-ramp Figure and omits the step-free access meaning.",
+  "confidence": "sure"
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "image_text",
+  "place": "Inspection gate sign graphic",
+  "confidence": "sure",
+  "reason": "The page requires the literal word STOP, but the graphic's text alternative describes only its appearance."
+}

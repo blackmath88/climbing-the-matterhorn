@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_structure",
+  "place": "Three numbered preparation steps",
+  "confidence": "sure",
+  "reason": "The visible numbered procedure is marked as three paragraphs rather than an ordered list."
+}

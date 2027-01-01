@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "link_equivalent",
+  "place": "Induction-loop icon in room-and-times link",
+  "confidence": "unsure",
+  "reason": "The link's own replacement text omits the hearing-loop information described in the nested figure."
+}

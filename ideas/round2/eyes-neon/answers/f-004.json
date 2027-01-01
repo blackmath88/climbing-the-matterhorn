@@ -1,0 +1,9 @@
+{
+  "fileId": "f-004",
+  "picId": "pic-019",
+  "verdict": "wrong",
+  "condition": "real-content-tagged-as-artifact",
+  "place": "Artifacts: [Layout] \"Der letzte Einlass ist bereits um 15 Uhr.\"",
+  "reason": "The highlighted admission-cutoff notice is real content on the page but is marked as a Layout artifact and omitted from the tag tree.",
+  "confidence": "sure"
+}

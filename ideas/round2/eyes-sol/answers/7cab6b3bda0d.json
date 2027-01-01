@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_role",
+  "place": "Pool lane with opposing arrows",
+  "confidence": "sure",
+  "reason": "The meaningful lane diagram is exposed as a paragraph instead of a figure."
+}

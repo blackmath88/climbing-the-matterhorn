@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "language_mismatch",
+  "place": "French instruction paragraph",
+  "confidence": "sure",
+  "reason": "The French courtyard and bell instructions have an English language override."
+}

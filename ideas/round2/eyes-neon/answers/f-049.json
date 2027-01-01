@@ -1,0 +1,9 @@
+{
+  "fileId": "f-049",
+  "picId": "pic-048",
+  "verdict": "wrong",
+  "condition": "wrong-role-mapping",
+  "place": "RoleMap: ReglementCite -> Code",
+  "reason": "The custom role ReglementCite used for a quoted regulation extract is mapped to Code instead of BlockQuote.",
+  "confidence": "sure"
+}

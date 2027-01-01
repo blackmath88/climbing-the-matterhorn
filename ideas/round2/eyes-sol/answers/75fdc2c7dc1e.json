@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "missing_heading",
+  "place": "Request a fee review",
+  "confidence": "sure",
+  "reason": "The boxed fee-review label introduces its own procedure but is marked as a paragraph."
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "quote_role",
+  "place": "Extract from the closure order",
+  "confidence": "sure",
+  "reason": "The clearly set-off quotation is mapped to a paragraph rather than a block quotation."
+}

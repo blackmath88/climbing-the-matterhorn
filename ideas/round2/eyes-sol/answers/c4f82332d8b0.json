@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "decoration_tagged",
+  "place": "Collecte | 1 running footer",
+  "confidence": "sure",
+  "reason": "The running page label is read as a body paragraph even though it provides no collection instruction."
+}

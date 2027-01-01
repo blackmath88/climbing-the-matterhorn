@@ -1,0 +1,807 @@
+{
+  "tool": "veraPDF 1.30.4",
+  "profile": "PDF/UA-1 (ua1)",
+  "total": 94,
+  "agree": 87,
+  "disagree": 7,
+  "files": [
+    {
+      "file": "19-003-direct-note-id-good.pdf",
+      "condition": "19-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-003-direct-note-id-bad.pdf",
+      "condition": "19-003",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.9-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-003-rolemap-page2-indirect-good.pdf",
+      "condition": "19-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-003-rolemap-page2-indirect-bad.pdf",
+      "condition": "19-003",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.9-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-19-003-indirect-id-and-stickynote-div.pdf",
+      "condition": "19-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-003-inapplicable-no-notes.pdf",
+      "condition": "19-003",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-004-note-collides-with-sect-id-good.pdf",
+      "condition": "19-004",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-004-note-collides-with-sect-id-bad.pdf",
+      "condition": "19-004",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "19-004-cross-page-hex-collision-good.pdf",
+      "condition": "19-004",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-004-cross-page-hex-collision-bad.pdf",
+      "condition": "19-004",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.9-2"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-19-004-case-sensitive-ids.pdf",
+      "condition": "19-004",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "19-004-inapplicable-no-notes.pdf",
+      "condition": "19-004",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-008-link-missing-tabs-good.pdf",
+      "condition": "28-008",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-008-link-missing-tabs-bad.pdf",
+      "condition": "28-008",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.18.3-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-008-page2-text-annot-decoy-parent-good.pdf",
+      "condition": "28-008",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-008-page2-text-annot-decoy-parent-bad.pdf",
+      "condition": "28-008",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.18.3-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-28-008-empty-annots-and-indirect-tabs.pdf",
+      "condition": "28-008",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-008-inapplicable-no-annots.pdf",
+      "condition": "28-008",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-009-tabs-row-order-good.pdf",
+      "condition": "28-009",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-009-tabs-row-order-bad.pdf",
+      "condition": "28-009",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.18.3-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-009-page2-indirect-tabs-column-good.pdf",
+      "condition": "28-009",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-009-page2-indirect-tabs-column-bad.pdf",
+      "condition": "28-009",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.18.3-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-28-009-no-annots-tabs-row.pdf",
+      "condition": "28-009",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "28-009-inapplicable-no-annots.pdf",
+      "condition": "28-009",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-001-configs-missing-name-good.pdf",
+      "condition": "20-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-001-configs-missing-name-bad.pdf",
+      "condition": "20-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-001-configs-indirect-empty-utf16-good.pdf",
+      "condition": "20-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-001-configs-indirect-empty-utf16-bad.pdf",
+      "condition": "20-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-001-inapplicable-no-configs.pdf",
+      "condition": "20-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-002-default-missing-name-good.pdf",
+      "condition": "20-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-002-default-missing-name-bad.pdf",
+      "condition": "20-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-002-default-indirect-empty-name-good.pdf",
+      "condition": "20-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-002-default-indirect-empty-name-bad.pdf",
+      "condition": "20-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-20-002-indirect-d-and-orphan-config.pdf",
+      "condition": "20-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-002-inapplicable-no-ocproperties.pdf",
+      "condition": "20-002",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-003-default-config-as-good.pdf",
+      "condition": "20-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-003-default-config-as-bad.pdf",
+      "condition": "20-003",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-2"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-003-configs-indirect-as-good.pdf",
+      "condition": "20-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-003-configs-indirect-as-bad.pdf",
+      "condition": "20-003",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.10-2"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-20-003-ocg-usage-without-as.pdf",
+      "condition": "20-003",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "20-003-inapplicable-no-ocproperties.pdf",
+      "condition": "20-003",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "21-001-embedded-missing-uf-good.pdf",
+      "condition": "21-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "21-001-embedded-missing-uf-bad.pdf",
+      "condition": "21-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.11-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "21-001-kids-tree-missing-f-good.pdf",
+      "condition": "21-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "21-001-kids-tree-missing-f-bad.pdf",
+      "condition": "21-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.11-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-21-001-indirect-f-uf-strings.pdf",
+      "condition": "21-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "21-001-inapplicable-no-embedded-files.pdf",
+      "condition": "21-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "25-001-xfa-single-stream-good.pdf",
+      "condition": "25-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "25-001-xfa-single-stream-bad.pdf",
+      "condition": "25-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.15-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "25-001-xfa-array-flate-good.pdf",
+      "condition": "25-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "25-001-xfa-array-flate-bad.pdf",
+      "condition": "25-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.15-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-25-001-xfa-comment-and-body-mention.pdf",
+      "condition": "25-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "25-001-inapplicable-no-xfa.pdf",
+      "condition": "25-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-001-rc4-128-missing-p-good.pdf",
+      "condition": "26-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-001-rc4-128-missing-p-bad.pdf",
+      "condition": "26-001",
+      "expected": "fail",
+      "verapdf": "EXCEPTION",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-001-rc4-40-missing-p-good.pdf",
+      "condition": "26-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-001-rc4-40-missing-p-bad.pdf",
+      "condition": "26-001",
+      "expected": "fail",
+      "verapdf": "EXCEPTION",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-001-inapplicable-unencrypted.pdf",
+      "condition": "26-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-002-only-bit10-cleared-good.pdf",
+      "condition": "26-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-002-only-bit10-cleared-bad.pdf",
+      "condition": "26-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.16-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-002-indirect-p-restricted-good.pdf",
+      "condition": "26-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-002-indirect-p-restricted-bad.pdf",
+      "condition": "26-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.16-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-26-002-only-bit10-enabled.pdf",
+      "condition": "26-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "26-002-inapplicable-unencrypted.pdf",
+      "condition": "26-002",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-001-direct-ref-xobject-good.pdf",
+      "condition": "30-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-001-direct-ref-xobject-bad.pdf",
+      "condition": "30-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.20-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-001-nested-form-indirect-ref-good.pdf",
+      "condition": "30-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-001-nested-form-indirect-ref-bad.pdf",
+      "condition": "30-001",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.20-1"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-30-001-nested-form-and-orphan-ref.pdf",
+      "condition": "30-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-001-inapplicable-no-xobjects.pdf",
+      "condition": "30-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-002-same-page-double-do-good.pdf",
+      "condition": "30-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-002-same-page-double-do-bad.pdf",
+      "condition": "30-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.20-2"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-002-cross-page-mcid-reuse-good.pdf",
+      "condition": "30-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-002-cross-page-mcid-reuse-bad.pdf",
+      "condition": "30-002",
+      "expected": "fail",
+      "verapdf": "false",
+      "rules": [
+        "7.20-2"
+      ],
+      "status": "AGREE"
+    },
+    {
+      "file": "control-30-002-reused-artifact-form-no-mcid.pdf",
+      "condition": "30-002",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "30-002-inapplicable-no-form-xobjects.pdf",
+      "condition": "30-002",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "12-001-stacked-bracket-actualtext-good.pdf",
+      "condition": "12-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "12-001-stacked-bracket-actualtext-bad.pdf",
+      "condition": "12-001",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "12-001-stretched-dash-actualtext-good.pdf",
+      "condition": "12-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "12-001-stretched-dash-actualtext-bad.pdf",
+      "condition": "12-001",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "control-12-001-literal-repeated-digits.pdf",
+      "condition": "12-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "12-001-inapplicable-no-stretched-chars.pdf",
+      "condition": "12-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "13-007-table-as-figure-vs-table-good.pdf",
+      "condition": "13-007",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "13-007-table-as-figure-vs-table-bad.pdf",
+      "condition": "13-007",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "13-007-raster-banner-vs-live-text-good.pdf",
+      "condition": "13-007",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "13-007-raster-banner-vs-live-text-bad.pdf",
+      "condition": "13-007",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "control-13-007-genuine-spatial-diagram.pdf",
+      "condition": "13-007",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "13-007-inapplicable-no-figures.pdf",
+      "condition": "13-007",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "22-001-two-column-bead-swap-good.pdf",
+      "condition": "22-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "22-001-two-column-bead-swap-bad.pdf",
+      "condition": "22-001",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "22-001-multipage-thread-jump-good.pdf",
+      "condition": "22-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "22-001-multipage-thread-jump-bad.pdf",
+      "condition": "22-001",
+      "expected": "fail",
+      "verapdf": "true",
+      "rules": [],
+      "status": "DISAGREE"
+    },
+    {
+      "file": "control-22-001-two-independent-valid-threads.pdf",
+      "condition": "22-001",
+      "expected": "pass",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    },
+    {
+      "file": "22-001-inapplicable-no-threads.pdf",
+      "condition": "22-001",
+      "expected": "inapplicable",
+      "verapdf": "true",
+      "rules": [],
+      "status": "AGREE"
+    }
+  ]
+}

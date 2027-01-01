@@ -1,0 +1,9 @@
+{
+  "fileId": "f-119",
+  "picId": "pic-056",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "<Sect> \"2. Sperrgut bereitstellen\" before <Sect> \"1. Abholung anmelden\"",
+  "reason": "Step 2 is placed before Step 1 in the tag tree, reversing the logical reading order.",
+  "confidence": "sure"
+}

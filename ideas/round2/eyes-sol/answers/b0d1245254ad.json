@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_role",
+  "place": "Detour route diagram",
+  "confidence": "sure",
+  "reason": "The route with the arrow and crossed closure communicates information and is tagged as a paragraph rather than a figure."
+}

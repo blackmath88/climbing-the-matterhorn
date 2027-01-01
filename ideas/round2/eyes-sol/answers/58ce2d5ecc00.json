@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Erwachsene row label",
+  "confidence": "sure",
+  "reason": "The first price row's bold group label is a row header but is marked as a data cell."
+}

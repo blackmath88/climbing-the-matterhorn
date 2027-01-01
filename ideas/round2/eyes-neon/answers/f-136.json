@@ -1,0 +1,9 @@
+{
+  "fileId": "f-136",
+  "picId": "pic-035",
+  "verdict": "wrong",
+  "condition": "wrong-language-attribute",
+  "place": "<P Lang=\"en-CH\"> \"Entrez par la cour intérieure. Sonnez une fois et attendez la réponse.\"",
+  "reason": "The French instruction paragraph is tagged with Lang=\"en-CH\" instead of French.",
+  "confidence": "sure"
+}

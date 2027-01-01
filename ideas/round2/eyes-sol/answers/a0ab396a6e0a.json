@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Ends, top cell of third column",
+  "confidence": "sure",
+  "reason": "The visible column heading Ends is tagged as a data cell."
+}

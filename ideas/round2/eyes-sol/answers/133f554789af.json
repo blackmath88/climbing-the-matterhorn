@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "note_boundary",
+  "place": "Rückgabe instruction below the deposit note",
+  "confidence": "sure",
+  "reason": "The separate instruction about returning the benches is incorrectly included inside the bracketed deposit note."
+}

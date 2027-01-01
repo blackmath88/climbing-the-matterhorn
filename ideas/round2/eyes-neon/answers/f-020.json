@@ -1,0 +1,9 @@
+{
+  "fileId": "f-020",
+  "picId": "pic-007",
+  "verdict": "wrong",
+  "condition": "table-used-for-layout",
+  "place": "<Table> wrapping the three prose paragraphs",
+  "reason": "Three ordinary prose paragraphs inside a shaded notice box are wrongly tagged as a data <Table>.",
+  "confidence": "sure"
+}

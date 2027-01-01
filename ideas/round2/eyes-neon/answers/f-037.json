@@ -1,0 +1,9 @@
+{
+  "fileId": "f-037",
+  "picId": "pic-029",
+  "verdict": "wrong",
+  "condition": "inaccurate-alt-text",
+  "place": "<Figure Alt=\"A four-letter black stencil on a light panel.\">",
+  "reason": "The alternative text describes the visual style instead of giving the actual word \"STOP\" printed on the sign.",
+  "confidence": "sure"
+}

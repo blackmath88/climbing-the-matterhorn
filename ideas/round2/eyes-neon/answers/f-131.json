@@ -1,0 +1,9 @@
+{
+  "fileId": "f-131",
+  "picId": "pic-067",
+  "verdict": "wrong",
+  "condition": "wrong-language-attribute",
+  "place": "<P Lang=\"de-CH\"> \"Ask at the depot door. Return the cart by noon.\"",
+  "reason": "The English instruction paragraph is tagged with Lang=\"de-CH\" instead of English.",
+  "confidence": "sure"
+}

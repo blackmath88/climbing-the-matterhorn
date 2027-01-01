@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Main hall, first cell of last data row",
+  "confidence": "sure",
+  "reason": "The room label heads that row but is marked as a data cell."
+}

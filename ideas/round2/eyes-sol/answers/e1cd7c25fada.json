@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "artifact_kind",
+  "place": "Werkhof-Mitteilungen | Seite 1 footer",
+  "confidence": "sure",
+  "reason": "The running publication and page label is classified as a layout artifact instead of pagination."
+}

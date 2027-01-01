@@ -1,0 +1,9 @@
+{
+  "fileId": "f-018",
+  "picId": "pic-038",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Span> \"[B]\" and <P> \"[B] Notice de gestion du local, article 6 : vidage hebdomadaire.\"",
+  "reason": "The citation marker [B] and its source entry are tagged as plain <Span> and <P> instead of <Reference> and <BibEntry>.",
+  "confidence": "sure"
+}

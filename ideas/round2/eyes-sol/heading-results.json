@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "scope": "Four chosen pictures for a retrospective demonstration. Answers transcribed from the frozen page-only notes, not the per-PDF verdicts or the key.",
+  "pictures": 4,
+  "files": 7,
+  "counts": {
+    "candidate_missing_heading": 3,
+    "heading_tag_present": 3,
+    "excluded": 1,
+    "needs_review": 0
+  },
+  "findings": [
+    {
+      "id": "084307415b4d",
+      "picture": "p-4d35a590f7a8",
+      "tagsPath": "blind/tags/084307415b4d.txt",
+      "text": "Abendschalter",
+      "answer": "heading",
+      "result": "candidate_missing_heading",
+      "evidence": {
+        "rawRole": "/P",
+        "role": "/P",
+        "line": 13
+      }
+    },
+    {
+      "id": "dab71b51f4e4",
+      "picture": "p-4d35a590f7a8",
+      "tagsPath": "blind/tags/dab71b51f4e4.txt",
+      "text": "Abendschalter",
+      "answer": "heading",
+      "result": "heading_tag_present",
+      "evidence": {
+        "rawRole": "/H2",
+        "role": "/H2",
+        "line": 13
+      }
+    },
+    {
+      "id": "6825d1f423b9",
+      "picture": "p-acfc666d8639",
+      "tagsPath": "blind/tags/6825d1f423b9.txt",
+      "text": "Séance calme",
+      "answer": "heading",
+      "result": "heading_tag_present",
+      "evidence": {
+        "rawRole": "/H2",
+        "role": "/H2",
+        "line": 13
+      }
+    },
+    {
+      "id": "f0dfd229f787",
+      "picture": "p-acfc666d8639",
+      "tagsPath": "blind/tags/f0dfd229f787.txt",
+      "text": "Séance calme",
+      "answer": "heading",
+      "result": "candidate_missing_heading",
+      "evidence": {
+        "rawRole": "/P",
+        "role": "/P",
+        "line": 13
+      }
+    },
+    {
+      "id": "75fdc2c7dc1e",
+      "picture": "p-4bfde2eb4e89",
+      "tagsPath": "blind/tags/75fdc2c7dc1e.txt",
+      "text": "Request a fee review",
+      "answer": "heading",
+      "result": "candidate_missing_heading",
+      "evidence": {
+        "rawRole": "/P",
+        "role": "/P",
+        "line": 13
+      }
+    },
+    {
+      "id": "f9569d5b37e1",
+      "picture": "p-4bfde2eb4e89",
+      "tagsPath": "blind/tags/f9569d5b37e1.txt",
+      "text": "Request a fee review",
+      "answer": "heading",
+      "result": "heading_tag_present",
+      "evidence": {
+        "rawRole": "/H2",
+        "role": "/H2",
+        "line": 13
+      }
+    },
+    {
+      "id": "f83e1b5d52bb",
+      "picture": "p-0ca0161382be",
+      "tagsPath": "blind/tags/f83e1b5d52bb.txt",
+      "text": "There is no replacement fee.",
+      "answer": "not_heading",
+      "result": "excluded",
+      "reason": "Page reader did not identify a heading; this check does not test false headings."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-134",
+  "picId": "pic-046",
+  "verdict": "wrong",
+  "condition": "wrong-artifact-type",
+  "place": "Artifacts: [Layout] \"Page 1 of 1\"",
+  "reason": "The running header \"Page 1 of 1\" is marked as a Layout artifact instead of Pagination/Header.",
+  "confidence": "sure"
+}
