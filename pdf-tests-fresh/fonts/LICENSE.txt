@@ -1,0 +1,9 @@
+Notice Lab Regular and Notice Lab Bold
+Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic (http://www.typoland.com/)
+with Reserved Font Name "Lato".
+Subsetted and renamed as Notice Lab, bundled from
+https://github.com/blackmath88/climbing-the-matterhorn
+(commit b008822ff6b574c1ac0ba1092ab066441b158540).
+
+Licensed under the SIL Open Font License, Version 1.1.
+Full license text: http://scripts.sil.org/OFL
