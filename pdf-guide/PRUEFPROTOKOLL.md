@@ -47,4 +47,5 @@ Für den Browser-Check `report.html` per `file:` öffnen und den Ausdruck aus `t
 - **Paket-IDs** hängen an der PDF-Datei statt an den Bildbytes. Vorher passten die Beispielantworten nur zu einer bestimmten Poppler-Version.
 - **Rahmen im Bericht** verdecken den Text nicht mehr.
 - **veraPDF** lief hier mit dem echten Programm auf 36 Dokumenten: kein Hinweis auf den 18 korrekten.
-- Alle 14 Tests bestehen. Weiterhin gab es keinen Aufruf eines echten Modellservers.
+- **Zitate** dürfen jetzt auch aus dem Text im genannten Element stammen. Vorher wies das Werkzeug im langen Blindtest 2 von 79 Meldungen ab.
+- Alle 15 Tests bestehen. Weiterhin gab es keinen Aufruf eines echten Modellservers.

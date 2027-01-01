@@ -24,6 +24,7 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 | **Rules and looking together** | **77 of 82** |
 
 - **False alarms.** The rules raised none on the 18 correct documents. The readers raised 8, on 6 of these documents. All 8 were marked "unsure". Seven are about foreign words, mostly in a table of contents, where the language isn't marked. An expert might well agree with them.
+- **Inside the tool: 76.** The tool checks every quote a reader gives. It rejected 2 of 79 findings because the reader named a tag and quoted the text inside it. One of them was a real hit. This is now allowed, quotes from other places are still rejected.
 - **Missed.** Four of the five belong to conditions nobody asked about: 16-001 twice and 18-002 twice. The fifth, 01-006, was reported at the right place under a neighbouring condition. We count it as missed.
 - **One point with a caveat.** In one document a tag was named "SectionHeadingBad", which gives the mistake away. Without it, the count is 76 of 81.
 - **How it was kept fair.** One lab wrote the files, another read them. Four readers each got a page picture and a short outline per page, and never both versions of a document. They didn't know how many mistakes there were. Their answers were fixed by hash before scoring, and their logs show no access to the key.

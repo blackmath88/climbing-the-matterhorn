@@ -37,6 +37,13 @@ export function makePackets(doc, images, fileBytes='') {
 }
 const exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&
   Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+// Wer ein Element nennt, darf auch den Text zitieren, der darin steht. Andere Stellen der Seite zählen nicht.
+function insideQuotes(packet,place) {
+  const find=list=>{for(const n of list??[]) {if(n.anchor===place) return n;const hit=find(n.items);if(hit) return hit;}return null;};
+  const texts=n=>[n.text,n.actualText,...(n.items??[]).flatMap(texts)].filter(t=>typeof t==='string');
+  const node=find(packet.tree);
+  return node?texts(node):[];
+}
 export function validateAnswer(packet, answer) {
   if(typeof answer==='string') try {answer=JSON.parse(answer);} catch {throw Error('Antwort ist kein gültiges JSON.');}
   if(!exact(answer,['packetId','findings'])||answer.packetId!==packet.packetId||
@@ -50,7 +57,7 @@ export function validateAnswer(packet, answer) {
       rejected.push('Ein Eintrag hat ein falsches Format.');continue;
     }
     const loc=packet.anchors[a.place];
-    if(!loc?.quotes.some(q=>q.includes(a.evidence))) {
+    if(!loc||![...loc.quotes,...insideQuotes(packet,a.place)].some(q=>q.includes(a.evidence))) {
       rejected.push('Ein Zitat steht nicht an der angegebenen Stelle im Paket.');continue;
     }
     findings.push({condition:a.condition,page:a.condition==='06-004'&&a.place===packet.titleAnchor?null:packet.page,place:{anchor:a.place,
