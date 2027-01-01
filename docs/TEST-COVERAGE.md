@@ -31,6 +31,10 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 - **Not public yet.** The documents stay private until the next checker has been examined. SHA-256 of the answer key: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`.
 - The readers were large cloud models. Whether a smaller model on an organisation's own server sees as well is untested.
 
+## Repairs: safe, but few
+
+`pdf-repair/` changes only the invisible reading structure, only after a person agrees, and checks that every pixel stays the same. On our 804 test files it repaired 18 correctly and none wrongly, and left all 468 correct files alone. On the long documents it proposed nothing for the correct ones and repaired **5 of 82** mistakes. One of the five needed a small fix to the tool first. It supports seven conditions and refuses the rest.
+
 ## What we learned
 
 1. **Rules learn files by heart.** Two rule checkers found 61 and 63 of 65 mistakes in files they could study. On fresh files for the same conditions they found 9 and 10 of 54. All four rule checkers together found 16.
@@ -71,6 +75,7 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 | `pdf-tests-tags/`, `pdf-tests-meaning/`, `pdf-tests-rest/` | 318 files for 60 conditions |
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
 | `pdf-guide/` | The checker: 18 rules, optional looking, German offline report |
+| `pdf-repair/` | Repairs for seven conditions, with approval and proof |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
