@@ -28,3 +28,9 @@ On the next receipt merge, refresh the dated README and status counts from repor
 ## Public report and review inbox
 
 See [MISSIONS.md](MISSIONS.md). Baseline 98991f1, Node 24. Run `node --test tests/mission.test.mjs tests/deploy-gate.test.mjs` and `node scripts/build-report.mjs`. The report and local triage use Node built-ins only. Run the reviewer from a separate trusted main checkout. Do not run PR code on the review host. The workflow and Worker config require owner-side activation. No deployment or persistent agent was verified here. Keep the Foldkit app and Alchemy deployment guard intact.
+
+## Test files and looking models (2027-01-01)
+
+- Implemented: test sets for 133 conditions, four rule checkers and two visual trials as experiments under `ideas/round2/`. Nothing in `src/`, `reports/` or the score changed.
+- Verified: every generator gives identical files in two runs. qpdf reads all files except two that lack the encryption permissions entry on purpose. veraPDF was run on all 804 files. Results per condition are in [TEST-COVERAGE.md](TEST-COVERAGE.md).
+- Open: 35 conditions are tested but not reliably found. No person has reviewed the answer keys. The fresh exam is now public and can't be reused as an unseen test.

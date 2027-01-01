@@ -22,6 +22,10 @@ Build the public HTML and JSON from the merged evidence with `node scripts/build
 
 Both merged checks test specific patterns within conditions normally assigned to people. They use deterministic rules. A program can follow a heading tag’s role mapping. Deciding whether a custom element was intended as a heading can still require a person.
 
+### In the lab · 1 January 2027
+
+We now have our own test files for 133 of the 137 conditions. On those files, 98 conditions are found completely: 72 by veraPDF and 26 by a model that looks at the page and its tags. This earns no points yet. [Results, limits and all 137 rows](docs/TEST-COVERAGE.md)
+
 ## Why 137?
 
 The [catalogue](data/conditions.json) follows the **137 distinct IDs** in the protocol’s detailed tables across 31 checkpoints. The introduction gives a different total of 136. [Counting note and evidence](docs/STATUS.md#was-wir-zählen)

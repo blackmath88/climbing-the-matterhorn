@@ -56,6 +56,12 @@ Die folgenden Untersuchungen überschneiden sich. Ihre Zahlen lassen sich weder 
 
 Dieser KI-Versuch ist ein Vorschlag. Die bisherigen Agenten haben Forschung und Softwareentwicklung unterstützt. Die zwei öffentlichen Nachweise enthalten keine KI-Entscheidung.
 
+## Stand im Labor · 1. Januar 2027
+
+Für 133 von 137 Bedingungen gibt es jetzt eigene Testdateien. Auf diesen Dateien werden 98 Bedingungen vollständig gefunden: 72 von veraPDF, 26 von einem Modell, das die Seite und ihre Tags vergleicht. 35 sind noch offen, für vier ist keine ehrliche Testdatei möglich.
+
+Regeln allein reichen nicht. Auf neuen Dateien fanden vier Regelprüfer zusammen 16 von 54 Fehlern, die Modelle mit Blick auf die Seite 53 von 54. Alle Dateien sind klein und erfunden. Der öffentliche Punktestand bleibt deshalb unverändert. [Ergebnisse und Grenzen, auf Englisch](TEST-COVERAGE.md)
+
 ## Weiterarbeiten
 
 Zuerst die Qualitätskontrolle absichern, dann [#5](https://github.com/blackmath88/climbing-the-matterhorn/pull/5) unabhängig prüfen und die ersten zehn Kandidaten anhand der [Forschungsplanung](https://github.com/blackmath88/accessibility-red-team/issues/172) abgleichen. Bei jeder neuen Auswertung den Stand, die Quellversion und die getrennten Zähler aktualisieren. [Anleitung und Mitwirkung](../README.md#work-a-challenge)
