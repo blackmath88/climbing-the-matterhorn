@@ -1,0 +1,77 @@
+import {createHash} from 'node:crypto';
+import {mkdirSync, writeFileSync, readFileSync, statSync} from 'node:fs';
+import {join} from 'node:path';
+import {questions,instructions} from './questions.mjs';
+import {outline} from './outline.mjs';
+
+export const json = x => JSON.stringify(x,null,2)+'\n';
+const digest = x => createHash('sha256').update(x).digest('hex');
+export function makePackets(doc, images, fileBytes='') {
+  const fileId=digest(fileBytes);
+  return doc.pages.map((p,i)=>{
+    const anchors={};
+    let serial=0;
+    function anchor(node, quotes, owner) {
+      const clean=quotes.flatMap(v=>typeof v==='string'&&v.trim()?[v]:[]);
+      if(!clean.length) return null;
+      const id='a'+(++serial);
+      anchors[id]={quotes:[...new Set(clean)],box:node.box??null,object:owner??node.id??null};
+      return id;
+    }
+    const project=(n,owner=null)=>({
+      ...n,anchor:anchor(n,[n.text,n.actualText,n.role,n.originalRole,n.language,
+        ...Object.values(n.attributes??{}).filter(v=>typeof v==='string')],owner),
+      ...(n.items?{items:n.items.map(x=>project(x,n.kind==='tag'&&x.kind!=='tag'?n.id:null))}:{}),
+    });
+    const content={
+      version:1,page:p.number,image:{name:'page.jpg',mime:'image/jpeg',sha256:digest(images[i])},
+      title:doc.title,titleAnchor:anchor({},[doc.title]),language:p.language,roleMap:doc.roleMap,
+      neighbouringHeadings:{previous:doc.pages[i-1]?.headings??[],next:doc.pages[i+1]?.headings??[]},
+      questions,tree:p.tree.map(n=>project(n)),artifacts:p.artifacts.map(n=>project(n)),
+      unmarked:p.unmarked.map(n=>project(n)),annotations:p.annotations.map(n=>project(n)),anchors,
+    };
+    // Die Kennung hängt an der PDF-Datei und dem Seiteninhalt, nicht an den Bildbytes: andere Poppler-Versionen zeichnen leicht anders.
+    const packetId='seite-'+p.number+'-'+digest(fileId+JSON.stringify({...content,image:null})).slice(0,20);
+    return {packetId,...content};
+  });
+}
+const exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&
+  Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+export function validateAnswer(packet, answer) {
+  if(typeof answer==='string') try {answer=JSON.parse(answer);} catch {throw Error('Antwort ist kein gültiges JSON.');}
+  if(!exact(answer,['packetId','findings'])||answer.packetId!==packet.packetId||
+     !Array.isArray(answer.findings)||answer.findings.length>100) throw Error('Antwort hat ein falsches Format oder gehört zu einem anderen Paket.');
+  const findings=[], rejected=[];
+  for(const a of answer.findings) {
+    if(!exact(a,['condition','place','evidence','certainty'])||
+      typeof a.condition!=='string'||!Object.hasOwn(questions,a.condition)||typeof a.place!=='string'||!/^a[1-9]\d*$/.test(a.place)||
+      !['sure','unsure'].includes(a.certainty)||typeof a.evidence!=='string'||
+      !a.evidence.trim()||a.evidence.length>2000) {
+      rejected.push('Ein Eintrag hat ein falsches Format.');continue;
+    }
+    const loc=packet.anchors[a.place];
+    if(!loc?.quotes.some(q=>q.includes(a.evidence))) {
+      rejected.push('Ein Zitat steht nicht an der angegebenen Stelle im Paket.');continue;
+    }
+    findings.push({condition:a.condition,page:a.condition==='06-004'&&a.place===packet.titleAnchor?null:packet.page,place:{anchor:a.place,
+      box:loc.box,object:loc.object},evidence:a.evidence,source:'looking',certainty:a.certainty});
+  }
+  return {findings,rejected};
+}
+
+export function filesProvider(out, answersPath) {
+  return {async review(packet,image) {
+    const dir=join(out,'pakete',packet.packetId);
+    mkdirSync(dir,{recursive:true});
+    writeFileSync(join(dir,'packet.json'),json(packet),{mode:0o600});
+    writeFileSync(join(dir,'seite.txt'),outline(packet),{mode:0o600});
+    writeFileSync(join(dir,'page.jpg'),image,{mode:0o600});
+    writeFileSync(join(dir,'anleitung.txt'),instructions+'\n',{mode:0o600});
+    if(!answersPath) return null;
+    const source=join(answersPath,packet.packetId+'.json');
+    let stat;
+    try {stat=statSync(source);} catch(e) {if(e.code==='ENOENT') return null;throw e;}
+    if(!stat.isFile()||stat.size>1024*1024) throw Error('Die Antwortdatei ist keine Datei oder zu gross.');
+    return readFileSync(source,'utf8');
+  }};
+}

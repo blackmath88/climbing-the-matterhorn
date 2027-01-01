@@ -1,0 +1,60 @@
+%PDF-1.7
+%рсту
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 4 0 R /Lang (en) /MarkInfo << /Marked true >> /Metadata 10 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] /Resources << /Font << /Unused 9 0 R >> >> >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 11 0 R  >>
+endobj
+4 0 obj
+<< /Type /StructTreeRoot /K 5 0 R  >>
+endobj
+5 0 obj
+<< /Type /StructElem /S /Document /P 4 0 R /Pg 3 0 R /K [] >>
+endobj
+6 0 obj
+4
+endobj
+7 0 obj
+<< /Type /FontDescriptor /FontName /TestMica /Flags 4 /FontBBox [0 0 300 400] /ItalicAngle 0 /Ascent 750 /Descent -250 /CapHeight 750 /StemV 70 >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /TestMica /CIDSystemInfo << /Registry (Adobe) /Ordering (CNS1) /Supplement 6 0 R >> /FontDescriptor 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /TestMica-UniCNS-UTF16-V /Encoding /UniCNS-UTF16-V /DescendantFonts [8 0 R] >>
+endobj
+10 0 obj
+<< /Length 162 /Type /Metadata /Subtype /XML >>
+stream
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><r:Description r:about="" pdfuaid:part="1"/></r:RDF>
+endstream
+endobj
+11 0 obj
+<< /Length 0  >>
+stream
+
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000144 00000 n 
+0000000244 00000 n 
+0000000333 00000 n 
+0000000386 00000 n 
+0000000463 00000 n 
+0000000480 00000 n 
+0000000642 00000 n 
+0000000814 00000 n 
+0000000949 00000 n 
+0000001193 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+1244
+%%EOF

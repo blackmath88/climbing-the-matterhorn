@@ -1,0 +1,60 @@
+%PDF-1.7
+%рсту
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 4 0 R /Lang (en) /MarkInfo << /Marked true >> /Metadata 10 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R]  /Resources << >> >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 11 0 R  >>
+endobj
+4 0 obj
+<< /Type /StructTreeRoot /K 5 0 R  /IDTree << /Kids [8 0 R 9 0 R] >> >>
+endobj
+5 0 obj
+<< /Type /StructElem /S /Document /P 4 0 R /Pg 3 0 R /K [6 0 R 7 0 R] >>
+endobj
+6 0 obj
+<< /Type /StructElem /S /Note /P 5 0 R /ID (A) >>
+endobj
+7 0 obj
+<< /Type /StructElem /S /Div /P 5 0 R /ID <FEFF0041> >>
+endobj
+8 0 obj
+<< /Limits [(A) (A)] /Names [(A) 6 0 R] >>
+endobj
+9 0 obj
+<< /Limits [<FEFF0041> <FEFF0041>] /Names [<FEFF0041> 7 0 R] >>
+endobj
+10 0 obj
+<< /Length 162 /Type /Metadata /Subtype /XML >>
+stream
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><r:Description r:about="" pdfuaid:part="1"/></r:RDF>
+endstream
+endobj
+11 0 obj
+<< /Length 0  >>
+stream
+
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000144 00000 n 
+0000000219 00000 n 
+0000000308 00000 n 
+0000000395 00000 n 
+0000000483 00000 n 
+0000000548 00000 n 
+0000000619 00000 n 
+0000000677 00000 n 
+0000000756 00000 n 
+0000001000 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+1051
+%%EOF

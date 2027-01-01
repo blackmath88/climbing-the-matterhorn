@@ -1,0 +1,6 @@
+{
+  "packetId": "seite-9-8957e85b61dadba3408e",
+  "findings": [
+    {"condition": "14-001", "place": "a4", "evidence": "Rueckgabe am Suedtor", "certainty": "sure"}
+  ]
+}

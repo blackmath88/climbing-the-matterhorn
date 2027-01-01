@@ -1,0 +1,302 @@
+[
+  {
+    "condition": "02-003",
+    "file": "02-003-escaped-path.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "02-003",
+    "file": "02-003-case-sensitive.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "02-003",
+    "file": "02-003-escaped-self.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "02-003",
+    "file": "02-003-second-component.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "02-004",
+    "file": "02-004-heading-seven.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "02-004",
+    "file": "02-004-case-sensitive.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "02-004",
+    "file": "02-004-escaped-standard.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "02-004",
+    "file": "02-004-standard-source-indirect-name.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "06-002",
+    "file": "06-002-utf16-cdata.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "06-002",
+    "file": "06-002-numeric-attribute.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "06-002",
+    "file": "06-002-nested-property-decoy.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "06-002",
+    "file": "06-002-correct-namespace-wrong-part.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "09-007",
+    "file": "09-007-mapped-bracket-group.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "09-007",
+    "file": "09-007-indirect-unbracketed.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "09-007",
+    "file": "09-007-annotation-before-base.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "09-007",
+    "file": "09-007-extra-marked-content-child.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "09-008",
+    "file": "09-008-ungrouped-marked-content.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "09-008",
+    "file": "09-008-mapped-indirect-group.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "09-008",
+    "file": "09-008-punctuation-out-of-order.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "09-008",
+    "file": "09-008-extra-marked-content-child.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "17-002",
+    "file": "17-002-mapped-indirect-utf16-alt.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "17-002",
+    "file": "17-002-escaped-alt-key.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "17-002",
+    "file": "17-002-mapped-alt-null.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "17-002",
+    "file": "17-002-alt-only-in-attribute-dictionary.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "19-004",
+    "file": "19-004-utf16-id-distinct-from-ascii.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "19-004",
+    "file": "19-004-same-decoded-letter-other-bytes.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "19-004",
+    "file": "19-004-embedded-nul-duplicate.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "19-004",
+    "file": "19-004-escaped-octal-duplicate.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-002",
+    "file": "28-002-role-mapped-annot.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-002",
+    "file": "28-002-hidden-indirect-and-untagged.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-002",
+    "file": "28-002-annot-grandparent-only.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-002",
+    "file": "28-002-visible-partly-out-of-inherited-crop.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-007",
+    "file": "28-007-hidden-trap.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-007",
+    "file": "28-007-outside-inherited-crop.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-007",
+    "file": "28-007-no-view-is-not-hidden.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-007",
+    "file": "28-007-trap-intersects-inherited-crop.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-014",
+    "file": "28-014-named-indirect-content-type.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-014",
+    "file": "28-014-chained-action-with-section.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-014",
+    "file": "28-014-named-deep-section-decoy.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-014",
+    "file": "28-014-action-next-missing-type.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-015",
+    "file": "28-015-named-section-indirect-alt.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-015",
+    "file": "28-015-chained-action-with-alt.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-015",
+    "file": "28-015-named-section-alt-not-clip-alt.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-015",
+    "file": "28-015-selector-target-from-next.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-018",
+    "file": "28-018-setup-outside-artifact.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-018",
+    "file": "28-018-two-marked-normal-states.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "28-018",
+    "file": "28-018-second-paint-unmarked.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "28-018",
+    "file": "28-018-rollover-comment-decoy.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-003",
+    "file": "31-003-predefined-higher-supplement.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-003",
+    "file": "31-003-embedded-one-byte-equal.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-003",
+    "file": "31-003-unused-predefined-fails.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-003",
+    "file": "31-003-indirect-cid-supplement-lower.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-016",
+    "file": "31-016-cff-exact-tolerance.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-016",
+    "file": "31-016-type1-eexec-width-match.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-016",
+    "file": "31-016-cid-cff-width-just-over-tolerance.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-016",
+    "file": "31-016-type1-embedded-advance-mismatch.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-030",
+    "file": "31-030-unused-notdef-in-type3-differences.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-030",
+    "file": "31-030-hidden-text-resolves-real-glyph.pdf",
+    "expected": "pass"
+  },
+  {
+    "condition": "31-030",
+    "file": "31-030-type3-quote-shows-notdef.pdf",
+    "expected": "fail"
+  },
+  {
+    "condition": "31-030",
+    "file": "31-030-tt-invisible-unmapped-glyph.pdf",
+    "expected": "fail"
+  }
+]

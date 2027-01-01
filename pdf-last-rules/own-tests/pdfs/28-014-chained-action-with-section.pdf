@@ -1,0 +1,96 @@
+%PDF-1.7
+%рсту
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 4 0 R /Lang (en) /MarkInfo << /Marked true >> /Metadata 19 0 R  >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R]  /Resources << >> >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 20 0 R  /Tabs /S /Annots 14 0 R >>
+endobj
+4 0 obj
+<< /Type /StructTreeRoot /K 5 0 R  >>
+endobj
+5 0 obj
+<< /Type /StructElem /S /Document /P 4 0 R /Pg 3 0 R /K [16 0 R] >>
+endobj
+6 0 obj
+<< /Type /Filespec /F (clip.bin) /UF (clip.bin) >>
+endobj
+7 0 obj
+(audio/basic)
+endobj
+8 0 obj
+[(en) (Sample)]
+endobj
+9 0 obj
+<< /Type /MediaClip /S /MCD /D 6 0 R /CT 7 0 R /Alt 8 0 R >>
+endobj
+10 0 obj
+<< /Type /MediaClip /S /MCS /D 9 0 R /Alt [(en) (Section)] >>
+endobj
+11 0 obj
+<< /Type /Rendition /S /MR /C 10 0 R >>
+endobj
+12 0 obj
+<< /S /Named /N /NextPage /Next 18 0 R >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Screen /Rect [20 20 30 30] /P 3 0 R /Contents (Sample)  /AA << /PO 12 0 R >> >>
+endobj
+14 0 obj
+[13 0 R]
+endobj
+15 0 obj
+<< /Type /OBJR /Pg 3 0 R /Obj 13 0 R >>
+endobj
+16 0 obj
+<< /Type /StructElem /S /Annot /P 5 0 R  /K 15 0 R >>
+endobj
+17 0 obj
+<< /S /Rendition /OP 0 /AN 13 0 R /R 11 0 R >>
+endobj
+18 0 obj
+[17 0 R]
+endobj
+19 0 obj
+<< /Length 162 /Type /Metadata /Subtype /XML >>
+stream
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><r:Description r:about="" pdfuaid:part="1"/></r:RDF>
+endstream
+endobj
+20 0 obj
+<< /Length 0  >>
+stream
+
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000144 00000 n 
+0000000219 00000 n 
+0000000332 00000 n 
+0000000385 00000 n 
+0000000468 00000 n 
+0000000534 00000 n 
+0000000563 00000 n 
+0000000594 00000 n 
+0000000670 00000 n 
+0000000748 00000 n 
+0000000804 00000 n 
+0000000862 00000 n 
+0000000984 00000 n 
+0000001009 00000 n 
+0000001065 00000 n 
+0000001135 00000 n 
+0000001198 00000 n 
+0000001223 00000 n 
+0000001467 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+1518
+%%EOF

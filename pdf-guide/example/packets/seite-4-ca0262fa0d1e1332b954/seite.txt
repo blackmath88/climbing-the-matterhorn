@@ -1,0 +1,54 @@
+Paket: seite-4-ca0262fa0d1e1332b954
+Seite 4
+Titel der Datei [a1]: "Die Binsensteg-Notiz"
+Sprache: de-CH
+Rollenzuordnung: {"/BinsenKopf":"/H2"}
+Überschriften auf der Seite davor: H2 "Abschnitt 3 der Binsensteg-Notiz"
+Überschriften auf der Seite danach: H2 "Abschnitt 5 der Binsensteg-Notiz"
+
+Lesestruktur, in Vorlesereihenfolge:
+Document [a2]
+  P [a3]
+    "Abholung am Nordtor" [a4]
+  P [a5] {"O":"/Layout","SpaceAfter":8}
+    "Der Schalter ist ab neun Uhr besetzt. | Textzeichen: <em> und & bleiben Text." [a6]
+  P [a7]
+    "Hinweis am Binsensteg 4" [a8]
+  Link [a9]
+    "Zu dieser Seite" [a10]
+    Interaktiv [a11] {"Subtype":"/Link"}
+
+Als Dekoration markiert, wird NICHT vorgelesen:
+- "Blatt 4" [a12] {"Type":"/Pagination","Subtype":"/Footer"}
+
+Links, Felder und Anmerkungen auf der Seite:
+- ohne Text {"Subtype":"/Link"}
+
+Fragen:
+01-001: Wird reine Dekoration unnötig vorgelesen?
+01-002: Fehlt ein wichtiger Inhalt, weil er als Dekoration behandelt wird?
+01-006: Widerspricht die Beschreibung eines Elements seiner sichtbaren Aufgabe?
+02-002: Wird eine eigene Kennzeichnung auf eine falsche Standardrolle abgebildet?
+04-001: Fehlt eine Information, die nur durch Farbe, Form oder Position sichtbar ist?
+06-004: Beschreibt der gespeicherte Titel ein anderes Thema oder gar keines?
+09-001: Geraten zusammengehörige Inhalte beim Vorlesen in eine falsche Reihenfolge?
+09-002: Steht ein Element innerhalb eines anderen, obwohl es nicht dazugehört?
+09-003: Ist ein Element als falsche Art von Inhalt gekennzeichnet?
+11-007: Passt die angegebene Sprache nicht zum Text?
+13-001: Fehlt die Kennzeichnung für eine wichtige Abbildung?
+13-002: Fehlt im Linktext eine wichtige Information aus seinem Hintergrundbild?
+13-003: Ist eine Bild- oder Tabellenlegende nicht als solche gekennzeichnet?
+13-005: Ersetzt eine reine Textfassung eine notwendige Beschreibung einer Abbildung?
+13-006: Wird eine zusammengehörige Abbildung als einzelne, unverständliche Teile vorgelesen?
+13-008: Fehlt der lesbare Text zu als Grafik gezeichneten Buchstaben?
+14-001: Fehlt die Kennzeichnung für eine sichtbare Überschrift?
+15-001: Fehlt die Kennzeichnung für einen sichtbaren Zeilenkopf einer Tabelle?
+15-002: Fehlt die Kennzeichnung für einen sichtbaren Spaltenkopf einer Tabelle?
+15-004: Wird gewöhnlicher Text irrtümlich als Tabelle gelesen?
+16-003: Fehlt die Kennzeichnung für eine sichtbare Liste?
+17-001: Fehlt die Kennzeichnung für eine sichtbare Formel?
+18-001: Unterbricht eine wiederkehrende Kopf- oder Fusszeile den eigentlichen Text?
+19-001: Fehlt die Kennzeichnung für eine Anmerkung?
+19-002: Fehlt die Kennzeichnung für einen Verweis?
+24-001: Fehlt die Kennzeichnung für ein nur auf Papier ausfüllbares Feld?
+28-001: Ist die Reihenfolge von Links oder interaktiven Feldern unlogisch?
