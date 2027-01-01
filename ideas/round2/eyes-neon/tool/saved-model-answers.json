@@ -1,0 +1,60 @@
+{
+  "question": "For each candidate text block on the page image, classify it as real_content, decoration, or pagination.",
+  "source": "Derived directly from Step 2 blind visual descriptions in look/ (one entry per unique picture).",
+  "pictures": [
+    {
+      "picId": "pic-016",
+      "blocks": [
+        { "text": "Apportez le verre cassé dans une boîte rigide.", "class": "real_content" }
+      ]
+    },
+    {
+      "picId": "pic-017",
+      "blocks": [
+        { "text": "Ne déposez rien devant les bornes incendie.", "class": "real_content" }
+      ]
+    },
+    {
+      "picId": "pic-019",
+      "blocks": [
+        { "text": "Der letzte Einlass ist bereits um 15 Uhr.", "class": "real_content" }
+      ]
+    },
+    {
+      "picId": "pic-022",
+      "blocks": [
+        { "text": "1", "class": "pagination" }
+      ]
+    },
+    {
+      "picId": "pic-039",
+      "blocks": [
+        { "text": "The pool desk does not accept cash.", "class": "real_content" }
+      ]
+    },
+    {
+      "picId": "pic-044",
+      "blocks": [
+        { "text": "• • •", "class": "decoration" }
+      ]
+    },
+    {
+      "picId": "pic-045",
+      "blocks": [
+        { "text": "Werkhof-Mitteilungen | Seite 1", "class": "pagination" }
+      ]
+    },
+    {
+      "picId": "pic-046",
+      "blocks": [
+        { "text": "Page 1 of 1", "class": "pagination" }
+      ]
+    },
+    {
+      "picId": "pic-065",
+      "blocks": [
+        { "text": "Collecte | 1", "class": "pagination" }
+      ]
+    }
+  ]
+}
