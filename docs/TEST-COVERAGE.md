@@ -28,6 +28,7 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 - **Missed.** Four of the five belong to conditions nobody asked about: 16-001 twice and 18-002 twice. The fifth, 01-006, was reported at the right place under a neighbouring condition. We count it as missed.
 - **One point with a caveat.** In one document a tag was named "SectionHeadingBad", which gives the mistake away. Without it, the count is 76 of 81.
 - **How it was kept fair.** One lab wrote the files, another read them. Four readers each got a page picture and a short outline per page, and never both versions of a document. They didn't know how many mistakes there were. Their answers were fixed by hash before scoring, and their logs show no access to the key.
+- **Since then.** The checker got three more rules and asks about 17 more conditions. Rules alone now find 48 of the 82, still without a false alarm. The looking part hasn't been measured again, because the next trial needs new files.
 - **Not public yet.** The documents stay private until the next checker has been examined. SHA-256 of the answer key: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`.
 - The readers were large cloud models. Whether a smaller model on an organisation's own server sees as well is untested.
 
@@ -74,7 +75,7 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 | `pdf-tests-fonts/`, `pdf-tests-objects/` | 210 files for fonts and annotations |
 | `pdf-tests-tags/`, `pdf-tests-meaning/`, `pdf-tests-rest/` | 318 files for 60 conditions |
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
-| `pdf-guide/` | The checker: 18 rules, optional looking, German offline report |
+| `pdf-guide/` | The checker: 21 rules, 46 possible questions, German offline report |
 | `pdf-repair/` | Repairs for seven conditions, with approval and proof |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |

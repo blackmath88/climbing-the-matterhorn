@@ -154,7 +154,7 @@ export function readJSON(json) {
     const translate=(x,y)=>[1,0,0,1,x,y];
     const show = vals => {
       if (!textOpen || !gs.font || !Number.isFinite(gs.size)) { note('text operator without usable font state'); return; }
-      const f=gs.font, start=tm; let str='', advance=0, decoded=true, exact=true;
+      const f=gs.font, start=tm; let str='', advance=0, decoded=true, exact=true, unreadable=0, unknownCount=false;
       for (const v of vals) {
         if (typeof v==='number') {
           if (v < -180 && str && !str.endsWith(' ')) str+=' ';
@@ -163,20 +163,31 @@ export function readJSON(json) {
         }
         if (!Buffer.isBuffer(v)) { decoded=false; continue; }
         const glyphs=f.decode?.(v);
-        if (!glyphs) { decoded=false; exact=false; continue; }
+        if (!glyphs) { if(v.length) {decoded=false;exact=false;unknownCount=true;str+='[nicht lesbar]';} continue; }
         for (const g of glyphs) {
-          str+=g.text;
+          if(g.unreadable||/[\u0000\uFFFD]/.test(g.text)) {unreadable++;str+='[nicht lesbar]';}
+          else str+=g.text;
           const w=f.width(g.code); if (!Number.isFinite(w)) exact=false;
           advance+=((w ?? 500)/1000*gs.size+gs.cs+(g.code===32?gs.ws:0))*gs.h;
         }
       }
       tm=mul(tm,translate(advance,0));
       const transform=mul(gs.ctm,start), [x,y]=xy(transform,0,gs.rise);
-      if (gs.render===3 || gs.render===7) return;
       if (!decoded) note('some visible text could not be decoded');
-      emit({kind:'text',text:decoded?str:null,x,y,size:Math.hypot(transform[2],transform[3])*Math.abs(gs.size),
+      const invisible=gs.render===3||gs.render===7;
+      const item={kind:'text',text:str||null,x,y,size:Math.hypot(transform[2],transform[3])*Math.abs(gs.size),
         straight:Math.abs(transform[1])+Math.abs(transform[2])<0.0001 && transform[0]>0 && transform[3]>0,
-        bold:f.bold,color:gs.color,exact,box:bounds(quad(transform,[0,gs.rise,advance,gs.rise+gs.size]))});
+        bold:f.bold,color:gs.color,exact,unreadable,unknownCount,invisible,
+        box:bounds(quad(transform,[0,gs.rise,advance,gs.rise+gs.size]))};
+      if(invisible) {
+        const stack=all();
+        const target=stack.findLast(x=>x.mcid!==null||x.artifact)??stack.at(-1);
+        if(++events>1200000) throw Error('content event limit');
+        page.invisible.push({item,target});
+        if(gs.render===7) clip=true;
+        return;
+      }
+      emit(item);
       if (gs.render>=4) clip=true;
     };
     for (const {r,source} of pieces) {
@@ -255,7 +266,7 @@ export function readJSON(json) {
   for (const p of pages) {
     const contents=json.pages[p.n-1].contents;
     if(!Array.isArray(contents)) throw Error('invalid Contents listing');
-    p.unmarked=[];
+    p.unmarked=[];p.invisible=[];
     interpret(p,contents.map(r=>({r,source:stream(r)})),p.ref,inherited(p.ref,'/Resources'),
       {ctm:I,font:null,size:0,leading:0,cs:0,ws:0,h:1,rise:0,render:0,color:['g',0]},[],new Set());
   }

@@ -4,6 +4,7 @@ import {mkdirSync, readdirSync, readFileSync} from 'node:fs';
 import {readPDF, pdfString} from './upstream/reader.mjs';
 import {unicode} from './upstream/syntax.mjs';
 import {localToolEnv} from './providers.mjs';
+import {inspectEvidence} from './page-evidence.mjs';
 
 const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const isRef = x => typeof x === 'string' && /^\d+ \d+ R$/.test(x);
@@ -109,7 +110,7 @@ export function read(file) {
       children:arr(get(d[edge])).map(k=>hierarchy(k,edge,fields,seen,depth+1,effective)).filter(Boolean)};
     seen.delete(r); return node;
   }
-  const scripts=[];
+  const scripts=[],inventory=[];
   // Inventory only. Enumerating all qpdf objects also finds indirect actions beyond the catalog.
   const scan=(v,origin,depth=0)=>{
     if(!v||typeof v!=='object'||depth>64) return;
@@ -118,6 +119,7 @@ export function read(file) {
       let code=pdfString(get(r))||null;
       if(code==null&&isRef(r)) try {code=unicode(Buffer.from(stream(r),'latin1'));} catch {code=null;}
       scripts.push({origin,code:code??null});
+      inventory.push({origin,code:code??null,dict:v});
     }
     for(const x of Object.values(v)) scan(x,origin,depth+1);
   };
@@ -142,6 +144,7 @@ export function read(file) {
     formFields:arr(get(form?.['/Fields'])).map(r=>hierarchy(r,'/Kids',
       ['/T','/TU','/FT','/Ff','/V','/DV','/Opt','/Subtype','/Rect'])).filter(Boolean),
     scripts,threads,layers,pages,issues:[...issues]};
+  inspectEvidence(core,document,pageBox,inventory);
   return {document,core};
 }
 

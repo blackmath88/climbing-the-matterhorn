@@ -128,8 +128,8 @@ export function cmap(source) {
         : sizes.find(n => map.has(bytes.subarray(i,i+n).toString('hex')));
       if (!len) return null;
       const key = bytes.subarray(i, i+len).toString('hex'), text = map.get(key);
-      if (text === undefined || text.includes('\uFFFD')) return null;
-      glyphs.push({code:parseInt(key,16),text}); i+=len;
+      const unreadable=text===undefined||text===''||/[\u0000\uFFFD\uFFFE\uFEFF\uD800-\uDFFF]/u.test(text);
+      glyphs.push({code:parseInt(key,16),text:unreadable?'[nicht lesbar]':text,unreadable}); i+=len;
     }
     return glyphs;
   };

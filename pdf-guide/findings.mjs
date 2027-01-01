@@ -3,6 +3,7 @@ import {spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pageBox} from './reader.mjs';
 import {questions} from './questions.mjs';
+import {moreRules} from './more-rules.mjs';
 import list from './upstream/rules/01-006.mjs';
 import caption from './upstream/rules/13-003.mjs';
 import nesting from './upstream/rules/09-002.mjs';
@@ -21,7 +22,7 @@ const guidance={
   '09-003':['Das Vorleseprogramm kann die sichtbare Funktion der Stelle falsch ansagen.','Kennzeichnen Sie die Stelle entsprechend ihrer sichtbaren Funktion.'],
   '11-007':['Das Vorleseprogramm kann die Wörter mit der falschen Aussprache lesen.','Hinterlegen Sie die passende Sprache am betreffenden Abschnitt.'],
   '13-001':['Wer zuhört, erkennt nicht, dass die Stelle eine Abbildung ist.','Kennzeichnen Sie die Abbildung und beschreiben Sie ihre Aussage.'],
-  '13-002':['Wer das Linkziel ohne Bild beurteilt, erfährt nicht den ganzen Zweck des Links.','Nennen Sie den vollständigen Linkzweck im zugänglichen Linktext.'],
+  '13-002':['Ohne das Bild fehlt ein Teil der Information, die der Link vermittelt.','Beschreiben Sie im Alternativtext des Links sowohl das Ziel oder die Aktion als auch den Zweck der Hintergrundgrafik.'],
   '13-003':['Wer zuhört, kann die Legende für einen Absatz halten und ihren Bezug übersehen.','Kennzeichnen Sie den Text als Legende der zugehörigen Abbildung oder Tabelle.'],
   '13-005':['Wer zuhört, kann die Aussage der Abbildung aus der Textfassung nicht nachvollziehen.','Ergänzen Sie eine Beschreibung der Abbildung anstelle einer blossen Textwiedergabe.'],
   '13-006':['Wer zuhört, bekommt getrennte Teile statt der Aussage der ganzen Abbildung.','Fassen Sie die Teile zu einer Abbildung zusammen und beschreiben Sie sie gemeinsam.'],
@@ -37,6 +38,23 @@ const guidance={
   '19-002':['Wer zuhört, kann den Verweis und sein Ziel nicht sicher verbinden.','Kennzeichnen Sie den Verweis und verknüpfen Sie ihn mit dem richtigen Ziel.'],
   '24-001':['Wer zuhört, kann ein gedrucktes Eingabefeld übersehen.','Kennzeichnen und benennen Sie das gedruckte Eingabefeld.'],
   '28-001':['Wer mit der Tastatur von Element zu Element springt, kann den Zusammenhang verlieren.','Bringen Sie Links und Felder in eine nachvollziehbare Tastaturreihenfolge.'],
+  '03-002':['Flackernde Medien können Beschwerden oder Anfälle auslösen.','Bearbeiten Sie das Medium so, dass es nicht flackert, oder ersetzen Sie es durch eine ruhige Darstellung.'],
+  '03-003':['Flackern durch eine Aktion kann Beschwerden oder Anfälle auslösen.','Entfernen Sie schnelle Helligkeits- und Sichtbarkeitswechsel aus dem Skript.'],
+  '05-001':['Wer den Ton des Mediums nicht hören kann, verpasst seinen Inhalt.','Stellen Sie den Toninhalt zum Beispiel als gut auffindbares Transkript bereit.'],
+  '05-002':['Wer die Tonanmerkung nicht hören kann, verpasst ihren Inhalt.','Bieten Sie bei der Tonanmerkung ein Transkript oder eine gleichwertige Alternative an.'],
+  '05-003':['Wer den Signalton nicht hört, erfährt nichts von der Meldung.','Zeigen Sie dieselbe Meldung zusätzlich als für das Vorleseprogramm erreichbaren Text.'],
+  '08-001':['Beim Vorlesen oder Suchen können Wörter, Zahlen oder ganze Teile des Scans falsch wiedergegeben werden.','Vergleichen Sie die Texterkennung mit dem Scan und korrigieren Sie sinnverändernde Fehler.'],
+  '08-002':['Das Vorleseprogramm kann die Texterkennung nicht in der vorgesehenen Lesereihenfolge lesen.','Nehmen Sie den erkannten Text mit den passenden Tags in die Lesestruktur auf.'],
+  '12-001':['Ein gedehntes Zeichen kann als Folge unverständlicher Einzelzeichen vorgelesen werden.','Geben Sie das gedehnte Zeichen als ein korrektes Zeichen oder mit passendem Textersatz wieder.'],
+  '13-007':['In einer Grafik eingeschlossene Inhalte lassen sich schlechter lesen, durchsuchen oder navigieren.','Verwenden Sie, wo möglich, echten Text, eine strukturierte Tabelle oder eine andere besser zugängliche Darstellung.'],
+  '14-004':['Das Vorleseprogramm kann die Überschriftenebene nicht sicher erkennen.','Nutzen Sie H mit arabischer Ebenenzahl oder ordnen Sie den eigenen Tag einem solchen Überschriftentag zu.'],
+  '14-005':['Beim Navigieren ist die Unterordnung unter tiefen Überschriften nicht erkennbar.','Verwenden Sie H7 oder einen höheren nummerierten Überschriftentag entsprechend der tatsächlichen Ebene.'],
+  '15-005':['Beim Vorlesen ist nicht klar, zu welchem Kopf der Zellenwert gehört.','Korrigieren Sie die Kopfzellen, ihre Geltungsbereiche oder ihre eindeutigen ID-Verknüpfungen.'],
+  '22-001':['Beim Verfolgen eines Artikels können Abschnitte übersprungen oder vertauscht werden.','Ordnen Sie die Abschnitte der Artikelkette in der tatsächlichen Lesereihenfolge an.'],
+  '28-003':['Das Vorleseprogramm kann reine Gestaltung als Inhalt ansagen oder die Funktion einer Hervorhebung verschweigen.','Kennzeichnen Sie die Funktion passend; behandeln Sie reine Dekoration nicht als Inhalt.'],
+  '28-013':['Wer keinen Punkt mit der Maus auswählen kann, erreicht die entsprechende Funktion nicht.','Bieten Sie dieselben Ziele oder Aktionen über zugängliche, einzeln bedienbare Steuerelemente an.'],
+  '29-001':['Wer eine Eingabe langsamer oder in einem anderen Rhythmus macht, kann die Funktion verlieren.','Machen Sie die Bedienung unabhängig vom zeitlichen Abstand einzelner Tastenanschläge.'],
+  ...Object.fromEntries(Object.entries(moreRules).map(([id,[,meaning,repair]])=>[id,[meaning,repair]])),
 };
 
 const defs=[

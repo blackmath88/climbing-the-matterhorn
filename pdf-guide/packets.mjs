@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto';
 import {mkdirSync, writeFileSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
-import {questions,instructions} from './questions.mjs';
+import {questions,legacyQuestions,instructions} from './questions.mjs';
 import {outline} from './outline.mjs';
+import {selectQuestions} from './question-filter.mjs';
 
 export const json = x => JSON.stringify(x,null,2)+'\n';
 const digest = x => createHash('sha256').update(x).digest('hex');
@@ -27,12 +28,29 @@ export function makePackets(doc, images, fileBytes='') {
       version:1,page:p.number,image:{name:'page.jpg',mime:'image/jpeg',sha256:digest(images[i])},
       title:doc.title,titleAnchor:anchor({},[doc.title]),language:p.language,roleMap:doc.roleMap,
       neighbouringHeadings:{previous:doc.pages[i-1]?.headings??[],next:doc.pages[i+1]?.headings??[]},
-      questions,tree:p.tree.map(n=>project(n)),artifacts:p.artifacts.map(n=>project(n)),
+      questions:legacyQuestions,tree:p.tree.map(n=>project(n)),artifacts:p.artifacts.map(n=>project(n)),
       unmarked:p.unmarked.map(n=>project(n)),annotations:p.annotations.map(n=>project(n)),anchors,
     };
     // Die Kennung hängt an der PDF-Datei und dem Seiteninhalt, nicht an den Bildbytes: andere Poppler-Versionen zeichnen leicht anders.
-    const packetId='seite-'+p.number+'-'+digest(fileId+JSON.stringify({...content,image:null})).slice(0,20);
-    return {packetId,...content};
+    const id=c=>'seite-'+p.number+'-'+digest(fileId+JSON.stringify({...c,image:null})).slice(0,20);
+    const legacyPacketId=id(content);
+    const pageEvidence=Object.fromEntries(Object.entries(p.evidence??{}).map(([k,items])=>[k,
+      Array.isArray(items)&&!['alternatives','scanImages'].includes(k)?items.map(x=>{
+        const [label,quotes]={
+          scripts:['JavaScript', [x.trigger,x.code]],media:['Medium '+x.subtype,[x.label,x.alt,...(x.assets??[]).map(a=>a.alt)]],
+          ocr:['Unsichtbarer Text',[x.text,x.status]],threads:['Artikelkette',[x.title]],
+          annotations:['Anmerkung '+x.subtype,[x.label,x.alt,x.appearance]],
+          linkBackgrounds:[x.isMap?'Link IsMap=true':'Link',[x.label,x.alt,x.contents,...(x.figures??[])]],
+          table:['Tabellenzelle '+x.role,[x.text,x.id,...(x.headers??[]).map(h=>h.id)]],
+        }[k];
+        return {...x,anchor:anchor({id:x.object,box:x.box},[...quotes,label]),labelKey:label};
+      }):items]));
+    const unreadableTitle=typeof content.title==='string'?(content.title.match(/[\u0000\uFFFD]/g)??[]).length:0;
+    const cleanTitle=unreadableTitle?content.title.replace(/[\u0000\uFFFD]/g,'[nicht lesbar]'):content.title;
+    if(unreadableTitle&&content.titleAnchor) anchors[content.titleAnchor].quotes.push(cleanTitle);
+    const current={...content,title:cleanTitle,...selectQuestions(p.features),evidence:pageEvidence,legacyPacketId,
+      ...(unreadableTitle?{unreadableTitle}:{})};
+    return {packetId:id(current),...current};
   });
 }
 const exact=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&
@@ -46,12 +64,14 @@ function insideQuotes(packet,place) {
 }
 export function validateAnswer(packet, answer) {
   if(typeof answer==='string') try {answer=JSON.parse(answer);} catch {throw Error('Antwort ist kein gültiges JSON.');}
-  if(!exact(answer,['packetId','findings'])||answer.packetId!==packet.packetId||
+  if(!exact(answer,['packetId','findings'])||typeof answer.packetId!=='string'||
+     (answer.packetId!==packet.packetId&&answer.packetId!==packet.legacyPacketId)||
      !Array.isArray(answer.findings)||answer.findings.length>100) throw Error('Antwort hat ein falsches Format oder gehört zu einem anderen Paket.');
   const findings=[], rejected=[];
   for(const a of answer.findings) {
     if(!exact(a,['condition','place','evidence','certainty'])||
-      typeof a.condition!=='string'||!Object.hasOwn(questions,a.condition)||typeof a.place!=='string'||!/^a[1-9]\d*$/.test(a.place)||
+      typeof a.condition!=='string'||!Object.hasOwn(packet.questions??questions,a.condition)||
+      (answer.packetId!==packet.packetId&&!Object.hasOwn(legacyQuestions,a.condition))||typeof a.place!=='string'||!/^a[1-9]\d*$/.test(a.place)||
       !['sure','unsure'].includes(a.certainty)||typeof a.evidence!=='string'||
       !a.evidence.trim()||a.evidence.length>2000) {
       rejected.push('Ein Eintrag hat ein falsches Format.');continue;
@@ -75,9 +95,14 @@ export function filesProvider(out, answersPath) {
     writeFileSync(join(dir,'page.jpg'),image,{mode:0o600});
     writeFileSync(join(dir,'anleitung.txt'),instructions+'\n',{mode:0o600});
     if(!answersPath) return null;
-    const source=join(answersPath,packet.packetId+'.json');
+    let source=join(answersPath,packet.packetId+'.json');
     let stat;
-    try {stat=statSync(source);} catch(e) {if(e.code==='ENOENT') return null;throw e;}
+    try {stat=statSync(source);} catch(e) {
+      if(e.code!=='ENOENT') throw e;
+      if(!packet.legacyPacketId) return null;
+      source=join(answersPath,packet.legacyPacketId+'.json');
+      try {stat=statSync(source);} catch(e) {if(e.code==='ENOENT') return null;throw e;}
+    }
     if(!stat.isFile()||stat.size>1024*1024) throw Error('Die Antwortdatei ist keine Datei oder zu gross.');
     return readFileSync(source,'utf8');
   }};

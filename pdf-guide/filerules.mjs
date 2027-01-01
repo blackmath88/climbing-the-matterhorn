@@ -1,6 +1,8 @@
 // Verbindet die 15 Dateiregeln aus pdf-last-rules mit dem Bericht.
 import {readFileSync} from 'node:fs';
 import {check} from '../pdf-last-rules/check.mjs';
+import {checkMore,moreRules} from './more-rules.mjs';
+import {readPDF} from './upstream/reader.mjs';
 
 export const fileRules={
   '02-003':['Verweisen eigene Kennzeichnungen im Kreis aufeinander?','Das Vorleseprogramm findet keine gültige Funktion und kann das Element falsch oder gar nicht ansagen.','Ordnen Sie jede eigene Kennzeichnung am Ende einer Standardfunktion zu.'],
@@ -19,14 +21,19 @@ export const fileRules={
   '31-016':['Stimmen die Zeichenbreiten der Datei nicht mit der Schrift überein?','Abstände können falsch wirken, und Wörter können beim Vorlesen falsch getrennt werden.','Exportieren Sie die Datei mit neu eingebetteter Schrift.'],
   '31-030':['Verwendet der Text ein Zeichen, das in der Schrift fehlt?','An dieser Stelle erscheint ein leeres Kästchen; der Inhalt geht verloren.','Ersetzen Sie das Zeichen oder verwenden Sie eine Schrift, die es enthält.'],
 };
-export function runFileRules(file,run=check) {
+export function runFileRules(file,run=check,core) {
   const {findings,abstained}=run(readFileSync(file));
+  let extra={findings:[],abstained:[]};
+  if(run===check) {
+    try {extra=checkMore(core??readPDF(file));}
+    catch {extra.abstained=Object.keys(moreRules).map(condition=>({condition,why:'PDF-Struktur konnte für diese Regel nicht zuverlässig gelesen werden.'}));}
+  }
   return {
-    findings:findings.map(f=>{
-      const [label,meaning,repair]=fileRules[f.condition];
+    findings:[...findings,...extra.findings].map(f=>{
+      const [label,meaning,repair]=(fileRules[f.condition]??moreRules[f.condition]);
       return {condition:f.condition,label,meaning,repair,source:'filerule',certainty:'sure',page:f.page,
-        place:{object:f.object,box:null},evidence:['Technischer Befund (englisch): '+f.why]};
+        place:{object:f.object,box:null},evidence:[(moreRules[f.condition]?'Dateibefund: ':'Technischer Befund (englisch): ')+f.why]};
     }),
-    open:abstained.map(a=>({condition:a.condition,why:a.why})),
+    open:[...abstained,...extra.abstained].map(a=>({condition:a.condition,why:a.why})),
   };
 }

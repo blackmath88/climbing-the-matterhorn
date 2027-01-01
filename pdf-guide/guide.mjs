@@ -9,6 +9,7 @@ import {html} from './report.mjs';
 import {rules,merge,runVera,activeRules} from './findings.mjs';
 import {isNetwork,networkProvider} from './providers.mjs';
 import {runFileRules,fileRules} from './filerules.mjs';
+import {moreRules} from './more-rules.mjs';
 
 export function options(args) {
   const [file,...rest]=args;
@@ -41,7 +42,7 @@ export async function run(o,{onNotice=console.error}={}) {
     const packets=provider?makePackets(document,images,readFileSync(o.file)):[];
     if(provider?.announce) provider.announce(packets,images);
     const findings=rules(core), review=[];
-    const technical=runFileRules(o.file);findings.push(...technical.findings);
+    const technical=runFileRules(o.file,undefined,core);findings.push(...technical.findings);
     if(o.verapdf) try {findings.push(...runVera(o.file));} catch(e) {document.issues.push(e.message);}
     for(let i=0;i<packets.length;i++) {
       const packet=packets[i];
@@ -56,7 +57,7 @@ export async function run(o,{onNotice=console.error}={}) {
     writeFileSync(join(o.out,'reader.json'),json(document),{mode:0o600});
     const report={version:1,title:document.title,pageCount:document.pages.length,provider:o.provider,
       issues:document.issues,ruleCoverage:core.issues.length?'übersprungen':'ausgeführt',
-      rules:[...activeRules,...Object.entries(fileRules).map(([condition,[test]])=>({condition,test}))],
+      rules:[...activeRules,...Object.entries({...fileRules,...moreRules}).map(([condition,[test]])=>({condition,test}))],
       notDecided:technical.open,review,findings:merge(findings)};
     writeFileSync(join(o.out,'report.json'),json(report),{mode:0o600});
     writeFileSync(join(o.out,'report.html'),html(report,images),{mode:0o600});
