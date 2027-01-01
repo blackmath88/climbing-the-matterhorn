@@ -1,16 +1,34 @@
 # How far up are we?
 
-**1 January 2027.** We wrote PDFs with known mistakes for every Matterhorn condition where that can be done honestly, then tried to find those mistakes.
+**2 January 2027.** We wrote PDFs with known mistakes for every Matterhorn condition where that can be done honestly, then tried to find those mistakes.
 
 | | Conditions of 137 |
 |---|---:|
 | Have our own correct and broken test files | 133 |
 | Every broken test file found by veraPDF, no correct one rejected | 72 |
 | Every broken fresh test file found by a model that looks at the page and its tags | 26 |
-| Tested, but not reliably found yet | 35 |
+| Both broken test files found by our own new rules, which could study them | 14 |
+| Tested, but not reliably found yet | 21 |
 | No honest test file possible, reason below | 4 |
 
 **This is not the public score.** Two conditions have a merged public receipt. Everything here comes from files we made ourselves, so it shows what is possible, not what is proven. Credit still needs independent files and a human reviewer, as described in [BASELINE.md](BASELINE.md).
+
+## Long documents: 77 of 82
+
+On 2 January the combined checker read 36 documents it had never seen: 18 invented city documents of 5 to 11 pages in German, French, Italian and English, each once correct and once with several planted mistakes. 218 pages, 82 mistakes, 51 conditions. Both versions look identical.
+
+| | Mistakes found |
+|---|---:|
+| Rules alone: veraPDF, `pdf-last-rules`, `pdf-guide` | 46 of 82 |
+| Looking, only the conditions the readers were asked about | 33 of 34 |
+| **Rules and looking together** | **77 of 82** |
+
+- **False alarms.** The rules raised none on the 18 correct documents. The readers raised 8, on 6 of these documents. All 8 were marked "unsure". Seven are about foreign words, mostly in a table of contents, where the language isn't marked. An expert might well agree with them.
+- **Missed.** Four of the five belong to conditions nobody asked about: 16-001 twice and 18-002 twice. The fifth, 01-006, was reported at the right place under a neighbouring condition. We count it as missed.
+- **One point with a caveat.** In one document a tag was named "SectionHeadingBad", which gives the mistake away. Without it, the count is 76 of 81.
+- **How it was kept fair.** One lab wrote the files, another read them. Four readers each got a page picture and a short outline per page, and never both versions of a document. They didn't know how many mistakes there were. Their answers were fixed by hash before scoring, and their logs show no access to the key.
+- **Not public yet.** The documents stay private until the next checker has been examined. SHA-256 of the answer key: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`.
+- The readers were large cloud models. Whether a smaller model on an organisation's own server sees as well is untested.
 
 ## What we learned
 
@@ -28,7 +46,9 @@
 
 ## Limits
 
-- All files are small and invented. Real documents are longer and messier.
+- All files are invented. Real documents are messier.
+- The 14 conditions with a new rule were only tested on files the author could study. See point 1 above for why that proves little.
+- 28-007-b is disputed: the key calls a hidden TrapNet a mistake, the protocol exempts hidden annotations. 28-017-c and control-31-022-agl-euro have a side defect that the key does not list. Details in [disputes.md](../pdf-last-rules/disputes.md).
 - Readers knew the list of 27 conditions and that a file has at most one planted mistake.
 - "Found by veraPDF" means it rejects the broken file and accepts the correct ones. We did not check rule by rule that it does so for the intended reason.
 - No person has reviewed the answer keys yet. In the fresh set, files 9605 and 5077 of the reading package probably miss Reference tags.
@@ -49,6 +69,8 @@
 | `pdf-tests-fonts/`, `pdf-tests-objects/` | 210 files for fonts and annotations |
 | `pdf-tests-tags/`, `pdf-tests-meaning/`, `pdf-tests-rest/` | 318 files for 60 conditions |
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
+| `pdf-guide/` | The checker: 18 rules, optional looking, German offline report |
+| `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
 Each folder has a generator: `node pdf-tests-fresh/generate.mjs OUTDIR`. File hashes can differ between Node versions because of compression. The content after unpacking is the same.
@@ -68,8 +90,8 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 01-007 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 02-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 02-002 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 02-003 | machine | 3 / 2 | 1 of 2 | – | open |
-| 02-004 | machine | 3 / 2 | 1 of 2 | – | open |
+| 02-003 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
+| 02-004 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 | 03-001 | human | 0 / 0 | – | – | no test possible |
 | 03-002 | human | 2 / 2 | 0 of 2 | – | open |
 | 03-003 | human | 3 / 2 | 0 of 2 | – | open |
@@ -78,7 +100,7 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 05-002 | human | 2 / 2 | 0 of 2 | – | open |
 | 05-003 | human | 3 / 2 | 0 of 2 | – | open |
 | 06-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 06-002 | machine | 3 / 2 | 2 of 2, 1 false | – | open |
+| 06-002 | machine | 3 / 2 | 2 of 2, 1 false | – | new rule, needs a fresh exam |
 | 06-003 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 06-004 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
 | 07-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
@@ -91,8 +113,8 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 09-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 09-005 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 09-006 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 09-007 | machine | 3 / 2 | 0 of 2 | – | open |
-| 09-008 | machine | 2 / 2 | 0 of 2 | – | open |
+| 09-007 | machine | 3 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
+| 09-008 | machine | 2 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
 | 10-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 11-001 | machine | 4 / 2 | 2 of 2 | – | found by veraPDF |
 | 11-002 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
@@ -126,14 +148,14 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 16-002 | human | 2 / 2 | 0 of 2 | – | open |
 | 16-003 | human | 6 / 5 | 0 of 5 | 2 of 2 | found by looking |
 | 17-001 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 17-002 | machine | 2 / 2 | 1 of 2 | – | open |
+| 17-002 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 | 17-003 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 18-001 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
 | 18-002 | human | 3 / 2 | 0 of 2 | – | open |
 | 19-001 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
 | 19-002 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
 | 19-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 19-004 | machine | 3 / 2 | 1 of 2 | – | open |
+| 19-004 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 | 20-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 20-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 20-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
@@ -146,7 +168,7 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 26-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 27-001 | none | 0 / 0 | – | – | no test possible |
 | 28-001 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 28-002 | machine | 2 / 2 | 2 of 2, 1 false | – | open |
+| 28-002 | machine | 2 / 2 | 2 of 2, 1 false | – | new rule, needs a fresh exam |
 | 28-003 | human | 2 / 2 | 0 of 2 | – | open |
 | 28-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 28-005 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
@@ -158,17 +180,17 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 28-011 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 28-012 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 28-013 | human | 2 / 2 | 0 of 2 | – | open |
-| 28-014 | machine | 2 / 2 | 1 of 2 | – | open |
-| 28-015 | machine | 2 / 2 | 1 of 2 | – | open |
+| 28-014 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
+| 28-015 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 | 28-016 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 28-017 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-018 | machine | 2 / 2 | 0 of 2 | – | open |
+| 28-018 | machine | 2 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
 | 29-001 | human | 3 / 2 | 0 of 2 | – | open |
 | 30-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 30-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-002 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-003 | machine | 3 / 2 | 0 of 2, 2 false | – | open |
+| 31-003 | machine | 3 / 2 | 0 of 2, 2 false | – | new rule, needs a fresh exam |
 | 31-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-005 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-006 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
@@ -181,7 +203,7 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 31-013 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-014 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-015 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-016 | machine | 3 / 2 | 1 of 2 | – | open |
+| 31-016 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 | 31-017 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-018 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-019 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
@@ -195,6 +217,6 @@ Numbers under veraPDF and Looking are broken files found. Looking was measured o
 | 31-027 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-028 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
 | 31-029 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-030 | machine | 3 / 2 | 1 of 2 | – | open |
+| 31-030 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
 
 Machine-readable: [test-coverage.json](test-coverage.json)

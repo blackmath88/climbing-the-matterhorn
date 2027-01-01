@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "note": "Results on our own test files only. Not a receipt and not part of the public score.",
  "conditions": {
   "01-001": {
@@ -130,7 +130,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "02-004": {
    "assessment": "machine",
@@ -141,7 +142,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "03-001": {
    "assessment": "human",
@@ -243,7 +245,8 @@
    "broken": 2,
    "vFound": 2,
    "vAlarm": 1,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "06-003": {
    "assessment": "machine",
@@ -406,7 +409,8 @@
    "broken": 2,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "09-008": {
    "assessment": "machine",
@@ -417,7 +421,8 @@
    "broken": 2,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "10-001": {
    "assessment": "machine",
@@ -856,7 +861,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "17-003": {
    "assessment": "machine",
@@ -948,7 +954,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "20-001": {
    "assessment": "machine",
@@ -1097,7 +1104,8 @@
    "broken": 2,
    "vFound": 2,
    "vAlarm": 1,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "28-003": {
    "assessment": "human",
@@ -1152,7 +1160,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "open",
+   "newRules": "1 of 2"
   },
   "28-008": {
    "assessment": "machine",
@@ -1229,7 +1238,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "28-015": {
    "assessment": "machine",
@@ -1240,7 +1250,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "28-016": {
    "assessment": "machine",
@@ -1273,7 +1284,8 @@
    "broken": 2,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "29-001": {
    "assessment": "human",
@@ -1339,7 +1351,8 @@
    "broken": 2,
    "vFound": 0,
    "vAlarm": 2,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "31-004": {
    "assessment": "machine",
@@ -1480,7 +1493,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   },
   "31-017": {
    "assessment": "machine",
@@ -1634,7 +1648,8 @@
    "broken": 2,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "new rule, needs a fresh exam",
+   "newRules": "2 of 2"
   }
  }
 }

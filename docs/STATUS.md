@@ -60,7 +60,7 @@ Dieser KI-Versuch ist ein Vorschlag. Die bisherigen Agenten haben Forschung und 
 
 Für 133 von 137 Bedingungen gibt es jetzt eigene Testdateien. Auf diesen Dateien werden 98 Bedingungen vollständig gefunden: 72 von veraPDF, 26 von einem Modell, das die Seite und ihre Tags vergleicht. 35 sind noch offen, für vier ist keine ehrliche Testdatei möglich.
 
-Regeln allein reichen nicht. Auf neuen Dateien fanden vier Regelprüfer zusammen 16 von 54 Fehlern, die Modelle mit Blick auf die Seite 53 von 54. Alle Dateien sind klein und erfunden. Der öffentliche Punktestand bleibt deshalb unverändert. [Ergebnisse und Grenzen, auf Englisch](TEST-COVERAGE.md)
+Regeln allein reichen nicht. Auf neuen Dateien fanden vier Regelprüfer zusammen 16 von 54 Fehlern, die Modelle mit Blick auf die Seite 53 von 54. Auf 36 langen, unbekannten Dokumenten fanden Regeln und Blick auf die Seite zusammen 77 von 82 Fehlern. Alle Dateien sind erfunden. Der öffentliche Punktestand bleibt deshalb unverändert. [Ergebnisse und Grenzen, auf Englisch](TEST-COVERAGE.md)
 
 ## Weiterarbeiten
 

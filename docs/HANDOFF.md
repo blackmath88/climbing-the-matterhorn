@@ -33,4 +33,5 @@ See [MISSIONS.md](MISSIONS.md). Baseline 98991f1, Node 24. Run `node --test test
 
 - Implemented: test sets for 133 conditions, four rule checkers and two visual trials as experiments under `ideas/round2/`. Nothing in `src/`, `reports/` or the score changed.
 - Verified: every generator gives identical files in two runs. qpdf reads all files except two that lack the encryption permissions entry on purpose. veraPDF was run on all 804 files. Results per condition are in [TEST-COVERAGE.md](TEST-COVERAGE.md).
-- Open: 35 conditions are tested but not reliably found. No person has reviewed the answer keys. The fresh exam is now public and can't be reused as an unseen test.
+- Added on 2 January: `pdf-guide/` (checker with a German report) and `pdf-last-rules/` (15 machine conditions). On 36 long unseen documents they found 77 of 82 mistakes together with four blind readers.
+- Open: 21 conditions are tested but not reliably found, and 14 have a new rule that still needs a fresh exam. No person has reviewed the answer keys. The fresh exam is now public and can't be reused as an unseen test.
