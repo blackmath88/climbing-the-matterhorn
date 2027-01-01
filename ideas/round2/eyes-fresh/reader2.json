@@ -1,0 +1,308 @@
+[
+ {
+  "id": "0073",
+  "verdict": "wrong",
+  "condition": "19-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, in-text citation (Marchetti & Rossi, 2024)",
+  "reason": "The bold in-text citation pointing to the bibliography entry is only a Span, not a Reference."
+ },
+ {
+  "id": "0087",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Heading, paragraph and table with column headers match the page."
+ },
+ {
+  "id": "0689",
+  "verdict": "wrong",
+  "condition": "04-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, table first column",
+  "reason": "The path status is shown only by the text colour of the route name and nothing in the tags carries that status."
+ },
+ {
+  "id": "0788",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Two columns are read in the right order and everything is tagged as it looks."
+ },
+ {
+  "id": "0792",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Headings, bulleted and numbered lists match the page."
+ },
+ {
+  "id": "1004",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The inline formula is tagged Formula with alternative text and the table headers are correct."
+ },
+ {
+  "id": "1028",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The timetable has correct column headers and order."
+ },
+ {
+  "id": "1188",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The chart is one Figure with accurate alternative text and the rest matches."
+ },
+ {
+  "id": "1640",
+  "verdict": "wrong",
+  "condition": "11-007",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The text is German but the document language is declared en-US."
+ },
+ {
+  "id": "1825",
+  "verdict": "wrong",
+  "condition": "09-003",
+  "alternative": "01-006",
+  "confidence": "sure",
+  "place": "page 2, indented quotation",
+  "reason": "The quoted municipal extract is tagged Code instead of BlockQuote."
+ },
+ {
+  "id": "2080",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The energy-flow diagram is one Figure with fitting alternative text and the table is correct."
+ },
+ {
+  "id": "2194",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "German and French passages carry their own language and the structure matches."
+ },
+ {
+  "id": "2489",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Table caption is tagged Caption and the table headers are correct."
+ },
+ {
+  "id": "2591",
+  "verdict": "wrong",
+  "condition": "13-003",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 3, \"Abbildung 1: ...\" below the figure",
+  "reason": "The figure caption is tagged as a plain paragraph instead of Caption."
+ },
+ {
+  "id": "3420",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Figure, caption and paragraphs are tagged as they look."
+ },
+ {
+  "id": "3808",
+  "verdict": "wrong",
+  "condition": "19-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, endnotes [1] and [2]",
+  "reason": "The two endnotes are tagged as plain paragraphs instead of Note."
+ },
+ {
+  "id": "4288",
+  "verdict": "wrong",
+  "condition": "01-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, crop marks in the four corners",
+  "reason": "Decorative crop marks are tagged as a Figure and announced to the reader instead of being an artifact."
+ },
+ {
+  "id": "4491",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The print-form checkboxes carry PrintField attributes with role, state and description."
+ },
+ {
+  "id": "4559",
+  "verdict": "wrong",
+  "condition": "19-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, footnote mark [1] in the paragraph",
+  "reason": "The footnote mark in the text is a plain Span instead of a Reference."
+ },
+ {
+  "id": "4934",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The bold sentence is emphasised running text, not a heading, so a paragraph is right."
+ },
+ {
+  "id": "5130",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The two columns are read in the right order and headings and list are correct."
+ },
+ {
+  "id": "5322",
+  "verdict": "wrong",
+  "condition": "17-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, boxed equation E = A × 0.19 × ...",
+  "reason": "The displayed equation is tagged as a plain paragraph instead of Formula."
+ },
+ {
+  "id": "5551",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Heading, table with column headers and closing note match the page."
+ },
+ {
+  "id": "6423",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Table headers, subheading and list are tagged as they look."
+ },
+ {
+  "id": "6570",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "unsure",
+  "place": "",
+  "reason": "Everything is tagged correctly; the list attribute says Square while the bullets are round, which is only a stylistic difference."
+ },
+ {
+  "id": "6666",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "unsure",
+  "place": "",
+  "reason": "The picture button is a Link with a Figure whose alternative text names where it leads; the bicycle icon is not described but adds no information."
+ },
+ {
+  "id": "7081",
+  "verdict": "wrong",
+  "condition": "16-003",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, five bulleted safety instructions",
+  "reason": "The bulleted list is tagged as five separate paragraphs instead of a list."
+ },
+ {
+  "id": "7418",
+  "verdict": "wrong",
+  "condition": "24-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, four blank lines of the print form",
+  "reason": "The fill-in lines of the paper form are plain Spans without PrintField attributes or description."
+ },
+ {
+  "id": "8589",
+  "verdict": "wrong",
+  "condition": "09-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, heading \"Autumn Pruning Roster\"",
+  "reason": "The section heading is nested inside the last item of the preceding list."
+ },
+ {
+  "id": "8934",
+  "verdict": "wrong",
+  "condition": "13-005",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, compost bin diagram",
+  "reason": "The diagram carries its description as ActualText instead of alternative text."
+ },
+ {
+  "id": "9605",
+  "verdict": "wrong",
+  "condition": "19-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, note marks ¹ and ² in the paragraph and table",
+  "reason": "The footnote marks are buried in plain text and not tagged as Reference, although the notes themselves are Note."
+ },
+ {
+  "id": "9632",
+  "verdict": "wrong",
+  "condition": "13-001",
+  "alternative": "09-003",
+  "confidence": "sure",
+  "place": "page 1, sowing diagram",
+  "reason": "The sowing distance diagram is tagged Div without alternative text instead of Figure."
+ },
+ {
+  "id": "9842",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "The bulleted sublist is correctly nested inside item 2 of the numbered list."
+ },
+ {
+  "id": "9865",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "",
+  "reason": "Headings, list and table with column headers match the page."
+ }
+]

@@ -1,0 +1,29 @@
+# What can be wrong
+
+- 01-001: Artifact is tagged as real content
+- 01-002: Real content is marked as artifact
+- 01-006: The structure type and attributes of a structure element are not semantically appropriate for the content
+- 02-002: The mapping of one or more non-standard types is semantically inappropriate
+- 04-001: Information is conveyed by contrast, color, format or layout but the content is not tagged to reflect that meaning
+- 06-004: dc:title does not clearly identify the document
+- 09-001: Tags are not in logical reading order
+- 09-002: Structure elements are nested in a semantically inappropriate manner (e.g. a table inside a heading)
+- 09-003: The structure type (after role mapping) of a structure element is not semantically appropriate
+- 11-007: Natural language is not appropriate
+- 13-001: Graphics objects other than text objects and artifacts are not tagged with a Figure tag
+- 13-002: A link with a meaningful background does not include alternative text describing both the link and the graphic's purpose
+- 13-003: A caption is not tagged with a Caption tag
+- 13-005: ActualText used for a Figure for which alternative text is more appropriate
+- 13-006: Graphics objects that possess semantic value only within a group of graphics objects are tagged on their own
+- 13-008: ActualText not present when a Figure is intended to be consumed primarily as text
+- 14-001: Headings are not tagged
+- 15-001: A row has a header cell, but that header cell is not tagged as a header
+- 15-002: A column has a header cell, but that header cell is not tagged as a header
+- 15-004: Content is tagged as a table for information that is not organized in rows and columns
+- 16-003: Content is a list but is not tagged as a list
+- 17-001: Content is a mathematical expression but is not tagged with a Formula tag
+- 18-001: Headers and footers are not marked as pagination artifacts
+- 19-001: Footnotes or endnotes are not tagged as Note
+- 19-002: References are not tagged as Reference
+- 24-001: Non-interactive forms are not tagged with the PrintField attributes
+- 28-001: An annotation is not in correct reading order
