@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import {copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {buildPlan} from './plan.mjs';
 import {runApply} from './apply.mjs';
 import {inspect, inTemp, json, tool, writeCandidate} from './pdf.mjs';
 import {planHTML} from './screen.mjs';
+import {detect} from './rules.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
 
@@ -37,7 +38,8 @@ function fixture(path,n,{sig=false,role='/Span',formula=false}={}) {
   writeFileSync(path,Buffer.from(pdf,'latin1'),{mode:0o600});
   return path;
 }
-const report=d=>({version:1,pageCount:d.c.pages.length,findings:[]});
+const report=d=>({version:1,pageCount:d.c.pages.length,findings:detect(d).map((a,i)=>({
+  id:'synthetisch-'+i,condition:a.condition,page:a.page,place:{object:a.object}}))});
 export function stress() {
   return inTemp(here,tmp=>{
     const records=[];
@@ -164,7 +166,7 @@ export function stress() {
       fehlgeschlagen:records.filter(r=>r.status==='fehlgeschlagen').length}};
   });
 }
-if(import.meta.main) {
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const result=stress();
   if(process.argv[2]==='--out'&&process.argv[3])writeFileSync(resolve(process.argv[3]),json(result),{mode:0o600});
   console.log(json(result));

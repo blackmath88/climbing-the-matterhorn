@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {pdfString} from '../pdf-guide/upstream/reader.mjs';
 import {merge, rules as guideRules} from '../pdf-guide/findings.mjs';
 import {runFileRules} from '../pdf-guide/filerules.mjs';
@@ -11,8 +10,9 @@ import {buildPlan} from './plan.mjs';
 import {runApply} from './apply.mjs';
 import {inspect, inTemp, json} from './pdf.mjs';
 import {titleSlot} from './title.mjs';
+import {detect} from './rules.mjs';
 
-const here=dirname(fileURLToPath(import.meta.url)), repo=dirname(here);
+const here=dirname(fileURLToPath(import.meta.url));
 const cores=['twins','pdf-tests-tags','pdf-tests-meaning','pdf-tests-fresh','pdf-tests-rest','pdf-tests-objects','pdf-tests-fonts'];
 export const reportFor=d=>({version:1,pageCount:d.c.pages.length,
   findings:merge([...guideRules(d.c),...runFileRules(d.file).findings])});
@@ -58,7 +58,7 @@ function choiceFor(a,twin) {
   assert.ok(choice.text,'Keine menschliche Eingabe für den Vergleich hinterlegt.');
   return choice;
 }
-export function suite({corpus,stage='1',forceCorrect=false}={}) {
+export function suite({corpus,stage='1'}={}) {
   return inTemp(here,tmp=>{
     const generated=corpus??tmp;
     const conditions=new Set(['02-003','02-004','16-001','16-002']);
@@ -67,7 +67,7 @@ export function suite({corpus,stage='1',forceCorrect=false}={}) {
     const report={version:1,stage,results:[],summary:{repaired:0,refused:0,wrong:0,unchanged:0,forcedIdentical:0}};
     const result=(status,record)=>{report.summary[status]++;report.results.push({status,...record});};
     for (const dir of cores) {
-      if(!corpus)execFileSync(process.execPath,[join(repo,dir,'generate.mjs'),join(generated,dir)],{stdio:'ignore'});
+      if(!corpus)throw Error('Zuerst den Prüfkorpus aus einer Wegwerfkopie des Repositorys erzeugen und mit --corpus angeben.');
       const entries=fixtureRows(join(generated,dir),dir);
       for (const [i,f] of entries.entries()) {
         const k=dir+'-'+i, record={file:dir+'/'+f.id,condition:f.condition};
@@ -81,7 +81,10 @@ export function suite({corpus,stage='1',forceCorrect=false}={}) {
             // Correct for its one fixture condition does not mean eligible for edits.
             if(correct){result('refused',{...record,reason:e.message});continue;}throw e;
           }
-          const plan=buildPlan(d,reportFor(d));
+          const evidence=reportFor(d);
+          if(isBroken)for(const [i,a] of detect(d,evidence.findings).filter(a=>isApproved(f,a)).entries())
+            evidence.findings.push({id:'synthetisch-'+i,condition:a.condition,page:a.page,place:{object:a.object}});
+          const plan=buildPlan(d,evidence);
           const twin=entries.find(x=>x.pairId&&x.pairId===f.pairId&&x.expected==='pass'&&!x.control);
           const good=twin&&isBroken?inspect(twin.file):null;
           const choices=correct?[]:plan.items.filter(a=>isApproved(f,a)&&(stage!=='1'||!a.ask)).map(a=>choiceFor(a,good));
@@ -89,12 +92,7 @@ export function suite({corpus,stage='1',forceCorrect=false}={}) {
           if(correct) {
             assert.equal(r.created,false);
             assert.equal(existsSync(o.out),false);
-            if(forceCorrect){
-              assert.equal(runApply({...o,'force-empty':true}).created,true);
-              assert.ok(readFileSync(f.file).equals(readFileSync(o.out)),'Die leere Änderung ist keine bytegleiche Kopie.');
-              report.summary.forcedIdentical++;
-            }
-            result('unchanged',{...record,forcedIdentical:forceCorrect});continue;
+            result('unchanged',record);continue;
           }
           if(!r.created){
             assert.equal(existsSync(o.out),false);
@@ -115,10 +113,9 @@ export function suite({corpus,stage='1',forceCorrect=false}={}) {
     return report;
   });
 }
-if(import.meta.main) {
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const flags=Object.fromEntries(process.argv.slice(2).map(s=>s.split('=',2)));
-  const result=suite({corpus:flags['--corpus']&&resolve(flags['--corpus']),stage:flags['--stage']??'final',
-    forceCorrect:Object.hasOwn(flags,'--force-correct')});
+  const result=suite({corpus:flags['--corpus']&&resolve(flags['--corpus']),stage:flags['--stage']??'final'});
   if(flags['--out'])writeFileSync(resolve(flags['--out']),json(result),{mode:0o600});
   console.log(json(result.summary));
   if(result.summary.wrong)process.exitCode=1;

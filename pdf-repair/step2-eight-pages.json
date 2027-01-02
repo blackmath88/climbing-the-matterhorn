@@ -1,0 +1,18 @@
+{
+  "pages": 8,
+  "conditions": [
+    "14-001",
+    "14-003",
+    "16-003",
+    "15-001",
+    "15-002",
+    "15-003",
+    "13-003",
+    "19-003"
+  ],
+  "approvals": 8,
+  "approvalOrders": 3,
+  "readingTreesEqual": true,
+  "documentGraphsEqual": true,
+  "allPagesPixelProof": true
+}

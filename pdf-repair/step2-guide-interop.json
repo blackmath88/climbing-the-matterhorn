@@ -1,0 +1,8 @@
+{
+  "guideProvider": "none",
+  "condition": "13-003",
+  "rejectedFindingOmitted": true,
+  "guideConfirmationIsNotApproval": true,
+  "actualReportWorked": true,
+  "readingTreeMatchesTwin": true
+}

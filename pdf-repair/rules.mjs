@@ -1,6 +1,9 @@
 import {standard} from '../pdf-last-rules/lib/pdf.mjs';
 import {dict, list, ref, fail} from './pdf.mjs';
 import {titleSlot, looksLikePlaceholder, setTitle} from './title.mjs';
+import {roleFor, skipNodes, validateHeadings, writeCell, writeDecoration, writeList, writeNoteIds, writeOrder} from './finding-repairs.mjs';
+import {writeLanguage} from './language.mjs';
+import {readJSON} from '../pdf-guide/upstream/reader.mjs';
 
 const name = x => typeof x === 'string' && x.startsWith('/');
 const plain = x => typeof x === 'string' ? x.slice(0,200).replace(/[\p{Cc}\p{Cf}]/gu,' ') : '';
@@ -196,16 +199,47 @@ export function detect(d, report=[]) {
 }
 
 export function patch(d, selected) {
+  validateHeadings(d,selected);
   const raw=structuredClone(d.raw);
+  if(selected.some(([a])=>a.edit.op==='title')&&selected.some(([a])=>a.edit.op==='language'&&a.edit.metadata))
+    fail('Titel und Dokumentsprache teilen Dokumentangaben. Bitte genehmigen Sie diese Änderungen in getrennten Plänen.');
+  let maxId=Math.max(d.rawJSON.qpdf[0].maxobjectid??0,
+    Object.keys(raw).reduce((max,k)=>Math.max(max,Number(k.match(/^obj:(\d+) /)?.[1]??0)),0));
+  const allocate=value=>{
+    const r=(++maxId)+' 0 R';raw['obj:'+r]={value};return r;
+  };
   const at=r=>{
     const v=raw['obj:'+r]?.value;
     if(!dict(v))fail('Die Stelle lässt sich nicht getrennt bearbeiten.');
     return v;
   };
+  const held=new Set();
+  const orderParents=new Set(selected.filter(([a])=>a.edit.op==='order').map(([a])=>a.edit.object));
+  for(const [a] of selected) {
+    const e=a.edit;
+    if((e.op==='list'&&orderParents.has(e.object))||(e.op==='decor'&&orderParents.has(e.parent)))
+      fail('Eine Freigabe ändert die Gruppe, deren Reihenfolge Sie gewählt haben. Bitte in getrennten Plänen prüfen.');
+    const objects=e.op==='list'?e.rows.map(r=>r.object):e.op==='table'?e.cells:e.object?[e.object]:[];
+    for(const obj of objects){
+      if(held.has(obj))fail('Zwei Freigaben ändern dieselbe Stelle. Bitte prüfen Sie die Auswahl.');
+      held.add(obj);
+    }
+  }
   let map;
   for(const [a,v] of selected) {
     const e=a.edit;
-    if(e.op==='field') {
+    if(e.op==='heading') {
+      const n=d.c.nodes.find(x=>x.ref===e.object);
+      at(e.object)['/S']=roleFor(d,n,'/H'+v);
+    } else if(e.op==='language')writeLanguage(d,raw,e,v,at(e.object));
+    else if(e.op==='description')at(e.object)['/Alt']='u:'+v;
+    else if(e.op==='role')at(e.object)['/S']=roleFor(d,d.c.nodes.find(x=>x.ref===e.object),e.role);
+    else if(e.op==='note-id')continue;
+    else if(e.op==='decor')writeDecoration(d,raw,e,at);
+    else if(e.op==='order')writeOrder(e,v,at(e.object));
+    else if(e.op==='list')writeList(d,raw,e,at,allocate);
+    else if(e.op==='cell')writeCell(d,e,v,at(e.object));
+    else if(e.op==='field') {
       const obj=at(e.object);
       obj[e.key]=e.value;
       if(e.dropClass)delete obj['/C'];
@@ -233,6 +267,13 @@ export function patch(d, selected) {
         map[e.set]=role;
       }
     } else fail('Unbekannte Änderung.');
+  }
+  writeNoteIds(d,selected,at);
+  if(orderParents.size) {
+    const prior=new Set(skipNodes(d.c.nodes).map(n=>n.object));
+    const updated=readJSON({...d.rawJSON,qpdf:[d.rawJSON.qpdf[0],raw]});
+    if(skipNodes(updated.nodes).some(n=>!prior.has(n.object)))
+      fail('Die neue Reihenfolge würde einen Sprung in den Überschriftenebenen erzeugen.');
   }
   return raw;
 }

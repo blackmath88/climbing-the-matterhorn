@@ -1,4 +1,4 @@
-# Prüfstand und Abbruch
+# Historischer Prüfstand und Abbruch
 
 Ausgangsstand: [climbing-the-matterhorn, 7c559023220dc70f85f010df41bd48bdc89f372f](https://github.com/blackmath88/climbing-the-matterhorn/tree/7c559023220dc70f85f010df41bd48bdc89f372f).
 
@@ -11,4 +11,11 @@ Ausgangsstand: [climbing-the-matterhorn, 7c559023220dc70f85f010df41bd48bdc89f372
 
 ## Wichtig für eine Wiederholung
 
-Starten Sie `test.mjs` im unveränderten Checkout nur mit `--corpus=PFAD`, wenn dort die sieben bereits erzeugten Testbestände liegen. Ohne diese Option startet das Skript die Generatoren des Repositorys. Der Generator in `pdf-tests-tags/` schreibt auch bei angegebenem Ausgabeordner seine eigene `key.json` neu. Dieser unerwartete Schreibzugriff ausserhalb von `pdf-repair/` führte zum Abbruch. Die Datei wurde auf den ursprünglichen Stand zurückgesetzt. `plan.mjs`, `apply.mjs` und `stress.mjs` starten diese Generatoren nicht.
+Der aktuelle Stand steht in [SCHRITT-ZWEI.md](SCHRITT-ZWEI.md). Die neue Fassung von `test.mjs` verlangt `--corpus=PFAD` und startet keine Generatoren. Erzeugen Sie den Korpus vorher in einer Wegwerfkopie des Repositorys, nicht im ursprünglichen Checkout: Der Generator in `pdf-tests-tags/` schreibt auch bei angegebenem Ausgabeordner seine eigene `key.json` neu.
+
+```sh
+for teil in twins pdf-tests-tags pdf-tests-meaning pdf-tests-fresh pdf-tests-rest pdf-tests-objects pdf-tests-fonts; do
+  node "WEGWERFKOPIE/$teil/generate.mjs" "KORPUS/$teil" || break
+done
+node pdf-repair/step2-test.mjs --corpus=KORPUS --repo=WEGWERFKOPIE --out=ergebnisse.json
+```

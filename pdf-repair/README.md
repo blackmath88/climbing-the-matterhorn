@@ -1,6 +1,6 @@
 # PDF-Reparatur: Lesestruktur ändern, Seiten behalten
 
-Das Werkzeug schlägt wenige Änderungen vor, die sich an der vorliegenden Datei begründen lassen. Erst Ihr «übernehmen» erlaubt eine Änderung. Die Originaldatei bleibt unverändert. Benötigt werden Node 24, qpdf und pdftoppm. Das Werkzeug läuft offline ohne npm-Abhängigkeiten.
+Das Werkzeug schlägt nur Änderungen zu Hinweisen aus PDF Guide vor. Erst Ihr «übernehmen» erlaubt eine Änderung. Die Originaldatei bleibt unverändert. Benötigt werden Node, qpdf und pdftoppm. Die Reparatur ist mit Node 20 geprüft und läuft offline ohne npm-Abhängigkeiten.
 
 ## Planen, entscheiden, anwenden
 
@@ -12,21 +12,56 @@ node pdf-repair/plan.mjs Original.pdf --report bericht/report.json --out reparat
 node pdf-repair/apply.mjs Original.pdf --plan reparaturplan/plan.json --decisions entscheidungen.json --out Neu.pdf
 ```
 
-Öffnen Sie vor dem letzten Befehl `reparaturplan/plan.html` von der Festplatte. Tab führt zu den Entscheidungen, Pfeiltasten wechseln innerhalb einer Auswahl, Eingabe oder Leertaste aktiviert den Download. Legen Sie die heruntergeladene Datei `entscheidungen.json` für den letzten Befehl bereit. Die Datei aus dem PDF-Guide-Bericht («stimmt», «stimmt nicht», «unklar») ist keine Freigabe und lässt sich dafür nicht verwenden.
+Öffnen Sie vor dem letzten Befehl `reparaturplan/plan.html` von der Festplatte. Tab führt zu den Entscheidungen, Pfeiltasten wechseln innerhalb einer Auswahl, Eingabe oder Leertaste aktiviert den Download. Legen Sie die heruntergeladene Datei `entscheidungen.json` für den letzten Befehl bereit. Wenn Sie PDF-Guide-Entscheide haben, ergänzen Sie beim Planen `--checked guide-entscheidungen.json`. «Stimmt nicht» blendet den Hinweis aus. «Stimmt» und «unklar» sind keine Freigaben.
 
 ## Was geändert wird
 
-- **02-003:** Entfernt einen Kreis in unbenutzten Zuordnungen. Wenn genau eine beteiligte Kennzeichnung tatsächlich verwendet wird, können Sie ihre Funktion von Hand angeben.
-- **02-004:** Entfernt die Umdeutung einer festen Kennzeichnung.
-- **16-001 und 16-002:** Hinterlegt bei eindeutig fortlaufenden sichtbaren Zahlen oder Buchstaben die fehlende beziehungsweise falsche Listennummerierung.
-- **06-004:** Ersetzt nach Ihrer Eingabe einen einfachen gespeicherten Titel. Wenn in der Datei eine zweite Kopie desselben Titels steht, wird diese mitgeändert.
-- **17-002:** Speichert Ihre Beschreibung für eine klar abgegrenzte Formel. Falls sie schon einen Ersatztext hat, ersetzt die Beschreibung diesen.
-- **01-006:** Korrigiert runde Aufzählungspunkte als hinterlegte Angabe bei einer tatsächlich nummerierten Liste. Korrigiert ausserdem die obersten Köpfe einer einfachen Tabelle, wenn sie über den Daten stehen, aber fälschlich der eigenen Zeile zugeordnet sind.
+| Bedingung | Repariert / verweigert im Zwillingstest | Ihre Eingabe | Wann der Plan nichts ändert |
+|---|---:|---|---|
+| 01-001: Schmuck im Lesetext | 0 / 5 | Ausdrücklich übernehmen | Ohne Kennzeichnung im Seiteninhalt würde die Stelle weder gelesen noch als Schmuck markiert. |
+| 09-001: Falsche Lesereihenfolge | 8 / 0 | Neue Reihenfolge, dann ausdrücklich übernehmen | Keine kurze Gruppe direkter Nachbarn auf derselben Seite oder ein neuer Sprung in den Überschriftenebenen. |
+| 11-001: Sprache eines Texts fehlt | 2 / 0 | Sprachcode | Text oder Stelle sind nicht klar abgrenzbar, oder eine Sprache ist bereits hinterlegt. |
+| 11-002: Sprache einer Beschreibung fehlt | 2 / 0 | Sprachcode | Keine zugehörige Beschreibung oder eine Sprache ist bereits hinterlegt. |
+| 11-003: Sprache der Lesezeichen fehlt | 2 / 0 | Standard-Sprachcode | Keine Lesezeichen oder die Dokumentsprache fehlt nicht. |
+| 11-004: Sprache einer Anmerkung fehlt | 2 / 0 | Sprachcode | Anmerkung oder Text sind nicht eindeutig, oder eine Sprache ist bereits hinterlegt. |
+| 11-005: Sprache einer Feldbezeichnung fehlt | 2 / 0 | Sprachcode | Feld oder Bezeichnung sind nicht eindeutig, oder eine Sprache ist bereits hinterlegt. |
+| 11-006: Dokumentsprache fehlt | 2 / 0 | Standard-Sprachcode | Eine gültige Dokumentsprache ist bereits hinterlegt. |
+| 11-007: Falsche Sprache | 4 / 0 | Sprachcode | Stelle nicht eindeutig oder Sprache in nicht getrennt änderbaren Dokumentangaben gespeichert. |
+| 13-003: Legende als Absatz | 4 / 0 | Keine Texteingabe | Keine einzelne passende Abbildung oder Tabelle direkt daneben. |
+| 13-004: Abbildung ohne Beschreibung | 2 / 0 | Beschreibung | Kein klarer Bildbereich, schon beschrieben oder geteilte Kennzeichnung. |
+| 14-001: Überschrift als Absatz | 5 / 0 | Ebene 1 bis 6 | Die Stelle ist kein einfacher Absatz, liegt z. B. in einer Tabelle oder gehört nicht eindeutig zu dieser Seite. |
+| 14-003: Überschriftenebene übersprungen | 2 / 0 | Ebene 1 bis 6 | Es liegt kein Ebenensprung vor, oder die Auswahl behebt ihn nicht oder erzeugt einen neuen. |
+| 15-001: Zeilenkopf als Datenzelle | 5 / 0 | Keine Texteingabe | Zelle nicht am Zeilenanfang, Tabelle nicht einfach oder Zuordnung bereits vorhanden. |
+| 15-002: Spaltenkopf als Datenzelle | 5 / 0 | Keine Texteingabe | Zelle nicht in der obersten Zeile, Tabelle nicht einfach oder Zuordnung bereits vorhanden. |
+| 15-003: Tabellenkopf ohne Richtung | 2 / 0 | Zeile, Spalte oder beides | Keine passende Kopfzelle, Zuordnung bereits vorhanden oder komplexe Tabelle. |
+| 16-003: Liste als Absätze | 3 / 2 | Keine Texteingabe | Listenzeichen und Text stehen im selben markierten Stück oder die Gruppe lässt sich nicht getrennt umbauen. |
+| 18-001: Wiederholte Kopf- oder Fusszeile | 0 / 4 | Ausdrücklich übernehmen | Die Stelle ist nicht schon als Schmuck markiert oder bereits aus dem Lesetext entfernt. |
+| 19-001: Anmerkung nicht gekennzeichnet | 2 / 2 | Keine Texteingabe | Die Anmerkung ist nicht klar abgegrenzt oder hat noch keine eigene Kennung. |
+| 19-002: Verweis als gewöhnlicher Text | 4 / 0 | Keine Texteingabe | Kein kurzer, einzeln gekennzeichneter Verweis im Absatz; es wird kein Sprungziel angelegt. |
+| 19-003: Fehlende Kennung einer Anmerkung | 2 / 0 | Eindeutige Kennung | Die Kennung fehlt nicht oder das Verzeichnis lässt sich nicht sicher bearbeiten. |
+| 19-004: Doppelte Kennung einer Anmerkung | 2 / 0 | Eindeutige Kennung | Kein eindeutiger Konflikt belegbar, Verzeichnis zu komplex oder neue Kennung ebenfalls doppelt. |
+| 28-004: Anmerkung ohne Beschreibung | 0 / 2 | Beschreibung | In beiden Korpusfällen gibt es nicht eindeutig zuordenbare markierte Inhalte. |
+| 28-005: Feld ohne Bezeichnung | 0 / 2 | Bezeichnung | In beiden Korpusfällen gibt es nicht eindeutig zuordenbare markierte Inhalte. |
+| 28-011: Link ohne Beschreibung | 0 / 2 | Beschreibung | Die Korpuslinks haben schon eine Beschreibung, aber keine passende Link-Kennzeichnung. |
 
-Nicht umgesetzt: 01-002, 02-002, 06-002, 09-001, 09-002, 09-003, 11-007, 13-001, 13-003, 14-001, 15-001, 15-002, 16-003, 17-001, 18-001, 18-002, 19-001, 19-002, 19-004 und 28-002. Das Werkzeug setzt keine PDF/UA-Angabe (auch nicht nach Texteingabe), erklärt nichts zur Dekoration und ändert weder Schrift noch Seiteninhalt, Ton, Filme, Blinkeffekte oder Skripte. Verschlüsselte, unterschriebene und beschädigte PDFs werden abgelehnt. Ein Berichtshinweis allein reicht nicht, um eine Stelle in der PDF zu ändern; der Guide-Bericht hat keinen Fingerabdruck der Datei. Plan und Freigabe sind an die PDF gebunden; die Fingerabdrücke sind keine Unterschriften.
+### Bisherige Änderungen
+
+| Bedingung | Repariert / verweigert im Zwillingstest | Ihre Eingabe | Wann der Plan nichts ändert |
+|---|---:|---|---|
+| 01-006: Kennzeichnung passt nicht | 4 / 0 | Keine Texteingabe | Weder eine Liste mit klarer Nummernfolge noch eindeutige oberste Tabellenköpfe. |
+| 02-003: Kennzeichnungen verweisen im Kreis | 2 / 0 | Funktion eingeben, wenn eine Kennzeichnung verwendet wird | Mehr als eine beteiligte Kennzeichnung wird verwendet oder der Kreis ist nicht eindeutig. |
+| 02-004: Feste Kennzeichnung wird umgedeutet | 2 / 0 | Keine Texteingabe | Keine eindeutig bestimmbare Umdeutung einer festen Kennzeichnung. |
+| 06-004: Titel fehlt oder passt nicht | 4 / 0 | Titel | Der Titel ist nicht sicher getrennt speicherbar oder die Eingabe ist nur ein Platzhalter. |
+| 16-001: Listennummerierung fehlt | 2 / 0 | Keine Texteingabe | Die sichtbaren Zeichen zeigen keine eindeutige Nummernfolge. |
+| 16-002: Listennummerierung ist falsch | 2 / 0 | Keine Texteingabe | Die sichtbaren Zeichen zeigen keine eindeutige Nummernfolge. |
+| 17-002: Formel ohne Beschreibung | 2 / 0 | Beschreibung | Die Formel lässt sich nicht klar abgrenzen oder hat schon eine Beschreibung. |
+
+Bei Änderungen an einer einzelnen Stelle bleibt eine eigene Kennzeichnung erhalten, wenn sich die Reparatur durch eine Angabe an dieser Kennzeichnung erledigen lässt. Wenn die Rolle wechseln muss, wird nur dieses Element geändert. Die dokumentweiten Zuordnungen werden dafür nicht umgeschrieben.
+
+Das Werkzeug setzt keine PDF/UA-Angabe (auch nicht nach Texteingabe), markiert keinen Inhalt neu als Dekoration und ändert weder Schrift noch Seiteninhalt, Ton, Filme, Blinkeffekte oder Skripte. Verschlüsselte, unterschriebene und beschädigte PDFs werden abgelehnt. Ein Berichtshinweis allein reicht nicht, um eine Stelle in der PDF zu ändern; der Guide-Bericht hat keinen Fingerabdruck der Datei. Plan und Freigabe sind an die PDF gebunden; die Fingerabdrücke sind keine Unterschriften.
 
 ## Prüfen und rückgängig machen
 
-Ohne «übernehmen» entsteht keine Datei. Nach einer Änderung prüft das Werkzeug alle Seiten bei 144 dpi, vergleicht Seiteninhalt und gelesenen Text, prüft die gespeicherte Lesestruktur und wiederholt die lokalen Dateiregeln. Erst danach schreibt es `Neu.pdf` und `Neu.pdf.nachweis.md`. Ob eine Formulierung passt und ob die Datei barrierefrei ist, bleibt eine menschliche Prüfung. Zum Rückgängigmachen verwenden Sie das unveränderte Original. Für Tests erstellt `--force-empty` ohne Freigaben nur eine bytegleiche, ebenfalls geprüfte Kopie.
+Ohne «übernehmen» entsteht keine Datei. Nach einer Änderung prüft das Werkzeug alle Seiten bei 144 dpi, vergleicht Seiteninhalt und gelesenen Text, prüft die gespeicherte Lesestruktur und wiederholt die lokalen Dateiregeln. Erst danach schreibt es `Neu.pdf` und `Neu.pdf.nachweis.md`. Ob eine Formulierung passt und ob die Datei barrierefrei ist, bleibt eine menschliche Prüfung. Zum Rückgängigmachen verwenden Sie das unveränderte Original.
 
-Tests mit den erfundenen Dateien aus dem Repository: `node pdf-repair/test.mjs --stage=final --force-correct --corpus=ORDNER` (mit bereits erzeugten Testdateien, siehe [PRUEFSTAND.md](PRUEFSTAND.md)) und `node pdf-repair/stress.mjs --out pdf-repair/grenzfaelle.json`.
+Tests mit den erfundenen Dateien aus dem Repository: `node pdf-repair/step2-test.mjs --corpus=ORDNER --repo=WEGWERFKOPIE` und `node pdf-repair/stress.mjs`. Den Korpus nur in einer Wegwerfkopie erzeugen; siehe [PRUEFSTAND.md](PRUEFSTAND.md). Der frühere Test `test.mjs --stage=final --corpus=ORDNER` prüft die sieben bisherigen Bedingungen. `node pdf-repair/eight-pages.mjs` prüft acht Freigaben zusammen in drei Reihenfolgen. `node pdf-repair/guide-interop.mjs ORDNER` prüft einen tatsächlich von PDF Guide erzeugten Bericht ohne Modellaufruf. Die Zusatztests `description-test.mjs` und `decoration-test.mjs` erzeugen ihre eigenen Dateien und nutzen dafür den PDF-Schreiber aus `pdf-tests-meaning/`.

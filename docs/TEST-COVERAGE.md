@@ -29,12 +29,21 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 - **One point with a caveat.** In one document a tag was named "SectionHeadingBad", which gives the mistake away. Without it, the count is 76 of 81.
 - **How it was kept fair.** One lab wrote the files, another read them. Four readers each got a page picture and a short outline per page, and never both versions of a document. They didn't know how many mistakes there were. Their answers were fixed by hash before scoring, and their logs show no access to the key.
 - **Since then.** The checker got three more rules and asks about 17 more conditions. Rules alone now find 48 of the 82, still without a false alarm. The looking part hasn't been measured again, because the next trial needs new files.
-- **Not public yet.** The documents stay private until the next checker has been examined. SHA-256 of the answer key: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`.
+- **Now public.** The documents are in `pdf-tests-long/`. The answer key still has the SHA-256 published before: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`. A new secret exam replaces it.
 - The readers were large cloud models. Whether a smaller model on an organisation's own server sees as well is untested.
 
-## Repairs: safe, but few
+## Repairs: safe, and slowly becoming useful
 
-`pdf-repair/` changes only the invisible reading structure, only after a person agrees, and checks that every pixel stays the same. On our 804 test files it repaired 18 correctly and none wrongly, and left all 468 correct files alone. On the long documents it proposed nothing for the correct ones and repaired **5 of 82** mistakes. One of the five needed a small fix to the tool first. It supports seven conditions and refuses the rest.
+`pdf-repair/` changes only the invisible reading structure, only after a person agrees, and checks that every pixel stays the same. It now supports 32 conditions.
+
+| Trial | First version | Second version |
+|---|---:|---:|
+| Test files repaired like their correct twin | 18 | 80 |
+| Repaired wrongly | 0 | 0 |
+| Correct files changed or offered a change, of 468 | 0 | 0 |
+| Long documents: mistakes repaired, of 82 | 5 | **18** |
+
+For the second version, the place of each mistake in the long documents was given to the tool, and the answers a person would type were taken from the correct version. So this measures the repair alone. The tool refused most other cases with a reason: tables with merged cells, a bullet and its text in one marked piece, decoration without a mark in the page content.
 
 ## What we learned
 
@@ -76,7 +85,8 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 | `pdf-tests-tags/`, `pdf-tests-meaning/`, `pdf-tests-rest/` | 318 files for 60 conditions |
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
 | `pdf-guide/` | The checker: 21 rules, 46 possible questions, German offline report |
-| `pdf-repair/` | Repairs for seven conditions, with approval and proof |
+| `pdf-repair/` | Repairs for 32 conditions, with approval and proof |
+| `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
