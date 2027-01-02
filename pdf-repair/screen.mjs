@@ -22,7 +22,7 @@ const button=document.getElementById('download');
 for(const select of document.querySelectorAll('select[data-after]'))select.addEventListener('change',()=>{
   const after=document.getElementById(select.dataset.after);
   after.textContent=select.value
-    ?(select.dataset.mode==='cell'?'Tabellenkopf für: '+select.value+'.':'Überschrift der Ebene '+select.value+'. Der sichtbare Text bleibt gleich.')
+    ?(select.dataset.mode.startsWith('page-')?'Gewählt: '+select.value+'. '+after.dataset.empty:['cell','easy-local'].includes(select.dataset.mode)?'Tabellenkopf für: '+select.value+'.':select.dataset.mode==='easy-tag'?'Neue Funktion: '+select.value+'.':'Überschrift der Ebene '+select.value+'. Der sichtbare Text bleibt gleich.')
     :after.dataset.empty;
 });
 const rows=list=>Array.from(list.children);
@@ -75,7 +75,7 @@ button.addEventListener('click',()=>{
   a.href=url;a.download='entscheidungen.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   status.textContent=choices.length+' Entscheidungen als Datei bereit. Ohne Auswahl wird nichts übernommen.';
 });`;
-export function planHTML(plan,filename,images=new Map()) {
+export function planHTML(plan,filename,images=new Map(),glyphs=new Map()) {
   const card=(a,i)=>{
     const id=esc(a.id);
     const marker=a.box?'<span aria-hidden="true" class="marker" style="'+
@@ -95,6 +95,7 @@ export function planHTML(plan,filename,images=new Map()) {
     return `<article aria-labelledby="titel-${id}"><p class="eyebrow">${esc(status[a.kind])} · ${esc(a.condition)}${a.page?' · Seite '+a.page:''}</p>
     <h3 id="titel-${id}">${i+1}. ${esc(a.title)}</h3>
     ${picture}
+    ${glyphs.has(a.id)?'<figure><div class="picture"><img alt="Zeichenprobe aus der eingebetteten Schrift" src="data:image/png;base64,'+glyphs.get(a.id)+'"></div><figcaption>Zeichen in Originalschrift, von links nach rechts.</figcaption></figure>':''}
     <dl><div><dt>Vorher</dt><dd>${esc(a.before)}${before}</dd></div><div><dt>Nachher</dt><dd id="nachher-${id}" data-empty="${esc(a.after)}" ${a.options?'aria-live="polite"':''}>${esc(a.after)}</dd></div></dl>
     ${a.context?'<p>'+esc(a.context)+'</p>':''}<p>${esc(a.change)}</p><p><small>${esc(a.certainty)}</small></p>
     ${a.edit?`<fieldset data-id="${id}"><legend>Entscheid zu Vorschlag ${i+1}</legend>

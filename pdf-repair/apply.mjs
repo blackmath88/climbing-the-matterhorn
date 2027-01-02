@@ -9,8 +9,17 @@ import {args, buildPlan, readJSONFile} from './plan.mjs';
 import {detect, patch} from './rules.mjs';
 import {documentData, extracted, fail, inspect, inTemp, pageData, samePixels, snapshot, writeCandidate} from './pdf.mjs';
 import {titleSlot} from './title.mjs';
+import {hasPageEdit, stagePageRepairs} from './page-repairs.mjs';
+import {provePages} from './page-proof.mjs';
+import {proveVera} from './page-vera.mjs';
+import {figureWriteData} from './page-figure.mjs';
+import {entryPagePreflight} from './easy-entries.mjs';
+import {tagPagePreflight} from './easy-tags.mjs';
+import {expectedReadout, fontPagePreflight} from './easy-font.mjs';
+import {localPagePreflight} from './easy-refusals.mjs';
+import {auditVera,noVeraIncrease} from './easy-audit.mjs';
 
-function choose(plan, decisions) {
+export function choose(plan, decisions) {
   if(decisions?.version!==1||decisions.planId!==plan.planId||!Array.isArray(decisions.decisions))
     fail('Die Entscheidungen gehören nicht zu diesem Plan.');
   const seen=new Set(), selected=[];
@@ -58,11 +67,12 @@ function actionKey(d,a) {
   const n=match&&d.c.nodes[Number(match[2])];
   return a.condition+' '+(n?match[1]+':'+nodeKey(d,n):a.anchor);
 }
-export function prove(before, candidate, expected, selected, tmp) {
+export function prove(before, candidate, expected, selected, tmp, pageEdits=null, base=expected) {
   const after=inspect(candidate);
-  if(!equal(pageData(before),pageData(after))||!equal(extracted(before),extracted(after)))
+  if(!pageEdits?.length&&(!equal(pageData(before,expected),pageData(after))||!equal(expectedReadout(before,expected,selected),extracted(after))))
     fail('Nachweis fehlgeschlagen: Seiteninhalt oder gelesener Seitentext hat sich geändert.');
-  samePixels(before.file,candidate,tmp,before.c.pages.length);
+  if(pageEdits)provePages(before,after,pageEdits,tmp,base);
+  else samePixels(before.file,candidate,tmp,before.c.pages.length);
   if(!equal(documentData(expected),documentData(after.raw)))
     fail('Nachweis fehlgeschlagen: Die neue Datei enthält nicht genau die genehmigten Änderungen.');
   const findings=detect(after);
@@ -89,7 +99,23 @@ export function prove(before, candidate, expected, selected, tmp) {
     f=>JSON.stringify([f.condition,f.page,f.evidence]),'Nachweis fehlgeschlagen: PDF Guide meldet einen neuen Hinweis.');
   compareFindings(before.c.issues,after.c.issues,x=>x,
     'Nachweis fehlgeschlagen: Ein neuer Teil der Lesestruktur konnte nicht gelesen werden.');
+  if(pageEdits)proveVera(before.file,candidate);
   return after;
+}
+// Die neue Datei enthält genau die geplanten Objekte, aber mit neuen Nummern. Beide Graphen werden gemeinsam durchlaufen.
+function objectMap(from, to) {
+  const map=new Map(), queue=['/Root','/Info'].map(k=>[from.trailer.value[k],to.trailer.value[k]]);
+  const isRef=x=>typeof x==='string'&&/^\d+ \d+ R$/.test(x);
+  while(queue.length){
+    const [a,b]=queue.pop();
+    if(isRef(a)&&isRef(b)){
+      if(map.has(a))continue;
+      map.set(a,b);
+      const x=from['obj:'+a], y=to['obj:'+b];
+      queue.push([x?.value??x?.stream?.dict,y?.value??y?.stream?.dict]);
+    }else if(a&&b&&typeof a==='object'&&typeof b==='object')for(const k of Object.keys(a))queue.push([a[k],b[k]]);
+  }
+  return map;
 }
 export function runApply(o,{testMutate}={}) {
   const supplied=readJSONFile(o.plan), decisions=readJSONFile(o.decisions);
@@ -100,11 +126,19 @@ export function runApply(o,{testMutate}={}) {
     if(!equal(plan,supplied))fail('Der Plan stimmt nicht mit der Datei oder den Regeln überein.');
     const selected=choose(plan,decisions);
     if(!selected.length)return {created:false};
-    const expected=patch(d,selected);
-    if(!equal(pageData(d),pageData(d,expected)))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
-    const candidate=writeCandidate(d,expected,tmp);
+    const newPath=hasPageEdit(selected), onPage=([a])=>a.edit.op.startsWith('page-');
+    // Änderungen ohne Eingriff in die Seite zuerst, Seitenmarkierungen darüber. Kein Objekt darf von beiden geändert werden.
+    const first=selected.filter(x=>!onPage(x)), expected=patch(d,first);
+    const immutable=localPagePreflight(d,fontPagePreflight(d,tagPagePreflight(d,entryPagePreflight(d,expected,first),first),first),first);
+    if(!equal(pageData(d),pageData(d,immutable)))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
+    const base=newPath?structuredClone(expected):expected;
+    const pageEdits=newPath?stagePageRepairs(d,expected,selected.filter(onPage)):selected.some(([a])=>a.pageProof)?[]:null;
+    if(newPath&&Object.keys(expected).some(k=>!equal(d.raw[k],base[k])&&!equal(base[k],expected[k])))
+      fail('Zwei ausgewählte Änderungen betreffen dieselbe Stelle. Bitte übernehmen Sie eine davon und laden Sie danach die neue PDF.');
+    const candidate=writeCandidate(d,newPath?figureWriteData(expected,selected):expected,tmp);
     if(testMutate)testMutate(candidate,d,tmp);
-    const after=prove(d,candidate,expected,selected,tmp);
+    const after=prove(d,candidate,expected,selected,tmp,pageEdits,base);
+    if(o.verapdf){const vera=auditVera([d.file,candidate]);noVeraIncrease(vera.get(d.file),vera.get(candidate));}
     const receipt=join(tmp,'nachweis.md');
     const safe=v=>v.replace(/[<>\x60*_]/g,' ');
     const lines=selected.map(([a,v])=>'- '+a.condition+(a.page?' (Seite '+a.page+')':'')+': '+
@@ -113,19 +147,23 @@ export function runApply(o,{testMutate}={}) {
     writeFileSync(receipt,[
       '# Nachweis zur PDF-Reparatur','',...lines,'',
       'qpdf hat die neue Datei ohne Warnung gelesen. Alle '+d.c.pages.length+' Seiten haben bei 144 dpi exakt dieselben Bildpunkte.',
-      'Seiteninhalt und ausgelesener Seitentext sind unverändert. Genau die genehmigten Änderungen sind gespeichert. Die wiederholten lokalen Regeln melden keine neuen Hinweise.',
+      (pageEdits?.length?'Die genehmigten unsichtbaren Seitenmarkierungen sind geändert. Die Zeichen, Abstände und übrigen Seitenbefehle sind geprüft. Die Lesestruktur und die Elterntabelle stimmen überein. ':
+        'Die Seitenströme sind unverändert. '+(selected.some(([a])=>a.edit.op==='easy-font')?'Nur die freigegebene Zeichenzuordnung ändert den ausgelesenen Text. ':'Der ausgelesene Seitentext ist unverändert. '))+
+        'Genau die genehmigten Änderungen sind gespeichert. Die wiederholten lokalen Regeln melden keine neuen Hinweise.',
+      ...(pageEdits||o.verapdf?['veraPDF meldet keine zusätzliche Regelverletzung.']:[]),
       'Dies bestätigt keine Barrierefreiheit und keine Übereinstimmung mit PDF/UA. Die Originaldatei wurde nicht geändert.','',
       'Original (SHA-256): '+d.pdfHash,'Neue Datei (SHA-256): '+after.pdfHash,''
     ].join('\n'),{mode:0o600});
     // Both names are exclusive. On any failure, only our own newly linked file is removed.
     linkSync(candidate,o.out);
     try {linkSync(receipt,o.out+'.nachweis.md');} catch(e) {unlinkSync(o.out);throw e;}
-    return {created:true,changes:selected.length,pages:d.c.pages.length};
+    return {created:true,changes:selected.length,pages:d.c.pages.length,...(o.trace?{objects:objectMap(expected,after.raw)}:{})};
   });
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
+  const {runSteps}=await import('./steps.mjs');
   try{
-    const r=runApply(args(process.argv.slice(2),['--plan','--decisions','--out']));
+    const r=runSteps(args(process.argv.slice(2),['--plan','--decisions','--out'],['--verapdf']));
     console.log(r.created?'Neue PDF geprüft. Der Nachweis liegt neben der Datei.':'Nichts übernommen. Keine neue PDF geschrieben.');
   }catch(e){console.error('Reparatur abgebrochen: '+(e.code?'Datei nicht lesbar oder Ausgabename bereits belegt.':e.message));process.exitCode=1;}
 }

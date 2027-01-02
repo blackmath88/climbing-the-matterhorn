@@ -368,6 +368,7 @@ function listIds(d) {
   memoIds.set(d,ids);
   return ids;
 }
+export const canWriteNoteIds=d=>Boolean(listIds(d));
 function scanIds(d, preserveExistingEncoding=false) {
   const {c}=d, result=[];
   for(const entry of Object.values(d.raw)){

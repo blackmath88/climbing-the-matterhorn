@@ -93,9 +93,12 @@ export function extracted(d) {
     .sort((a,b)=>a.order-b.order).map(fields)]);
 }
 export function writeCandidate(d, expected, tmp) {
-  const changed = Object.fromEntries(Object.entries(expected).filter(([k,v])=>!isDeepStrictEqual(d.raw[k],v)));
+  const delta = Object.entries(expected).filter(([k,v])=>!isDeepStrictEqual(d.raw[k],v));
   const file=join(tmp,'kandidat.pdf');
-  if (Object.keys(changed).length === 0) { copyFileSync(d.file,file); chmodSync(file,0o600);return file; }
+  if (!delta.length) { copyFileSync(d.file,file); chmodSync(file,0o600);return file; }
+  // qpdf may lazily load an object stream over a sparse dictionary update.
+  // Supply the complete non-stream definitions, retaining original stream bytes.
+  const changed = Object.fromEntries([...Object.entries(expected).filter(([k,v])=>k!=='trailer'&&Object.hasOwn(v,'value')),...delta]);
   const changes = join(tmp,'aenderungen.json');
   writeFileSync(changes,json({qpdf:[d.rawJSON.qpdf[0],changed]}),{mode:0o600});
   tool('qpdf',[d.file,'--update-from-json='+changes,'--stream-data=preserve',file],
@@ -103,13 +106,13 @@ export function writeCandidate(d, expected, tmp) {
   chmodSync(file,0o600);
   return file;
 }
-export function samePixels(before, after, tmp, n) {
+export function samePixels(before, after, tmp, n, render=tool) {
   // Two deterministic Poppler samples, 144 dpi per page, no downsampling.
   for (let first=1; first<=n; first+=8) {
     const last = Math.min(n,first+7);
     for (const [file,prefix] of [[before,'a'],[after,'b']]) {
       const stderr = join(tmp,prefix);
-      tool('pdftoppm',['-r','144','-f',String(first),'-l',String(last),resolve(file),stderr],
+      render('pdftoppm',['-r','144','-f',String(first),'-l',String(last),resolve(file),stderr],
         'Eine Seite konnte nicht vollständig als Bild gelesen werden.');
     }
     for (let i=first;i<=last;i++) {

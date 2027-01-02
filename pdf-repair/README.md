@@ -1,6 +1,6 @@
 # PDF-Reparatur: Lesestruktur ändern, Seiten behalten
 
-Das Werkzeug schlägt nur Änderungen zu Hinweisen aus PDF Guide vor. Erst Ihr «übernehmen» erlaubt eine Änderung. Die Originaldatei bleibt unverändert. Benötigt werden Node, qpdf und pdftoppm. Die Reparatur ist mit Node 20 geprüft und läuft offline ohne npm-Abhängigkeiten.
+Das Werkzeug schlägt nur Änderungen zu Hinweisen aus PDF Guide vor. Erst Ihr «übernehmen» erlaubt eine Änderung. Die Originaldatei bleibt unverändert. Benötigt werden Node, qpdf und pdftoppm. Für die neuen Reparaturen braucht es zusätzlich lokal installiertes veraPDF. Die Reparatur ist mit Node 20 geprüft und läuft offline ohne npm-Abhängigkeiten.
 
 ## Planen, entscheiden, anwenden
 
@@ -14,11 +14,19 @@ node pdf-repair/apply.mjs Original.pdf --plan reparaturplan/plan.json --decision
 
 Öffnen Sie vor dem letzten Befehl `reparaturplan/plan.html` von der Festplatte. Tab führt zu den Entscheidungen, Pfeiltasten wechseln innerhalb einer Auswahl, Eingabe oder Leertaste aktiviert den Download. Legen Sie die heruntergeladene Datei `entscheidungen.json` für den letzten Befehl bereit. Wenn Sie PDF-Guide-Entscheide haben, ergänzen Sie beim Planen `--checked guide-entscheidungen.json`. «Stimmt nicht» blendet den Hinweis aus. «Stimmt» und «unklar» sind keine Freigaben.
 
+Auf 18 langen Dokumenten behebt das Werkzeug 75 von 82 eingebauten Fehlern, ohne falsche Reparatur: [Ergebnis](LANGE-DOKUMENTE.md). Die Einzelheiten stehen in den Prüfberichten zu [Einträgen und Auszeichnung](easy-nachweis.md) und [Seitenmarkierungen](page-pruefbericht.md).
+
+Sie können beliebig viele Änderungen zusammen freigeben. Was sich nicht gemeinsam beweisen lässt, übernimmt `steps.mjs` nacheinander. Jeder Schritt durchläuft alle Nachweise. Scheitert einer, entsteht keine neue PDF.
+
+Seitenmarkierungen ändert das Werkzeug nur, wenn es nicht anders geht. Für diese Reparaturen muss veraPDF installiert sein.
+
 ## Was geändert wird
+
+Die Zahlen in den folgenden Tabellen ohne Verweis sind historische Werte. Die aktuelle Zwillingsmatrix für Schritt 3B steht im separaten Prüfbericht.
 
 | Bedingung | Repariert / verweigert im Zwillingstest | Ihre Eingabe | Wann der Plan nichts ändert |
 |---|---:|---|---|
-| 01-001: Schmuck im Lesetext | 0 / 5 | Ausdrücklich übernehmen | Ohne Kennzeichnung im Seiteninhalt würde die Stelle weder gelesen noch als Schmuck markiert. |
+| 01-001: Schmuck im Lesetext | Siehe Seitenprüfung | Schmuckart | Stelle, Seitenstrom oder Zuordnung sind nicht eindeutig. |
 | 09-001: Falsche Lesereihenfolge | 8 / 0 | Neue Reihenfolge, dann ausdrücklich übernehmen | Keine kurze Gruppe direkter Nachbarn auf derselben Seite oder ein neuer Sprung in den Überschriftenebenen. |
 | 11-001: Sprache eines Texts fehlt | 2 / 0 | Sprachcode | Text oder Stelle sind nicht klar abgrenzbar, oder eine Sprache ist bereits hinterlegt. |
 | 11-002: Sprache einer Beschreibung fehlt | 2 / 0 | Sprachcode | Keine zugehörige Beschreibung oder eine Sprache ist bereits hinterlegt. |
@@ -35,7 +43,8 @@ node pdf-repair/apply.mjs Original.pdf --plan reparaturplan/plan.json --decision
 | 15-002: Spaltenkopf als Datenzelle | 5 / 0 | Keine Texteingabe | Zelle nicht in der obersten Zeile, Tabelle nicht einfach oder Zuordnung bereits vorhanden. |
 | 15-003: Tabellenkopf ohne Richtung | 2 / 0 | Zeile, Spalte oder beides | Keine passende Kopfzelle, Zuordnung bereits vorhanden oder komplexe Tabelle. |
 | 16-003: Liste als Absätze | 3 / 2 | Keine Texteingabe | Listenzeichen und Text stehen im selben markierten Stück oder die Gruppe lässt sich nicht getrennt umbauen. |
-| 18-001: Wiederholte Kopf- oder Fusszeile | 0 / 4 | Ausdrücklich übernehmen | Die Stelle ist nicht schon als Schmuck markiert oder bereits aus dem Lesetext entfernt. |
+| 18-001: Wiederholte Kopf- oder Fusszeile | Siehe Seitenprüfung | Kopf- oder Fusszeile | Stelle, Seitenstrom oder Zuordnung sind nicht eindeutig. |
+| 18-002: Art von Kopf- oder Fusszeile fehlt | Siehe Seitenprüfung | Kopf- oder Fusszeile | Nicht eindeutig abgegrenzt, bereits gekennzeichnet oder mehrfach verwendet. |
 | 19-001: Anmerkung nicht gekennzeichnet | 2 / 2 | Keine Texteingabe | Die Anmerkung ist nicht klar abgegrenzt oder hat noch keine eigene Kennung. |
 | 19-002: Verweis als gewöhnlicher Text | 4 / 0 | Keine Texteingabe | Kein kurzer, einzeln gekennzeichneter Verweis im Absatz; es wird kein Sprungziel angelegt. |
 | 19-003: Fehlende Kennung einer Anmerkung | 2 / 0 | Eindeutige Kennung | Die Kennung fehlt nicht oder das Verzeichnis lässt sich nicht sicher bearbeiten. |
@@ -58,10 +67,10 @@ node pdf-repair/apply.mjs Original.pdf --plan reparaturplan/plan.json --decision
 
 Bei Änderungen an einer einzelnen Stelle bleibt eine eigene Kennzeichnung erhalten, wenn sich die Reparatur durch eine Angabe an dieser Kennzeichnung erledigen lässt. Wenn die Rolle wechseln muss, wird nur dieses Element geändert. Die dokumentweiten Zuordnungen werden dafür nicht umgeschrieben.
 
-Das Werkzeug setzt keine PDF/UA-Angabe (auch nicht nach Texteingabe), markiert keinen Inhalt neu als Dekoration und ändert weder Schrift noch Seiteninhalt, Ton, Filme, Blinkeffekte oder Skripte. Verschlüsselte, unterschriebene und beschädigte PDFs werden abgelehnt. Ein Berichtshinweis allein reicht nicht, um eine Stelle in der PDF zu ändern; der Guide-Bericht hat keinen Fingerabdruck der Datei. Plan und Freigabe sind an die PDF gebunden; die Fingerabdrücke sind keine Unterschriften.
+Das Werkzeug ändert bei den Seitenreparaturen unsichtbare Markierungen im Seitenstrom, etwa wenn eine Zeile als Schmuck ausserhalb des Lesetexts stehen soll. Die sichtbaren Seitenbefehle, die Schriften, Ton, Filme, Blinkeffekte und Skripte bleiben unangetastet. Das Werkzeug setzt keine PDF/UA-Angabe. Verschlüsselte, unterschriebene und beschädigte PDFs werden abgelehnt. Ein Berichtshinweis allein reicht nicht, um eine Stelle in der PDF zu ändern; der Guide-Bericht hat keinen Fingerabdruck der Datei. Plan und Freigabe sind an die PDF gebunden; die Fingerabdrücke sind keine Unterschriften.
 
 ## Prüfen und rückgängig machen
 
-Ohne «übernehmen» entsteht keine Datei. Nach einer Änderung prüft das Werkzeug alle Seiten bei 144 dpi, vergleicht Seiteninhalt und gelesenen Text, prüft die gespeicherte Lesestruktur und wiederholt die lokalen Dateiregeln. Erst danach schreibt es `Neu.pdf` und `Neu.pdf.nachweis.md`. Ob eine Formulierung passt und ob die Datei barrierefrei ist, bleibt eine menschliche Prüfung. Zum Rückgängigmachen verwenden Sie das unveränderte Original.
+Ohne «übernehmen» entsteht keine Datei. Nach einer Änderung prüft das Werkzeug alle Seiten bei 144 dpi, die gespeicherte Lesestruktur und die lokalen Dateiregeln. Bei Seitenmarkierungen vergleicht es zusätzlich die übrigen Seitenbefehle, kontrolliert die Verknüpfungen der Lesestruktur und verlangt einen Vorher-Nachher-Vergleich mit lokal installiertem veraPDF. Es verweigert die Ausgabe, wenn eine Prüfung fehlt oder fehlschlägt. Erst danach schreibt es `Neu.pdf` und `Neu.pdf.nachweis.md`. Ob eine Formulierung passt und ob die Datei barrierefrei ist, bleibt eine menschliche Prüfung. Zum Rückgängigmachen verwenden Sie das unveränderte Original.
 
 Tests mit den erfundenen Dateien aus dem Repository: `node pdf-repair/step2-test.mjs --corpus=ORDNER --repo=WEGWERFKOPIE` und `node pdf-repair/stress.mjs`. Den Korpus nur in einer Wegwerfkopie erzeugen; siehe [PRUEFSTAND.md](PRUEFSTAND.md). Der frühere Test `test.mjs --stage=final --corpus=ORDNER` prüft die sieben bisherigen Bedingungen. `node pdf-repair/eight-pages.mjs` prüft acht Freigaben zusammen in drei Reihenfolgen. `node pdf-repair/guide-interop.mjs ORDNER` prüft einen tatsächlich von PDF Guide erzeugten Bericht ohne Modellaufruf. Die Zusatztests `description-test.mjs` und `decoration-test.mjs` erzeugen ihre eigenen Dateien und nutzen dafür den PDF-Schreiber aus `pdf-tests-meaning/`.

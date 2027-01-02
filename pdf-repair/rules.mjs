@@ -4,6 +4,10 @@ import {titleSlot, looksLikePlaceholder, setTitle} from './title.mjs';
 import {roleFor, skipNodes, validateHeadings, writeCell, writeDecoration, writeList, writeNoteIds, writeOrder} from './finding-repairs.mjs';
 import {writeLanguage} from './language.mjs';
 import {readJSON} from '../pdf-guide/upstream/reader.mjs';
+import {writeEntry} from './easy-entries.mjs';
+import {noteChoices, writeTag} from './easy-tags.mjs';
+import {writeFont} from './easy-font.mjs';
+import {writeLocal} from './easy-refusals.mjs';
 
 const name = x => typeof x === 'string' && x.startsWith('/');
 const plain = x => typeof x === 'string' ? x.slice(0,200).replace(/[\p{Cc}\p{Cf}]/gu,' ') : '';
@@ -200,6 +204,8 @@ export function detect(d, report=[]) {
 
 export function patch(d, selected) {
   validateHeadings(d,selected);
+  if(selected.length>1&&selected.some(([a])=>['easy-tag','easy-font','easy-local'].includes(a.edit.op)||a.edit.mode==='widget-add'))
+    fail('Bitte diese Änderung der Lesestruktur einzeln freigeben.');
   const raw=structuredClone(d.raw);
   if(selected.some(([a])=>a.edit.op==='title')&&selected.some(([a])=>a.edit.op==='language'&&a.edit.metadata))
     fail('Titel und Dokumentsprache teilen Dokumentangaben. Bitte genehmigen Sie diese Änderungen in getrennten Plänen.');
@@ -254,6 +260,10 @@ export function patch(d, selected) {
       obj['/Alt']='u:'+v;
       delete obj['/ActualText'];
     } else if(e.op==='title')setTitle(raw,d,v);
+    else if(e.op==='easy-entry')writeEntry(d,raw,e,v,at,allocate);
+    else if(e.op==='easy-tag')writeTag(d,e,v,at,allocate);
+    else if(e.op==='easy-font')writeFont(d,raw,e,v,at,allocate);
+    else if(e.op==='easy-local')writeLocal(d,e,v,at,allocate);
     else if(e.op==='map') {
       if(!map) {
         const root=at(d.c.catalog['/StructTreeRoot']);
@@ -268,7 +278,7 @@ export function patch(d, selected) {
       }
     } else fail('Unbekannte Änderung.');
   }
-  writeNoteIds(d,selected,at);
+  writeNoteIds(d,noteChoices(d,selected),at);
   if(orderParents.size) {
     const prior=new Set(skipNodes(d.c.nodes).map(n=>n.object));
     const updated=readJSON({...d.rawJSON,qpdf:[d.rawJSON.qpdf[0],raw]});

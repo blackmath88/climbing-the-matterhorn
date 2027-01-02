@@ -7,6 +7,13 @@ import {detect} from './rules.mjs';
 import {fail, hash, inspect, inTemp, json, snapshot, tool} from './pdf.mjs';
 import {planHTML} from './screen.mjs';
 import {proposeFinding} from './finding-repairs.mjs';
+import {proposePage} from './page-repairs.mjs';
+const reviewPageProof=new Set(['01-001','18-001','16-003','15-001','15-002','15-003','13-004']);
+import {localizeVera} from './easy-vera.mjs';
+import {proposeEntry} from './easy-entries.mjs';
+import {proposeTag} from './easy-tags.mjs';
+import {fontPicture, proposeFont} from './easy-font.mjs';
+import {localAfter,localBefore} from './easy-refusals.mjs';
 
 const text = (value,max) => typeof value==='string'?value.slice(0,max).replace(/[\p{Cc}\p{Cf}]/gu,' '):'';
 const conditionOK=s=>typeof s==='string' && /^(?:\d{2}-\d{3}|veraPDF:UA1:\d+(?:\.\d+)*-\d+)$/.test(s);
@@ -60,10 +67,19 @@ export function buildPlan(d, report) {
     const same=actions.find(x=>x.anchor===a.anchor&&(x.condition===a.condition||
       a.anchor==='document-language'&&json(x.edit)===json(a.edit)));
     if(same){if(!same.from.includes(f.id))same.from.push(f.id);}
-    else actions.push({...a,from:[f.id]});
+    else actions.push({...a,...(a.edit&&!a.page?{page:1}:{}),from:[f.id]});
   }
-  for(const [i,f] of findings.entries()){
-    const proposed=proposeFinding(d,f);
+  for(const [i,f] of findings.flatMap(f=>localizeVera(d,f,legacy)).entries()){
+    const own=localBefore(d,f)??proposeEntry(d,f)??proposeFont(d,f)??proposeTag(d,f);
+    const prior=own?.edit?own:proposeFinding(d,f.condition==='14-002'?{...f,condition:'14-003'}:f)??own;
+    const early=prior?.edit&&prior!==own&&f.place.box&&reviewPageProof.has(f.condition)?{...prior,pageProof:true}:prior;
+    // Eine neue Abbildung braucht ihren Bildbereich. Den setzt nur die Reparatur auf der Seite.
+    const figure=!early?.edit&&f.condition==='13-001'?proposePage(d,f):null;
+    const last=early?.edit?early:figure?.edit?figure:localAfter(d,f)??early;
+    // Seitenmarkierungen ändert das Werkzeug sonst nur, wenn es ohne diesen Eingriff nicht geht.
+    const page=last?.edit?null:proposePage(d,f);
+    const proposed=page?.edit?page:last??page;
+    if(proposed?.edit)proposed.condition=f.condition;
     if(proposed) {add(proposed.edit?proposed:outside(f,i,proposed.reason),f);continue;}
     const hits=legacy.filter(a=>(a.condition===f.condition||a.aliases?.includes(f.condition)) &&
       (!f.place.object||a.object===f.place.object) &&
@@ -107,11 +123,15 @@ export function runPlan({file,report,out,checked}) {
       if(remaining<0)fail('Zu viele Seitenbilder für einen lokalen Plan. Teilen Sie den Bericht auf.');
       images.set(page,jpg.toString('base64'));
     }
+    const pictures=plan.items.filter(a=>a.edit?.op==='easy-font');
+    if(pictures.length>64)fail('Zu viele Zeichenbilder für einen lokalen Plan. Teilen Sie den Bericht auf.');
+    const glyphs=new Map(pictures.map(a=>[a.id,fontPicture(d,a.edit)]));
+    if([...glyphs.values()].reduce((s,v)=>s+v.length,0)>remaining)fail('Zu viele Zeichenbilder für einen lokalen Plan.');
     mkdirSync(out,{recursive:true,mode:0o700});
     return inTemp(out,staging=>{
       const p=join(staging,'plan.json'), h=join(staging,'plan.html');
       writeFileSync(p,json(plan),{mode:0o600});
-      writeFileSync(h,planHTML(plan,basename(file),images),{mode:0o600});
+      writeFileSync(h,planHTML(plan,basename(file),images,glyphs),{mode:0o600});
       const final=join(out,'plan.json');
       linkSync(p,final);
       try { linkSync(h,join(out,'plan.html')); } catch(e) { unlinkSync(final); throw e; }
