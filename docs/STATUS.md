@@ -56,11 +56,11 @@ Die folgenden Untersuchungen überschneiden sich. Ihre Zahlen lassen sich weder 
 
 Dieser KI-Versuch ist ein Vorschlag. Die bisherigen Agenten haben Forschung und Softwareentwicklung unterstützt. Die zwei öffentlichen Nachweise enthalten keine KI-Entscheidung.
 
-## Stand im Labor · 1. Januar 2027
+## Stand im Labor · 2. Januar 2027
 
 Für 133 von 137 Bedingungen gibt es jetzt eigene Testdateien. Auf diesen Dateien werden 126 Bedingungen vollständig gefunden: 72 von veraPDF, 13 von eigenen Regeln und 41 von einem Modell, das die Seite und ihre Tags vergleicht. Bei sieben wurde ein Teil der Fehler verpasst, für vier ist keine ehrliche Testdatei möglich.
 
-Regeln allein reichen nicht. Auf neuen Dateien fanden vier Regelprüfer zusammen 16 von 54 Fehlern, die Modelle mit Blick auf die Seite 53 von 54. Auf 36 langen, unbekannten Dokumenten fanden Regeln und Blick auf die Seite zusammen 77 von 82 Fehlern. Alle Dateien sind erfunden. Der öffentliche Punktestand bleibt deshalb unverändert. [Ergebnisse und Grenzen, auf Englisch](TEST-COVERAGE.md)
+Regeln allein reichen nicht. Auf neuen Dateien fanden vier Regelprüfer zusammen 16 von 54 Fehlern, die Modelle mit Blick auf die Seite 53 von 54. In vier geheimen Prüfungen mit langen Dokumenten fanden Regeln und Blick auf die Seite zusammen 293 von 308 Fehlern. Die Reparatur behebt auf unbekannten Dokumenten rund zwei Drittel, in der letzten Prüfung waren 3 von 70 Reparaturen falsch. [Rückblick mit Sackgassen](RETROSPECTIVE.md). Alle Dateien sind erfunden. Der öffentliche Punktestand bleibt deshalb unverändert. [Ergebnisse und Grenzen, auf Englisch](TEST-COVERAGE.md)
 
 ## Weiterarbeiten
 

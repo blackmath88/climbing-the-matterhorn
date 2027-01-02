@@ -22,9 +22,17 @@ Build the public HTML and JSON from the merged evidence with `node scripts/build
 
 Both merged checks test specific patterns within conditions normally assigned to people. They use deterministic rules. A program can follow a heading tag’s role mapping. Deciding whether a custom element was intended as a heading can still require a person.
 
-### In the lab · 1 January 2027
+### In the lab · 2 January 2027
 
-We now have our own test files for 133 of the 137 conditions. On those files, 126 conditions are found completely: 72 by veraPDF, 13 by our own rules and 41 by a model that looks at the page and its tags. Our rules and the model were tested on files they had never seen. On 18 long invented documents, rules and looking together found 77 of 82 planted mistakes. This earns no points yet. [PDF-Werkstatt, the app to try](pdf-werkstatt/README.md) · [The checker](pdf-guide/README.md) · [Results, limits and all 137 rows](docs/TEST-COVERAGE.md)
+We have our own test files for 133 of the 137 conditions, and three tools built with them:
+
+- **[Checker](pdf-guide/README.md):** exact rules plus a model that looks at the page and its tags. On 54 invented documents it had never seen, in a correct and a flawed version each, it found 293 of 308 planted mistakes.
+- **[Repair](pdf-repair/README.md):** changes only the hidden reading structure, after approval. It repairs about two thirds on unseen documents. In the last exam 3 of 70 repairs were wrong. They are described and not fixed yet.
+- **[PDF-Werkstatt](pdf-werkstatt/README.md):** the app to try, in German.
+
+All of this is invented material that no person has reviewed, so it earns no points.
+
+[Results, limits and all 137 rows](docs/TEST-COVERAGE.md) · [What worked, what didn't, what we would do differently](docs/RETROSPECTIVE.md) · [Check the numbers or run a new secret exam](exam/README.md)
 
 ## Why 137?
 
