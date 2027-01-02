@@ -29,6 +29,38 @@
 - **Shared pages help readers.** One reader noticed that some of their files looked alike. Both versions of a pair never went to the same reader, but comparing similar files can still give a hint.
 - **How it was kept fair.** As below: answers fixed by hash first, logs checked, no access to the key.
 
+## The fourth long exam: 66 of 70 found, 46 of 70 repaired, 3 repairs wrong
+
+Again on 2 January the tool met 20 unknown documents: 10 invented documents of 6 or 7 pages in four languages, each once correct and once with seven planted mistakes. 128 pages, 70 mistakes, 55 conditions. All code was frozen at commit `780e3e2` before the exam was opened, and has not been changed since.
+
+**Finding**
+
+| | Mistakes found |
+|---|---:|
+| Rules alone, with veraPDF | 34 of 70 |
+| Looking alone | 44 of 70 |
+| **Rules and looking together** | **66 of 70** |
+
+- **No false alarm on the 10 correct documents,** neither from the rules nor from the readers.
+- **The rules** found 30 of the 33 mistakes that follow from the file. **Looking** found 34 of the 37 that need the page picture.
+- **Missed.** 09-005 twice, list bullet and text in one tag. In both a reader saw the problem at the right place and named a neighbouring condition. 09-001, a figure that is read at the very end of the document. 13-008, a drawn monogram without replacement text. We count all four as missed.
+- 15 more findings in the flawed documents don't match the key. They are not counted as hits.
+
+**Repairing**
+
+| | First try, unseen |
+|---|---:|
+| Repaired like the correct version | 46 of 70 |
+| Refused with a reason, nothing written | 21 |
+| Wrong | 3 |
+| Correct documents offered a change | 0 of 10 |
+
+- **The three wrong repairs.** Twice a figure caption got the right tag but stayed next to the figure instead of inside it, so the link between the two is missing. Once the replacement text "OCV" for a drawn monogram removed its longer description. The tool tells the person about that before they approve, and it is still a loss. No visible page changed. None of the three is fixed yet.
+- **More work on known documents hardly helps on unknown ones.** Before this exam the repair was rebuilt to handle kinds of mistakes instead of known files. On the third exam, which it then knew, it went from 44 to 68 of 72. On unknown documents it went from 61 to 66 percent, and the second exam had already given 67 percent. So about two thirds is the honest figure for the repair, and we see no clear progress across the three unseen trials.
+- **Approving everything at once** gave the same result as one by one in 5 of 10 documents. In 2 the tool refused the whole selection and wrote no file. In the other 3, the ones with a wrong repair, the result differed.
+- As before, the place of each mistake and the words a person would type were given to the tool. So this measures the repair alone.
+- **Now public** in `pdf-tests-long5/`. SHA-256 of the answer key: `a182fdd8e36615398c74176143d4aed35ef20551a9cc0c753855d047c5c38ce7`. Its README names its five weakest mistakes.
+
 ## The third long exam: 70 of 72 found, 44 of 72 repaired
 
 Also on 2 January the tool met 24 more unknown documents: 12 invented documents of 5 to 7 pages in four languages, each once correct and once with six planted mistakes. 144 pages, 72 mistakes, 59 conditions. The repair code was frozen at commit `a942a92` before the exam was opened.
@@ -173,6 +205,7 @@ These documents were known while the tool was built. For the unseen trial see ab
 | `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
 | `pdf-tests-long2/` | 14 more long documents, 198 pages, 84 mistakes |
 | `pdf-tests-long4/` | 12 more long documents, 144 pages, 72 mistakes |
+| `pdf-tests-long5/` | 10 more long documents, 128 pages, 70 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 

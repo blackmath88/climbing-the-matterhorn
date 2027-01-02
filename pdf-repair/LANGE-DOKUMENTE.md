@@ -7,6 +7,8 @@ Stand 2. Januar 2027. 18 erfundene Dokumente mit zusammen 82 eingebauten Fehlern
 - Alles auf einmal angekreuzt: bei 17 von 18 Dokumenten dasselbe Ergebnis wie nacheinander. Beim übrigen Dokument wurde die Auswahl mit Begründung abgelehnt.
 - Diese Dokumente waren beim Bauen der Reparatur bekannt. Bei 14 **unbekannten** Dokumenten mit 84 Fehlern waren es im ersten Anlauf 56 repariert, 26 verweigert und 2 vom Test beanstandet, beide ohne Schaden. Mehr in [TEST-COVERAGE.md](../docs/TEST-COVERAGE.md).
 - Diese 14 Dokumente sind jetzt bekannt, und es sind 81 von 84. Bei 12 neuen, wieder **unbekannten** Dokumenten mit 72 Fehlern waren es im ersten Anlauf 44 repariert, 28 verweigert und 0 falsch. Die zweite Zahl zählt: Das Werkzeug kennt die alten Tests besser als die Aufgabe.
+- Mit dem Stand `780e3e2` sind es bei den 18 Dokumenten oben 78 von 82.
+- Auch diese 12 sind jetzt bekannt, und es sind 68 von 72. Bei 10 neuen, **unbekannten** Dokumenten mit 70 Fehlern waren es im ersten Anlauf 46 repariert, 21 verweigert und **3 falsch**: zweimal steht eine Bildlegende neben statt in der Abbildung, einmal ersetzt ein kurzer Textersatz die längere Beschreibung. Auf unbekannten Dokumenten bleibt es also bei rund zwei Dritteln.
 
 Nachstellen: `node pdf-repair/long-test.mjs --out ergebnis --set long --jobs 6`
 
