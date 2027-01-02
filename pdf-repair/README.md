@@ -14,7 +14,7 @@ node pdf-repair/apply.mjs Original.pdf --plan reparaturplan/plan.json --decision
 
 Öffnen Sie vor dem letzten Befehl `reparaturplan/plan.html` von der Festplatte. Tab führt zu den Entscheidungen, Pfeiltasten wechseln innerhalb einer Auswahl, Eingabe oder Leertaste aktiviert den Download. Legen Sie die heruntergeladene Datei `entscheidungen.json` für den letzten Befehl bereit. Wenn Sie PDF-Guide-Entscheide haben, ergänzen Sie beim Planen `--checked guide-entscheidungen.json`. «Stimmt nicht» blendet den Hinweis aus. «Stimmt» und «unklar» sind keine Freigaben.
 
-Auf 18 langen Dokumenten behebt das Werkzeug 75 von 82 eingebauten Fehlern, ohne falsche Reparatur: [Ergebnis](LANGE-DOKUMENTE.md). Die Einzelheiten stehen in den Prüfberichten zu [Einträgen und Auszeichnung](easy-nachweis.md) und [Seitenmarkierungen](page-pruefbericht.md).
+Auf 18 bekannten langen Dokumenten behebt das Werkzeug 75 von 82 eingebauten Fehlern, auf 14 weiteren bekannten 81 von 84. Auf 12 unbekannten waren es im ersten Anlauf 44 von 72, ohne falsche Reparatur: [Ergebnis](LANGE-DOKUMENTE.md). Die Einzelheiten stehen in den Prüfberichten zu [Einträgen und Auszeichnung](easy-nachweis.md) und [Seitenmarkierungen](page-pruefbericht.md).
 
 Sie können beliebig viele Änderungen zusammen freigeben. Was sich nicht gemeinsam beweisen lässt, übernimmt `steps.mjs` nacheinander. Jeder Schritt durchläuft alle Nachweise. Scheitert einer, entsteht keine neue PDF.
 

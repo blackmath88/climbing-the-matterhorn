@@ -29,6 +29,40 @@
 - **Shared pages help readers.** One reader noticed that some of their files looked alike. Both versions of a pair never went to the same reader, but comparing similar files can still give a hint.
 - **How it was kept fair.** As below: answers fixed by hash first, logs checked, no access to the key.
 
+## The third long exam: 70 of 72 found, 44 of 72 repaired
+
+Also on 2 January the tool met 24 more unknown documents: 12 invented documents of 5 to 7 pages in four languages, each once correct and once with six planted mistakes. 144 pages, 72 mistakes, 59 conditions. The repair code was frozen at commit `a942a92` before the exam was opened.
+
+**Finding**
+
+| | Mistakes found |
+|---|---:|
+| Rules alone, with veraPDF | 40 of 72 |
+| Looking alone | 34 of 72 |
+| **Rules and looking together** | **70 of 72** |
+
+- **The rules** found 36 of the 37 mistakes that follow from the file. **Looking** found 34 of the 35 that need the page picture.
+- **False alarms on the 12 correct documents.** None from the rules, one from the readers, marked "unsure": a drawn mountain sign whose description leaves out the colours.
+- **Missed.** 01-006, a list bullet inside the text tag. 14-003, a heading one level too deep. In both a reader saw the problem at the right place and named a neighbouring condition. We count them as missed.
+- 17 more findings in the flawed documents don't match the key. Most describe a side effect of a planted mistake. They are not counted as hits.
+
+**Repairing**
+
+| | First try, unseen |
+|---|---:|
+| Repaired like the correct version | 44 of 72 |
+| Refused with a reason, nothing written | 28 |
+| Wrong | 0 |
+| Correct documents offered a change | 0 of 12 |
+
+- **The repair learned the known documents better than the problem.** After more work it repairs 81 of the 84 mistakes of the second exam, which it now knows. On unknown documents it repairs 44 of 72, which is 61 percent. The exam before gave 67 percent. So the extra work did not raise the unseen result. This exam asked on purpose for harder cases, such as tables with merged headers and content without any mark.
+- As before, the place of each mistake and the words a person would type were given to the tool. So this measures the repair alone.
+- **Now public** in `pdf-tests-long4/`. SHA-256 of the answer key: `2f3f118ef3e4ed823a8bf5036cc76c33bc9a19b5ea35323ba90022cc17ae8f42`. Its README names its five weakest mistakes.
+
+### A harmful repair we had missed
+
+Until commit `a942a92` one repair could do damage. It adds the replacement text for a sign such as an arrow made of hyphens. In one public test file it wrote "→" for a whole paragraph. A screen reader would have said only the arrow and dropped the sentence. Our earlier count of zero wrong repairs did not include that set, `pdf-tests-fresh2/`, because the repair had never been run on it. Now a replacement text must contain every word that is already there, a test guards this, and the set belongs to the regular trial. That trial also showed two untidy repairs, a list entry written twice and a note inside a note. Both are fixed.
+
 ## New long documents: 80 of 84, and the first unseen repair trial
 
 Later on 2 January the whole tool, unchanged, met 28 documents it had never seen: 14 invented documents of 5 to 10 pages in four languages, each once correct and once with six planted mistakes. 198 pages, 84 mistakes, 59 conditions. Both versions look identical. They were written by one lab, read by another.
@@ -138,6 +172,7 @@ These documents were known while the tool was built. For the unseen trial see ab
 | `pdf-repair/` | Repairs, with approval and proof |
 | `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
 | `pdf-tests-long2/` | 14 more long documents, 198 pages, 84 mistakes |
+| `pdf-tests-long4/` | 12 more long documents, 144 pages, 72 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
