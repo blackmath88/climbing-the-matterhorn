@@ -9,7 +9,7 @@ import {buildPlan, readJSONFile} from './plan.mjs';
 import {fail, inTemp, inspect, json, samePixels, snapshot} from './pdf.mjs';
 
 const onPage=a=>a.edit.op.startsWith('page-');
-const alone=a=>['easy-tag','easy-font','easy-local'].includes(a.edit.op)||a.edit.mode==='widget-add';
+const alone=a=>['easy-tag','easy-font','easy-local','grid-table','grid-layout','grid-form'].includes(a.edit.op)||a.edit.mode==='widget-add';
 const named=a=>a.condition+(a.page?' auf Seite '+a.page:'');
 const position=f=>Number(f.place.object?.split('#')[1]??-1);
 
@@ -23,7 +23,7 @@ export function runSteps(o) {
     const d=inspect(snapshot(o.file,tmp));
     // Ein fremder oder veränderter Plan bleibt ein Fehler, auch hier.
     if(d.pdfHash!==supplied.pdfHash||!equal(buildPlan(d,supplied.report),supplied))throw together;
-    const entries=start.map(([item])=>({item,
+    const entries=start.map(([item])=>({item,target:item.object,
       decision:decisions.decisions.find(x=>x.id===item.id),
       findings:supplied.report.findings.filter(f=>item.from.includes(f.id))}));
     const plain=entries.filter(({item})=>!onPage(item)&&!alone(item));
@@ -36,7 +36,8 @@ export function runSteps(o) {
       const findings=[...new Map(group.flatMap(e=>e.findings).map(f=>[f.id,f])).values()];
       const plan=buildPlan(now,{version:1,pageCount:now.c.pages.length,findings});
       const chosen=group.map(e=>{
-        const hits=plan.items.filter(a=>a.edit&&a.condition===e.item.condition&&a.from.some(id=>e.item.from.includes(id)));
+        const hits=plan.items.filter(a=>a.edit&&a.condition===e.item.condition&&a.page===e.item.page&&
+          (!e.target||a.object===e.target)&&a.from.some(id=>e.item.from.includes(id)));
         if(hits.length!==1)fail('Die Stelle ist nach den vorherigen Änderungen nicht mehr eindeutig.');
         if(hits[0].order&&!equal(hits[0].order,e.item.order))fail('Die Reihenfolge wurde durch eine vorherige Änderung verschoben.');
         return {...e.decision,id:hits[0].id};
@@ -47,6 +48,10 @@ export function runSteps(o) {
       const r=runApply(step);
       lines.push(...readFileSync(step.out+'.nachweis.md','utf8').split('\n').filter(s=>s.startsWith('- ')));
       file=step.out;
+      for(const e of entries){
+        const [ref,mark]=e.target?.split('#')??[], next=r.objects.get(ref);
+        if(next)e.target=next+(mark===undefined?'':'#'+mark);
+      }
       for(const f of entries.flatMap(e=>e.findings)){
         const [ref,mark]=f.place.object?.split('#')??[];
         const next=r.objects.get(ref);

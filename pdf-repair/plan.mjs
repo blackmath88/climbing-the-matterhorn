@@ -14,6 +14,16 @@ import {proposeEntry} from './easy-entries.mjs';
 import {proposeTag} from './easy-tags.mjs';
 import {fontPicture, proposeFont} from './easy-font.mjs';
 import {localAfter,localBefore} from './easy-refusals.mjs';
+import {referenceAction} from './note-references.mjs';
+import {fieldAction,linkAction} from './note-links.mjs';
+import {positionAction} from './note-form-position.mjs';
+import {nestingAction} from './note-nesting.mjs';
+import {extendedEntryAction,mapFindings} from './note-entries.mjs';
+import {proposeGridTable} from './grid-table.mjs';
+import {proposeGridOrder} from './grid-order.mjs';
+import {proposeGridLayout} from './grid-layout.mjs';
+import {proposeGridForm} from './grid-form.mjs';
+import {proposeGridActual} from './grid-actual.mjs';
 
 const text = (value,max) => typeof value==='string'?value.slice(0,max).replace(/[\p{Cc}\p{Cf}]/gu,' '):'';
 const conditionOK=s=>typeof s==='string' && /^(?:\d{2}-\d{3}|veraPDF:UA1:\d+(?:\.\d+)*-\d+)$/.test(s);
@@ -35,13 +45,19 @@ function outside(f, index, reason) {
   let action='Prüfen Sie die Stelle im Ausgangsprogramm und exportieren Sie danach eine neue PDF mit Lesestruktur.';
   if(family==='06'&&c==='06-002')
     action='Nur die herausgebende Stelle darf nach eigener Prüfung die PDF/UA-Angabe setzen. Geben Sie die Erklärung im Ausgangsprogramm ausdrücklich frei. Dieses Werkzeug trägt sie nicht ein.';
+  if(c==='veraPDF:UA1:7.9-2')
+    action='Prüfen Sie bei den einzeln markierten Anmerkungen, welche die bisherige Kennung behalten muss. Diese Sammelmeldung allein nennt keine eindeutige Stelle.';
+  if(c==='28-011')action='Kennzeichnen Sie den Linktext im Ausgangsprogramm getrennt vom umgebenden Text und exportieren Sie neu.';
+  if(c==='28-010')action='Ordnen Sie das Formularfeld im Ausgangsprogramm seiner sichtbaren Beschriftung zu und exportieren Sie neu.';
+  if(['19-001','19-002','19-003'].includes(c))action='Prüfen Sie im Ausgangsprogramm die Zuordnung zwischen Verweis und Anmerkung und exportieren Sie neu.';
   if(family==='31'||family==='10') action='Prüfen Sie Schrift und Zeichen im Ausgangsprogramm und betten Sie die richtige Schrift beim Export ein.';
   if(family==='03'||family==='05'||['28-014','28-015'].includes(c)) action='Prüfen oder entfernen Sie Blitzlicht, Ton oder Film im Ausgangsprogramm und exportieren Sie neu.';
   if(c==='07-001'||c==='07-002') action='Prüfen Sie die eingebauten Befehle im Ausgangsprogramm und exportieren Sie möglichst ohne Skripte.';
   if(['01-001','18-001','18-002','28-018'].includes(c)) action='Entscheiden Sie im Ausgangsprogramm selbst, ob der Inhalt weggelassen werden darf. Hier wird nichts als Dekoration markiert.';
   return {condition:c,object:f.place.object||null,anchor:'report:'+index,page:f.page,
     title:f.label||'Hinweis aus dem Bericht',before:f.evidence[0]||f.meaning||'Die Lesestelle lässt sich nicht sicher bestimmen.',
-    after:'Hier wird nichts geändert.',change:reason??action,edit:null,ask:null,kind:'outside',certainty:'Aus diesem Hinweis nicht sicher reparierbar'};
+    after:'Hier wird nichts geändert.',change:reason&&['28-010','28-011','19-001','19-002','19-003'].includes(c)?reason+' '+action:reason??action,
+    edit:null,ask:null,kind:'outside',certainty:'Aus diesem Hinweis nicht sicher reparierbar'};
 }
 export function withChecked(report, checked) {
   const identity=hash(JSON.stringify(report)).slice(0,20);
@@ -61,6 +77,7 @@ export function withChecked(report, checked) {
 export function buildPlan(d, report) {
   const pages=d.c.pages.length;
   const findings=reportData(report,pages);
+  for(const f of mapFindings(d))if(findings.length<10000&&!findings.some(a=>a.id===f.id))findings.push(f);
   const legacy=detect(d,findings);
   const actions=[];
   function add(a,f) {
@@ -70,14 +87,18 @@ export function buildPlan(d, report) {
     else actions.push({...a,...(a.edit&&!a.page?{page:1}:{}),from:[f.id]});
   }
   for(const [i,f] of findings.flatMap(f=>localizeVera(d,f,legacy)).entries()){
-    const own=localBefore(d,f)??proposeEntry(d,f)??proposeFont(d,f)??proposeTag(d,f);
-    const prior=own?.edit?own:proposeFinding(d,f.condition==='14-002'?{...f,condition:'14-003'}:f)??own;
+    // Fehlen Zuordnungen in der ganzen Tabelle, hilft die Reparatur der ganzen Tabelle mehr als eine einzelne Zelle.
+    const whole=f.condition==='15-005'?proposePage(d,f):null;
+    const grid=(whole?.edit?whole:null)??proposeGridTable(d,f)??proposeGridOrder(d,f)??proposeGridLayout(d,f)??proposeGridForm(d,f)??proposeGridActual(d,f);
+    const note=referenceAction(d,f)??linkAction(d,f)??fieldAction(d,f)??positionAction(d,f)??nestingAction(d,f);
+    const own=(grid?.edit?grid:note?.edit?note:grid??note)??localBefore(d,f)??extendedEntryAction(d,f)??proposeEntry(d,f)??proposeFont(d,f)??proposeTag(d,f);
+    const prior=own?.edit||own?.blocked||own===grid&&grid?own:proposeFinding(d,f.condition==='14-002'?{...f,condition:'14-003'}:f)??own;
     const early=prior?.edit&&prior!==own&&f.place.box&&reviewPageProof.has(f.condition)?{...prior,pageProof:true}:prior;
     // Eine neue Abbildung braucht ihren Bildbereich. Den setzt nur die Reparatur auf der Seite.
     const figure=!early?.edit&&f.condition==='13-001'?proposePage(d,f):null;
     const last=early?.edit?early:figure?.edit?figure:localAfter(d,f)??early;
     // Seitenmarkierungen ändert das Werkzeug sonst nur, wenn es ohne diesen Eingriff nicht geht.
-    const page=last?.edit?null:proposePage(d,f);
+    const page=grid||last?.edit?null:proposePage(d,f);
     const proposed=page?.edit?page:last??page;
     if(proposed?.edit)proposed.condition=f.condition;
     if(proposed) {add(proposed.edit?proposed:outside(f,i,proposed.reason),f);continue;}

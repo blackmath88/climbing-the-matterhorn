@@ -8,6 +8,11 @@ import {writeEntry} from './easy-entries.mjs';
 import {noteChoices, writeTag} from './easy-tags.mjs';
 import {writeFont} from './easy-font.mjs';
 import {writeLocal} from './easy-refusals.mjs';
+import {writeReference} from './note-references.mjs';
+import {writeLink} from './note-links.mjs';
+import {writePosition} from './note-form-position.mjs';
+import {writeNesting} from './note-nesting.mjs';
+import {writeExtendedEntry} from './note-entries.mjs';
 
 const name = x => typeof x === 'string' && x.startsWith('/');
 const plain = x => typeof x === 'string' ? x.slice(0,200).replace(/[\p{Cc}\p{Cf}]/gu,' ') : '';
@@ -145,7 +150,11 @@ export function detect(d, report=[]) {
         if(more.length||!name(klass)||attrs!==all[0]) continue;
         dropClass=true;
       }
-      updated=[...original,{...(all[0]??{'/O':'/List'}),'/ListNumbering':seq.format}];
+      // Eine vorhandene Listenangabe ohne Nummerierung wird ergänzt, nicht verdoppelt.
+      const open=all.length?[]:original.flatMap((a,j)=>c.get(c.get(a)?.['/O'])==='/List'?[j]:[]);
+      if(open.length>1)continue;
+      updated=open.length?original.map((a,j)=>j===open[0]?{...c.get(a),'/ListNumbering':seq.format}:a):
+        [...original,{...(all[0]??{'/O':'/List'}),'/ListNumbering':seq.format}];
     }
     base(condition,n.ref,'node:'+i,n.page,'Die sichtbare Listennummerierung hinterlegen',
       'Liste: '+shown+'. '+(old?('Hinterlegt: '+countNames[old]+'.'):'Keine Nummerierung hinterlegt.'),
@@ -202,12 +211,16 @@ export function detect(d, report=[]) {
   return out;
 }
 
+import {writeGridTable} from './grid-table.mjs';
+import {writeGridLayout} from './grid-layout.mjs';
+import {writeGridForm} from './grid-form.mjs';
+import {writeGridActual} from './grid-actual.mjs';
 export function patch(d, selected) {
   validateHeadings(d,selected);
-  if(selected.length>1&&selected.some(([a])=>['easy-tag','easy-font','easy-local'].includes(a.edit.op)||a.edit.mode==='widget-add'))
+  if(selected.length>1&&selected.some(([a])=>['easy-tag','easy-font','easy-local','grid-table','grid-layout','grid-form'].includes(a.edit.op)||a.edit.mode==='widget-add'))
     fail('Bitte diese Änderung der Lesestruktur einzeln freigeben.');
   const raw=structuredClone(d.raw);
-  if(selected.some(([a])=>a.edit.op==='title')&&selected.some(([a])=>a.edit.op==='language'&&a.edit.metadata))
+  if(selected.some(([a])=>a.edit.op==='title'||a.edit.op==='note-entry'&&a.edit.mode==='xmp-title')&&selected.some(([a])=>a.edit.op==='language'&&a.edit.metadata))
     fail('Titel und Dokumentsprache teilen Dokumentangaben. Bitte genehmigen Sie diese Änderungen in getrennten Plänen.');
   let maxId=Math.max(d.rawJSON.qpdf[0].maxobjectid??0,
     Object.keys(raw).reduce((max,k)=>Math.max(max,Number(k.match(/^obj:(\d+) /)?.[1]??0)),0));
@@ -225,7 +238,7 @@ export function patch(d, selected) {
     const e=a.edit;
     if((e.op==='list'&&orderParents.has(e.object))||(e.op==='decor'&&orderParents.has(e.parent)))
       fail('Eine Freigabe ändert die Gruppe, deren Reihenfolge Sie gewählt haben. Bitte in getrennten Plänen prüfen.');
-    const objects=e.op==='list'?e.rows.map(r=>r.object):e.op==='table'?e.cells:e.object?[e.object]:[];
+    const objects=e.op==='note-entry'&&e.mode==='map'?['RoleMap:'+e.source]:e.op==='list'?e.rows.map(r=>r.object):e.op==='table'?e.cells:e.object?[e.object]:[];
     for(const obj of objects){
       if(held.has(obj))fail('Zwei Freigaben ändern dieselbe Stelle. Bitte prüfen Sie die Auswahl.');
       held.add(obj);
@@ -264,6 +277,16 @@ export function patch(d, selected) {
     else if(e.op==='easy-tag')writeTag(d,e,v,at,allocate);
     else if(e.op==='easy-font')writeFont(d,raw,e,v,at,allocate);
     else if(e.op==='easy-local')writeLocal(d,e,v,at,allocate);
+    else if(e.op==='note-structure')continue;
+    else if(e.op==='note-link')writeLink(d,e,at,allocate);
+    else if(e.op==='note-form-position')writePosition(d,e,at);
+    else if(e.op==='note-nesting')writeNesting(d,e,at,allocate);
+    else if(e.op==='note-entry'&&e.mode==='map')continue;
+    else if(e.op==='note-entry')writeExtendedEntry(d,raw,e,v,at);
+    else if(e.op==='grid-table')writeGridTable(d,e,at);
+    else if(e.op==='grid-layout')writeGridLayout(e,at);
+    else if(e.op==='grid-form')writeGridForm(d,raw,e,v);
+    else if(e.op==='grid-actual')writeGridActual(e,v,at(e.object));
     else if(e.op==='map') {
       if(!map) {
         const root=at(d.c.catalog['/StructTreeRoot']);
@@ -279,6 +302,8 @@ export function patch(d, selected) {
     } else fail('Unbekannte Änderung.');
   }
   writeNoteIds(d,noteChoices(d,selected),at);
+  for(const [a] of selected)if(a.edit.op==='note-structure')writeReference(d,raw,a.edit,at);
+  for(const [a] of selected)if(a.edit.op==='note-entry'&&a.edit.mode==='map')writeExtendedEntry(d,raw,a.edit,null,at);
   if(orderParents.size) {
     const prior=new Set(skipNodes(d.c.nodes).map(n=>n.object));
     const updated=readJSON({...d.rawJSON,qpdf:[d.rawJSON.qpdf[0],raw]});

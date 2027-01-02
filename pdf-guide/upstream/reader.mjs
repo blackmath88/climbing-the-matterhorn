@@ -133,7 +133,7 @@ export function readJSON(json) {
       lang:pdfString(d['/Lang']) || pdfString(catalog['/Lang']), annotations:arr(get(d['/Annots']))};
     pages.push(page); pageByRef.set(r,page);
   }
-  const scoped=new Map(), formCalls=new Map();
+  const scoped=new Map(), formCalls=new Map(), formUses=new Map(), formsWithMCID=new Set();
   const key=(page,scope,mcid)=>JSON.stringify([page,scope,mcid]);
   const notePage=note;
   function interpret(page, pieces, scope, resources, gs, outer, active, appearance=null) {
@@ -251,6 +251,7 @@ export function readJSON(json) {
           const mark={tag:a[0],props,mcid:Number.isInteger(props?.['/MCID'])?props['/MCID']:null,
             artifact:a[0]==='/Artifact',page:page.n,pageRef:page.ref,scope,stream:r,ordinal:++ordinal,
             events:[],children:[],object:`${r}#${ordinal}`};
+          if(mark.mcid!==null&&scope!==page.ref)formsWithMCID.add(scope);
           local.at(-1)?.children.push(mark); local.push(mark);
           if(!appearance){marks.push(mark);page.marks.push(mark);}
           if (local.length>128) throw Error('marked-content nesting limit');
@@ -265,6 +266,12 @@ export function readJSON(json) {
           if(d?.['/Subtype']==='/Form') {
             if(active.has(id)) throw Error('cyclic form XObject: '+id);
             if(!appearance)formCalls.set(id,(formCalls.get(id)??0)+1);
+            if(!formUses.has(id))formUses.set(id,[]);
+            const use=formUses.get(id);
+            if(use.length>=1200000)throw Error('form invocation limit');
+            use.push({page:page.n,stream:r,appearance:Boolean(appearance),depth:active.size,name:a[0],
+              artifact:all().some(m=>m.artifact),owner:all().findLast(m=>m.mcid!==null),
+              marked:all().some(m=>m.mcid!==null)});
             active.add(id);
             interpret(page,[{r:id,source:stream(id)}],id,get(d['/Resources'])??resources,
               {...gs,ctm:mul(gs.ctm,get(d['/Matrix'])??I),clipped:clip||gs.clipped},all(),active,appearance);
@@ -316,6 +323,8 @@ export function readJSON(json) {
     const sx=(x1-x0)/(c-a),sy=(y1-y0)/(e-b);
     const fit=[sx,0,0,sy,x0-a*sx,y0-b*sy], text=[];
     try {
+      if(!formUses.has(id))formUses.set(id,[]);
+      formUses.get(id).push({page:p.n,appearance:true});
       interpret(p,[{r:id,source:stream(id)}],id,get(d['/Resources'])??inherited(p.ref,'/Resources'),
         graphicsState(mul(fit,matrix)),[],new Set([id]),text);
       if(text.length)p.appearances.push({id:r,box:[x0,y0,x1,y1],events:text});
@@ -391,5 +400,5 @@ export function readJSON(json) {
     return [...resolveAttrs(n.dict['/A']),...arr(get(n.dict['/C'])).flatMap(c=>resolveAttrs(classMap?.[c]))];
   };
   return {pages,nodes,marks,objects,issues:[...issues],appearanceIssues:[...appearanceIssues],lang:pdfString(catalog['/Lang']),titleSource,attributes,
-    hasInteractiveForm:!!catalog['/AcroForm'], catalog, root, get, stream, parentTree, raw};
+    hasInteractiveForm:!!catalog['/AcroForm'], catalog, root, get, stream, parentTree, raw,formUses,formsWithMCID};
 }

@@ -10,7 +10,7 @@ import {detect, patch} from './rules.mjs';
 import {dict, documentData, extracted, fail, inspect, inTemp, pageData, ref, samePixels, snapshot, writeCandidate} from './pdf.mjs';
 import {titleSlot} from './title.mjs';
 import {hasPageEdit, stagePageRepairs} from './page-repairs.mjs';
-import {provePages, usedParentKeys} from './page-proof.mjs';
+import {provePages, proveTree, usedParentKeys} from './page-proof.mjs';
 import {proveVera} from './page-vera.mjs';
 import {figureWriteData} from './page-figure.mjs';
 import {entryPagePreflight} from './easy-entries.mjs';
@@ -18,6 +18,7 @@ import {tagPagePreflight} from './easy-tags.mjs';
 import {expectedReadout, fontPagePreflight} from './easy-font.mjs';
 import {localPagePreflight} from './easy-refusals.mjs';
 import {auditVera,noVeraIncrease} from './easy-audit.mjs';
+import {gridFormPreflight} from './grid-form.mjs';
 
 export function choose(plan, decisions) {
   if(decisions?.version!==1||decisions.planId!==plan.planId||!Array.isArray(decisions.decisions))
@@ -69,6 +70,7 @@ function actionKey(d,a) {
 }
 export function prove(before, candidate, expected, selected, tmp, pageEdits=null, base=expected) {
   const after=inspect(candidate);
+  if(selected.some(([a])=>a.edit.op==='grid-form'&&a.edit.copy))proveTree(after);
   if(!pageEdits?.length&&(!equal(pageData(before,expected),pageData(after))||!equal(expectedReadout(before,expected,selected),extracted(after))))
     fail('Nachweis fehlgeschlagen: Seiteninhalt oder gelesener Seitentext hat sich geändert.');
   if(!equal(documentData(expected),documentData(after.raw)))
@@ -163,7 +165,7 @@ export function runApply(o,{testMutate}={}) {
     // Änderungen ohne Eingriff in die Seite zuerst, Seitenmarkierungen darüber. Kein Objekt darf von beiden geändert werden.
     const first=selected.filter(x=>!onPage(x)), expected=patch(d,first);
     const immutable=localPagePreflight(d,fontPagePreflight(d,tagPagePreflight(d,entryPagePreflight(d,expected,first),first),first),first);
-    if(!equal(pageData(d),pageData(d,immutable)))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
+    if(!equal(pageData(d),pageData(d,gridFormPreflight(d,immutable,first))))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
     const base=newPath?structuredClone(expected):expected;
     const pageEdits=newPath?stagePageRepairs(d,expected,selected.filter(onPage)):selected.some(([a])=>a.pageProof)?[]:null;
     if(newPath&&Object.keys(expected).some(k=>!equal(d.raw[k],base[k])&&!equal(base[k],expected[k])))
@@ -171,7 +173,8 @@ export function runApply(o,{testMutate}={}) {
     const candidate=writeCandidate(d,newPath?figureWriteData(expected,selected):expected,tmp);
     if(testMutate)testMutate(candidate,d,tmp);
     const after=prove(d,candidate,expected,selected,tmp,pageEdits,base);
-    if(o.verapdf){const vera=auditVera([d.file,candidate]);noVeraIncrease(vera.get(d.file),vera.get(candidate));}
+    const extraVera=selected.some(([a])=>a.orderFirst||a.edit.op.startsWith('grid-')||a.edit.op.startsWith('note-')&&a.edit.op!=='note-id'||a.condition==='19-002');
+    if(o.verapdf||extraVera){const vera=auditVera([d.file,candidate]);noVeraIncrease(vera.get(d.file),vera.get(candidate));}
     const receipt=join(tmp,'nachweis.md');
     const safe=v=>v.replace(/[<>\x60*_]/g,' ');
     const lines=selected.map(([a,v])=>'- '+a.condition+(a.page?' (Seite '+a.page+')':'')+': '+
@@ -181,9 +184,9 @@ export function runApply(o,{testMutate}={}) {
       '# Nachweis zur PDF-Reparatur','',...lines,'',
       'qpdf hat die neue Datei ohne Warnung gelesen. Alle '+d.c.pages.length+' Seiten haben bei 144 dpi exakt dieselben Bildpunkte.',
       (pageEdits?.length?'Die genehmigten unsichtbaren Seitenmarkierungen sind geändert. Die Zeichen, Abstände und übrigen Seitenbefehle sind geprüft. Die Lesestruktur und die Elterntabelle stimmen überein. ':
-        'Die Seitenströme sind unverändert. '+(selected.some(([a])=>a.edit.op==='easy-font')?'Nur die freigegebene Zeichenzuordnung ändert den ausgelesenen Text. ':'Der ausgelesene Seitentext ist unverändert. '))+
+        (selected.some(([a])=>a.edit.op==='grid-form')?'Nur die freigegebenen Zeichnungsaufrufe und Markierungen sind geändert. ':'Die Seitenströme sind unverändert. ')+(selected.some(([a])=>a.edit.op==='easy-font')?'Nur die freigegebene Zeichenzuordnung ändert den ausgelesenen Text. ':'Der ausgelesene Seitentext ist unverändert. '))+
         'Genau die genehmigten Änderungen sind gespeichert. Die wiederholten lokalen Regeln melden keine neuen Hinweise.',
-      ...(pageEdits||o.verapdf?['veraPDF meldet keine zusätzliche Regelverletzung.']:[]),
+      ...(pageEdits||o.verapdf||extraVera?['veraPDF meldet keine zusätzliche Regelverletzung.']:[]),
       'Dies bestätigt keine Barrierefreiheit und keine Übereinstimmung mit PDF/UA. Die Originaldatei wurde nicht geändert.','',
       'Original (SHA-256): '+d.pdfHash,'Neue Datei (SHA-256): '+after.pdfHash,''
     ].join('\n'),{mode:0o600});

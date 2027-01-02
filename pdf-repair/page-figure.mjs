@@ -3,6 +3,13 @@ import {dict, fail, list} from './pdf.mjs';
 import {outline, outside, overlap, pageMark, parentEntry, picture, writeBacklinks} from './page-repairs.mjs';
 
 export const pageFigureConditions=new Set(['13-001','13-006','13-008','12-001']);
+// Ersatztext verdrängt beim Vorlesen alles, was im Tag steht. Darum muss er jeden
+// sichtbaren Buchstaben und jede Ziffer in derselben Reihenfolge enthalten.
+const letters=s=>(s??'').normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+export function keepWords(visible,value){
+  if(!letters(value).includes(letters(visible)))
+    fail('Ihr Text würde vorhandene Wörter verdrängen. Erfassen Sie den ganzen Wortlaut der Stelle: «'+visible.replace(/\s+/gu,' ').trim().slice(0,300)+'».');
+}
 const groups=new Set(['/Document','/Part','/Art','/Sect','/Div']);
 const areaKeys=new Set(['/Type','/P','/S','/Pg','/K','/Alt','/A']);
 function markReadable(m,p){
@@ -69,12 +76,12 @@ export function proposeFigure(d,f){
   const base={object:selected.ref,box,area:'bild:'+selected.ref,
     title:replacement?'Welcher Text soll an dieser Stelle gelesen werden?':'Was vermittelt diese Abbildung?',
     ask:replacement?'Ihr Ersatztext':'Ihre Beschreibung',
-    before:replacement?'Der gezeigte Inhalt hat keinen Ersatztext.':
+    before:replacement?'Der gezeigte Inhalt hat keinen Ersatztext.'+(letters(nodeText(selected))?' Jetziger Wortlaut: «'+nodeText(selected).replace(/\s+/gu,' ').trim().slice(0,300)+'». Ihr Text muss ihn vollständig enthalten.':''):
       merged?'Die Zeichnung ist in '+nodes.length+' Teile mit einzelnen Kennzeichnungen aufgeteilt.':
-      'Die Grafik ist nicht als Abbildung gekennzeichnet.',
+      'Die Grafik ist nicht als Abbildung gekennzeichnet.'+(letters(nodeText(selected))?' Darin steht auch Text: «'+nodeText(selected).replace(/\s+/gu,' ').trim().slice(0,300)+'». Nehmen Sie Wichtiges in Ihre Beschreibung auf, denn nur sie wird vorgelesen.':''),
     after:replacement?'An dieser Stelle wird Ihr Ersatztext gelesen.':'Eine Abbildung mit Ihrer Beschreibung.',
     change:'Das Seitenbild bleibt gleich. Das Werkzeug schreibt keinen Text für Sie.'};
-  if(replacement)return outline(d,f,{...base,edit:{op:'page-figure-text',object:selected.ref}});
+  if(replacement)return outline(d,f,{...base,edit:{op:'page-figure-text',object:selected.ref,visible:nodeText(selected)}});
   const changeRole=f.condition==='13-001';
   if(changeRole)roleFor(d,selected,'/Figure');
   const targetsFor=tag=>nodes.flatMap(n=>n.marks).filter(m=>m.tag!==tag).map(m=>{
@@ -120,6 +127,7 @@ export function stageFigure(d,raw,e,value,{get,editedNodes,enqueue}){
   };
   const n=hold(e.object);
   if(e.op==='page-figure-text'){
+    keepWords(e.visible,value);
     n['/ActualText']='u:'+value;
   }else if(e.op==='page-figure-alt'){
     n['/Alt']='u:'+value;

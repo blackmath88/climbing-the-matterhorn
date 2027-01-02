@@ -5,6 +5,9 @@ import {entryCandidates, entryRules} from './easy-entries.mjs';
 import {tagCandidates, tagRules} from './easy-tags.mjs';
 import {fontCandidates, fontRules} from './easy-font.mjs';
 import {localLinkCandidates,localScopeCandidates} from './easy-refusals.mjs';
+import {fieldActions, linkActions} from './note-links.mjs';
+import {nestingActions} from './note-nesting.mjs';
+import {splitTitleAction} from './note-entries.mjs';
 
 const prefix='veraPDF:UA1:';
 const none=x=>x===undefined||x===null;
@@ -84,16 +87,17 @@ export function localizeVera(d,f,legacy) {
       for(const a of localScopeCandidates(d))push(a.condition,a.page,a.object);
       break;
     case '7.18.5-1':
-      for(const a of localLinkCandidates(d))push(a.condition,a.page,a.object);
+      for(const a of [...localLinkCandidates(d),...linkActions(d)])push(a.condition,a.page,a.object);
+      break;
+    case '7.18.4-1':
+      for(const a of [...entryCandidates(d,'28-010'),...fieldActions(d)])push(a.condition,a.page,a.object);
       break;
     case '7.9-1':
       nodes('19-003',n=>n.role==='/Note'&&n.dict['/ID']===undefined);
       break;
-    case '7.9-2': {
-      const duplicates=new Set(d.fileChecks.findings.filter(r=>r.condition==='19-004').map(r=>r.object));
-      nodes('19-004',n=>n.role==='/Note'&&duplicates.has(n.ref));
-      break;
-    }
+    // A location-free duplicate warning cannot identify which note keeps its ID.
+    // The local file findings already give each note its own concrete location.
+    case '7.9-2': break;
     case '7.18.1-2':
       objects('28-004',o=>o.node.role==='/Annot'&&o.dict['/Subtype']!=='/Widget'&&
         missing(o.dict,'/Contents')&&missing(o.node.dict,'/Alt'));
@@ -105,9 +109,9 @@ export function localizeVera(d,f,legacy) {
     default:
       for(const condition of entryRules[clause]??[]){
         if(['06-002','25-001','26-002'].includes(condition)||(condition==='06-001'&&c.catalog['/Metadata']===undefined))push(condition,null,root);
-        else for(const a of entryCandidates(d,condition))push(condition,a.page,a.object);
+        else for(const a of [...entryCandidates(d,condition),...(condition==='06-003'?[splitTitleAction(d)].filter(Boolean):[])])push(condition,a.page,a.object);
       }
-      if(tagRules[clause])for(const a of tagCandidates(d,tagRules[clause]))push(a.condition,a.page,a.object);
+      if(tagRules[clause])for(const a of [...tagCandidates(d,tagRules[clause]),...nestingActions(d,tagRules[clause])])push(a.condition,a.page,a.object);
       for(const condition of fontRules[clause]??[])for(const a of fontCandidates(d,condition))push(a.condition,a.page,a.object,a.anchor);
       break;
   }

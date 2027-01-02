@@ -9,8 +9,12 @@ import caption from './upstream/rules/13-003.mjs';
 import nesting from './upstream/rules/09-002.mjs';
 import {one} from './upstream/rules/helpers.mjs';
 import {localToolEnv} from './providers.mjs';
+import roleTermination from './upstream/rules/02-001.mjs';
+import reusedMarkedForm from './upstream/rules/30-002.mjs';
 
 const guidance={
+  '02-001':['Ein Vorleseprogramm erhält für eine eigene Kennzeichnung keine Standardfunktion.','Prüfen Sie auch die unbenutzten Zuordnungen. Jede eigene Kennzeichnung muss am Ende auf eine Standardfunktion zeigen.'],
+  '30-002':['Die Lesestruktur kann die wiederholten Zeichnungen nicht eindeutig unterscheiden.','Kennzeichnen Sie Schmuck ohne MCID oder verwenden Sie je eine eigene Zeichnung mit eigener Markierung.'],
   '01-001':['Wer zuhört, muss sich durch Dekoration arbeiten, bevor die Information kommt.','Kennzeichnen Sie reine Dekoration als Inhalt, der nicht vorgelesen wird.'],
   '01-002':['Wer zuhört, erfährt den als Dekoration ausgeblendeten Inhalt nicht.','Nehmen Sie die wichtige Stelle mit passender Kennzeichnung in die Lesestruktur auf.'],
   '01-006':['Die angesagte Art des Inhalts kann falsche Erwartungen wecken.','Bringen Sie die Kennzeichnung mit der sichtbaren Aufgabe des Elements in Einklang.'],
@@ -70,12 +74,13 @@ const quotes=(condition,n,core)=>{
 };
 export const activeRules=defs.map(([condition,,test])=>({condition,test}));
 export function rules(core) {
-  if(core.issues.length) return [];
-  return defs.flatMap(([condition,rule,test])=>rule(core).map(hit=>{
+  const technical=[...roleTermination(core),...reusedMarkedForm(core)];
+  if(core.issues.length) return technical;
+  return technical.concat(defs.flatMap(([condition,rule,test])=>rule(core).map(hit=>{
     const n=core.nodes.find(n=>n.object===hit.object), p=core.pages[hit.page-1];
     return {condition,source:'rule',certainty:'sure',page:hit.page,place:{object:hit.object,box:p?pageBox(p,n?.box):null},
       evidence:[test,...(n?quotes(condition,n,core):[])]};
-  }));
+  })));
 }
 
 export function veraReport(output) {

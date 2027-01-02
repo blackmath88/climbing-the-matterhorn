@@ -22,7 +22,7 @@ const button=document.getElementById('download');
 for(const select of document.querySelectorAll('select[data-after]'))select.addEventListener('change',()=>{
   const after=document.getElementById(select.dataset.after);
   after.textContent=select.value
-    ?(select.dataset.mode.startsWith('page-')?'Gewählt: '+select.value+'. '+after.dataset.empty:['cell','easy-local'].includes(select.dataset.mode)?'Tabellenkopf für: '+select.value+'.':select.dataset.mode==='easy-tag'?'Neue Funktion: '+select.value+'.':'Überschrift der Ebene '+select.value+'. Der sichtbare Text bleibt gleich.')
+    ?(select.dataset.mode==='note-form-position'?'Gewählte Leseposition: '+select.value+'.':select.dataset.mode.startsWith('page-')||select.dataset.mode==='grid-form'?'Gewählt: '+select.value+'. '+after.dataset.empty:['cell','easy-local'].includes(select.dataset.mode)?'Tabellenkopf für: '+select.value+'.':select.dataset.mode==='easy-tag'?'Neue Funktion: '+select.value+'.':'Überschrift der Ebene '+select.value+'. Der sichtbare Text bleibt gleich.')
     :after.dataset.empty;
 });
 const rows=list=>Array.from(list.children);
@@ -32,7 +32,7 @@ for(const list of document.querySelectorAll('[data-order]')){
     const all=rows(list);
     for(let i=0;i<all.length;i++){
       all[i].querySelector('[data-dir="-1"]').setAttribute('aria-disabled',String(i===0));
-      all[i].querySelector('[data-dir="1"]').setAttribute('aria-disabled',String(i===all.length-1));
+      all[i].querySelector('[data-dir="1"]')?.setAttribute('aria-disabled',String(i===all.length-1));
     }
   }
   list.addEventListener('click',event=>{
@@ -89,8 +89,9 @@ export function planHTML(plan,filename,images=new Map(),glyphs=new Map()) {
     const before=a.order?'<ol class="order">'+a.order.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'';
     const editor=a.order?'<div><p>Neue Reihenfolge festlegen:</p><ol class="order" data-order aria-label="Neue Reihenfolge">'+
       a.order.map((t,i)=>'<li data-index="'+i+'"><span data-entry>'+esc(t)+'</span><div class="move-controls">'+
+        (a.orderFirst?'<button type="button" data-dir="-1" aria-label="Diesen Teil zuerst: '+esc(t)+'">Diesen Teil zuerst</button>':
         '<button type="button" data-dir="-1" aria-label="Nach oben: '+esc(t)+'">Nach oben</button>'+
-        '<button type="button" data-dir="1" aria-label="Nach unten: '+esc(t)+'">Nach unten</button></div></li>').join('')+
+        '<button type="button" data-dir="1" aria-label="Nach unten: '+esc(t)+'">Nach unten</button>')+'</div></li>').join('')+
       '</ol><p role="status" data-move-status></p></div>':'';
     return `<article aria-labelledby="titel-${id}"><p class="eyebrow">${esc(status[a.kind])} · ${esc(a.condition)}${a.page?' · Seite '+a.page:''}</p>
     <h3 id="titel-${id}">${i+1}. ${esc(a.title)}</h3>

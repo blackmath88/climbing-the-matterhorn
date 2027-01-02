@@ -5,6 +5,7 @@ import {readEasyMap} from './easy-font.mjs';
 import {headingLevel,scopes} from './finding-repairs.mjs';
 import {effectiveLang,languageCode,readString} from './language.mjs';
 import {titleSlot} from './title.mjs';
+import {gridNodeDiff,gridHintNodes,gridOracle,verifyUnusedMap} from './grid-oracle.mjs';
 
 const rounded=b=>b?.map(v=>Math.round(v*100)/100)??null;
 const rect=(d,o)=>rounded(d.c.get(o?.['/Rect']));
@@ -30,7 +31,7 @@ function interoperableRole(d,n) {
   return /^\/H[1-6]$/u.test(r??'')?r:n.role;
 }
 const optRoles={
-  '01-006':'/TH','02-001':null,'02-002':null,'13-001':'/Figure','13-003':'/Caption','13-004':'/Figure','13-005':'/Figure',
+  '01-006':'/TH','02-001':null,'02-002':null,'13-001':'/Figure','13-003':'/Caption','13-004':'/Figure','13-005':'/Figure','13-008':'/Figure','15-005':'/TD',
   '14-002':'Hn','14-001':'Hn','14-003':'Hn','14-007':'Hn','15-001':'/TH','15-002':'/TH','15-003':'/TH',
   '16-001':'/L','16-002':'/L','17-001':'/Formula','17-002':'/Formula','19-001':'/Note','19-002':'/Reference',
   '19-003':'/Note','19-004':'/Note'
@@ -66,7 +67,7 @@ export const annotationConditions=new Set(['28-002','28-004','28-005','28-010','
 export function exactAnnotation(d,m) {
   const p=d.c.pages[m.page-1];
   if(!p)return null;
-  const kind={'28-002':null,'28-004':null,'28-005':'/Widget','28-010':'/Widget','28-011':'/Link','28-012':'/Link'}[m.condition];
+  const kind={'28-001':'/Widget','28-002':null,'28-004':null,'28-005':'/Widget','28-010':'/Widget','28-011':'/Link','28-012':'/Link'}[m.condition];
   const candidates=p.annotations.map(r=>({r,o:d.c.get(r)})).filter(({o})=>o&&(!kind||o['/Subtype']===kind));
   if(!m.box)return candidates.length===1?candidates[0].r:null;
   const ranked=candidates.map(({r,o})=>[r,similarity(m.box,rect(d,o))]).filter(([,s])=>s>.3).sort((a,b)=>b[1]-a[1]);
@@ -75,6 +76,8 @@ export function exactAnnotation(d,m) {
 function nodeDiff(d,n,good,m) {
   const q=peer(good,n,optRoles[m.condition]);
   if(!q)return false;
+  const grid=gridNodeDiff(d,n,good,q,m,peer,inBox);
+  if(grid!==undefined)return grid;
   switch(m.condition){
     case '11-007': case '11-001': case '11-002': case '11-004': case '11-005':
       return effectiveLang(d,n)!==effectiveLang(good,q);
@@ -82,10 +85,6 @@ function nodeDiff(d,n,good,m) {
     case '15-003': case '01-006':return scope(d,n)!==scope(good,q);
     case '16-001': case '16-002':return number(d,n)!==number(good,q);
     case '19-003': case '19-004':return idOf(d,n)!==idOf(good,q);
-    case '09-001': {
-      if(!n.parent||!q.parent||tagGeom(n.parent)!==tagGeom(q.parent))return false;
-      return n.parent.children.indexOf(n)!==q.parent.children.indexOf(q);
-    }
     case '09-002': case '09-004': case '09-005': case '09-006':
       return n.role!==q.role||n.parent?.role!==q.parent?.role;
     default:return n.role!==q.role;
@@ -99,6 +98,7 @@ export function hintLocations(d,good,m) {
     const a=exactAnnotation(d,m);
     return a?[at(a)]:[];
   }
+  if(c==='28-001'){const a=exactAnnotation(d,m);return a?[at(a)]:[];}
   if(['28-008','28-009'].includes(c))return [at(p.ref)];
   if(documentConditions.has(c)&&!['01-007','06-003','06-004','17-003','31-027','31-028','31-029'].includes(c))
     return [at(d.raw.trailer.value['/Root'])];
@@ -111,6 +111,7 @@ export function hintLocations(d,good,m) {
   let nodes=d.c.nodes.filter(n=>n.ref&&n.page===m.page&&n.box&&(!m.box||inBox(m.box,n.box)>.4));
   if(c==='14-001')nodes=nodes.filter(n=>['/P','/Span'].includes(n.role)&&n.marks.length);
   if(c==='15-004')nodes=nodes.filter(n=>n.role==='/Table');
+  nodes=gridHintNodes(c,nodes,n=>nodeDiff(d,n,good,m));
   if(['14-002','14-003','14-007'].includes(c))nodes=nodes.filter(n=>headingLevel(n.role)||n.role==='/H');
   if(c==='09-001')nodes=nodes.filter(n=>nodeDiff(d,n,good,m));
   if(['13-003','13-001','13-004','13-005','19-001','19-002','15-001','15-002','15-003','11-007','01-006',
@@ -127,6 +128,7 @@ export function appliesTo(item,d,m,hints=[]) {
   if(!item.edit||(item.condition!==c&&!item.aliases?.includes(c)&&
     !(c==='11-001'&&item.anchor==='document-language')))return false;
   if(documentConditions.has(c)||c==='11-001'&&item.anchor==='document-language')return true;
+  if(c==='02-001'&&item.anchor.startsWith('note-map:'))return true;
   if(item.page!==m.page)return false;
   if(['28-008','28-009'].includes(c))return item.object===d.c.pages[m.page-1]?.ref;
   const r=annotationConditions.has(c)?exactAnnotation(d,m):null;
@@ -181,7 +183,22 @@ export function oracle(d,good,item,m) {
   const want=(after,role=q?.role)=>{const a=peer(after,n,role);assert.ok(a,'Geänderte Textstelle im Ergebnis nicht eindeutig');return a;};
   const checked=(text,check)=>({text,check});
   const noText=check=>checked(null,check);
+  const grid=gridOracle(d,good,n,q,e,{want,peer,tagGeom});
+  if(grid)return grid;
   if(e.op==='easy-font')return fontOracle(d,good,item);
+  if(e.op==='note-entry'&&e.mode==='map')
+    return noText(a=>verifyUnusedMap(d,good.c.get(good.c.root['/RoleMap']),a,[e.source]));
+  if(e.op==='note-form-position'){
+    // Die Nachbarn des Felds in der Lesefolge müssen dieselben sein wie im Zwilling.
+    const r=exactAnnotation(d,m);assert.ok(r,'Formularfeld im Fehlerdokument fehlt.');
+    const shape=rect(d,d.c.get(r)), around=x=>{
+      const k=owner(x,p,annotationMatch(x,p,shape,'/Widget')), row=k?.parent?.children??[], i=row.indexOf(k);
+      return [k?.role,k?.parent?.role,row[i-1]&&geomKey(x,row[i-1]),row[i+1]&&geomKey(x,row[i+1])];
+    };
+    const intended=around(good);
+    assert.equal(intended[2],geomKey(d,byObject(d,e.label)),'Im Zwilling steht das Feld nach einer anderen Beschriftung.');
+    return checked(item.options[0],a=>same(around(a),intended));
+  }
   if(e.op==='title'||e.mode==='xmp-title'||e.mode==='new-xmp'){
     const title=dataTitle(good);assert.ok(title,'Titel im Zwilling fehlt.');
     return checked(title,a=>same(dataTitle(a),title));
@@ -229,10 +246,7 @@ export function oracle(d,good,item,m) {
     const to=good.c.get(good.c.root['/RoleMap']);
     if(!e.set)return noText(a=>{
       if(item.condition==='02-003'){
-        for(const k of e.remove)same(a.c.get(a.c.root['/RoleMap'])?.[k],undefined);
-        const view=x=>x.c.nodes.map(n=>[n.role,tagGeom(n)]);
-        same(view(a),view(d));
-        same(view(a),view(good));
+        verifyUnusedMap(d,to,a,e.remove);
       }else e.remove.forEach(k=>same(a.c.get(a.c.root['/RoleMap'])?.[k],to?.[k]));
     });
     const src=d.c.nodes.find(n=>n.rawRole===e.set||d.c.get(d.c.root['/RoleMap'])?.[n.rawRole]===e.set);

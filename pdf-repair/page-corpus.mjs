@@ -8,6 +8,7 @@ import {picture, overlap} from './page-repairs.mjs';
 import {inTemp, inspect, json} from './pdf.mjs';
 import {buildPlan} from './plan.mjs';
 import {runApply} from './apply.mjs';
+import {nestingComparison,promotionComparison} from './grid-compare.mjs';
 
 const ids=new Set(['01-001','18-001','18-002','01-005','01-002','01-003','01-004','16-003',
   '15-001','15-002','15-003','15-005','13-001','13-004','13-006','13-008','12-001']);
@@ -165,6 +166,14 @@ function local(d,page,region){
     .sort(([x],[y])=>x<y?-1:x>y?1:0);
 }
 export function checkIssue(d,g,condition,ev,after,long){
+  if(condition==='01-003'&&ev.findings.every(f=>f.place.box)&&d.c.marks.filter(m=>m.artifact)
+    .some(m=>m.events.some(e=>ev.findings.some(f=>e.page===f.page&&targetIn(d,e.page,e.box,f.place.box))))){
+    const promoted=promotionComparison(d,g,after,ev);
+    if(promoted!==undefined)return promoted;
+    const strict=nestingComparison(d,g,after,ev);
+    // Some specimens intentionally promote wrongly marked substantive text, not decoration.
+    if(!strict||long)return strict;
+  }
   if(['13-001','13-006'].includes(condition)){
     const boxes=after.c.nodes.filter(n=>n.role==='/Figure'&&ev.findings.some(f=>f.page===n.page&&
       overlap(f.place.box,kbox(after,n.page,n.box))));

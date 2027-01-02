@@ -117,6 +117,10 @@ export function tagCandidates(d,condition) {
         '/Line','/Square','/Circle','/Polygon','/PolyLine'].includes(type)||!['/P','/Div','/Span'].includes(n.role)||
         n.items.length!==1||!cleanNode(d,n)||c.objects.filter(x=>x.object===o.object).length!==1||
         c.pages.flatMap(p=>p.annotations).filter(a=>a===o.object).length!==1||((o.dict['/F']??0)&2))continue;
+      // Steckt die Stelle schon in einer Anmerkung, entstünde eine Anmerkung in der Anmerkung.
+      let within=n.parent;
+      while(within&&within.role!=='/Annot')within=within.parent;
+      if(within)continue;
       const box=pageBox(p,c.get(o.dict['/Rect']));
       if(!box)continue;
       add(o.object,p.n,box,'Soll diese Stelle als Anmerkung gelesen werden?',

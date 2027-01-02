@@ -16,14 +16,15 @@ import {tree} from './test.mjs';
 import {checkIssue,evidence} from './page-corpus.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url));
-const corpusDirs=['twins','pdf-tests-tags','pdf-tests-meaning','pdf-tests-fresh','pdf-tests-rest','pdf-tests-objects','pdf-tests-fonts'];
+const corpusDirs=['twins','pdf-tests-tags','pdf-tests-meaning','pdf-tests-fresh','pdf-tests-rest','pdf-tests-objects','pdf-tests-fonts','pdf-tests-fresh2'];
 const considered=new Set(['01-001','01-006','01-007','02-001','02-002','02-003','02-004','06-001','06-002','06-003','06-004',
   '07-001','07-002','09-001','09-002','09-004','09-005','09-006','11-001','11-002','11-003','11-004','11-005','11-006','11-007',
   '13-001','13-003','13-004','13-005','14-001','14-002','14-003','14-006','14-007','15-001','15-002','15-003','15-004',
   '16-001','16-002','16-003','17-001','17-002','17-003','18-001','18-002','19-001','19-002','19-003','19-004','20-001','20-002',
   '20-003','21-001','25-001','26-002','28-002','28-004','28-005','28-008','28-009','28-010','28-011','28-012','31-027','31-028','31-029']);
 const human=new Set(['01-001','01-002','01-006','02-002','04-001','06-004','09-001','09-002','11-007','13-001','13-003','13-005',
-  '14-001','15-001','15-002','15-004','16-001','16-002','16-003','17-001','18-001','18-002','19-001','19-002']);
+  '14-001','15-001','15-002','15-004','16-001','16-002','16-003','17-001','18-001','18-002','19-001','19-002',
+  '09-004','13-008','15-005','28-001']);
 const independent={
   '01-002':'Die Stelle ist im Seitenstrom als Schmuck abgelegt. Ohne Seitenänderung kann sie nicht als Lesetext aufgenommen werden.',
   '01-003':'Schmuck steckt innerhalb einer Seitenmarkierung. Die nötige Trennung würde den Seitenstrom ändern.',
@@ -83,7 +84,7 @@ function planFor(d,good,r,m,allow,seed=[]) {
       'Die gemeldete Stelle hat keine Änderungsmöglichkeit ohne Eingriff in den Seiteninhalt.':'Der Prüfbericht lieferte keine eindeutig reparierbare Stelle.')};
 }
 // Zweiter Weg für Seitenmarkierungen: Stelle, Antwort und Kontrolle kommen aus dem Seitenvergleich mit dem Zwilling.
-function pageRepair(d,twin,m,working,i) {
+function pageRepair(d,twin,m,working,i,untouched=d) {
   const original=digest(d.file);
   let why='Kein eindeutiger Beleg im Zwilling.';
   for(const condition of [m.condition,...(m.acceptAlso??[])]){
@@ -99,7 +100,7 @@ function pageRepair(d,twin,m,working,i) {
     writeFileSync(p,json(plan));writeFileSync(v,json({version:1,planId:plan.planId,decisions}));
     try{if(!runApply({file:d.file,plan:p,decisions:v,out}).created)continue;}
     catch(e){if(existsSync(out)||digest(d.file)!==original)return {wrong:err(e)};why=err(e);continue;}
-    const after=inspect(out), issue=checkIssue(d,twin,condition,ev,after,true);
+    const after=inspect(out), issue=checkIssue(d,twin,condition,{...ev,untouched},after,true);
     return issue?{wrong:issue}:{after,out};
   }
   return {why};
@@ -109,7 +110,7 @@ function allAtOnce(d,twin,report,mistakes,working) {
   const findings=[], wishes=[];
   const keep=(plan,item,wish,i)=>{
     const own=plan.report.findings.filter(f=>item.from.includes(f.id)).map((f,j)=>({...f,id:'alle-'+i+'-'+j}));
-    findings.push(...own);wishes.push({ids:own.map(f=>f.id),condition:item.condition,wish});
+    findings.push(...own);wishes.push({ids:own.map(f=>f.id),condition:item.condition,anchor:item.anchor,wish});
   };
   for(const [i,m] of mistakes.entries()){
     try{
@@ -130,7 +131,7 @@ function allAtOnce(d,twin,report,mistakes,working) {
   }
   const plan=buildPlan(d,{version:1,pageCount:d.c.pages.length,findings}), decisions=[];
   for(const a of plan.items.filter(a=>a.edit)){
-    const w=wishes.find(w=>w.condition===a.condition&&w.ids.some(id=>a.from.includes(id)));
+    const w=wishes.find(w=>w.condition===a.condition&&w.anchor===a.anchor&&w.ids.some(id=>a.from.includes(id)));
     if(w)decisions.push({id:a.id,choice:'übernehmen',...w.wish});
   }
   const p=join(working,'alle-plan.json'), v=join(working,'alle-wahl.json'), out=join(working,'alle.pdf');
@@ -166,7 +167,7 @@ async function longDoc(dir,id) {
       const f=planFor(d,twin,report,m,human.has(m.condition));
       const row={...base,Prüfbericht:f.source,Hinweise:shown(f.hints)};
       const second=reason=>{
-        const r=pageRepair(d,twin,m,tmp,i++);
+        const r=pageRepair(d,twin,m,tmp,i++,d0);
         if(r.wrong)results.push({...row,Status:'falsch',Grund:r.wrong});
         else if(!r.after)results.push({...row,Status:'verweigert',Grund:reason+' Seite: '+r.why});
         else{
@@ -250,7 +251,8 @@ function shortFolder(root,folder,selectedCases=[]) {
         }catch(e){controls.push({...base,Status:'falsch',Grund:err(e)});}
         continue;
       }
-      const peer=all.find(g=>g.pairId&&g.pairId===row.pairId&&g.expected==='pass'&&!g.control);
+      const twins=all.filter(g=>g.pairId&&g.pairId===row.pairId&&g.expected!=='fail');
+      const peer=twins.find(g=>g.expected==='pass'&&!g.control)??(twins.length===1?twins[0]:null);
       if(!peer){results.push({...base,Status:'verweigert',Hinweise:[],Grund:'Kein eindeutig gepaarter korrekter Zwilling.'});continue;}
       let twin;
       try{twin=inspect(join(dir,peer.file));}catch(e){results.push({...base,Status:'verweigert',Hinweise:[],Grund:'Zwilling: '+err(e)});continue;}
