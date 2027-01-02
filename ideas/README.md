@@ -1,76 +1,44 @@
-# Porting Solutions From Other Fields Into PDF Accessibility Checks and Repairs
+# Ideas: what survived the experiments
 
-## One-Page Summary for a Non-Programmer
+The lab tried methods from other fields on invented PDFs with known faults. Tune-set scores are not new-document results, and none of these numbers changes the public score. The [coverage report](../docs/TEST-COVERAGE.md) distinguishes the two. Raw verdicts, page observations and answer keys are evidence; the active checker and repair are not in this folder.
 
-Today's automated PDF accessibility checkers can verify whether a file has structural tags, but they miss almost everything that requires judging whether those tags tell the truth. On the 65 paired test documents in this repository, a standard PDF/UA validator catches only 2 of 65 planted defects, and three rule-based checkers together catch 10. Existing repair tools can fix flat fields like document title or alternative text, but cannot safely repair tables, lists, or reading order.
+## Ideas from other fields
 
-By stripping away PDF jargon, we mapped all 48 human-judged rules of the Matterhorn Protocol 1.1 and the repair problem into seven general problem shapes, searched 14 fields outside software testing for methods that already work in practice, and tested three of the strongest ideas blindly on the 141-file corpus (tuning only on half of the pairs and measuring the untouched half separately, with no AI models or paid APIs required).
+| Idea and origin | Measured result and where it went |
+|---|---|
+| 01. Partial order from archaeology and stratigraphy | 5/5 unambiguous reading-order defects across both halves, abstained on all 3 ambiguous layouts, 0/76 false alarms (0/38 untouched); retained test prototype, not a general rule, because sidebars and footnotes have more than one defensible order. |
+| 02. Cross-field invariants from forensic accounting | 14/14 tuned, 10/12 untouched, 1/38 false alarms untouched and 0/6 hard controls; the structure-only subset got 10/10 while words in role names or alternate text got 0/2. Keep the principle in the [file rules](../pdf-guide/filerules.mjs), not the word-list guesses; sibling comparison also misses tables with no tagged headers. |
+| 03. Pixel-sealed repair from error correction and evidence handling | 10/10 tuned and 9/9 untouched targeted repairs matched their twins with identical 120 dpi pixels, with false alarms 0/38 and 1/38 respectively. The [repair tool](../pdf-repair/README.md) carries forward approval and the before/after check; a tag-only list repair cannot split a shared marked piece. |
+| 04. Language from forensic stylometry | No separate score; the checker asks about the language of a passage, but short names and loanwords made a purely lexical decision too uncertain. |
+| 05. Graphic grouping from optical music recognition | No separate score; group visible marks before judging their meaning, but do not assume that proximity proves a single figure. The checker asks about related graphics; the proposed notation graph was not implemented. |
+| 06. Flash and timers from broadcast safety and embedded systems | No separate score; the checker can expose some animated content, but screen-dependent flicker still requires recording a specific viewer. |
+| 07. Running headers from codicology | No separate score; repeated positions are a cue, not proof that text should disappear. The [repair history](../pdf-repair/GESCHICHTE.md) records the cases with tagged or untagged page furniture. |
+| 08. Sequence alignment from GPS map matching | No separate score; fitting a plausible path cannot settle author intent, and no HMM alignment shipped. |
+| 09. Zoom and second reads from radiology | No separate score; PDF Guide supplies an image, coordinates and tags and allows uncertain answers, but independent double-reading across zooms was not validated. |
+| 10. Critical omissions from translation quality estimation | No separate score; ask if alternative text loses a decisive fact, not if its wording matches a reference. Still a proposal; adequacy belongs to human review. |
+| 11. Reconstructing the surface from structural biology and inverse rendering | No separate score; a visually consistent reconstruction need not have the same meaning. The implemented check compares before/after pixels, not inferred semantics. |
+| 12. Readback from aviation human factors | No separate score; the app exposes reading order and before/after output for review, but no closed-loop accessibility claim was measured. |
+| 13. Visual-to-tag alignment from phonetics and speech alignment | No separate score; aligning visible and tagged spans is a useful diagnostic, but the proposed model-driven diff/patch was not validated. |
+| 14. Risk-controlled queue from active learning and conformal risk control | No separate score; the app already needs human approval, but the small, synthetic sample cannot calibrate a statistical risk guarantee. |
 
-### The Three Best Ideas (Proven With Running Code)
+## What the prototypes and exams measured
 
-1. **Checking reading order like an archaeologist (`Harris-Matrix Partial-Order Verifier`, CARD-01):**
-   Instead of guessing one rigid reading order for every page—which causes false alarms on sidebars, footnotes, and numbered cards—archaeologists record only indisputable "before/after" links and leave genuinely ambiguous items unlinked. Porting that idea to PDF reading order caught **5 of 5 unambiguous reading-order defects** across both halves (including comment annotations placed after the next instruction), **explicitly abstained on all 3 layouts known to be ambiguous** (sidebar, footnote, table caption), and produced **0 false alarms across all 76 correct files** (0/38 untouched, 95% CI 0.0%–9.3%).
+| Trial and origin | Result and decision |
+|---|---|
+| Keyed edition, editorial cross-references | 2/32 tuned and 2/33 untouched overall, no alarms (0/32, 0/44); match note markers to their nearby referents only with corroboration. It never validated navigation; production handles specific note and link cases, not this trial. |
+| Score cues, music score order | 0/32 tuned, 2/33 untouched overall (2/3 targeted untouched), no twin alarms; a correctly ordered set of independent options produced a false alarm, so printed numbers are evidence rather than a verdict. |
+| Series ledger, numbering consistency | 1/32 tuned and 1/33 untouched, no alarms (0/32, 0/44); a direct mismatch supports one local attribute change and no claim about spoken output. Two exact PDF examples remain as evidence. |
+| Shared reader, following objects rather than names | After adding nested marks, pages, forms and compressed streams, false alarms and potentially wrong proposals fell from 44 to 0 on 145 font files; all 65 annotation files became readable, with 7 warnings; false alarms fell from 1 to 0 on 76 correct twins, and finds stayed at 29/65. This was a targeted rerun, not blind evidence. |
+| Four rule checkers, ordinary engineering versus borrowing from other fields | Plain Sol: 28/33 tuned, 3/32 held out, 0/108 correct-file alarms; Far Sol: 11/32 tuned, 3/33 held out, 0/104 correct-file alarms. Plain GLM: 61/65; Far GLM: 63/65 (35/37 tuned, 28/28 held out, 0 alarms; the trace-stripped rerun was also 63/65). Its 24 generated controls were clean, repeated page mark IDs stayed separate, and renaming an isolated file did not change its result. The two higher scorers fell to 9/54 and 10/54 on new files; all four combined found 16/54 and raised 3/81 alarms. No clear gain from borrowing. The checker kept selected narrow rules and parser ideas, not the experimental batteries. |
+| Two picture-plus-tag trials, visual inspection | Each found 62/65 and raised 3/76 alarms; the Neon run found 27/29 on 13 conditions without rules and had 0/11 alarms on hard controls. Both lost two title cases after metadata was stripped; permissible note placement was ambiguous. The checker now includes relevant metadata and questions. |
+| Blind reading of the first fresh exam, separate readers | Four readers found 53/54 with 3/81 alarms, two of which may be genuine unkeyed defects; the missed link/icon case needed its visual meaning. Readers saw only one twin, knew the condition list, and froze answers before scoring. Results are not a model benchmark for real-world PDFs. |
+| Saved-answer replays, artifact boundary and heading labels | The heading replay found 3 missing and 3 correct headings and excluded 1 emphasized line across 7 files. The artifact checker compares saved visible judgments with content ownership, not new model verdicts. The live checker uses the general page-plus-tags approach; both replays are retrospective. |
 
-2. **Auditing PDF tags like a forensic accountant (`Cross-Field Invariant Auditor`, CARD-02):**
-   Forensic accountants catch errors by checking whether a record's declared label contradicts its actual contents. Checking whether declared PDF attributes match the visible page (for example, a list labeled "bulleted" whose visible labels are `1., 2., 3.`, a paragraph wrapping a pure drawing, or a table cell styled like its neighboring headers but tagged as plain data) found **14 of 14 targeted defects on the tuning half** (0/38 false alarms) and **10 of 12 on the untouched half** (83.3%, 95% CI 51.6%–97.9%; 1/38 false alarms, 95% CI 0.1%–13.8%; 0/6 on hard controls).
+The four rule projects disagreed most on meaning, not syntax. Numeric strings, bold styling, names and nearby geometry are weak on their own; pruning generator traces is useful but cannot turn familiar fixture designs into unseen examples. Error intervals were wide: for example, 9/9 untouched repairs had an exact 95% interval of 66.4% to 100%.
 
-3. **Repairing tables, lists, and reading order with a forensic pixel seal (`Syndrome-Decoded Pixel-Sealed Repairer`, CARD-03):**
-   Inspired by error-correcting codes and forensic chain-of-custody seals, this tool photographs every page before and after repairing the hidden tag structure, checks file integrity, and rolls back automatically if even a single pixel changes. On the blind corpus it repaired tables (row and column headers), lists (turning plain paragraphs into real list trees and fixing numbering attributes), reading order, figures, and notes: **10 of 10 repairs on the tuning half and 9 of 9 on the untouched half** (95% CI 66.4%–100%) stayed **100% pixel-identical at 120 dpi**, passed syntax validation, and matched the paired correct document's structure tree exactly (0/38 tuning false alarms, 1/38 untouched false alarms).
+## What remains useful
 
-### What Surprised Us
-- **How far zero-AI methods go when framed right:** Without any machine-learning model, three small scripts from archaeology, accounting forensics, and coding theory caught and repaired structural defects that today's checkers miss—and explicitly abstained where human judgment is genuinely needed.
-- **Abstention eliminated every single reading-order false alarm:** Leaving sidebars, footnotes, and captions incomparable in a partial-order graph immediately solved the false-alarm problem that defeated the repository's existing geometry baseline.
-
-### What Failed (Reported Honestly)
-- **Word-list heuristics broke immediately on unseen files:** In Experiment 1, rules that guessed meaning from custom tag names (`02-002`) or English words inside alt text (`13-008`) scored 100% on the tuning half and **0 of 2 on the untouched half**. Pure structure-vs-surface invariants generalized cleanly (10/10 untouched); keyword guessing did not.
-- **Real-world gaps remain:** Our skeptical review (`skeptical-review.md`) showed that real Word/InDesign PDFs often pack list bullets and text into a single stream block (requiring content-stream splitting, not just tag-tree edits), and often tag *every* table header cell as plain data (defeating sibling-header symmetry). Also, untouched sample sizes per condition are small (`n = 1` to `2`), so real-world validation on messy public PDFs is still needed.
-
-### What to Try Next
-1. **Test on real municipal PDFs with compressed streams and all-data tables**, adding a content-stream list splitter still guarded by the 120 dpi pixel seal.
-2. **Pair the zero-AI core with one compact local vision model (such as PaddleOCR-VL-1.5 0.9B or Granite-Docling)** using cross-view zoom abstention (CARD-09) and reference-free omission scoring (CARD-10) for the genuinely visual/semantic conditions (`04-001` color status, `06-004` document title, `08-001` OCR errors, `13-002` link background cues).
-3. **Add the 12 missing test pairs** specified in `new-tests.md` (scans, multi-tier tables, stretched brackets, JavaScript timing traps, and all-`TD` tables).
-
----
-
-## Reproducing All Experiments and Isolation Tests
-
-Run from the repository root (requires Node.js, `pdftoppm`, and `qpdf`; zero network calls or paid APIs):
-
-```sh
-# Prove mechanically that experiments cannot see keys, filenames, or sibling files
-node --test ideas/experiments/blind-isolation.test.mjs
-
-# Experiment 1: Accounting-Forensics Cross-Field Invariant Auditor (CARD-02)
-node ideas/experiments/accounting-invariants/run.mjs
-
-# Experiment 2: Harris-Matrix Partial-Order Reading-Order Verifier (CARD-01)
-node ideas/experiments/harris-reading-order/run.mjs
-
-# Experiment 3: Syndrome-Decoded Pixel-Sealed Structural Repairer (CARD-03)
-node ideas/experiments/syndrome-repair/run.mjs
-```
-
-## Directory Map
-
-- `ideas/shapes.md` — Stage 1: All 48 human-judged Matterhorn 1.1 conditions and the repair problem abstracted into 7 general shapes (+ `31-010` not fitting).
-- `ideas/landscape.md` — Stages 2 & 3: Cross-field methods (3+ fields per shape) and 2025–2026 AI capability audit (8 opened primary sources + summary-only references).
-- `ideas/cards.json` & `ideas/cards.md` — Stage 4: 14 idea cards across 14 source fields (7 zero-AI, 8 covering repair), updated with skeptical-review corrections.
-- `ideas/experiments/` — Stage 5: Shared single-PDF inspector, blind 50/50 harness, mechanical isolation tests, and 3 runnable experiments.
-- `ideas/new-tests.md` — Stage 6: 12 new twin test specifications missing from the current corpus.
-- `ideas/skeptical-review.md` — Adversarial accessibility-expert and statistical critique with exact Clopper-Pearson 95% confidence intervals.
-
-## After the first round: one reader for real files (1 January 2027)
-
-The reader in `experiments/shared/` was replaced. It now handles several pages, nested marks, form XObjects, annotations and compressed files. `first-model/` holds the three rules of the other model, connected to the same reader.
-
-| | Before | Now |
-|---|---|---|
-| False alarms on 145 newer font files | 44 | 0 |
-| Font files the repair tool would change wrongly | 44 | 0 |
-| 65 newer annotation files | none readable | all readable, 7 warnings |
-| False alarms on the 76 correct twins | 1 | 0 |
-| Defects found in the 65 twin pairs, by these checks | 29 | 29 |
-
-The numbered-form fix was made after seeing the one file that failed, so that row is not a blind result. Six of the seven warnings concern a mark at the top of the page that is read last, in files made to show something else.
-
-`node --test experiments/` runs the checks for all of this.
+- **Current tools:** [PDF Guide](../pdf-guide/README.md), [PDF repair](../pdf-repair/README.md) and [PDF-Werkstatt](../pdf-werkstatt/README.md) are the entry points for actual use.
+- **Evidence:** The [76 Neon page observations](round2/eyes-neon/page-observations.json) retain the original UTF-8 bytes and SHA-256 values by filename. The ZIP packager was only a transport step; the separate frozen answers and hashes remain in both visual trials. The early model adapter is gone; its separation of painted lines from the role tree lives on in the retained reader.
+- **Research code:** The test-dependent detectors and readers, blinding/replay inputs, and scorers needed to interpret frozen answers remain. From the root, run `node --test ideas/experiments/*.test.mjs`; the two Sol rule suites also have `*.test.mjs` beside their checkers. Run `node --test heading-check.test.mjs` from `ideas/round2/eyes-sol`. Some older GLM self-tests assume their original scratch layout.
+- **Design backlog:** Proposed stress pairs included OCR digit swaps and missing OCR tags, multi-tier or all-data-cell tables, ordered lists with absent or wrong numbering, an untyped running header, a stretched bracket, Roman and level-seven headings, a reversed article thread, a keyboard timeout and an unpaired beep. Look in the named [test sets](../docs/REPO-MAP.md) for what is actually implemented.

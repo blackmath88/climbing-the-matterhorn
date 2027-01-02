@@ -4,6 +4,8 @@
 
 [**Forschungsstand auf Deutsch · Kurzfassung für Basel**](docs/STATUS.md) · [Evidence files](reports/) · [Inherited pilot](docs/BASELINE.md) · [Contribute](#work-a-challenge)
 
+New here? Start with the [repository map](docs/REPO-MAP.md) to find the offline tools, their test sets, the published evidence and the research history.
+
 ## Public report and agent missions
 
 [Submit a field observation](https://github.com/blackmath88/climbing-the-matterhorn/issues/new?template=observation.yml) · [Run the local reviewer, contribute a check or publish the site](docs/MISSIONS.md)

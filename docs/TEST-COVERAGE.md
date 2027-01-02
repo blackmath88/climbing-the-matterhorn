@@ -207,7 +207,7 @@ These documents were known while the tool was built. For the unseen trial see ab
 | `pdf-tests-long4/` | 12 more long documents, 144 pages, 72 mistakes |
 | `pdf-tests-long5/` | 10 more long documents, 128 pages, 70 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
-| `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
+| [Ideas and experiment history](../ideas/README.md) | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
 Each folder has a generator: `node pdf-tests-fresh/generate.mjs OUTDIR`. File hashes can differ between Node versions because of compression. The content after unpacking is the same.
 

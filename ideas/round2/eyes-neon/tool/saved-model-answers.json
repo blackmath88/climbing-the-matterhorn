@@ -1,6 +1,6 @@
 {
   "question": "For each candidate text block on the page image, classify it as real_content, decoration, or pagination.",
-  "source": "Derived directly from Step 2 blind visual descriptions in look/ (one entry per unique picture).",
+  "source": "Derived directly from Step 2 blind visual descriptions, now archived in page-observations.json (one entry per unique picture).",
   "pictures": [
     {
       "picId": "pic-016",
