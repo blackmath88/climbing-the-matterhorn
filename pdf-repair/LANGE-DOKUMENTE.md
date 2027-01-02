@@ -5,7 +5,7 @@ Stand 2. Januar 2027. 18 erfundene Dokumente mit zusammen 82 eingebauten Fehlern
 - Repariert: **75 von 82**. Verweigert: 7. Falsch: 0.
 - Korrekte Zwillinge: 18 von 18 ohne Vorschlag und unverändert.
 - Alles auf einmal angekreuzt: bei 17 von 18 Dokumenten dasselbe Ergebnis wie nacheinander. Beim übrigen Dokument wurde die Auswahl mit Begründung abgelehnt.
-- Die Dokumente waren beim Bauen der Reparatur bekannt. Ein Versuch mit unbekannten Dokumenten steht noch aus.
+- Diese Dokumente waren beim Bauen der Reparatur bekannt. Bei 14 **unbekannten** Dokumenten mit 84 Fehlern waren es im ersten Anlauf 56 repariert, 26 verweigert und 2 vom Test beanstandet, beide ohne Schaden. Mehr in [TEST-COVERAGE.md](../docs/TEST-COVERAGE.md).
 
 Nachstellen: `node pdf-repair/long-test.mjs --out ergebnis --set long --jobs 6`
 

@@ -1,0 +1,1743 @@
+[
+  {
+    "file": "02871553d9.pdf",
+    "documentId": "doc08",
+    "language": "en",
+    "pages": 5,
+    "sha256": "80ab18c2993f9a333658b648ee82b8cc69bba271ac4b2af7c2466d91bf1c6beb",
+    "mistakes": []
+  },
+  {
+    "file": "1b5a289fb3.pdf",
+    "documentId": "doc10",
+    "language": "en",
+    "pages": 7,
+    "sha256": "66f60c2ce63c2c597840fd477292d86593c7cc0200a2e031a10eee1003a32515",
+    "mistakes": [
+      {
+        "condition": "31-028",
+        "page": 1,
+        "box": [
+          50,
+          620,
+          545.3,
+          700
+        ],
+        "object": 4,
+        "where": "Embedded Type 0 font LiberationSerif-Regular ToUnicode CMap (glyph for letter \"Z\")",
+        "why": "The ToUnicode CMap maps a used glyph to Unicode value U+0000 (zero).",
+        "repair": "Correct the ToUnicode CMap entry for the glyph so it maps to its actual Unicode code point U+005A (\"Z\").",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "10-001"
+        ]
+      },
+      {
+        "condition": "09-001",
+        "page": 2,
+        "box": [
+          50,
+          575.3,
+          545.3,
+          775.9
+        ],
+        "object": 50,
+        "where": "Page 2, main feature article (\"Alpine Rockery Restoration\") and right sidebar (\"Quick Visitor Hours\")",
+        "why": "The right sidebar section appears before the main feature article in the structure tree, breaking logical reading order.",
+        "repair": "Reorder the two Sect structure elements so the main feature column precedes the sidebar box.",
+        "personSupplies": "Main feature article before right sidebar box",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-006",
+        "page": 3,
+        "box": [
+          50,
+          505.9,
+          545.3,
+          715.9
+        ],
+        "object": 64,
+        "where": "Page 3, spring tulip & iris bloom-count bar chart",
+        "why": "Each individual bar of the chart is tagged as a separate Figure element instead of grouping the chart as a single Figure.",
+        "repair": "Combine the chart frame, axes, labels, and all four bars into a single Figure structure element with one comprehensive Alt attribute.",
+        "personSupplies": "Bar chart of 2027 spring bulb plantings: Tulips 14 200, Daffodils 9 800, Alliums 5 400, Irises 3 600 (total 33 000 bulbs).",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "13-001"
+        ]
+      },
+      {
+        "condition": "14-007",
+        "page": 4,
+        "box": [
+          50,
+          758.3,
+          545.3,
+          775.9
+        ],
+        "object": 70,
+        "where": "Page 4, section heading \"Glasshouse Propagation Notes\"",
+        "why": "The document uses numbered headings (H1, H2, H3) elsewhere, but this heading uses an unnumbered H tag.",
+        "repair": "Change the structure element type from H to H2 so heading syntax is consistent across the document.",
+        "personSupplies": "Heading level H2",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-001",
+        "page": 6,
+        "box": [
+          50,
+          758.3,
+          545.3,
+          775.9
+        ],
+        "object": 121,
+        "where": "Page 6, visual section heading \"Seed Exchange & Propagator Clinic\"",
+        "why": "The visual section heading is tagged as P instead of H2.",
+        "repair": "Change the structure element type from P to H2.",
+        "personSupplies": "Heading level H2",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006",
+          "09-003"
+        ]
+      },
+      {
+        "condition": "11-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 196,
+        "where": "Catalog dictionary (Lang entry omitted)",
+        "why": "No natural language is declared on the Catalog or ancestor structure elements, so the language of page text cannot be determined.",
+        "repair": "Add /Lang (en) to the Catalog dictionary.",
+        "personSupplies": "en",
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "11-002",
+          "11-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "1e9ddbc1a2.pdf",
+    "documentId": "doc04",
+    "language": "de",
+    "pages": 7,
+    "sha256": "2f7a33f4d242954060e4148dc3348ab1222b18ba892dcc8053cf86e1468ea154",
+    "mistakes": []
+  },
+  {
+    "file": "2b65ba8b1b.pdf",
+    "documentId": "doc12",
+    "language": "de",
+    "pages": 7,
+    "sha256": "5d3833069039c9c5813e3e253172c477dfa99fcb1f04c9d64965fc417d5245f6",
+    "mistakes": [
+      {
+        "condition": "13-004",
+        "page": 2,
+        "box": [
+          50,
+          531.7,
+          545.3,
+          701.7
+        ],
+        "object": 44,
+        "where": "Page 2, Line 14 route schematic Figure",
+        "why": "The Figure structure element lacks both Alt and ActualText attributes.",
+        "repair": "Add an Alt description listing the six stops and three tariff zones of Bus Line 14.",
+        "personSupplies": "Linienplan Buslinie 14: Bahnhof Tannental (Zone 10) über Marktplatz (Zone 10), Spital West (Zone 10), Werkhof Brücke (Zone 11), Forsthaus (Zone 11) bis Bergstation Hochwald (Zone 12).",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-003",
+        "page": 2,
+        "box": [
+          50,
+          513.2,
+          545.3,
+          525.7
+        ],
+        "object": 45,
+        "where": "Page 2, caption text below the Line 14 route schematic",
+        "why": "The figure caption is tagged as P instead of Caption.",
+        "repair": "Change the structure element type of the caption from P to Caption.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006",
+          "09-003"
+        ]
+      },
+      {
+        "condition": "15-005",
+        "page": 3,
+        "box": [
+          245.3,
+          605.2,
+          320.3,
+          627.4
+        ],
+        "object": 75,
+        "where": "Page 3, merged-header timetable table, departure cell \"07:12\" (Spital West / Montag–Freitag Frühkurs)",
+        "why": "In a multi-level ColSpan/RowSpan timetable table, the data cell omits the Headers attribute so its governing day-group and direction headers are ambiguous.",
+        "repair": "Add a Headers attribute referencing the stop row header ID and both column/sub-column header IDs.",
+        "personSupplies": "th-stop3, th-mf, th-mf1",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "14-003",
+        "page": 5,
+        "box": [
+          50,
+          687.4,
+          545.3,
+          701.9
+        ],
+        "object": 130,
+        "where": "Page 5, heading \"Nachtzuschlag und Velomitnahme\"",
+        "why": "Numbered heading levels skip from H2 directly to H4 without an H3.",
+        "repair": "Change the heading tag from H4 to H3.",
+        "personSupplies": "Heading level H3",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-012",
+        "page": 7,
+        "box": [
+          101.1,
+          724.9,
+          362.4,
+          737.1
+        ],
+        "object": 159,
+        "where": "Page 7, link annotation to vvt-tannental.example/echtzeit",
+        "why": "The Link annotation dictionary omits a Contents alternate description.",
+        "repair": "Add a Contents entry describing the live departures portal destination.",
+        "personSupplies": "Echtzeit-Abfahrtsanzeige des Verkehrsverbunds Tannental",
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-004"
+        ]
+      },
+      {
+        "condition": "18-001",
+        "page": 2,
+        "box": [
+          50,
+          799.9,
+          545.3,
+          815.9
+        ],
+        "object": 162,
+        "where": "Page 2, running header bar",
+        "why": "The repeated running page header is tagged as P real content instead of a pagination Header artifact.",
+        "repair": "Remove the P tag from the running header and mark it as an Artifact with Type Pagination and Subtype Header.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "2d913e352b.pdf",
+    "documentId": "doc12",
+    "language": "de",
+    "pages": 7,
+    "sha256": "b3fd03503c23861f46491610a36f7f90496e68f2536d8a571e0b685d5294e733",
+    "mistakes": []
+  },
+  {
+    "file": "2f91ef252f.pdf",
+    "documentId": "doc11",
+    "language": "en",
+    "pages": 8,
+    "sha256": "3e1c8d6bfe14cd3058c702ca688d733e91b17f0129851964c3e65718a0a48e89",
+    "mistakes": []
+  },
+  {
+    "file": "305826b15e.pdf",
+    "documentId": "doc13",
+    "language": "fr",
+    "pages": 6,
+    "sha256": "0aab05e6e8d500ffd2da19ca81388dfc25dbc9b465a6e551846eef9a2082383f",
+    "mistakes": [
+      {
+        "condition": "15-003",
+        "page": 1,
+        "box": [
+          149,
+          564.9,
+          344,
+          587
+        ],
+        "object": 24,
+        "where": "Page 1, floor directory table, column header \"Collection\"",
+        "why": "In a table without Headers/ID associations, the TH cell omits a Scope attribute.",
+        "repair": "Add a Table attribute dictionary with Scope Column to the TH structure element.",
+        "personSupplies": "Column",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-001",
+        "page": 2,
+        "box": [
+          54,
+          634.8,
+          209,
+          656.9
+        ],
+        "object": 55,
+        "where": "Page 2, borrowing-limits table, row header \"Abonnement Jeune\"",
+        "why": "The row header cell is tagged as TD instead of TH.",
+        "repair": "Change the structure element from TD to TH and add Scope Row.",
+        "personSupplies": "Row",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-002",
+        "page": 3,
+        "box": [
+          329.6,
+          591.4,
+          334.7,
+          605.9
+        ],
+        "object": 90,
+        "where": "Page 3, inline footnote marker \"1\" in the interlibrary loan paragraph",
+        "why": "The inline footnote reference marker is tagged as Span instead of Reference.",
+        "repair": "Change the inline structure element type from Span to Reference.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "16-003",
+        "page": 4,
+        "box": [
+          54,
+          699.4,
+          541.3,
+          713.4
+        ],
+        "object": 96,
+        "where": "Page 4, bulleted list of digital catalogue and press services",
+        "why": "The visual bulleted list items are tagged as separate P elements instead of L/LI/Lbl/LBody.",
+        "repair": "Wrap the list items in an L structure element with LI, Lbl and LBody children.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-010",
+        "page": 6,
+        "box": [
+          54,
+          560.4,
+          68,
+          574.4
+        ],
+        "object": 128,
+        "where": "Page 6, interactive checkbox \"J’accepte le règlement de prêt de la Bibliothèque de Clairval\"",
+        "why": "The Widget annotation is nested inside a P structure element instead of a Form structure element.",
+        "repair": "Change the enclosing structure element for the Widget OBJR from P to Form.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-002"
+        ]
+      },
+      {
+        "condition": "06-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 189,
+        "where": "Catalog XMP metadata stream",
+        "why": "The XMP metadata stream omits the pdfuaid:part identifier required for PDF/UA-1 conformance.",
+        "repair": "Add the pdfuaid namespace and pdfuaid:part value 1 to the Catalog XMP metadata stream.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "370190828d.pdf",
+    "documentId": "doc01",
+    "language": "de",
+    "pages": 6,
+    "sha256": "1e9a1038b4c293e0201db835d8b608ad98bc1497f6dc81750090fc4164d0f8a9",
+    "mistakes": []
+  },
+  {
+    "file": "52cc5100d7.pdf",
+    "documentId": "doc09",
+    "language": "it",
+    "pages": 6,
+    "sha256": "0b089d9dd2574982cfd902b9a79738de49393f28140bed3a119c22b0d46bad29",
+    "mistakes": [
+      {
+        "condition": "13-008",
+        "page": 2,
+        "box": [
+          50,
+          417.3,
+          230,
+          473.3
+        ],
+        "object": 23,
+        "where": "Page 2, stylized vector signage emblem \"ZTL-A\"",
+        "why": "The Figure represents text (\"ZTL-A\") intended to be consumed primarily as text, but lacks an ActualText attribute and only provides a shape-based Alt.",
+        "repair": "Provide ActualText \"ZTL-A\" on the Figure structure element.",
+        "personSupplies": "ZTL-A",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "13-005"
+        ]
+      },
+      {
+        "condition": "04-001",
+        "page": 3,
+        "box": [
+          50,
+          332.8,
+          260,
+          358.8
+        ],
+        "object": 76,
+        "where": "Page 3, color-coded access status indicator for Zona ZTL-A (red badge without semantic text)",
+        "why": "Access restriction status is conveyed visually by red background color and a single letter \"R\", without semantic ActualText explaining \"Accesso riservato ai residenti\".",
+        "repair": "Add ActualText \"Accesso riservato ai residenti (rosso)\" to the structure element so meaning is not conveyed by color alone.",
+        "personSupplies": "Accesso riservato ai residenti (rosso)",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "30-002",
+        "page": 4,
+        "box": [
+          50,
+          435.3,
+          120,
+          463.3
+        ],
+        "object": 80,
+        "where": "Page 4, repeated parking-disc Form XObject referenced twice on the same page",
+        "why": "A Form XObject containing marked-content with an MCID is referenced more than once.",
+        "repair": "Mark the repeated decorative Form XObject as an Artifact without MCIDs or emit separate XObjects with distinct MCIDs.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-004",
+        "page": 5,
+        "box": [
+          50,
+          385.3,
+          791.9,
+          473.3
+        ],
+        "object": 85,
+        "where": "Page 5, two-column municipal mobility office contact layout block",
+        "why": "Non-tabular two-column address and office-hours text is tagged as a Table structure element for visual layout.",
+        "repair": "Replace the Table/TR/TD layout tags with Div and P structure elements.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "02-003",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          841.9,
+          595.3
+        ],
+        "object": 9,
+        "where": "StructTreeRoot RoleMap dictionary entries ZonaBox and MappaBox",
+        "why": "A circular RoleMap cycle exists between ZonaBox and MappaBox.",
+        "repair": "Remove the circular mapping so every non-standard structure type terminates at a standard type.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "02-001"
+        ]
+      },
+      {
+        "condition": "02-004",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          841.9,
+          595.3
+        ],
+        "object": 9,
+        "where": "StructTreeRoot RoleMap dictionary entry H3",
+        "why": "The standard structure type H3 is remapped to H2 in RoleMap.",
+        "repair": "Remove the H3 entry from the RoleMap dictionary.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "5bbd295175.pdf",
+    "documentId": "doc14",
+    "language": "it",
+    "pages": 10,
+    "sha256": "a894b3ac94f1fe870c6db0dd6a6b42b58792662c3bd8cedb5adc021091c2b685",
+    "mistakes": []
+  },
+  {
+    "file": "5be714bb31.pdf",
+    "documentId": "doc08",
+    "language": "en",
+    "pages": 5,
+    "sha256": "61f9c246efd4aa0fae13a5a1488dd5096b67f6cff46cd30e93acd493ebcb29a1",
+    "mistakes": [
+      {
+        "condition": "14-002",
+        "page": 1,
+        "box": [
+          62,
+          750,
+          532,
+          770
+        ],
+        "object": 13,
+        "where": "Page 1, main document heading \"Emergency Response Handbook — Quick Action Card\"",
+        "why": "The document uses numbered headings, but the first heading tag is H2 instead of H1.",
+        "repair": "Change the first heading structure element from H2 to H1.",
+        "personSupplies": "Heading level H1",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-003",
+        "page": 2,
+        "box": [
+          50,
+          723.9,
+          545.3,
+          752.3
+        ],
+        "object": 52,
+        "where": "Page 2, first paragraph under \"Fire Alarm Activation Steps\"",
+        "why": "An Artifact marked-content sequence is nested inside a tagged P marked-content sequence.",
+        "repair": "Move the Artifact marked-content sequence outside the P marked-content sequence as a sibling.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-001",
+        "page": 3,
+        "box": [
+          50,
+          462.5,
+          545.3,
+          687.5
+        ],
+        "object": 80,
+        "where": "Page 3, Kestrel Bay Industrial Park assembly-point site schematic",
+        "why": "The vector site diagram graphics are tagged as P instead of Figure.",
+        "repair": "Change the structure element type from P to Figure and include a descriptive Alt attribute.",
+        "personSupplies": "Site schematic showing Halls A, B, and C, North Gate access road, and Assembly Points Alpha (North Lawn) and Bravo (Harbour Quayside).",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-002",
+        "page": 4,
+        "box": [
+          50,
+          532.4,
+          545.3,
+          701.7
+        ],
+        "object": 85,
+        "where": "Page 4, hazardous-material response table nested inside the H2 heading element",
+        "why": "A Table structure element is nested as a child of an H2 heading element, which is semantically inappropriate.",
+        "repair": "Move the Table structure element out of the H2 element so it is a sibling following the heading.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-010",
+        "page": 5,
+        "box": [
+          50,
+          511.4,
+          64,
+          525.4
+        ],
+        "object": 130,
+        "where": "Page 5, interactive checkbox \"Quarterly evacuation drill logged in site register\"",
+        "why": "The Widget annotation is nested inside a P structure element instead of a Form structure element.",
+        "repair": "Change the enclosing structure element for the Widget OBJR from P to Form.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-002"
+        ]
+      },
+      {
+        "condition": "28-001",
+        "page": 5,
+        "box": [
+          50,
+          677.9,
+          545.3,
+          697.9
+        ],
+        "object": 114,
+        "where": "Page 5, interactive form field \"Site Safety Warden Name\"",
+        "why": "The Form widget structure element is placed at the end of the structure tree instead of its visual reading position before the inspection checkboxes.",
+        "repair": "Move the Form structure element into logical reading order immediately after its label paragraph.",
+        "personSupplies": "Place Form field after \"Site Safety Warden Name\" label and before the drill checklist",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "09-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "8159b83a83.pdf",
+    "documentId": "doc02",
+    "language": "en",
+    "pages": 8,
+    "sha256": "347bf0131907946bbd73eb862cef5984a12932aac0f72db72553fd0e7b12a414",
+    "mistakes": []
+  },
+  {
+    "file": "8301cd6dd5.pdf",
+    "documentId": "doc02",
+    "language": "en",
+    "pages": 8,
+    "sha256": "9b8b66492452f6ac13c4896d1e4e1cb5676a92bd583401c5f864a5a9c6cdb3ac",
+    "mistakes": [
+      {
+        "condition": "09-001",
+        "page": 3,
+        "box": [
+          50,
+          508.9,
+          545.3,
+          750.3
+        ],
+        "object": 73,
+        "where": "Page 3, two-column operations review (\"Solar Rooftop Fleet\" vs \"Micro-Hydro Weir Upgrade\")",
+        "why": "The structure tree places the right-column section before the left-column section, reversing logical reading order.",
+        "repair": "Reorder the two Sect structure elements so the left-column section precedes the right-column section.",
+        "personSupplies": "Left column (\"Solar Rooftop Fleet\") before right column (\"Micro-Hydro Weir Upgrade\")",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-004",
+        "page": 4,
+        "box": [
+          50,
+          484.7,
+          545.3,
+          699.7
+        ],
+        "object": 85,
+        "where": "Page 4, Figure showing 2026 Renewable Output by Asset (MWh)",
+        "why": "The Figure structure element lacks both an Alt and an ActualText attribute.",
+        "repair": "Add an Alt description summarizing the 2026 electricity generation figures by asset.",
+        "personSupplies": "Bar chart of 2026 electricity output: School Roofs 420 MWh, Mill Weir Hydro 610 MWh, Depot Canopy 285 MWh, Cold Store Array 345 MWh, East Reservoir Float 190 MWh.",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-003",
+        "page": 4,
+        "box": [
+          50,
+          453.7,
+          545.3,
+          478.7
+        ],
+        "object": 86,
+        "where": "Page 4, caption text directly below the generation bar chart",
+        "why": "The figure caption is tagged as BodyCopy (role-mapped to P) instead of Caption.",
+        "repair": "Change the caption structure element type to Caption.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006",
+          "09-003"
+        ]
+      },
+      {
+        "condition": "15-002",
+        "page": 5,
+        "box": [
+          385,
+          691.8,
+          465,
+          713.9
+        ],
+        "object": 100,
+        "where": "Page 5, asset output table, column header \"2026 (MWh)\"",
+        "why": "A column header cell is tagged as TD instead of TH.",
+        "repair": "Change the structure element from TD to TH and add Scope Column.",
+        "personSupplies": "Column",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "14-003",
+        "page": 6,
+        "box": [
+          50,
+          468.2,
+          545.3,
+          482.8
+        ],
+        "object": 189,
+        "where": "Page 6, section heading \"Reserve Allocation Rules\"",
+        "why": "Heading levels skip from H2 directly to H4 without an intervening H3.",
+        "repair": "Change the heading tag from H4 to H3.",
+        "personSupplies": "Heading level H3",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "06-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 329,
+        "where": "Document XMP metadata stream in Catalog",
+        "why": "The XMP metadata stream omits the pdfuaid:part identifier required to declare PDF/UA-1 conformance.",
+        "repair": "Add the pdfuaid namespace and pdfuaid:part value 1 to the Catalog XMP metadata stream.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "884c311274.pdf",
+    "documentId": "doc11",
+    "language": "en",
+    "pages": 8,
+    "sha256": "c2d22b25d3f2df0cc20a523f3feda855f323d8d3bcbe5384296cdc0910605ac8",
+    "mistakes": [
+      {
+        "condition": "19-001",
+        "page": 2,
+        "box": [
+          54,
+          496,
+          558,
+          508.1
+        ],
+        "object": 46,
+        "where": "Page 2, Footnote 1 citing ISO 3382 room-acoustics measurement standard",
+        "why": "The footnote text at the bottom of page 2 is tagged as P instead of Note.",
+        "repair": "Change the structure element type from P to Note and assign a unique ID.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "17-002",
+        "page": 3,
+        "box": [
+          54,
+          628.1,
+          558,
+          643
+        ],
+        "object": 51,
+        "where": "Page 3, Sabine reverberation-time Formula element",
+        "why": "The Formula structure element omits the required Alt attribute.",
+        "repair": "Add a spoken Alt attribute reading the Sabine reverberation time equation.",
+        "personSupplies": "T60 equals 0.161 times room volume V divided by total equivalent absorption area A",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-006",
+        "page": 4,
+        "box": [
+          54,
+          624,
+          558,
+          639
+        ],
+        "object": 54,
+        "where": "Page 4, Sect structure element containing two sibling H headings (\"Lab 3: Impedance Tube\" and \"Microphone Calibration Procedure\")",
+        "why": "A single Sect structure element contains more than one H heading tag.",
+        "repair": "Wrap the second H heading and its body paragraphs in a nested child Sect structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-007",
+        "page": 5,
+        "box": [
+          220,
+          673.5,
+          267.6,
+          688
+        ],
+        "object": 63,
+        "where": "Page 5, foreign-language span \"Schallpegel\" in the decibel weighting section",
+        "why": "The German technical term carries Lang fr instead of Lang de.",
+        "repair": "Change the Lang attribute on the Span structure element from fr to de.",
+        "personSupplies": "de",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-002",
+        "page": 6,
+        "box": [
+          349,
+          643.3,
+          444,
+          665.5
+        ],
+        "object": 76,
+        "where": "Page 6, laboratory instrumentation table, column header \"Tolerance\"",
+        "why": "The column header cell is tagged as TD instead of TH.",
+        "repair": "Change the structure element from TD to TH and add Scope Column.",
+        "personSupplies": "Column",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-005",
+        "page": 8,
+        "box": [
+          54,
+          583.5,
+          558,
+          603.5
+        ],
+        "object": 135,
+        "where": "Page 8, lab report sign-off form field \"Student Matriculation ID\"",
+        "why": "The Widget form field omits a TU tooltip entry and has no Alt on its enclosing Form element.",
+        "repair": "Add a descriptive TU entry to the Widget annotation dictionary.",
+        "personSupplies": "Student Matriculation ID number",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "8fd868c9ef.pdf",
+    "documentId": "doc01",
+    "language": "de",
+    "pages": 6,
+    "sha256": "0d33897e71d0dd324f4aa8bc1535d2281ae964f8f66fe6575bdf99abdf24b0d1",
+    "mistakes": [
+      {
+        "condition": "14-001",
+        "page": 2,
+        "box": [
+          54,
+          742.3,
+          541.3,
+          759.9
+        ],
+        "object": 48,
+        "where": "Page 2, section heading \"Packliste für das Lagerhaus\"",
+        "why": "The visual section heading is tagged as P instead of H2, breaking heading navigation for assistive technology.",
+        "repair": "Change the structure element type from P to H2.",
+        "personSupplies": "Heading level H2",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006",
+          "09-003"
+        ]
+      },
+      {
+        "condition": "16-003",
+        "page": 2,
+        "box": [
+          54,
+          637.2,
+          541.3,
+          651.2
+        ],
+        "object": 51,
+        "where": "Page 2, bulleted packing list under \"Kleidung und Schuhe\"",
+        "why": "The visual bulleted list items are tagged as separate P elements instead of a structured L/LI/Lbl/LBody list.",
+        "repair": "Wrap the list items in an L structure element with LI, Lbl and LBody children.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "15-003",
+        "page": 3,
+        "box": [
+          264,
+          663.6,
+          412,
+          685.7
+        ],
+        "object": 90,
+        "where": "Page 3, daily camp schedule table, column header \"Programm\"",
+        "why": "In a table without Headers/ID associations, the TH cell lacks a Scope attribute.",
+        "repair": "Add a Table attribute dictionary with Scope Column to the TH structure element.",
+        "personSupplies": "Column",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-005",
+        "page": 5,
+        "box": [
+          54,
+          449.7,
+          541.3,
+          483.7
+        ],
+        "object": 191,
+        "where": "Page 5, medical form text field \"Allergien und Medikamente\"",
+        "why": "The interactive form widget has neither a TU entry nor an Alt description on its enclosing Form element.",
+        "repair": "Add a descriptive TU entry to the widget annotation dictionary.",
+        "personSupplies": "Allergien und Medikamente des Kindes",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-012",
+        "page": 6,
+        "box": [
+          244.1,
+          381.4,
+          404.2,
+          393.6
+        ],
+        "object": 234,
+        "where": "Page 6, website link to schule-birkental.example/herbstlager",
+        "why": "The Link annotation dictionary omits a Contents alternate description.",
+        "repair": "Add a Contents entry to the Link annotation describing the link destination.",
+        "personSupplies": "Lagerinformationen der Kreisschule Birkental",
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-004"
+        ]
+      },
+      {
+        "condition": "18-001",
+        "page": 2,
+        "box": [
+          54,
+          799.9,
+          541.3,
+          815.9
+        ],
+        "object": 237,
+        "where": "Page 2, top running header bar",
+        "why": "The repeated running page header is tagged as real P content instead of being marked as a pagination Header artifact.",
+        "repair": "Remove the P tag from the running header and mark it as an Artifact with Type Pagination and Subtype Header.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ad32fa97d5.pdf",
+    "documentId": "doc07",
+    "language": "de",
+    "pages": 6,
+    "sha256": "e73b2bd51b97a31438b364f281f70ab76980248720fd88567cf722b4cea755cb",
+    "mistakes": [
+      {
+        "condition": "15-005",
+        "page": 2,
+        "box": [
+          305.3,
+          621.2,
+          385.3,
+          643.3
+        ],
+        "object": 61,
+        "where": "Page 2, merged-header water & district-heating tariff table, data cell \"CHF 2.45\" (Haushalt / Arbeitspreis Sommer)",
+        "why": "In a complex table with multi-level ColSpan and RowSpan headers, the data cell omits the Headers attribute so its governing headers cannot be unambiguously determined.",
+        "repair": "Add a Headers attribute referencing the IDs of both governing header cells (row group and column/sub-column headers).",
+        "personSupplies": "th-kat, th-arb, th-sommer",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "17-001",
+        "page": 3,
+        "box": [
+          50,
+          676.8,
+          545.3,
+          691.7
+        ],
+        "object": 86,
+        "where": "Page 3, annual district-heating billing equation",
+        "why": "The mathematical billing formula is tagged as P instead of Formula.",
+        "repair": "Change the structure element type from P to Formula and supply an Alt reading of the equation.",
+        "personSupplies": "Jahreskosten gleich Grundpreis mal Anschlussleistung plus Arbeitspreis mal Verbrauch in Megawattstunden",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "01-006",
+        "page": 4,
+        "box": [
+          50,
+          677.6,
+          170,
+          699.7
+        ],
+        "object": 110,
+        "where": "Page 4, connection-fee table, column header \"Anschlussgrösse\"",
+        "why": "The column header TH carries Scope Row instead of Scope Column, which is semantically inappropriate for its role.",
+        "repair": "Change the Scope attribute on the TH element from Row to Column.",
+        "personSupplies": "Column",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "15-005"
+        ]
+      },
+      {
+        "condition": "09-004",
+        "page": 5,
+        "box": [
+          50,
+          669.7,
+          245,
+          691.8
+        ],
+        "object": 147,
+        "where": "Page 5, meter-rental table, first data cell in row \"DN 20 (Standard)\"",
+        "why": "A TD structure element is placed directly under Table without an enclosing TR element, violating ISO 32000-1 Table 337.",
+        "repair": "Move the TD structure element inside the corresponding TR element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "17-002",
+        "page": 5,
+        "box": [
+          50,
+          535.8,
+          545.3,
+          550.7
+        ],
+        "object": 163,
+        "where": "Page 5, Formula element showing water consumption cost calculation",
+        "why": "The Formula structure element omits the required Alt attribute.",
+        "repair": "Add a spoken Alt attribute describing the water cost calculation formula.",
+        "personSupplies": "Wasserkosten gleich Zählergebühr plus Verbrauchsmenge in Kubikmetern mal Kubikmeterpreis",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 9,
+        "where": "StructTreeRoot RoleMap dictionary entry \"TarifHinweis\"",
+        "why": "The non-standard RoleMap entry TarifHinweis maps to UnmappedBlock, which does not terminate at a standard PDF/UA-1 structure type.",
+        "repair": "Map TarifHinweis in RoleMap to a standard structure type such as P or remove the invalid entry.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "ad6372004d.pdf",
+    "documentId": "doc03",
+    "language": "fr",
+    "pages": 6,
+    "sha256": "152c18b59345e49c15f0e7e923bca86db535131fdfbc8d0ec0d90c81bc81093d",
+    "mistakes": [
+      {
+        "condition": "01-002",
+        "page": 2,
+        "box": [
+          52,
+          556.1,
+          543.3,
+          598.7
+        ],
+        "object": 42,
+        "where": "Page 2, clinical warning paragraph on persistent insomnia and medical consultation",
+        "why": "A real informational warning paragraph is marked as an Artifact instead of being tagged as P.",
+        "repair": "Remove the Artifact mark and tag the paragraph as a P structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-005",
+        "page": 3,
+        "box": [
+          52,
+          475.5,
+          543.3,
+          685.5
+        ],
+        "object": 88,
+        "where": "Page 3, horizontal bar chart of recommended sleep duration by age group",
+        "why": "ActualText is used on the Figure element where an Alt description is appropriate for a graphic chart.",
+        "repair": "Move the description from ActualText to the Alt attribute of the Figure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-007",
+        "page": 4,
+        "box": [
+          383.3,
+          687.5,
+          410,
+          701.7
+        ],
+        "object": 97,
+        "where": "Page 4, foreign-language span \"jet lag\" in the circadian rhythm section",
+        "why": "The English loan phrase is tagged with Lang de instead of Lang en.",
+        "repair": "Change the Lang attribute on the Span structure element from de to en.",
+        "personSupplies": "en",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-005",
+        "page": 5,
+        "box": [
+          52,
+          687.9,
+          543.3,
+          715.9
+        ],
+        "object": 120,
+        "where": "Page 5, first item of the evening sleep-hygiene ordered list",
+        "why": "An LBody element is placed directly under L without an enclosing LI structure element.",
+        "repair": "Wrap the Lbl and LBody elements of the first list item inside an LI structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-008",
+        "page": 6,
+        "box": [
+          339.4,
+          511.9,
+          522.2,
+          524.1
+        ],
+        "object": 139,
+        "where": "Page 6 dictionary containing the sleep clinic web link annotation",
+        "why": "The page contains a Link annotation but omits the required Tabs entry.",
+        "repair": "Add Tabs /S to the page dictionary for page 6.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "07-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 222,
+        "where": "Catalog ViewerPreferences dictionary",
+        "why": "The ViewerPreferences dictionary omits the DisplayDocTitle entry.",
+        "repair": "Add DisplayDocTitle true to the ViewerPreferences dictionary in the Catalog.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "c8503f2b15.pdf",
+    "documentId": "doc06",
+    "language": "fr",
+    "pages": 9,
+    "sha256": "23ecb6e188d6b463670f604be630a49f977597fcb50a2de2e21881bbfd5b59f2",
+    "mistakes": [
+      {
+        "condition": "09-006",
+        "page": 1,
+        "box": [
+          52,
+          647.3,
+          543.3,
+          662.5
+        ],
+        "object": 17,
+        "where": "Page 1, agenda table of contents (TOC), first entry",
+        "why": "The first agenda entry inside TOC is tagged as P instead of TOCI, violating ISO 32000-1 Table 333.",
+        "repair": "Change the structure element type of the first TOC child from P to TOCI.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-002",
+        "page": 2,
+        "box": [
+          52,
+          447.1,
+          543.3,
+          571.1
+        ],
+        "object": 71,
+        "where": "Page 2, ordered list of voting procedure rules",
+        "why": "The ordered list sets ListNumbering to Disc instead of a valid ordered numbering value such as Decimal.",
+        "repair": "Change ListNumbering on the L structure element from Disc to Decimal.",
+        "personSupplies": "Decimal",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-001",
+        "page": 5,
+        "box": [
+          52,
+          500.9,
+          272,
+          523
+        ],
+        "object": 155,
+        "where": "Page 5, roll-call vote summary table, row header \"Délibération 2027-04\"",
+        "why": "A row header cell is tagged as TD instead of TH.",
+        "repair": "Change the structure element from TD to TH and set Scope to Row.",
+        "personSupplies": "Row",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-009",
+        "page": 9,
+        "box": [
+          455,
+          547,
+          536.1,
+          559.2
+        ],
+        "object": 219,
+        "where": "Page 9 dictionary containing the municipal archive link annotation",
+        "why": "The page containing an annotation sets Tabs to /R instead of /S.",
+        "repair": "Change the Tabs entry on page 9 from /R to /S.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "06-004",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 297,
+        "where": "Catalog XMP metadata dc:title entry",
+        "why": "The dc:title value (\"PV_Export_09\") does not clearly identify the council minutes document.",
+        "repair": "Replace dc:title with \"Commune de Montverre — Procès-verbal du Conseil municipal\".",
+        "personSupplies": "Commune de Montverre — Procès-verbal du Conseil municipal",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-007",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 299,
+        "where": "Catalog MarkInfo dictionary",
+        "why": "The MarkInfo dictionary sets Suspects to true.",
+        "repair": "Remove the Suspects entry or set Suspects to false in MarkInfo.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "cb80d2fe32.pdf",
+    "documentId": "doc05",
+    "language": "it",
+    "pages": 8,
+    "sha256": "cb58671bf249394beb9baf4d515d9730dff05f0fb4cafd514bbff606b33ff628",
+    "mistakes": [
+      {
+        "condition": "01-001",
+        "page": 3,
+        "box": [
+          54,
+          691.9,
+          541.3,
+          693.9
+        ],
+        "object": 59,
+        "where": "Page 3, decorative terracotta horizontal rule between Sala II and Sala III",
+        "why": "A purely decorative horizontal divider rule is tagged as a Figure real content element instead of an Artifact.",
+        "repair": "Remove the Figure structure element and mark the decorative divider line as a Layout Artifact.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-001",
+        "page": 4,
+        "box": [
+          54,
+          597.4,
+          541.3,
+          713.4
+        ],
+        "object": 67,
+        "where": "Page 4, ordered itinerary list \"Percorso consigliato in sei tappe\"",
+        "why": "The ordered list structure element L omits the required ListNumbering attribute.",
+        "repair": "Add a List attribute dictionary with ListNumbering Decimal to the L structure element.",
+        "personSupplies": "Decimal",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-005",
+        "page": 5,
+        "box": [
+          54,
+          640.4,
+          541.3,
+          642.4
+        ],
+        "object": 88,
+        "where": "Page 5, horizontal divider rule below the textile collection section",
+        "why": "The path operators drawing the horizontal rule are neither marked as an Artifact nor tagged inside a structure element.",
+        "repair": "Wrap the divider rule drawing operators inside an Artifact Layout marked-content sequence.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-011",
+        "page": 8,
+        "box": [
+          118.6,
+          646.4,
+          306.2,
+          658.9
+        ],
+        "object": 163,
+        "where": "Page 8, website link to museocastelverde.example/biglietti",
+        "why": "The Link annotation is not nested within a Link structure element.",
+        "repair": "Place the link text and OBJR for the Link annotation inside a Link structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-002"
+        ]
+      },
+      {
+        "condition": "06-003",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 221,
+        "where": "Catalog XMP metadata stream",
+        "why": "The XMP metadata stream omits the dc:title entry.",
+        "repair": "Add a dc:title element containing \"Museo Civico di Castelverde — Guida alle Sale Permanenti\" to the XMP metadata stream.",
+        "personSupplies": "Museo Civico di Castelverde — Guida alle Sale Permanenti",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 9,
+        "where": "StructTreeRoot RoleMap entry for custom tag SalaTitolo (used for gallery section headings)",
+        "why": "The non-standard heading tag SalaTitolo is role-mapped to P instead of H2, which is semantically inappropriate.",
+        "repair": "Change the RoleMap mapping of SalaTitolo from P to H2.",
+        "personSupplies": "H2",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "d096ed7d33.pdf",
+    "documentId": "doc05",
+    "language": "it",
+    "pages": 8,
+    "sha256": "37111162780eae877e9eca3c568d3245c42f2c10f5807e1833323bdde9bc3d42",
+    "mistakes": []
+  },
+  {
+    "file": "d2e26f1b27.pdf",
+    "documentId": "doc03",
+    "language": "fr",
+    "pages": 6,
+    "sha256": "4e2de8b5458f61016008557cbe1ba19f70e9f09a851b5b5d6883b989fc533e1c",
+    "mistakes": []
+  },
+  {
+    "file": "d6e6ab9cc1.pdf",
+    "documentId": "doc14",
+    "language": "it",
+    "pages": 10,
+    "sha256": "297db688ee7756f49f27fedd59b7b7ac986dd70385fced2377ba86a448e8a9aa",
+    "mistakes": [
+      {
+        "condition": "13-005",
+        "page": 3,
+        "box": [
+          50,
+          474.7,
+          545.3,
+          699.7
+        ],
+        "object": 91,
+        "where": "Page 3, multi-series line chart of nitrate concentrations (2023–2026)",
+        "why": "ActualText is used on the Figure element where an Alt description is appropriate for a multi-series data chart.",
+        "repair": "Move the chart summary from ActualText to the Alt attribute of the Figure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-001",
+        "page": 4,
+        "box": [
+          50,
+          572,
+          545.3,
+          750.3
+        ],
+        "object": 96,
+        "where": "Page 4, two-column watershed comparison (\"Bacino Alto — Sorgenti Alpine\" vs \"Bacino Basso — Falda Alluvionale\")",
+        "why": "The right-column Sect element precedes the left-column Sect element in the structure tree, reversing logical reading order.",
+        "repair": "Reorder the two Sect structure elements so \"Bacino Alto\" precedes \"Bacino Basso\".",
+        "personSupplies": "Left column (\"Bacino Alto\") before right column (\"Bacino Basso\")",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-002",
+        "page": 6,
+        "box": [
+          50,
+          620.4,
+          545.3,
+          663
+        ],
+        "object": 136,
+        "where": "Page 6, threshold advisory paragraph on seasonal turbidity after snowmelt",
+        "why": "A real informational advisory paragraph is marked as an Artifact instead of being tagged as P.",
+        "repair": "Remove the Artifact mark and tag the advisory paragraph as a P (or TestoRapporto) structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-005",
+        "page": 7,
+        "box": [
+          50,
+          685.9,
+          545.3,
+          713.9
+        ],
+        "object": 145,
+        "where": "Page 7, first item of the five-step accredited sampling protocol ordered list",
+        "why": "An LBody element is placed directly under L without an enclosing LI structure element.",
+        "repair": "Wrap the Lbl and LBody elements of the first list item inside an LI structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-003",
+        "page": 8,
+        "box": [
+          50,
+          649.4,
+          545.3,
+          673.5
+        ],
+        "object": 162,
+        "where": "Page 8, Note element for Footnote 1 explaining ion-chromatography method",
+        "why": "The Note structure element omits the required ID entry.",
+        "repair": "Add a unique ID entry (such as \"fn-valbruna-1\") to the Note structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-011",
+        "page": 10,
+        "box": [
+          375.2,
+          722.9,
+          528,
+          735.1
+        ],
+        "object": 170,
+        "where": "Page 10, open-data portal link to consorziovalbruna.example/dati-2026",
+        "why": "The Link annotation is not nested within a Link structure element.",
+        "repair": "Nest the link text and OBJR for the Link annotation inside a Link structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-002"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "daaba049bd.pdf",
+    "documentId": "doc13",
+    "language": "fr",
+    "pages": 6,
+    "sha256": "874ea399cc05be9ea30310100ac4272639e3c7e77f4ecf3a2169c78c1f1df602",
+    "mistakes": []
+  },
+  {
+    "file": "e1a0e89102.pdf",
+    "documentId": "doc06",
+    "language": "fr",
+    "pages": 9,
+    "sha256": "d742caa4a97c5cbda02605c381a8c7f66bbb075354a88e2f4067a15df5ea245d",
+    "mistakes": []
+  },
+  {
+    "file": "f307472e99.pdf",
+    "documentId": "doc04",
+    "language": "de",
+    "pages": 7,
+    "sha256": "88301ef0a6fb99f6b6e2ace6e05103e74463ed72cb95021904cc681983092534",
+    "mistakes": [
+      {
+        "condition": "19-001",
+        "page": 2,
+        "box": [
+          56,
+          363.9,
+          539.3,
+          376
+        ],
+        "object": 54,
+        "where": "Page 2, Footnote 1 explaining municipal quiet-hours ordinance",
+        "why": "The footnote text at the bottom of page 2 is tagged as P instead of Note.",
+        "repair": "Change the structure element type from P to Note and assign a unique ID.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-002",
+        "page": 3,
+        "box": [
+          119.7,
+          706.9,
+          124.8,
+          721.4
+        ],
+        "object": 58,
+        "where": "Page 3, inline superscript footnote marker \"2\" in § 7",
+        "why": "The footnote reference marker is tagged as Span instead of Reference.",
+        "repair": "Change the inline structure element type from Span to Reference.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-003",
+        "page": 4,
+        "box": [
+          56,
+          462.3,
+          539.3,
+          486.4
+        ],
+        "object": 86,
+        "where": "Page 4, Footnote 3 (Note element) on winter service delegation",
+        "why": "The Note structure element does not have an ID entry.",
+        "repair": "Add a unique ID entry (such as \"fn-lindenhof-3\") to the Note structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-004",
+        "page": 5,
+        "box": [
+          56,
+          433.3,
+          539.3,
+          457.4
+        ],
+        "object": 96,
+        "where": "Page 5, Footnote 4 (Note element) on subletting consent",
+        "why": "The Note structure element reuses the same ID (\"fn-lindenhof-2\") as Footnote 2 on page 3, making the ID non-unique.",
+        "repair": "Assign a unique ID (such as \"fn-lindenhof-4\") to the Note structure element on page 5.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "18-002",
+        "page": 2,
+        "box": [
+          56,
+          799.9,
+          539.3,
+          815.9
+        ],
+        "object": 23,
+        "where": "Page 2, running header artifact",
+        "why": "The running page header is marked as a Pagination artifact without Subtype Header.",
+        "repair": "Add Subtype Header to the Pagination Artifact property dictionary on page 2.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "07-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595.3,
+          841.9
+        ],
+        "object": 214,
+        "where": "Catalog ViewerPreferences dictionary",
+        "why": "The ViewerPreferences dictionary sets DisplayDocTitle to false instead of true.",
+        "repair": "Change DisplayDocTitle in ViewerPreferences from false to true.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "f69f1c4e97.pdf",
+    "documentId": "doc07",
+    "language": "de",
+    "pages": 6,
+    "sha256": "e4e67a1e9d4c7571bb17e7daa386c2b8a452f4e2d3eac0619954255e57505df6",
+    "mistakes": []
+  },
+  {
+    "file": "f967dc4ccf.pdf",
+    "documentId": "doc10",
+    "language": "en",
+    "pages": 7,
+    "sha256": "c47298c4c7eab94ccaba53d370bf8253f3a001c27842760795bda8272b9829bc",
+    "mistakes": []
+  },
+  {
+    "file": "fc415ee52f.pdf",
+    "documentId": "doc09",
+    "language": "it",
+    "pages": 6,
+    "sha256": "97c0ae131b5918b7a06ca276f9a031061653d01fd0af05e9b1d4c23a87de391b",
+    "mistakes": []
+  }
+]

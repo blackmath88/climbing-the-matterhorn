@@ -29,7 +29,39 @@
 - **Shared pages help readers.** One reader noticed that some of their files looked alike. Both versions of a pair never went to the same reader, but comparing similar files can still give a hint.
 - **How it was kept fair.** As below: answers fixed by hash first, logs checked, no access to the key.
 
-## Long documents: 77 of 82
+## New long documents: 80 of 84, and the first unseen repair trial
+
+Later on 2 January the whole tool, unchanged, met 28 documents it had never seen: 14 invented documents of 5 to 10 pages in four languages, each once correct and once with six planted mistakes. 198 pages, 84 mistakes, 59 conditions. Both versions look identical. They were written by one lab, read by another.
+
+**Finding**
+
+| | Mistakes found |
+|---|---:|
+| Rules alone, with veraPDF | 44 of 84 |
+| Looking alone | 52 of 84 |
+| **Rules and looking together** | **80 of 84** |
+
+- **The two halves fit together.** The rules found 40 of the 42 mistakes that follow from the file. Looking found 40 of the 42 that need the page picture.
+- **False alarms on the 14 correct documents.** None from the rules, one from the readers, marked "unsure": a bold line on a contact card that may be a heading.
+- **Missed.** 02-001, a role map entry nobody uses. 30-002, a drawing with marks used twice. 04-001, a red badge with only a letter. 13-008, a sign drawn as a shape: a reader saw the problem at the right place and named a neighbouring condition. We count it as missed.
+- **Ten more findings in the flawed documents** don't match the key. Most describe a side effect of a planted mistake. They are not counted as hits.
+- **A veraPDF finding counts** only if the same rule had already reported that condition in our earlier public test files.
+
+**Repairing**
+
+| | First try, unseen |
+|---|---:|
+| Repaired like the correct version | 56 of 84 |
+| Refused with a reason, nothing written | 26 |
+| Marked wrong by the test | 2 |
+| Correct documents offered a change | 0 of 14 |
+
+- **The two marked wrong did no damage.** In both, page image, all tags with their text and all decoration are the same as before the repair. In one, a decorative line now comes before its paragraph instead of after it, which nobody hears. In the other, the test stumbled over a different planted mistake. We leave the first count as it was.
+- **On known documents the repair reached 75 of 82, on unknown ones 56 of 84.** The second number is the honest one.
+- As before, the place of each mistake and the words a person would type were given to the tool. So this measures the repair alone.
+- **Now public** in `pdf-tests-long2/`. SHA-256 of the answer key: `0ba03ab9dc7392241b62a9863c929f674a412d090baf756376a93f8d07ae9357`. Its README names its five weakest mistakes.
+
+## The first long documents: 77 of 82
 
 On 2 January the combined checker read 36 documents it had never seen: 18 invented city documents of 5 to 11 pages in German, French, Italian and English, each once correct and once with several planted mistakes. 218 pages, 82 mistakes, 51 conditions. Both versions look identical.
 
@@ -48,18 +80,18 @@ On 2 January the combined checker read 36 documents it had never seen: 18 invent
 - **Now public.** The documents are in `pdf-tests-long/`. The answer key still has the SHA-256 published before: `7a37ff0b2414fc89e9e7426cd4a871c347ee5097b93a8fb44227ce04aed09d22`. A new secret exam replaces it.
 - The readers were large cloud models. Whether a smaller model on an organisation's own server sees as well is untested.
 
-## Repairs: safe, and slowly becoming useful
+## Repairs: how they grew
 
-`pdf-repair/` changes only the invisible reading structure, only after a person agrees, and checks that every pixel stays the same. It now supports 32 conditions.
+`pdf-repair/` changes only the invisible reading structure, only after a person agrees, and checks that every pixel stays the same. 
 
-| Trial | First version | Second version |
-|---|---:|---:|
-| Test files repaired like their correct twin | 18 | 80 |
-| Repaired wrongly | 0 | 0 |
-| Correct files changed or offered a change, of 468 | 0 | 0 |
-| Long documents: mistakes repaired, of 82 | 5 | **18** |
+| Trial | First version | Second version | Now |
+|---|---:|---:|---:|
+| Test files repaired like their correct twin | 18 | 80 | not added up again |
+| Repaired wrongly | 0 | 0 | 0 |
+| Correct files changed or offered a change, of 468 | 0 | 0 | 0 |
+| First long documents: mistakes repaired, of 82 | 5 | 18 | **75** |
 
-For the second version, the place of each mistake in the long documents was given to the tool, and the answers a person would type were taken from the correct version. So this measures the repair alone. The tool refused most other cases with a reason: tables with merged cells, a bullet and its text in one marked piece, decoration without a mark in the page content.
+These documents were known while the tool was built. For the unseen trial see above. The place of each mistake in the long documents was given to the tool, and the answers a person would type were taken from the correct version. So this measures the repair alone. The second version refused tables with merged cells, a bullet and its text in one marked piece, and decoration without a mark. Most of these work now.
 
 ## What we learned
 
@@ -77,7 +109,7 @@ For the second version, the place of each mistake in the long documents was give
 
 ## Limits
 
-- All files are invented. Real documents are messier. In a first trial with 10 public PDFs, 2 crashed the checker. Both causes are fixed, but on some pages the outline still misses text, and nobody has judged the findings yet.
+- All files are invented. Real documents are messier. On 40 public PDFs with 1,282 pages the checker reads 97 % of the words, and 34 of the 40 reach at least 97 %. Of 23 findings judged by a model, 11 were real, 12 arguable and none clearly false. No person has judged them. See [PRAXIS.md](../pdf-guide/PRAXIS.md).
 - Two unseen broken files per condition are few. They show that a check works, not how often it will fail.
 - 28-007-b is disputed: the key calls a hidden TrapNet a mistake, the protocol exempts hidden annotations. 28-017-c has a side defect that the key does not list. Details in [disputes.md](../pdf-last-rules/disputes.md).
 - Readers knew the list of 27 conditions and that a file has at most one planted mistake.
@@ -103,8 +135,9 @@ For the second version, the place of each mistake in the long documents was give
 | `pdf-tests-fresh2/` | The second fresh exam: 175 files for 35 conditions |
 | `pdf-guide/` | The checker: 21 rules, 46 possible questions, German offline report |
 | `pdf-werkstatt/` | A local app: hear what a screen reader gets, decide, repair, hear the difference |
-| `pdf-repair/` | Repairs for 32 conditions, with approval and proof |
+| `pdf-repair/` | Repairs, with approval and proof |
 | `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
+| `pdf-tests-long2/` | 14 more long documents, 198 pages, 84 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |
 | `ideas/round2/` | Four rule checkers, two visual trials and the blind reading of the fresh exam |
 
