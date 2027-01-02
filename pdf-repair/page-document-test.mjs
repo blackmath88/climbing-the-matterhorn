@@ -35,7 +35,7 @@ inTemp(null,tmp=>{
     inTemp(null,t=>copyFileSync(writeCandidate(x,raw,t),candidate));
   }});
   assert.equal(attack.status,'verweigert');
-  assert.match(attack.reason,/Andere Seitendaten, Ressourcen oder Formobjekte/);
+  assert.match(attack.reason,/Andere Seitendaten, Ressourcen oder Formobjekte|nicht genau die genehmigten/);
   const cloned=structuredClone(d.raw);
   cloned['obj:'+d.c.pages[0].ref].value['/Contents']=[d.rawJSON.pages[0].contents[0],d.rawJSON.pages[0].contents[0]];
   const shared=inTemp(null,t=>inspect(writeCandidate(d,cloned,t)));

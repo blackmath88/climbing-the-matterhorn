@@ -131,7 +131,14 @@ export function stageStream(d,raw,page,position,requests,form){
 // Check both directions: mark -> one structure kid -> parent array, and every
 // non-null parent array slot -> the same live kid. A set of reader errors alone
 // would miss duplicate kids within one owner and stale array slots.
-export function proveTree(d){
+export function usedParentKeys({c}){
+  return new Set([
+    ...c.pages.map(p=>c.get(p.ref)?.['/StructParents']),
+    ...c.marks.filter(m=>m.mcid!==null).map(m=>c.get(m.scope)?.['/StructParents']),
+    ...c.objects.map(o=>c.get(o.object)?.['/StructParent'])
+  ]);
+}
+export function proveTree(d, unchangedOrphan=()=>false){
   const {c}=d, locations=new Map(), scopes=new Map(), parents=new Map(), markedScopes=new Set(),
     kidCount=new Map(), markCount=new Map(), markOwner=new Map();
   if(!c.root||c.issues.some(i=>/marked content|structure kid|structure element|ParentTree|object reference|inline image/i.test(i)))
@@ -180,7 +187,8 @@ export function proveTree(d){
       no('Die Elterntabelle enthält einen falschen Objektverweis.');
     parents.set(k,o.object);
   }
-  for(const k of c.parentTree.keys())if(!parents.has(k))no('Die Elterntabelle enthält einen verwaisten Schlüssel.');
+  for(const [k,v] of c.parentTree)if(!parents.has(k)&&!unchangedOrphan(k,v))
+    no('Die Elterntabelle enthält einen neuen oder geänderten verwaisten Schlüssel.');
 }
 function strictRender(command,args,refusal){
   const r=spawnSync(command,args,{stdio:['ignore','pipe','pipe'],timeout:120_000,maxBuffer:160*1024*1024,env:localToolEnv()});
@@ -196,7 +204,7 @@ function masked(raw,refs){
   }
   return out;
 }
-export function provePages(before,after,edits,tmp,base=before.raw){
+export function provePages(before,after,edits,tmp,base=before.raw,unchangedOrphan){
   const a=[],b=[], seen=new Set(), touched=new Set();
   if(pages(before).length!==pages(after).length)no('Die Seitenzahl hat sich geändert.');
   for(const e of edits){
@@ -213,5 +221,5 @@ export function provePages(before,after,edits,tmp,base=before.raw){
   if(!equal(pageData(before,masked(base,a)),pageData(after,masked(after.raw,b))))
     no('Andere Seitendaten, Ressourcen oder Formobjekte haben sich geändert.');
   samePixels(before.file,after.file,tmp,pages(before).length,strictRender);
-  proveTree(after);
+  proveTree(after,unchangedOrphan);
 }

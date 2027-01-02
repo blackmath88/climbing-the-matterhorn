@@ -7,10 +7,10 @@ import {rules as guideRules} from '../pdf-guide/findings.mjs';
 import {pdfString} from '../pdf-guide/upstream/reader.mjs';
 import {args, buildPlan, readJSONFile} from './plan.mjs';
 import {detect, patch} from './rules.mjs';
-import {documentData, extracted, fail, inspect, inTemp, pageData, samePixels, snapshot, writeCandidate} from './pdf.mjs';
+import {dict, documentData, extracted, fail, inspect, inTemp, pageData, ref, samePixels, snapshot, writeCandidate} from './pdf.mjs';
 import {titleSlot} from './title.mjs';
 import {hasPageEdit, stagePageRepairs} from './page-repairs.mjs';
-import {provePages} from './page-proof.mjs';
+import {provePages, usedParentKeys} from './page-proof.mjs';
 import {proveVera} from './page-vera.mjs';
 import {figureWriteData} from './page-figure.mjs';
 import {entryPagePreflight} from './easy-entries.mjs';
@@ -71,10 +71,10 @@ export function prove(before, candidate, expected, selected, tmp, pageEdits=null
   const after=inspect(candidate);
   if(!pageEdits?.length&&(!equal(pageData(before,expected),pageData(after))||!equal(expectedReadout(before,expected,selected),extracted(after))))
     fail('Nachweis fehlgeschlagen: Seiteninhalt oder gelesener Seitentext hat sich geändert.');
-  if(pageEdits)provePages(before,after,pageEdits,tmp,base);
-  else samePixels(before.file,candidate,tmp,before.c.pages.length);
   if(!equal(documentData(expected),documentData(after.raw)))
     fail('Nachweis fehlgeschlagen: Die neue Datei enthält nicht genau die genehmigten Änderungen.');
+  if(pageEdits)provePages(before,after,pageEdits,tmp,base,orphanAllowance(before,after,expected));
+  else samePixels(before.file,candidate,tmp,before.c.pages.length);
   const findings=detect(after);
   for(const [a,v] of selected){
     if(findings.some(b=>actionKey(before,a)===actionKey(after,b)))
@@ -116,6 +116,39 @@ function objectMap(from, to) {
     }else if(a&&b&&typeof a==='object'&&typeof b==='object')for(const k of Object.keys(a))queue.push([a[k],b[k]]);
   }
   return map;
+}
+// Die gespeicherte Zuordnung war schon ohne lebenden Gegenverweis. Sie darf nur
+// unverändert bleiben: gleicher Schlüssel, gleicher Wert und gleiche Besitzer.
+export function orphanAllowance(before,after,expected) {
+  const live=usedParentKeys(before), mapped=objectMap(expected,after.raw);
+  const inverse=new Map([...mapped].map(([a,b])=>[b,a]));
+  const rebase=x=>ref(x)?inverse.get(x):Array.isArray(x)?x.map(rebase):dict(x)?
+    Object.fromEntries(Object.entries(x).map(([k,v])=>[k,rebase(v)])):x;
+  const claims=raw=>{
+    const found=new Map();
+    for(const [name,obj] of Object.entries(raw))for(const field of ['/StructParent','/StructParents']){
+      const key=(obj.value??obj.stream?.dict)?.[field];
+      if(!Number.isSafeInteger(key))continue;
+      if(!found.has(key))found.set(key,[]);
+      found.get(key).push([name,obj]);
+    }
+    return found;
+  };
+  const prior=claims(before.raw), staged=claims(expected);
+  const untouched=(x,seen=new Set())=>{
+    if(ref(x)){
+      if(seen.has(x))return false;
+      seen.add(x);
+      const a=before.raw['obj:'+x];
+      return !!a&&equal(a,expected['obj:'+x])&&(!Array.isArray(a.value)||untouched(a.value,seen));
+    }
+    return !Array.isArray(x)||x.every(v=>untouched(v,new Set(seen)));
+  };
+  return (key,value)=>{
+    const old=before.c.parentTree.get(key);
+    return before.c.parentTree.has(key)&&!live.has(key)&&equal(old,rebase(value))&&
+      untouched(old)&&equal(prior.get(key),staged.get(key));
+  };
 }
 export function runApply(o,{testMutate}={}) {
   const supplied=readJSONFile(o.plan), decisions=readJSONFile(o.decisions);
