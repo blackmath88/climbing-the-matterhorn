@@ -90,8 +90,10 @@ function nodeDiff(d,n,good,m) {
     default:return n.role!==q.role;
   }
 }
+import {wideListHint, wideMapHint, wideOracle} from './wide-oracle.mjs';
 export function hintLocations(d,good,m) {
-  const p=d.c.pages[m.page-1], c=m.condition;
+  const mapping=wideMapHint(d,good,m);if(mapping)return mapping;
+  const c=m.condition,p=d.c.pages[(m.page??(documentConditions.has(c)?1:0))-1];
   if(!p)return [];
   const at=(object,page=m.page,box=m.box)=>({condition:c,page,place:{object,box:box?pageBox(d.c.pages[page-1],box):null}});
   if(annotationConditions.has(c)){
@@ -109,6 +111,7 @@ export function hintLocations(d,good,m) {
     return marks[0]?[at(marks[0][0].object)]:[];
   }
   let nodes=d.c.nodes.filter(n=>n.ref&&n.page===m.page&&n.box&&(!m.box||inBox(m.box,n.box)>.4));
+  if(c==='01-006'&&nodes.filter(wideListHint).length===1)return nodes.filter(wideListHint).map(n=>at(n.ref));
   if(c==='14-001')nodes=nodes.filter(n=>['/P','/Span'].includes(n.role)&&n.marks.length);
   if(c==='15-004')nodes=nodes.filter(n=>n.role==='/Table');
   nodes=gridHintNodes(c,nodes,n=>nodeDiff(d,n,good,m));
@@ -128,6 +131,7 @@ export function appliesTo(item,d,m,hints=[]) {
   if(!item.edit||(item.condition!==c&&!item.aliases?.includes(c)&&
     !(c==='11-001'&&item.anchor==='document-language')))return false;
   if(documentConditions.has(c)||c==='11-001'&&item.anchor==='document-language')return true;
+  if(c==='02-002'&&m.page==null)return item.edit.wideRoles&&hints.some(h=>item.edit.set===h.place.anchor);
   if(c==='02-001'&&item.anchor.startsWith('note-map:'))return true;
   if(item.page!==m.page)return false;
   if(['28-008','28-009'].includes(c))return item.object===d.c.pages[m.page-1]?.ref;
@@ -176,6 +180,7 @@ export function fontOracle(d,good,item) {
 }
 const same=(a,b)=>assert.deepEqual(a,b);
 export function oracle(d,good,item,m) {
+  const additional=wideOracle(d,good,item,m);if(additional)return additional;
   const e=item.edit, c=m.condition, p=m.page;
   let n=byObject(d,item.object)??byObject(d,e.object);
   const expectedRole=e.op==='role'?e.role:e.op==='field'?'/L':optRoles[c];

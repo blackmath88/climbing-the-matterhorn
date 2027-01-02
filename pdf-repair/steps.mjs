@@ -9,7 +9,7 @@ import {buildPlan, readJSONFile} from './plan.mjs';
 import {fail, inTemp, inspect, json, samePixels, snapshot} from './pdf.mjs';
 
 const onPage=a=>a.edit.op.startsWith('page-');
-const alone=a=>['easy-tag','easy-font','easy-local','grid-table','grid-layout','grid-form'].includes(a.edit.op)||a.edit.mode==='widget-add';
+const alone=a=>['easy-tag','easy-font','easy-local','grid-table','grid-placement','grid-layout','grid-form','grid-wide-link','grid-note-id'].includes(a.edit.op)||a.edit.mode==='widget-add'||a.edit.wideRoles;
 const named=a=>a.condition+(a.page?' auf Seite '+a.page:'');
 const position=f=>Number(f.place.object?.split('#')[1]??-1);
 

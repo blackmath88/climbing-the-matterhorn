@@ -51,7 +51,7 @@ const artifactAnswer=(m,c)=>m.props?.['/Subtype']==='/Header'?'Kopfzeile':m.prop
   c==='18-002'?null:m.props?.['/Type']==='/Background'?'Schmuck im Hintergrund':
     m.props?.['/Type']==='/Pagination'?'Seitenzahl':'Schmuck im Seitenbild';
 function position(d,good,n,item){
-  const valid=item.edit.slots??[];
+  const valid=(item.edit.slots??[]).filter(s=>!s.role||s.role===n.rawRole);
   const siblings=n.parent?.children;
   const pos=siblings?.indexOf(n);
   if(pos===undefined||pos<0)return null;

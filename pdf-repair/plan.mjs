@@ -24,6 +24,14 @@ import {proposeGridOrder} from './grid-order.mjs';
 import {proposeGridLayout} from './grid-layout.mjs';
 import {proposeGridForm} from './grid-form.mjs';
 import {proposeGridActual} from './grid-actual.mjs';
+import {proposeWidePlacement} from './wide-placements.mjs';
+import {proposeWideHeaders} from './wide-headers.mjs';
+import {proposeWideAnnotation} from './wide-annotations.mjs';
+import {proposeWideOrder} from './wide-order.mjs';
+import {proposeWideRoles} from './wide-roles.mjs';
+import {proposeWideNesting,wideListFindings} from './wide-nesting.mjs';
+import {proposeWidePage} from './wide-pages.mjs';
+import {proposeWideEntry} from './wide-entries.mjs';
 
 const text = (value,max) => typeof value==='string'?value.slice(0,max).replace(/[\p{Cc}\p{Cf}]/gu,' '):'';
 const conditionOK=s=>typeof s==='string' && /^(?:\d{2}-\d{3}|veraPDF:UA1:\d+(?:\.\d+)*-\d+)$/.test(s);
@@ -77,7 +85,7 @@ export function withChecked(report, checked) {
 export function buildPlan(d, report) {
   const pages=d.c.pages.length;
   const findings=reportData(report,pages);
-  for(const f of mapFindings(d))if(findings.length<10000&&!findings.some(a=>a.id===f.id))findings.push(f);
+  for(const f of [...mapFindings(d),...wideListFindings(d)])if(findings.length<10000&&!findings.some(a=>a.id===f.id))findings.push(f);
   const legacy=detect(d,findings);
   const actions=[];
   function add(a,f) {
@@ -87,6 +95,8 @@ export function buildPlan(d, report) {
     else actions.push({...a,...(a.edit&&!a.page?{page:1}:{}),from:[f.id]});
   }
   for(const [i,f] of findings.flatMap(f=>localizeVera(d,f,legacy)).entries()){
+    const placement=proposeWidePlacement(d,f)??proposeWideHeaders(d,f)??proposeWideAnnotation(d,f)??proposeWideOrder(d,f)??proposeWideRoles(d,f)??proposeWideNesting(d,f)??proposeWidePage(d,f)??proposeWideEntry(d,f);
+    if(placement){add(placement.edit?placement:outside(f,i,placement.reason),f);continue;}
     // Fehlen Zuordnungen in der ganzen Tabelle, hilft die Reparatur der ganzen Tabelle mehr als eine einzelne Zelle.
     const whole=f.condition==='15-005'?proposePage(d,f):null;
     const grid=(whole?.edit?whole:null)??proposeGridTable(d,f)??proposeGridOrder(d,f)??proposeGridLayout(d,f)??proposeGridForm(d,f)??proposeGridActual(d,f);

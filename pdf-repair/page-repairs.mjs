@@ -13,6 +13,9 @@ const nesting=new Set(['01-003','01-004']);
 const leafKeys=new Set(['/Type','/P','/S','/Pg','/K','/Alt','/ActualText','/A','/T','/Lang']);
 const containers=new Set(['/Document','/Part','/Art','/Sect','/Div']);
 const text=v=>String(v??'').replace(/[\p{Cc}\p{Cf}]/gu,' ').replace(/\s+/gu,' ').trim().slice(0,200);
+import {stageWideLink} from './wide-annotations.mjs';
+import {stageWideItem} from './wide-nesting.mjs';
+import {anotherMark, markKidPositions} from './wide-pages.mjs';
 export const outside=reason=>({reason});
 export const overlap=(a,b)=>Boolean(a&&b&&Math.min(a[2],b[2])>Math.max(a[0],b[0])&&Math.min(a[3],b[3])>Math.max(a[1],b[1]));
 const covers=(a,b,t=0.015)=>b&&b[0]>=a[0]-t&&b[1]>=a[1]-t&&b[2]<=a[2]+t&&b[3]<=a[3]+t;
@@ -225,7 +228,7 @@ function proposeNesting(d,f){
       newId:Boolean(front&&artifactInside)});
     if(front&&back&&artifactInside){
       slot=parentEntry(d,p.ref);
-      if(slot.backlinks[real.mcid]!==real.node.ref||!list(c.get(real.node.dict['/K'])).includes(real.mcid))
+      if(slot.backlinks[real.mcid]!==real.node.ref||markKidPositions(c.get,list(c.get(real.node.dict['/K'])),real.mcid,p.ref).length!==1)
         return outside('Die geteilte Markierung lässt sich nicht eindeutig mit dem Absatz verbinden.');
     }
   }
@@ -368,6 +371,8 @@ export function stagePageRepairs(d,raw,selected){
   };
   for(const [a,value] of selected.filter(editOf)){
     const e=a.edit;
+    if(e.op==='page-wide-link'){claimOrder(e.row,'link');stageWideLink(e,enqueue);continue;}
+    if(e.op==='page-wide-list-item'){claimOrder(e.li,'liste');stageWideItem(d,raw,e,{get,allocate,enqueue,nextId,editedNodes});continue;}
     if(e.op.startsWith('page-figure-')){
       if(e.op==='page-figure-merge')claimOrder(e.parent,'bild');
       if(e.op==='page-figure-wrap')claimOrder(e.object,'bild');
@@ -382,10 +387,11 @@ export function stagePageRepairs(d,raw,selected){
       if(e.slot){
         if(editedNodes.has(e.object))fail('Zwei Freigaben ändern dieselbe Lesestelle.');
         editedNodes.add(e.object);
-        const node=get(e.object), kids=[...list(get(node['/K']))], i=kids.indexOf(e.mcid);
-        if(i<0||kids.lastIndexOf(e.mcid)!==i)fail('Die Lesemarkierung steht nicht genau einmal im Absatz.');
+        const node=get(e.object), kids=[...list(get(node['/K']))], positions=markKidPositions(get,kids,e.mcid,e.pageRef);
+        if(positions.length!==1)fail('Die Lesemarkierung steht nicht genau einmal im Absatz.');
+        const [i]=positions;
         writeBacklinks(d,raw,e.slot,links=>{id=nextId(links,e.pageRef);links[id]=e.object;});
-        kids.splice(i+1,0,id);node['/K']=kids;
+        kids.splice(i+1,0,anotherMark(get,kids[i],id));node['/K']=kids;
       }
       for(const q of e.requests)enqueue(e.target,q.newId?{...q,mark:{tag:q.mark.tag,props:{'/MCID':id}}}:q);
       continue;
@@ -400,9 +406,10 @@ export function stagePageRepairs(d,raw,selected){
         const parent=get(entry.parent), kids=[...list(get(parent['/K']))];
         writeBacklinks(d,raw,e.slot,links=>{
           const mcid=nextId(links,e.pageRef);
-          const node=allocate({'/Type':'/StructElem','/S':'/P','/P':entry.parent,'/Pg':e.pageRef,'/K':mcid});
+          const role=entry.role??'/P';
+          const node=allocate({'/Type':'/StructElem','/S':role,'/P':entry.parent,'/Pg':e.pageRef,'/K':mcid});
           links[mcid]=node;kids.splice(entry.index,0,node);
-          mark={tag:'/P',props:{'/MCID':mcid}};
+          mark={tag:role,props:{'/MCID':mcid}};
         });
         parent['/K']=kids;
       }else if(value!=='Nur Schmuck im Seitenbild')fail('Es fehlt eine gültige Stelle im Lesetext.');

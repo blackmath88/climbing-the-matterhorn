@@ -7,7 +7,7 @@ const bullet=/^(?:[•◦▪‣–-]|[1-9]\d{0,6}[.)])(?=\s|$)/u;
 const formats={'•':'/Disc','◦':'/Circle','▪':'/Square','‣':'/None','–':'/None','-':'/None'};
 const containers=new Set(['/Document','/Part','/Art','/Sect','/Div']);
 const show=new Set(['Tj','TJ',"'",'"']);
-function bound(d,m,label){
+export function bound(d,m,label){
   const {ops,mark,position,at}=pageMark(d,m);
   if(mark.parent||Object.keys(m.props??{}).some(k=>k!=='/MCID'))return;
   const relevant=ops.slice(at+1,mark.endIndex);

@@ -12,7 +12,7 @@ export function gridNodeDiff(d,n,good,q,m,peer,inBox){
   if(!n.parent||!q.parent||q.role!==n.role||n.parent.role!==q.parent.role)return false;
   const before=n.parent.children.indexOf(n), after=q.parent.children.indexOf(q);
   return n.parent.children.some((other,i)=>{
-    if(i===before||other.page!==m.page||m.box&&inBox(other.box,m.box)<=.4)return false;
+    if(i===before||other.page!==m.page)return false;
     const mate=peer(good,other,other.role);
     return mate?.parent===q.parent&&(i<before)!==(q.parent.children.indexOf(mate)<after);
   });

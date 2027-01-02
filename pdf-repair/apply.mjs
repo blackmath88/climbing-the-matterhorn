@@ -19,6 +19,7 @@ import {expectedReadout, fontPagePreflight} from './easy-font.mjs';
 import {localPagePreflight} from './easy-refusals.mjs';
 import {auditVera,noVeraIncrease} from './easy-audit.mjs';
 import {gridFormPreflight} from './grid-form.mjs';
+import {widePagePreflight} from './wide-annotations.mjs';
 
 export function choose(plan, decisions) {
   if(decisions?.version!==1||decisions.planId!==plan.planId||!Array.isArray(decisions.decisions))
@@ -163,9 +164,9 @@ export function runApply(o,{testMutate}={}) {
     if(!selected.length)return {created:false};
     const newPath=hasPageEdit(selected), onPage=([a])=>a.edit.op.startsWith('page-');
     // Änderungen ohne Eingriff in die Seite zuerst, Seitenmarkierungen darüber. Kein Objekt darf von beiden geändert werden.
-    const first=selected.filter(x=>!onPage(x)), expected=patch(d,first);
+    const first=selected.filter(x=>!onPage(x)||x[0].edit.op==='page-wide-link'), expected=patch(d,first);
     const immutable=localPagePreflight(d,fontPagePreflight(d,tagPagePreflight(d,entryPagePreflight(d,expected,first),first),first),first);
-    if(!equal(pageData(d),pageData(d,gridFormPreflight(d,immutable,first))))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
+    if(!equal(pageData(d),pageData(d,widePagePreflight(d,gridFormPreflight(d,immutable,first),first))))fail('Mindestens eine Änderung würde gemeinsam genutzte Seitendaten berühren.');
     const base=newPath?structuredClone(expected):expected;
     const pageEdits=newPath?stagePageRepairs(d,expected,selected.filter(onPage)):selected.some(([a])=>a.pageProof)?[]:null;
     if(newPath&&Object.keys(expected).some(k=>!equal(d.raw[k],base[k])&&!equal(base[k],expected[k])))
@@ -173,7 +174,7 @@ export function runApply(o,{testMutate}={}) {
     const candidate=writeCandidate(d,newPath?figureWriteData(expected,selected):expected,tmp);
     if(testMutate)testMutate(candidate,d,tmp);
     const after=prove(d,candidate,expected,selected,tmp,pageEdits,base);
-    const extraVera=selected.some(([a])=>a.orderFirst||a.edit.op.startsWith('grid-')||a.edit.op.startsWith('note-')&&a.edit.op!=='note-id'||a.condition==='19-002');
+    const extraVera=selected.some(([a])=>a.orderFirst||a.edit.wideRoles||a.edit.op.startsWith('grid-')||a.edit.op.startsWith('note-')&&a.edit.op!=='note-id'||a.condition==='19-002');
     if(o.verapdf||extraVera){const vera=auditVera([d.file,candidate]);noVeraIncrease(vera.get(d.file),vera.get(candidate));}
     const receipt=join(tmp,'nachweis.md');
     const safe=v=>v.replace(/[<>\x60*_]/g,' ');

@@ -23,8 +23,8 @@ const considered=new Set(['01-001','01-006','01-007','02-001','02-002','02-003',
   '16-001','16-002','16-003','17-001','17-002','17-003','18-001','18-002','19-001','19-002','19-003','19-004','20-001','20-002',
   '20-003','21-001','25-001','26-002','28-002','28-004','28-005','28-008','28-009','28-010','28-011','28-012','31-027','31-028','31-029']);
 const human=new Set(['01-001','01-002','01-006','02-002','04-001','06-004','09-001','09-002','11-007','13-001','13-003','13-005',
-  '14-001','15-001','15-002','15-004','16-001','16-002','16-003','17-001','18-001','18-002','19-001','19-002',
-  '09-004','13-008','15-005','28-001']);
+  '14-001','14-003','15-001','15-002','15-004','16-001','16-002','16-003','17-001','18-001','18-002','19-001','19-002',
+  '09-004','13-008','15-005','19-004','24-001','28-001']);
 const independent={
   '01-002':'Die Stelle ist im Seitenstrom als Schmuck abgelegt. Ohne Seitenänderung kann sie nicht als Lesetext aufgenommen werden.',
   '01-003':'Schmuck steckt innerhalb einer Seitenmarkierung. Die nötige Trennung würde den Seitenstrom ändern.',
@@ -84,14 +84,15 @@ function planFor(d,good,r,m,allow,seed=[]) {
       'Die gemeldete Stelle hat keine Änderungsmöglichkeit ohne Eingriff in den Seiteninhalt.':'Der Prüfbericht lieferte keine eindeutig reparierbare Stelle.')};
 }
 // Zweiter Weg für Seitenmarkierungen: Stelle, Antwort und Kontrolle kommen aus dem Seitenvergleich mit dem Zwilling.
+const pageChoices=(plan,findings)=>plan.items.filter(a=>a.from.some(id=>findings.some(f=>f.id===id)));
 function pageRepair(d,twin,m,working,i,untouched=d) {
   const original=digest(d.file);
   let why='Kein eindeutiger Beleg im Zwilling.';
   for(const condition of [m.condition,...(m.acceptAlso??[])]){
     const ev=evidence(d,twin,{...m,condition});
     if(!ev.findings.length)continue;
-    const plan=buildPlan(d,{version:1,pageCount:d.c.pages.length,findings:ev.findings}), items=plan.items.filter(a=>a.edit);
-    if(items.length!==plan.items.length||!items.length){why=plan.items.find(a=>!a.edit)?.change??why;continue;}
+    const plan=buildPlan(d,{version:1,pageCount:d.c.pages.length,findings:ev.findings}), items=pageChoices(plan,ev.findings);
+    if(!items.length||items.some(a=>!a.edit)){why=items.find(a=>!a.edit)?.change??why;continue;}
     const decisions=plan.items.map((a,j)=>{
       const text=ev.answers[j]?.(a);
       return {id:a.id,choice:'übernehmen',...(a.ask&&typeof text==='string'?{text}:{})};
@@ -124,8 +125,9 @@ function allAtOnce(d,twin,report,mistakes,working) {
     }catch{/* zweiter Weg */}
     for(const condition of [m.condition,...(m.acceptAlso??[])]){
       const ev=evidence(d,twin,{...m,condition}), plan=buildPlan(d,{version:1,pageCount:d.c.pages.length,findings:ev.findings});
-      if(!plan.items.length||plan.items.some(a=>!a.edit))continue;
-      plan.items.forEach((a,j)=>{const t=ev.answers[j]?.(a);keep(plan,a,a.ask&&typeof t==='string'?{text:t}:{},i+'-'+j);});
+      const items=pageChoices(plan,ev.findings);
+      if(!items.length||items.some(a=>!a.edit))continue;
+      items.forEach((a,j)=>{const t=ev.answers[j]?.(a);keep(plan,a,a.ask&&typeof t==='string'?{text:t}:{},i+'-'+j);});
       break;
     }
   }

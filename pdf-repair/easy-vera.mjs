@@ -8,6 +8,7 @@ import {localLinkCandidates,localScopeCandidates} from './easy-refusals.mjs';
 import {fieldActions, linkActions} from './note-links.mjs';
 import {nestingActions} from './note-nesting.mjs';
 import {splitTitleAction} from './note-entries.mjs';
+import {wideAnnotationActions} from './wide-annotations.mjs';
 
 const prefix='veraPDF:UA1:';
 const none=x=>x===undefined||x===null;
@@ -87,10 +88,10 @@ export function localizeVera(d,f,legacy) {
       for(const a of localScopeCandidates(d))push(a.condition,a.page,a.object);
       break;
     case '7.18.5-1':
-      for(const a of [...localLinkCandidates(d),...linkActions(d)])push(a.condition,a.page,a.object);
+      for(const a of [...localLinkCandidates(d),...linkActions(d),...wideAnnotationActions(d,'28-011')])push(a.condition,a.page,a.object);
       break;
     case '7.18.4-1':
-      for(const a of [...entryCandidates(d,'28-010'),...fieldActions(d)])push(a.condition,a.page,a.object);
+      for(const a of [...entryCandidates(d,'28-010'),...fieldActions(d),...wideAnnotationActions(d,'28-010')])push(a.condition,a.page,a.object);
       break;
     case '7.9-1':
       nodes('19-003',n=>n.role==='/Note'&&n.dict['/ID']===undefined);

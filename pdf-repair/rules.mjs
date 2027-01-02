@@ -13,6 +13,11 @@ import {writeLink} from './note-links.mjs';
 import {writePosition} from './note-form-position.mjs';
 import {writeNesting} from './note-nesting.mjs';
 import {writeExtendedEntry} from './note-entries.mjs';
+import {writeWideLink} from './wide-annotations.mjs';
+import {writeWideOrder} from './wide-order.mjs';
+import {writeWideRole} from './wide-roles.mjs';
+import {writeWideFigurePair} from './wide-nesting.mjs';
+import {writeWideActual, writeWideNoteId, writeWidePrint} from './wide-entries.mjs';
 
 const name = x => typeof x === 'string' && x.startsWith('/');
 const plain = x => typeof x === 'string' ? x.slice(0,200).replace(/[\p{Cc}\p{Cf}]/gu,' ') : '';
@@ -217,7 +222,7 @@ import {writeGridForm} from './grid-form.mjs';
 import {writeGridActual} from './grid-actual.mjs';
 export function patch(d, selected) {
   validateHeadings(d,selected);
-  if(selected.length>1&&selected.some(([a])=>['easy-tag','easy-font','easy-local','grid-table','grid-layout','grid-form'].includes(a.edit.op)||a.edit.mode==='widget-add'))
+  if(selected.length>1&&selected.some(([a])=>['easy-tag','easy-font','easy-local','grid-table','grid-placement','grid-layout','grid-form','grid-wide-link','page-wide-link','grid-note-id'].includes(a.edit.op)||a.edit.mode==='widget-add'||a.edit.wideRoles))
     fail('Bitte diese Änderung der Lesestruktur einzeln freigeben.');
   const raw=structuredClone(d.raw);
   if(selected.some(([a])=>a.edit.op==='title'||a.edit.op==='note-entry'&&a.edit.mode==='xmp-title')&&selected.some(([a])=>a.edit.op==='language'&&a.edit.metadata))
@@ -255,7 +260,7 @@ export function patch(d, selected) {
     else if(e.op==='role')at(e.object)['/S']=roleFor(d,d.c.nodes.find(x=>x.ref===e.object),e.role);
     else if(e.op==='note-id')continue;
     else if(e.op==='decor')writeDecoration(d,raw,e,at);
-    else if(e.op==='order')writeOrder(e,v,at(e.object));
+    else if(e.op==='order')e.wide?writeWideOrder(d,e,v,at(e.object)):writeOrder(e,v,at(e.object));
     else if(e.op==='list')writeList(d,raw,e,at,allocate);
     else if(e.op==='cell')writeCell(d,e,v,at(e.object));
     else if(e.op==='field') {
@@ -279,14 +284,19 @@ export function patch(d, selected) {
     else if(e.op==='easy-local')writeLocal(d,e,v,at,allocate);
     else if(e.op==='note-structure')continue;
     else if(e.op==='note-link')writeLink(d,e,at,allocate);
+    else if(e.op==='grid-wide-link'||e.op==='page-wide-link')writeWideLink(d,raw,e,at,allocate);
     else if(e.op==='note-form-position')writePosition(d,e,at);
     else if(e.op==='note-nesting')writeNesting(d,e,at,allocate);
     else if(e.op==='note-entry'&&e.mode==='map')continue;
     else if(e.op==='note-entry')writeExtendedEntry(d,raw,e,v,at);
-    else if(e.op==='grid-table')writeGridTable(d,e,at);
+    else if(e.op==='grid-placement'&&e.mode==='figure-pair')writeWideFigurePair(d,e,at);
+    else if(e.op==='grid-table'||e.op==='grid-placement')writeGridTable(d,e,at);
     else if(e.op==='grid-layout')writeGridLayout(e,at);
     else if(e.op==='grid-form')writeGridForm(d,raw,e,v);
-    else if(e.op==='grid-actual')writeGridActual(e,v,at(e.object));
+    else if(e.op==='grid-actual')e.wideText?writeWideActual(e,v,at(e.object)):writeGridActual(e,v,at(e.object));
+    else if(e.op==='grid-note-id')writeWideNoteId(d,e,v,at);
+    else if(e.op==='grid-print-field')writeWidePrint(d,e,v,at(e.object));
+    else if(e.op==='map'&&e.wideRoles)writeWideRole(d,e.set,v,at);
     else if(e.op==='map') {
       if(!map) {
         const root=at(d.c.catalog['/StructTreeRoot']);
