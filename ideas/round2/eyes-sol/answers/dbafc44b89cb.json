@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "formula_role",
+  "place": "C = 12 * N",
+  "confidence": "sure",
+  "reason": "The displayed calculation is marked as a generic span rather than a formula."
+}

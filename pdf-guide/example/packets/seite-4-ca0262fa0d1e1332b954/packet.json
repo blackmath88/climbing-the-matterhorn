@@ -1,0 +1,429 @@
+{
+  "packetId": "seite-4-ca0262fa0d1e1332b954",
+  "version": 1,
+  "page": 4,
+  "image": {
+    "name": "page.jpg",
+    "mime": "image/jpeg",
+    "sha256": "79202ec9d0eac65d597d9395c49b9d2dfe5d3b356ff1479a31be7ab0137c9d52"
+  },
+  "title": "Die Binsensteg-Notiz",
+  "titleAnchor": "a1",
+  "language": "de-CH",
+  "roleMap": {
+    "/BinsenKopf": "/H2"
+  },
+  "neighbouringHeadings": {
+    "previous": [
+      {
+        "role": "/H2",
+        "text": "Abschnitt 3 der Binsensteg-Notiz"
+      }
+    ],
+    "next": [
+      {
+        "role": "/H2",
+        "text": "Abschnitt 5 der Binsensteg-Notiz"
+      }
+    ]
+  },
+  "questions": {
+    "01-001": "Wird reine Dekoration unnötig vorgelesen?",
+    "01-002": "Fehlt ein wichtiger Inhalt, weil er als Dekoration behandelt wird?",
+    "01-006": "Widerspricht die Beschreibung eines Elements seiner sichtbaren Aufgabe?",
+    "02-002": "Wird eine eigene Kennzeichnung auf eine falsche Standardrolle abgebildet?",
+    "04-001": "Fehlt eine Information, die nur durch Farbe, Form oder Position sichtbar ist?",
+    "06-004": "Beschreibt der gespeicherte Titel ein anderes Thema oder gar keines?",
+    "09-001": "Geraten zusammengehörige Inhalte beim Vorlesen in eine falsche Reihenfolge?",
+    "09-002": "Steht ein Element innerhalb eines anderen, obwohl es nicht dazugehört?",
+    "09-003": "Ist ein Element als falsche Art von Inhalt gekennzeichnet?",
+    "11-007": "Passt die angegebene Sprache nicht zum Text?",
+    "13-001": "Fehlt die Kennzeichnung für eine wichtige Abbildung?",
+    "13-002": "Fehlt im Linktext eine wichtige Information aus seinem Hintergrundbild?",
+    "13-003": "Ist eine Bild- oder Tabellenlegende nicht als solche gekennzeichnet?",
+    "13-005": "Ersetzt eine reine Textfassung eine notwendige Beschreibung einer Abbildung?",
+    "13-006": "Wird eine zusammengehörige Abbildung als einzelne, unverständliche Teile vorgelesen?",
+    "13-008": "Fehlt der lesbare Text zu als Grafik gezeichneten Buchstaben?",
+    "14-001": "Fehlt die Kennzeichnung für eine sichtbare Überschrift?",
+    "15-001": "Fehlt die Kennzeichnung für einen sichtbaren Zeilenkopf einer Tabelle?",
+    "15-002": "Fehlt die Kennzeichnung für einen sichtbaren Spaltenkopf einer Tabelle?",
+    "15-004": "Wird gewöhnlicher Text irrtümlich als Tabelle gelesen?",
+    "16-003": "Fehlt die Kennzeichnung für eine sichtbare Liste?",
+    "17-001": "Fehlt die Kennzeichnung für eine sichtbare Formel?",
+    "18-001": "Unterbricht eine wiederkehrende Kopf- oder Fusszeile den eigentlichen Text?",
+    "19-001": "Fehlt die Kennzeichnung für eine Anmerkung?",
+    "19-002": "Fehlt die Kennzeichnung für einen Verweis?",
+    "24-001": "Fehlt die Kennzeichnung für ein nur auf Papier ausfüllbares Feld?",
+    "28-001": "Ist die Reihenfolge von Links oder interaktiven Feldern unlogisch?"
+  },
+  "tree": [
+    {
+      "kind": "tag",
+      "id": "5 0 R",
+      "role": "/Document",
+      "originalRole": "/Document",
+      "language": "de-CH",
+      "attributes": {
+        "resolved": []
+      },
+      "box": null,
+      "items": [
+        {
+          "kind": "tag",
+          "id": "30 0 R",
+          "role": "/P",
+          "originalRole": "/P",
+          "language": "de-CH",
+          "attributes": {
+            "resolved": []
+          },
+          "box": [
+            0.07563,
+            0.08276,
+            0.49714,
+            0.12069
+          ],
+          "items": [
+            {
+              "kind": "content",
+              "id": "140 0 R#1",
+              "mcid": 0,
+              "box": [
+                0.07563,
+                0.08276,
+                0.49714,
+                0.12069
+              ],
+              "language": "de-CH",
+              "actualText": null,
+              "text": "Abholung am Nordtor",
+              "objects": [],
+              "anchor": "a4"
+            }
+          ],
+          "anchor": "a3"
+        },
+        {
+          "kind": "tag",
+          "id": "31 0 R",
+          "role": "/P",
+          "originalRole": "/P",
+          "language": "de-CH",
+          "attributes": {
+            "resolved": [
+              {
+                "/O": "/Layout",
+                "/SpaceAfter": 8
+              }
+            ]
+          },
+          "box": [
+            0.07563,
+            0.16034,
+            0.48605,
+            0.21034
+          ],
+          "items": [
+            {
+              "kind": "content",
+              "id": "140 0 R#2",
+              "mcid": 1,
+              "box": [
+                0.07563,
+                0.16034,
+                0.48605,
+                0.21034
+              ],
+              "language": "de-CH",
+              "actualText": null,
+              "text": "Der Schalter ist ab neun Uhr besetzt. | Textzeichen: <em> und & bleiben Text.",
+              "objects": [],
+              "anchor": "a6"
+            }
+          ],
+          "anchor": "a5"
+        },
+        {
+          "kind": "tag",
+          "id": "32 0 R",
+          "role": "/P",
+          "originalRole": "/P",
+          "language": "de-CH",
+          "attributes": {
+            "resolved": []
+          },
+          "box": [
+            0.08235,
+            0.26552,
+            0.33748,
+            0.28448
+          ],
+          "items": [
+            {
+              "kind": "content",
+              "id": "141 0 R#1",
+              "mcid": 0,
+              "box": [
+                0.08235,
+                0.26552,
+                0.33748,
+                0.28448
+              ],
+              "language": "de-CH",
+              "actualText": null,
+              "text": "Hinweis am Binsensteg 4",
+              "objects": [],
+              "anchor": "a8"
+            }
+          ],
+          "anchor": "a7"
+        },
+        {
+          "kind": "tag",
+          "id": "33 0 R",
+          "role": "/Link",
+          "originalRole": "/Link",
+          "language": "de-CH",
+          "attributes": {
+            "resolved": []
+          },
+          "box": [
+            0.07563,
+            0.35172,
+            0.24202,
+            0.37069
+          ],
+          "items": [
+            {
+              "kind": "content",
+              "id": "140 0 R#3",
+              "mcid": 2,
+              "box": [
+                0.07563,
+                0.35172,
+                0.24202,
+                0.37069
+              ],
+              "language": "de-CH",
+              "actualText": null,
+              "text": "Zu dieser Seite",
+              "objects": [],
+              "anchor": "a10"
+            },
+            {
+              "kind": "object",
+              "id": "34 0 R",
+              "box": [
+                0.07563,
+                0.35517,
+                0.26891,
+                0.37931
+              ],
+              "attributes": {
+                "/Subtype": "/Link",
+                "/StructParent": 11
+              },
+              "anchor": "a11"
+            }
+          ],
+          "anchor": "a9"
+        }
+      ],
+      "anchor": "a2"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "140 0 R#4",
+      "box": [
+        0.07563,
+        0.93966,
+        0.15328,
+        0.95862
+      ],
+      "attributes": {
+        "/Type": "/Pagination",
+        "/Subtype": "/Footer"
+      },
+      "text": "Blatt 4",
+      "objects": [],
+      "anchor": "a12"
+    }
+  ],
+  "unmarked": [],
+  "annotations": [
+    {
+      "id": "34 0 R",
+      "box": [
+        0.07563,
+        0.35517,
+        0.26891,
+        0.37931
+      ],
+      "attributes": {
+        "/Subtype": "/Link",
+        "/StructParent": 11
+      },
+      "anchor": "a13"
+    }
+  ],
+  "anchors": {
+    "a1": {
+      "quotes": [
+        "Die Binsensteg-Notiz"
+      ],
+      "box": null,
+      "object": null
+    },
+    "a2": {
+      "quotes": [
+        "/Document",
+        "de-CH"
+      ],
+      "box": null,
+      "object": "5 0 R"
+    },
+    "a3": {
+      "quotes": [
+        "/P",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.08276,
+        0.49714,
+        0.12069
+      ],
+      "object": "30 0 R"
+    },
+    "a4": {
+      "quotes": [
+        "Abholung am Nordtor",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.08276,
+        0.49714,
+        0.12069
+      ],
+      "object": "30 0 R"
+    },
+    "a5": {
+      "quotes": [
+        "/P",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.16034,
+        0.48605,
+        0.21034
+      ],
+      "object": "31 0 R"
+    },
+    "a6": {
+      "quotes": [
+        "Der Schalter ist ab neun Uhr besetzt. | Textzeichen: <em> und & bleiben Text.",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.16034,
+        0.48605,
+        0.21034
+      ],
+      "object": "31 0 R"
+    },
+    "a7": {
+      "quotes": [
+        "/P",
+        "de-CH"
+      ],
+      "box": [
+        0.08235,
+        0.26552,
+        0.33748,
+        0.28448
+      ],
+      "object": "32 0 R"
+    },
+    "a8": {
+      "quotes": [
+        "Hinweis am Binsensteg 4",
+        "de-CH"
+      ],
+      "box": [
+        0.08235,
+        0.26552,
+        0.33748,
+        0.28448
+      ],
+      "object": "32 0 R"
+    },
+    "a9": {
+      "quotes": [
+        "/Link",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.35172,
+        0.24202,
+        0.37069
+      ],
+      "object": "33 0 R"
+    },
+    "a10": {
+      "quotes": [
+        "Zu dieser Seite",
+        "de-CH"
+      ],
+      "box": [
+        0.07563,
+        0.35172,
+        0.24202,
+        0.37069
+      ],
+      "object": "33 0 R"
+    },
+    "a11": {
+      "quotes": [
+        "/Link"
+      ],
+      "box": [
+        0.07563,
+        0.35517,
+        0.26891,
+        0.37931
+      ],
+      "object": "33 0 R"
+    },
+    "a12": {
+      "quotes": [
+        "Blatt 4",
+        "/Pagination",
+        "/Footer"
+      ],
+      "box": [
+        0.07563,
+        0.93966,
+        0.15328,
+        0.95862
+      ],
+      "object": "140 0 R#4"
+    },
+    "a13": {
+      "quotes": [
+        "/Link"
+      ],
+      "box": [
+        0.07563,
+        0.35517,
+        0.26891,
+        0.37931
+      ],
+      "object": "34 0 R"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-078",
+  "picId": "pic-001",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<VerbatimExcerpt (-> BlockQuote)> \"Hand the timer to the caretaker at the gate before you leave.\"",
+  "reason": "The plain instruction under \"What to do today\" is wrongly tagged as VerbatimExcerpt (BlockQuote) instead of DeskInstruction (P).",
+  "confidence": "sure"
+}

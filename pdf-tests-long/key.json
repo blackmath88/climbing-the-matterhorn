@@ -1,0 +1,1495 @@
+[
+  {
+    "file": "167b175b8005.pdf",
+    "documentId": "doc-18",
+    "language": "it-CH",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "177b8a55e403.pdf",
+    "documentId": "doc-11",
+    "language": "fr-CH",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "13-001",
+        "page": 2,
+        "box": [
+          54,
+          515,
+          541,
+          683
+        ],
+        "where": "Le graphique d’évolution de la part modale du vélo est balisé comme P au lieu de Figure.",
+        "why": "Un objet graphique porteur de sens n’est pas encapsulé dans une balise Figure.",
+        "readerImpact": "Les personnes aveugles ne sont pas averties qu’un graphique statistique se trouve à cet endroit.",
+        "acceptAlso": [
+          "01-006",
+          "13-004"
+        ]
+      },
+      {
+        "condition": "09-005",
+        "page": 3,
+        "box": [
+          54,
+          684,
+          541,
+          697.5
+        ],
+        "where": "Dans la liste des mesures prioritaires, le premier point est placé directement comme P sous L sans balise LI.",
+        "why": "La structure de liste ne respecte pas la grammaire de la table 336 d’ISO 32000-1.",
+        "readerImpact": "Les lecteurs d’écran comptent mal les éléments de la liste et perturbent la navigation.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-002",
+        "page": 4,
+        "box": [
+          54,
+          751,
+          541,
+          768
+        ],
+        "where": "Le titre « 3. Stationnement vélos et intermodalité » utilise un tag personnalisé mappé de manière inappropriée vers P.",
+        "why": "Le type non standard SectionHeadingBad est mappé vers P dans le RoleMap au lieu d’un niveau de titre H2.",
+        "readerImpact": "Les lecteurs d’écran ne reconnaissent plus ce chapitre comme un titre de navigation.",
+        "acceptAlso": [
+          "14-001",
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-004",
+        "page": 5,
+        "box": [
+          54,
+          672.5,
+          541,
+          694.5
+        ],
+        "where": "L’annotation de remarque sur la consultation publique ne possède pas de clé Contents.",
+        "why": "L’annotation FreeText est dépourvue de texte alternatif dans Contents et dans l’élément Annot parent.",
+        "readerImpact": "Les utilisateurs de technologies d’assistance ne peuvent pas lire le contenu de cette note.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "07-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "La préférence DisplayDocTitle dans ViewerPreferences est explicitement réglée sur false.",
+        "why": "Le catalogue PDF demande au lecteur d’afficher le nom de fichier plutôt que le titre du document.",
+        "readerImpact": "La barre de titre de la fenêtre affiche un nom aléatoire au lieu de « Plan directeur de la mobilité douce ».",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "27e4d9645195.pdf",
+    "documentId": "doc-13",
+    "language": "en-GB",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "2820a47922a9.pdf",
+    "documentId": "doc-10",
+    "language": "fr-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "01-003",
+        "page": 2,
+        "box": [
+          54,
+          670.5,
+          541,
+          698.5
+        ],
+        "where": "Dans la présentation du festival d’ouverture, un bloc Artifact est imbriqué à l’intérieur d’un paragraphe balisé.",
+        "why": "Une séquence /Artifact BMC se trouve à l’intérieur d’une séquence de contenu balisé BDC.",
+        "readerImpact": "Les technologies d’assistance peuvent ignorer le paragraphe ou signaler une erreur de structure.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-002",
+        "page": 3,
+        "box": [
+          54,
+          458.3,
+          541,
+          480.3
+        ],
+        "where": "L’annotation de note pratique concernant la météo n’est pas imbriquée dans une balise Annot.",
+        "why": "L’annotation FreeText ne possède pas d’élément structurel Annot parent dans l’arbre de balises.",
+        "readerImpact": "Les personnes utilisant un lecteur d’écran ne rencontrent pas cet avis météo dans l’ordre de lecture.",
+        "acceptAlso": [
+          "28-001"
+        ]
+      },
+      {
+        "condition": "13-005",
+        "page": 4,
+        "box": [
+          54,
+          542,
+          541,
+          710
+        ],
+        "where": "Le graphique de fréquentation des lieux culturels utilise ActualText au lieu de Alt.",
+        "why": "L’élément Figure porte un attribut ActualText alors qu’une description alternative Alt est requise pour un graphique.",
+        "readerImpact": "Les lecteurs d’écran traitent la description comme du texte littéral plutôt que comme la description d’une illustration.",
+        "acceptAlso": [
+          "13-004"
+        ]
+      },
+      {
+        "condition": "14-007",
+        "page": 5,
+        "box": [
+          54,
+          751,
+          541,
+          768
+        ],
+        "where": "Le titre « 4. Accessibilité, billetterie et transports » utilise la balise générique H alors que le document emploie des titres numérotés H1–H3.",
+        "why": "Le document mélange des balises de titre génériques <H> et numérotées <H#>.",
+        "readerImpact": "La hiérarchie de navigation par titres devient incohérente dans les lecteurs d’écran.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "2d6bb242821f.pdf",
+    "documentId": "doc-03",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "01-002",
+        "page": 2,
+        "box": [
+          54,
+          455.1,
+          541,
+          483.1
+        ],
+        "where": "Im Kapitel zu den Verfahrensarten ist der wichtige Hinweis zur Einsprachefrist als Artefakt markiert.",
+        "why": "Der inhaltlich relevante Absatz über die 20-tägige Einsprachefrist liegt in einem Artifact-Block statt in einem Struktur-Tag.",
+        "readerImpact": "Screenreader überspringen die verbindliche Fristangabe vollständig.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-001",
+        "page": 3,
+        "box": [
+          54,
+          684,
+          541,
+          711
+        ],
+        "where": "Die nummerierte Schritt-für-Schritt-Liste zum Einreichen eines Baugesuchs besitzt kein ListNumbering-Attribut.",
+        "why": "Das L-Element einer geordneten Liste enthält kein List-Attribut mit ListNumbering Decimal.",
+        "readerImpact": "Assistive Technologien können nicht erkennen, dass die Reihenfolge der Einreichungsschritte verbindlich ist.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-001",
+        "page": 4,
+        "box": [
+          54,
+          677,
+          541,
+          692.5
+        ],
+        "where": "Die Zwischenüberschrift «4.1 Solaranlagen und Wärmepumpen» ist nicht als Überschrift ausgezeichnet.",
+        "why": "Der visuell hervorgehobene Abschnittstitel ist als P-Element statt als H3-Element getaggt.",
+        "readerImpact": "Beim Springen von Überschrift zu Überschrift wird der gesamte Abschnitt zu bewilligungsfreien Energieanlagen übersehen.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-003",
+        "page": 5,
+        "box": [
+          54,
+          686,
+          541,
+          698
+        ],
+        "where": "Die Tabellenüberschrift der Gebührentabelle ist als gewöhnlicher Absatz statt als Caption getaggt.",
+        "why": "Die Beschriftung steht als eigenständiges P-Element vor der Tabelle statt als Caption-Kind innerhalb des Table-Tags.",
+        "readerImpact": "Hilfsmittel ordnen den Titel nicht programmatisch der nachfolgenden Tabelle zu.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-012",
+        "page": 5,
+        "box": [
+          54,
+          330.6,
+          278.9,
+          343.1
+        ],
+        "where": "Der Link zum digitalen Baugesuchsportal am Dokumentende hat keinen Contents-Eintrag.",
+        "why": "Die Link-Annotation enthält keine alternative Beschreibung im Contents-Schlüssel.",
+        "readerImpact": "Nutzerinnen und Nutzer erhalten über die Linkliste des Screenreaders keine sprechende Beschreibung des Linkziels.",
+        "acceptAlso": [
+          "28-004"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "2feb4cb107ea.pdf",
+    "documentId": "doc-05",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "33f86ac47cb1.pdf",
+    "documentId": "doc-18",
+    "language": "it-CH",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "01-005",
+        "page": 3,
+        "box": [
+          54,
+          670.5,
+          541,
+          698.5
+        ],
+        "where": "Nel capitolo sulle scadenze il paragrafo sugli interessi di ritardo non è né taggato né marcato come Artifact.",
+        "why": "Gli operatori di testo si trovano fuori da qualsiasi blocco BDC/BMC nello stream di pagina.",
+        "readerImpact": "Gli screen reader possono saltare completamente l’informazione sul tasso di interesse.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-003",
+        "page": 4,
+        "box": [
+          54,
+          600.5,
+          541,
+          710
+        ],
+        "where": "L’elenco delle deduzioni fiscali principali è taggato come semplici paragrafi P invece di una lista L.",
+        "why": "Gli elementi puntati non sono strutturati con L, LI, Lbl e LBody.",
+        "readerImpact": "Lo screen reader non annuncia la presenza di un elenco né il numero di deduzioni.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "06-004",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Il campo dc:title nei metadati XMP riporta il segnaposto generico «Dokument1».",
+        "why": "dc:title non identifica in modo chiaro la guida alle imposte comunali.",
+        "readerImpact": "Nella barra della finestra e negli elenchi di ricerca il documento appare semplicemente come «Dokument1».",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Nel catalogo del documento manca la chiave /Lang per la lingua principale.",
+        "why": "La lingua naturale del contenuto di pagina non può essere determinata dal catalogo.",
+        "readerImpact": "Le tecnologie assistive non attivano automaticamente la pronuncia italiana.",
+        "acceptAlso": [
+          "11-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "3e03f0598902.pdf",
+    "documentId": "doc-04",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "457ff1485192.pdf",
+    "documentId": "doc-09",
+    "language": "de-CH",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "46f76648a3b6.pdf",
+    "documentId": "doc-12",
+    "language": "it-CH",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "16-001",
+        "page": 3,
+        "box": [
+          54,
+          697.5,
+          541,
+          711
+        ],
+        "where": "Alla lista numerata dei comportamenti in caso di allarme generale manca l’attributo ListNumbering.",
+        "why": "L’elemento L della lista ordinata non dichiara alcun attributo ListNumbering Decimal.",
+        "readerImpact": "Gli ausili tecnici non comunicano che le cinque azioni vanno eseguite in sequenza.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-007",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Nel dizionario MarkInfo del catalogo del documento la chiave Suspects è impostata su true.",
+        "why": "MarkInfo contiene /Suspects true, valore vietato in un file conforme a PDF/UA-1.",
+        "readerImpact": "I lettori di schermo possono trattare la struttura dei tag come inaffidabile e ignorarla.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "06-003",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Il flusso di metadati XMP del documento non contiene l’elemento dc:title.",
+        "why": "Manca la dichiarazione del titolo dc:title nei metadati XMP del catalogo.",
+        "readerImpact": "Le tecnologie assistive e i gestori di documenti non dispongono del titolo nei metadati XMP.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Nel catalogo del documento manca la dichiarazione della lingua naturale (/Lang).",
+        "why": "La lingua del testo nelle pagine non può essere determinata perché manca /Lang sul catalogo.",
+        "readerImpact": "Il sintetizzatore vocale utilizza la lingua di sistema invece dell’italiano svizzero.",
+        "acceptAlso": [
+          "11-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "52f820edcc30.pdf",
+    "documentId": "doc-07",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "5824d3ee3875.pdf",
+    "documentId": "doc-01",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "14-003",
+        "page": 2,
+        "box": [
+          54,
+          461.6,
+          541,
+          477.1
+        ],
+        "where": "In Traktandum 2 springt die Überschrift «Ausgangslage und Verkehrszählung» eine Ebene zu tief.",
+        "why": "Auf eine Überschrift der Ebene 2 folgt unmittelbar eine Überschrift der Ebene 4, wodurch Ebene 3 übersprungen wird.",
+        "readerImpact": "Nutzerinnen und Nutzer von Screenreadern verlieren beim Navigieren nach Überschriften die Orientierung über die Gliederungstiefe.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "15-003",
+        "page": 3,
+        "box": [
+          200.1,
+          455.3,
+          317,
+          475.5
+        ],
+        "where": "In der Präsenz- und Abstimmungstabelle fehlt in der zweiten Kopfzelle das Scope-Attribut.",
+        "why": "Die als TH ausgezeichnete Spaltenüberschrift besitzt weder ein Scope-Attribut noch explizite Headers-ID-Zuordnungen.",
+        "readerImpact": "Hilfsmittel können nicht zuverlässig bestimmen, ob die Kopfzelle für die Spalte oder die Zeile gilt.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-002",
+        "page": 4,
+        "box": [
+          323.1,
+          598.9,
+          327.5,
+          608.9
+        ],
+        "where": "Im Abschnitt zur Schulraumerweiterung Oberfeld ist das hochgestellte Fussnotenzeichen «²» nicht als Reference ausgezeichnet.",
+        "why": "Der Querverweis auf die Fussnote ist lediglich als allgemeines Span-Element statt als Reference-Tag im Strukturbaum enthalten.",
+        "readerImpact": "Screenreader erkennen das Zeichen nicht als Fussnotenverweis und bieten keinen direkten Sprung zur Anmerkung an.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "18-001",
+        "page": 5,
+        "box": [
+          54,
+          799,
+          541,
+          813
+        ],
+        "where": "Auf Seite 5 ist die laufende Kopfzeile als normaler Absatz statt als Paginierungs-Artefakt getaggt.",
+        "why": "Die wiederkehrende Seitenkopfzeile liegt als P-Element im Strukturbaum statt in einem Artifact-Block mit Subtype Header.",
+        "readerImpact": "Beim Vorlesen über den Seitenwechsel hinweg unterbricht der wiederholte Dokumenttitel mitten im laufenden Satz.",
+        "acceptAlso": [
+          "01-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "619dcf67e41f.pdf",
+    "documentId": "doc-09",
+    "language": "de-CH",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "14-002",
+        "page": 1,
+        "box": [
+          108,
+          714,
+          531,
+          750
+        ],
+        "where": "Die Hauptüberschrift auf Seite 1 beginnt mit H2 statt mit H1.",
+        "why": "Das Dokument verwendet nummerierte Überschriften, doch die erste Überschrift im Strukturbaum ist kein H1.",
+        "readerImpact": "Screenreader-Nutzende finden keine oberste Hauptüberschrift H1 zur Orientierung im Dokument.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-001",
+        "page": 4,
+        "box": [
+          54,
+          751,
+          541,
+          768
+        ],
+        "where": "Die Abschnittsüberschrift «3. Zuschlagskriterien und Gewichtung» verwendet den ungemappten Tag AmtTitelUnmapped.",
+        "why": "Der nicht standardisierte Strukturtyp AmtTitelUnmapped endet im RoleMap nicht auf einem Standardtyp nach ISO 32000-1.",
+        "readerImpact": "Assistive Technologien wissen nicht, welche Rolle dieses Element hat, und behandeln es nicht als Überschrift.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-004",
+        "page": 6,
+        "box": [
+          54,
+          654.1,
+          541,
+          674.3
+        ],
+        "where": "In der Terminplan-Tabelle liegen die Zellen der ersten Datenzeile direkt unter TBody ohne umschliessendes TR-Element.",
+        "why": "Die Tabellengrammatik verstösst gegen ISO 32000-1 Tabelle 337, da TH/TD nicht in einem TR eingeschlossen sind.",
+        "readerImpact": "Tabellennavigation im Screenreader gerät ausser Takt und liest Zeilen- und Spaltenkoordinaten falsch an.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-004",
+        "page": 3,
+        "box": [
+          54,
+          76.5,
+          541,
+          87.5
+        ],
+        "where": "Die zweite Fussnote im Kapitel Eignungskriterien verwendet dieselbe ID (fn-1) wie die erste Fussnote.",
+        "why": "Zwei verschiedene Note-Strukturelemente tragen einen nicht eindeutigen ID-Eintrag.",
+        "readerImpact": "Querverweise auf Fussnoten können nicht eindeutig der richtigen Anmerkung zugeordnet werden.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "7201bedd2d5e.pdf",
+    "documentId": "doc-17",
+    "language": "fr-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "799687fb2334.pdf",
+    "documentId": "doc-10",
+    "language": "fr-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "7dacee3b39bb.pdf",
+    "documentId": "doc-02",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "7e5c71761b00.pdf",
+    "documentId": "doc-13",
+    "language": "en-GB",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "09-006",
+        "page": 1,
+        "box": [
+          54,
+          639,
+          541,
+          652
+        ],
+        "where": "The first entry in the Table of Contents is placed inside a P tag directly under TOC instead of TOCI.",
+        "why": "The TOC structure violates ISO 32000-1 Table 333 by placing P directly under TOC.",
+        "readerImpact": "Screen readers may fail to recognise the contents list properly when jumping to chapters.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-001",
+        "page": 4,
+        "box": [
+          54,
+          722.5,
+          541,
+          738
+        ],
+        "where": "The subheading «3.1 Health insurance and local doctors» is tagged as a plain paragraph P instead of H3.",
+        "why": "Visually formatted heading text lacks a heading structure tag.",
+        "readerImpact": "Keyboard and screen-reader users navigating by headings skip straight past the health insurance section.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-009",
+        "page": 6,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "The page containing the Welcome Evening registration form has /Tabs set to /R instead of /S.",
+        "why": "A page with form annotations declares row-based tab order (/R) instead of structure order (/S).",
+        "readerImpact": "Tabbing through the form fields follows visual rows instead of the logical tag tree order.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-004",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "The document RoleMap remaps the standard structure type P to Span.",
+        "why": "A standard PDF structure type (/P) appears as a key in /RoleMap, which PDF/UA-1 strictly forbids.",
+        "readerImpact": "Assistive tools may treat every paragraph in the document as an inline span rather than a block paragraph.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "a28bc73ee36b.pdf",
+    "documentId": "doc-03",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "a69cd5fe37dd.pdf",
+    "documentId": "doc-14",
+    "language": "de-CH",
+    "pages": 7,
+    "mistakes": []
+  },
+  {
+    "file": "af59d1f687aa.pdf",
+    "documentId": "doc-04",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "15-002",
+        "page": 3,
+        "box": [
+          54,
+          674.3,
+          541,
+          694.5
+        ],
+        "where": "In der Ferien- und Feiertagstabelle ist die erste Spaltenüberschrift als Datenzelle TD statt als Kopfzelle TH getaggt.",
+        "why": "Die linke Spaltenüberschrift der Kopfzeile verwendet TD statt TH mit Scope Column.",
+        "readerImpact": "Nutzerinnen und Nutzer erhalten beim Navigieren in der ersten Spalte keine Spaltenüberschrift angesagt.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "01-005",
+        "page": 4,
+        "box": [
+          54,
+          466.1,
+          541,
+          507.5
+        ],
+        "where": "Im Kapitel zum Schulweg und zur Sicherheit ist der Absatz zum Pedibus weder getaggt noch als Artefakt markiert.",
+        "why": "Die Textoperatoren dieses Absatzes liegen ausserhalb jeder Marked-Content-Sequenz im Inhaltsstrom.",
+        "readerImpact": "Screenreader können den ungetaggten Text vollständig übergehen oder an falscher Stelle ausgeben.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-007",
+        "page": 5,
+        "box": [
+          54,
+          702.5,
+          541,
+          744
+        ],
+        "where": "Die italienischsprachige Elterninformation am Schluss des Hefts trägt kein Sprachattribut it-CH.",
+        "why": "Der italienische Absatz übernimmt die Dokumentsprache de-CH, weil das Lang-Attribut fehlt.",
+        "readerImpact": "Die Sprachausgabe liest den italienischen Text mit deutscher Phonetik vor.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-011",
+        "page": 5,
+        "box": [
+          54,
+          626.1,
+          270.3,
+          638.6
+        ],
+        "where": "Die Link-Annotation zum Elternportal am Ende des Hefts ist nicht in ein Link-Strukturelement eingebettet.",
+        "why": "Die Annotation besitzt kein OBJR-Verweisobjekt innerhalb eines Link-Tags im Strukturbaum.",
+        "readerImpact": "Tastatur- und Screenreader-Nutzende finden den Link nicht im logischen Strukturbaum.",
+        "acceptAlso": [
+          "28-001"
+        ]
+      },
+      {
+        "condition": "19-001",
+        "page": 2,
+        "box": [
+          54,
+          76.5,
+          541,
+          87.5
+        ],
+        "where": "Die Fussnote zu den Blockzeiten ist als normaler Absatz P statt als Note getaggt.",
+        "why": "Der Fussnotentext am Seitenende trägt keinen Note-Tag und keine zugehörige ID.",
+        "readerImpact": "Assistive Technologien erkennen den Text nicht als Fussnote, sondern lesen ihn wie normalen Fliesstext.",
+        "acceptAlso": [
+          "01-006",
+          "19-003"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "c1c623b37deb.pdf",
+    "documentId": "doc-11",
+    "language": "fr-CH",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "c3fd88321673.pdf",
+    "documentId": "doc-05",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "01-006",
+        "page": 2,
+        "box": [
+          54,
+          384.8,
+          200.1,
+          405
+        ],
+        "where": "In der Abfahrtstabelle der Linie 1 trägt die erste Spaltenüberschrift «Haltestelle» das unpassende Attribut Scope Row statt Scope Column.",
+        "why": "Das Tabellen-Kopfzellenattribut widerspricht der semantischen Rolle der Zelle als Spaltenüberschrift.",
+        "readerImpact": "Screenreader verknüpfen die Kopfzelle fälschlich mit den Zellen derselben Zeile statt mit der Spalte darunter.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-001",
+        "page": 4,
+        "box": [
+          54,
+          640.6,
+          239.1,
+          660.8
+        ],
+        "where": "In der Tarifzonen- und Billetpreistabelle ist die erste Zeilenüberschrift «Einzelbillett 1 Zone» als TD statt als TH ausgezeichnet.",
+        "why": "Eine semantische Zeilenkopfzeile ist als normale Datenzelle TD ohne Scope Row getaggt.",
+        "readerImpact": "Beim Durchgehen der Preise für Halbtax und Kinder fehlt der Bezug zur jeweiligen Billettart.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "18-002",
+        "page": 5,
+        "box": [
+          54,
+          32,
+          541,
+          46
+        ],
+        "where": "Auf Seite 5 ist die Fusszeile zwar als Artifact markiert, aber ohne Subtype Footer klassifiziert.",
+        "why": "Der Artifact-Operator der laufenden Fusszeile enthält weder Type Pagination noch Subtype Footer.",
+        "readerImpact": "Hilfsmittel können die Fusszeile auf Wunsch nicht gezielt als Seitenfuss oder Seitenzahl abfragen.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "07-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "In den ViewerPreferences des Dokumentkatalogs fehlt der Eintrag DisplayDocTitle.",
+        "why": "Der Katalog weist den PDF-Viewer nicht an, den Dokumenttitel statt des Dateinamens in der Titelleiste anzuzeigen.",
+        "readerImpact": "Nutzerinnen und Nutzer sehen in der Fensterleiste nur den kryptischen Dateinamen statt «Stadtbus Talbruck – Fahrplan 2027».",
+        "acceptAlso": []
+      },
+      {
+        "condition": "31-028",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "In der eingebetteten Schrift NoticeLab-Regular verweist der ToUnicode-Eintrag für den Buchstaben «ü» auf den Unicode-Wert U+0000.",
+        "why": "Mindestens ein Eintrag in der ToUnicode-CMap der verwendeten Schrift ist auf den unzulässigen Nullwert 0000 gesetzt.",
+        "readerImpact": "Beim Vorlesen, Suchen oder Kopieren verschwindet der Buchstabe «ü» aus Wörtern wie «Mühlbach» oder «gültig».",
+        "acceptAlso": [
+          "10-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ccb83504500c.pdf",
+    "documentId": "doc-08",
+    "language": "de-CH",
+    "pages": 11,
+    "mistakes": []
+  },
+  {
+    "file": "d50aae78de15.pdf",
+    "documentId": "doc-08",
+    "language": "de-CH",
+    "pages": 11,
+    "mistakes": [
+      {
+        "condition": "13-004",
+        "page": 4,
+        "box": [
+          54,
+          521.5,
+          541,
+          696.5
+        ],
+        "where": "Dem Liniendiagramm zur Bevölkerungsentwicklung 2020–2026 fehlt das Alt-Attribut.",
+        "why": "Das Figure-Strukturelement besitzt weder Alternativ- noch Ersatztext.",
+        "readerImpact": "Blinde Leserinnen und Leser erhalten keine Information über das dargestellte Bevölkerungswachstum.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-001",
+        "page": 4,
+        "box": [
+          54,
+          392.2,
+          541,
+          495
+        ],
+        "where": "Im Kapitel «Bevölkerungsentwicklung und Wohnungsmarkt» sind die beiden Spalten im Strukturbaum vertauscht.",
+        "why": "Die rechte Spalte steht im Strukturbaum vor der linken und widerspricht der logischen Lesereihenfolge.",
+        "readerImpact": "Screenreader lesen zuerst den Ausblick zum Wohnungsbau und erst danach die zugehörigen Bevölkerungszahlen.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-003",
+        "page": 10,
+        "box": [
+          239.1,
+          660.8,
+          307.2,
+          681
+        ],
+        "where": "In der Personalstatistik nach Departementen fehlt bei der zweiten Spaltenüberschrift das Scope-Attribut.",
+        "why": "Die TH-Zelle «Vollzeitstellen 2025» enthält weder ein Scope-Attribut noch Headers-ID-Referenzen.",
+        "readerImpact": "Hilfsmittel können die Zuordnung der Spaltenüberschrift nicht eindeutig bestimmen.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-003",
+        "page": 5,
+        "box": [
+          54,
+          76.5,
+          541,
+          87.5
+        ],
+        "where": "Der zweiten Fussnote im Kapitel Finanzen fehlt der verpflichtende ID-Eintrag am Note-Tag.",
+        "why": "Das Note-Strukturelement besitzt kein ID-Attribut.",
+        "readerImpact": "Verweise und Hilfsmittel können die Fussnote nicht eindeutig referenzieren.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "06-004",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Der Metadaten-Titel dc:title enthält lediglich einen technischen Dateinamen statt des Dokumenttitels.",
+        "why": "dc:title lautet «Export_2026_final_v3.pdf» und identifiziert den Geschäftsbericht 2026 nicht eindeutig.",
+        "readerImpact": "Nutzerinnen und Nutzer erkennen im Fenstertitel oder in Suchlisten nicht, um welches Dokument es sich handelt.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "31-029",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "In der ToUnicode-CMap der Hauptschrift ist der Buchstabe «ö» auf den unzulässigen Wert U+FEFF abgebildet.",
+        "why": "Ein Eintrag der ToUnicode-Tabelle verwendet das Byte-Order-Mark U+FEFF statt des korrekten Unicode-Zeichens.",
+        "readerImpact": "Textextraktion und Screenreader verlieren oder verfälschen jedes Wort mit «ö» wie «Bevölkerung» oder «Förderung».",
+        "acceptAlso": [
+          "10-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "d8ef09ffb82f.pdf",
+    "documentId": "doc-15",
+    "language": "de-CH",
+    "pages": 6,
+    "mistakes": [
+      {
+        "condition": "15-002",
+        "page": 2,
+        "box": [
+          54,
+          660.8,
+          541,
+          681
+        ],
+        "where": "In der Kennzahlentabelle 2022–2026 ist die erste Spaltenüberschrift als TD statt als TH ausgezeichnet.",
+        "why": "Die Spaltenkopfzeile in Spalte 1 trägt ein TD-Tag statt TH mit Scope Column.",
+        "readerImpact": "Beim Navigieren in der ersten Tabellenspalte fehlt die Spaltenüberschrift.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-005",
+        "page": 3,
+        "box": [
+          54,
+          526.5,
+          541,
+          696.5
+        ],
+        "where": "Das Balkendiagramm zu den Sozialhilfefällen nach Haushaltstyp verwendet ActualText statt Alt.",
+        "why": "Ein Figure-Element mit beschreibendem Grafiktext trägt ActualText anstelle von Alt.",
+        "readerImpact": "Assistive Technologien behandeln die Bildbeschreibung als wörtliche Zeichenfolge statt als Bildalternative.",
+        "acceptAlso": [
+          "13-004"
+        ]
+      },
+      {
+        "condition": "01-002",
+        "page": 4,
+        "box": [
+          54,
+          702.5,
+          541,
+          744
+        ],
+        "where": "Im Kapitel Arbeitsintegration ist der zentrale Absatz zur Vermittlungsquote fälschlich als Artifact markiert.",
+        "why": "Realer inhaltlicher Fliesstext wurde in einen Artifact-Block statt in ein Struktur-Tag gesetzt.",
+        "readerImpact": "Screenreader lassen die Ergebnisse der beruflichen Integrationsprogramme aus.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "06-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Im XMP-Metadatenstrom fehlt der Eintrag pdfuaid:part.",
+        "why": "Die XMP-Metadaten des Katalogs enthalten keine PDF/UA-Kennung.",
+        "readerImpact": "Prüf- und Lesesoftware erkennt das Dokument nicht als PDF/UA-konform.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "def461397bb2.pdf",
+    "documentId": "doc-16",
+    "language": "de-CH",
+    "pages": 10,
+    "mistakes": [
+      {
+        "condition": "01-001",
+        "page": 1,
+        "box": [
+          54,
+          702,
+          541,
+          776
+        ],
+        "where": "Auf Seite 1 ist die dekorative Hintergrundfläche des Titelbanners als P-Tag statt als Artifact ausgezeichnet.",
+        "why": "Rein visuelle Layout-Elemente sind als realer Inhalt im Strukturbaum getaggt.",
+        "readerImpact": "Screenreader melden ein inhaltsleeres Absatz-Element vor dem Dokumenttitel.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-003",
+        "page": 3,
+        "box": [
+          54,
+          505,
+          541,
+          517
+        ],
+        "where": "Die Bildunterschrift zum Liniendiagramm des CO2-Absenkpfads ist als P statt als Caption getaggt.",
+        "why": "Die Abbildungslegende trägt kein Caption-Strukturelement.",
+        "readerImpact": "Screenreader ordnen die Legende nicht semantisch als Beschriftung der Grafik zu.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "14-003",
+        "page": 4,
+        "box": [
+          54,
+          722.5,
+          541,
+          738
+        ],
+        "where": "Im Kapitel 3 überspringt die Unterüberschrift «3.1 Fernwärme und Wärmepumpen» eine Gliederungsebene.",
+        "why": "Auf H2 folgt unmittelbar H4 ohne dazwischenliegendes H3.",
+        "readerImpact": "Beim Navigieren nach Überschriften entsteht eine irreführende Lücke in der Dokumenthierarchie.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-004",
+        "page": 6,
+        "box": [
+          54,
+          654.1,
+          541,
+          674.3
+        ],
+        "where": "In der Massnahmen-Tabelle im Kapitel 5 fehlen in der ersten Datenzeile die umschliessenden TR-Tags.",
+        "why": "Die Zellen liegen direkt unter TBody und verletzen ISO 32000-1 Tabelle 337.",
+        "readerImpact": "Assistive Technologien können die erste Zeile nicht korrekt als Tabellenzeile erkennen.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "18-001",
+        "page": 8,
+        "box": [
+          54,
+          799,
+          541,
+          813
+        ],
+        "where": "Auf Seite 8 ist die laufende Seitenkopfzeile als realer Absatz P statt als Paginierungs-Artefakt getaggt.",
+        "why": "Die wiederholte Kopfzeile erscheint im normalen Lesefluss des Strukturbaums.",
+        "readerImpact": "Beim Vorlesen über den Seitenumbruch unterbricht der Dokumenttitel den laufenden Abschnitt.",
+        "acceptAlso": [
+          "01-001"
+        ]
+      },
+      {
+        "condition": "31-028",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "In der ToUnicode-CMap der Schrift NoticeLab-Regular verweist das Zeichen «ä» auf den Nullwert U+0000.",
+        "why": "Ein Eintrag der ToUnicode-CMap besitzt den unzulässigen Unicode-Wert 0.",
+        "readerImpact": "Wörter wie «Wärme», «Gebäude» oder «Massnahmenpläne» verlieren beim Vorlesen und Kopieren das «ä».",
+        "acceptAlso": [
+          "10-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "dfbbbcfd0f69.pdf",
+    "documentId": "doc-07",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "01-001",
+        "page": 1,
+        "box": [
+          54,
+          702,
+          541,
+          776
+        ],
+        "where": "Auf Seite 1 ist der dekorative Hintergrundbalken des Titelkopfs als reales Absatz-Element P getaggt.",
+        "why": "Rein dekorative Rechtecke und Trennlinien sind als realer Inhalt statt als Artifact ausgezeichnet.",
+        "readerImpact": "Screenreader melden ein leeres oder irrelevantes Strukturelement vor dem eigentlichen Dokumenttitel.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "04-001",
+        "page": 4,
+        "box": [
+          54,
+          679,
+          541,
+          693.5
+        ],
+        "where": "Bei den Annahmestatus-Hinweisen für Sonderabfälle wird der Status «Annahme nur mit Termin» allein über das orange Farbsymbol vermittelt.",
+        "why": "Die farbliche Markierung besitzt kein ActualText-Attribut und keinen sprachlichen Statuszusatz.",
+        "readerImpact": "Farbsehbehinderte oder blinde Personen erfahren nicht, für welche Abfallart eine Voranmeldung nötig ist.",
+        "acceptAlso": [
+          "01-002"
+        ]
+      },
+      {
+        "condition": "16-003",
+        "page": 4,
+        "box": [
+          54,
+          590.5,
+          541,
+          673
+        ],
+        "where": "Die Aufzählung der Wertstoffe für die Sammelstelle Werkhof besteht aus einzelnen P-Absätzen statt aus einer Liste L.",
+        "why": "Visuell mit Aufzählungspunkten formatierte Einträge sind nicht als L/LI/Lbl/LBody strukturiert.",
+        "readerImpact": "Screenreader nennen weder die Anzahl der Wertstoffarten noch erlauben sie die Listennavigation.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-001",
+        "page": 5,
+        "box": [
+          54,
+          526.5,
+          541,
+          696.5
+        ],
+        "where": "Das Balkendiagramm zur Recyclingquote der Stadt Talbruck ist als P statt als Figure getaggt.",
+        "why": "Die Vektorgrafik mit den Sammelquoten liegt in einem Absatz-Element statt in einem Figure-Tag mit Alternativtext.",
+        "readerImpact": "Assistive Technologien erkennen die Grafik nicht als Abbildung und können keinen strukturierten Bildtext vorlesen.",
+        "acceptAlso": [
+          "01-006",
+          "13-004"
+        ]
+      },
+      {
+        "condition": "18-002",
+        "page": 4,
+        "box": [
+          54,
+          799,
+          541,
+          813
+        ],
+        "where": "Auf Seite 4 ist die laufende Kopfzeile als Artifact ohne Subtype Header markiert.",
+        "why": "Der Artifact-Operator der Kopfzeile enthält keine Klassifizierung als Pagination Header.",
+        "readerImpact": "Programme können die Kopfzeile nicht gezielt als Seitenkopf identifizieren.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "e069d67993cd.pdf",
+    "documentId": "doc-06",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "28-008",
+        "page": 3,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Auf der Formularseite mit den Angaben zum Haushalt fehlt der Tabs-Eintrag im Seitenverzeichnis.",
+        "why": "Eine Seite mit interaktiven Formular-Annotationen definiert keinen /Tabs-Schlüssel mit dem Wert /S.",
+        "readerImpact": "Die Tabulator-Reihenfolge beim Ausfüllen mit der Tastatur kann von der logischen Strukturreihenfolge abweichen.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-005",
+        "page": 4,
+        "box": [
+          219,
+          659,
+          541,
+          677
+        ],
+        "where": "Im Abschnitt «Angaben zur Wohnung» fehlt beim Formularfeld «Monatliche Nettomiete (CHF)» der Tooltip (/TU).",
+        "why": "Das Widget besitzt weder ein TU-Attribut noch ein Alt-Attribut am Form-Element.",
+        "readerImpact": "Screenreader-Nutzende erfahren beim Fokussieren des Felds nicht, dass die Nettomiete ohne Nebenkosten gemeint ist.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-010",
+        "page": 5,
+        "box": [
+          219,
+          678.5,
+          233,
+          692.5
+        ],
+        "where": "Das Kontrollkästchen «Bestätigung Richtigkeit der Angaben» liegt ausserhalb eines Form-Strukturelements.",
+        "why": "Die Widget-Annotation ist nicht über ein OBJR-Objekt in ein Form-Tag eingebunden.",
+        "readerImpact": "Das Pflichtfeld erscheint nicht an der erwarteten Stelle im Strukturbaum der Assistenzsoftware.",
+        "acceptAlso": [
+          "28-001"
+        ]
+      },
+      {
+        "condition": "06-002",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Im XMP-Metadatenstrom des Dokuments fehlt die PDF/UA-Kennung (pdfuaid:part).",
+        "why": "Der XMP-Metadatenblock deklariert keine Konformitätskennung für PDF/UA-1.",
+        "readerImpact": "Prüfprogramme und Assistenzsysteme erkennen das Dokument nicht als PDF/UA-konform.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "e260be355ca5.pdf",
+    "documentId": "doc-02",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "04-001",
+        "page": 2,
+        "box": [
+          54,
+          657,
+          541,
+          671.5
+        ],
+        "where": "In der Kennzahlen-Ampel auf Seite 2 wird der Status «Erfüllt» der Eigenkapitalquote allein über das grüne Farbfeld vermittelt.",
+        "why": "Das farbige Statusquadrat ist als Artefakt markiert und besitzt keinen semantischen Ersatztext für die über Farbe kodierte Aussage.",
+        "readerImpact": "Blinde oder farbsehbehinderte Leserinnen und Leser erfahren nicht, ob das finanzpolitische Ziel eingehalten ist.",
+        "acceptAlso": [
+          "01-002"
+        ]
+      },
+      {
+        "condition": "13-004",
+        "page": 3,
+        "box": [
+          54,
+          412.1,
+          541,
+          587.1
+        ],
+        "where": "Dem Balkendiagramm zu den Nettoinvestitionen nach Departementen fehlt der Alternativtext.",
+        "why": "Das Figure-Strukturelement besitzt weder ein Alt- noch ein ActualText-Attribut.",
+        "readerImpact": "Screenreader können die dargestellten Investitionssummen der Departemente nicht wiedergeben.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-007",
+        "page": 4,
+        "box": [
+          54,
+          337.4,
+          541,
+          392.4
+        ],
+        "where": "Die französischsprachige Zusammenfassung («Synthèse financière») ist nicht mit der Sprache fr-CH ausgezeichnet.",
+        "why": "Der französische Absatz erbt die Dokumentsprache de-CH, weil kein passendes Lang-Attribut gesetzt ist.",
+        "readerImpact": "Sprachausgaben lesen den französischen Text mit deutscher Aussprache vor, was ihn schwer verständlich macht.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-001",
+        "page": 4,
+        "box": [
+          54,
+          117.8,
+          541,
+          233.4
+        ],
+        "where": "Im zweispaltigen Abschnitt «Risikoanalyse und Sensitivitäten» steht im Strukturbaum die rechte Spalte vor der linken.",
+        "why": "Die logische Lesereihenfolge der Struktur-Tags kehrt die visuelle Spaltenabfolge von links nach rechts um.",
+        "readerImpact": "Nutzerinnen und Nutzer von Hilfsmitteln hören zuerst die Massnahmen und erst danach die zugehörige Risikoausgangslage.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-005",
+        "page": 5,
+        "box": [
+          219,
+          555,
+          541,
+          573
+        ],
+        "where": "Im Rückmeldeformular zur Budgetvernehmlassung fehlt beim Feld «E-Mail-Adresse» der Tooltip (/TU).",
+        "why": "Die Widget-Annotation besitzt weder einen TU-Eintrag noch ein Alt-Attribut am umschliessenden Form-Element.",
+        "readerImpact": "Beim Anspringen des Eingabefelds mit der Tastatur sagt der Screenreader nicht an, welche Eingabe erwartet wird.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "e7f711701e19.pdf",
+    "documentId": "doc-15",
+    "language": "de-CH",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "e80043f3de2a.pdf",
+    "documentId": "doc-16",
+    "language": "de-CH",
+    "pages": 10,
+    "mistakes": []
+  },
+  {
+    "file": "ee5a5fefab4f.pdf",
+    "documentId": "doc-17",
+    "language": "fr-CH",
+    "pages": 5,
+    "mistakes": [
+      {
+        "condition": "28-008",
+        "page": 4,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "Sur la page contenant les champs du propriétaire, l’entrée /Tabs est manquante.",
+        "why": "Une page comportant des annotations de formulaire n’indique pas /Tabs /S.",
+        "readerImpact": "La navigation au clavier entre les champs peut ne pas suivre l’ordre logique du document.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-010",
+        "page": 5,
+        "box": [
+          219,
+          615.5,
+          233,
+          629.5
+        ],
+        "where": "La case à cocher « Confirmation de dépôt avant travaux » n’est pas imbriquée dans une balise Form.",
+        "why": "L’annotation Widget n’est liée à aucun élément structurel Form via OBJR.",
+        "readerImpact": "La case obligatoire n’apparaît pas à sa place dans l’arbre de balises.",
+        "acceptAlso": [
+          "28-001"
+        ]
+      },
+      {
+        "condition": "28-012",
+        "page": 5,
+        "box": [
+          54,
+          572.5,
+          297.6,
+          585
+        ],
+        "where": "Le lien vers le règlement du Fonds communal de l’énergie ne contient pas de description dans Contents.",
+        "why": "L’annotation Link est dépourvue de l’entrée Contents.",
+        "readerImpact": "Les lecteurs d’écran n’annoncent pas de texte alternatif décrivant la destination du lien.",
+        "acceptAlso": [
+          "28-004"
+        ]
+      },
+      {
+        "condition": "07-001",
+        "page": 1,
+        "box": [
+          0,
+          0,
+          595,
+          842
+        ],
+        "where": "La clé DisplayDocTitle est absente du dictionnaire ViewerPreferences du catalogue.",
+        "why": "Le document ne demande pas au lecteur PDF d’afficher le titre du document dans la barre de fenêtre.",
+        "readerImpact": "Les utilisateurs voient un nom de fichier aléatoire au lieu du titre du formulaire.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "f3f30cd52f05.pdf",
+    "documentId": "doc-12",
+    "language": "it-CH",
+    "pages": 6,
+    "mistakes": []
+  },
+  {
+    "file": "f74e9fd7b3a2.pdf",
+    "documentId": "doc-14",
+    "language": "de-CH",
+    "pages": 7,
+    "mistakes": [
+      {
+        "condition": "09-002",
+        "page": 6,
+        "box": [
+          54,
+          706.3,
+          541,
+          726.5
+        ],
+        "where": "Im Kapitel Gebühren ist die Anschlusstabelle semantisch unzulässig innerhalb der Überschrift H2 verschachtelt.",
+        "why": "Das Table-Element ist im Strukturbaum ein Kind des vorhergehenden H2-Elements statt ein Geschwisterelement.",
+        "readerImpact": "Screenreader behandeln die gesamte Gebührentabelle als Bestandteil der Kapitelüberschrift.",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-001",
+        "page": 6,
+        "box": [
+          54,
+          514,
+          190.4,
+          534.2
+        ],
+        "where": "In der Tabelle der Wasserzähler-Grundgebühren ist die erste Zeilenüberschrift «Zähler DN 20» als TD statt TH getaggt.",
+        "why": "Die Zeilenkopfzeile der ersten Datenzeile besitzt weder das Tag TH noch Scope Row.",
+        "readerImpact": "Nutzerinnen und Nutzer verlieren beim Abfragen der Jahresgebühr den Bezug zur Zählergrösse.",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-001",
+        "page": 2,
+        "box": [
+          54,
+          76.5,
+          541,
+          98
+        ],
+        "where": "Die erste Fussnote zur Trinkwasserverordnung ist als Absatz P statt als Note ausgezeichnet.",
+        "why": "Der Fussnotentext im Abschnitt Qualitätssicherung verwendet kein Note-Strukturelement.",
+        "readerImpact": "Hilfsmittel unterscheiden die rechtliche Fussnote nicht vom laufenden Gesetzestext.",
+        "acceptAlso": [
+          "01-006",
+          "19-003"
+        ]
+      },
+      {
+        "condition": "19-003",
+        "page": 7,
+        "box": [
+          54,
+          76.5,
+          541,
+          87.5
+        ],
+        "where": "Der zweiten Fussnote zu den Übergangsbestimmungen fehlt der ID-Eintrag am Note-Tag.",
+        "why": "Das Note-Element besitzt keinen verpflichtenden /ID-Schlüssel.",
+        "readerImpact": "Programmatische Verweise zwischen Fussnotenzeichen und Anmerkungstext können nicht aufgelöst werden.",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "f88b61008ef5.pdf",
+    "documentId": "doc-06",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  },
+  {
+    "file": "fba7c63b0ea0.pdf",
+    "documentId": "doc-01",
+    "language": "de-CH",
+    "pages": 5,
+    "mistakes": []
+  }
+]

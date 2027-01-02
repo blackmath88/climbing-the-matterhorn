@@ -1,0 +1,9 @@
+{
+  "fileId": "f-023",
+  "picId": "pic-037",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<DeskInstruction (-> P)> \"\\\"Le relevé annuel doit être transmis...\\\"\"",
+  "reason": "The verbatim regulation quote is tagged as DeskInstruction (mapped to P) instead of VerbatimExcerpt (mapped to BlockQuote).",
+  "confidence": "sure"
+}

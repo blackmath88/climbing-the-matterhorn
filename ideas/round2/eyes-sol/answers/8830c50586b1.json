@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "content_artifact",
+  "place": "The pool desk does not accept cash",
+  "confidence": "sure",
+  "reason": "The no-cash payment rule is exposed as a layout artifact rather than included in the reading tree."
+}

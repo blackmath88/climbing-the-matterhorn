@@ -1,0 +1,9 @@
+{
+  "fileId": "f-132",
+  "picId": "pic-060",
+  "verdict": "wrong",
+  "condition": "actualtext-used-instead-of-alt",
+  "place": "<Figure ActualText=\"Depuis le bas, longez la première barrière...\">",
+  "reason": "A descriptive explanation of a barrier diagram is placed in ActualText instead of Alt.",
+  "confidence": "sure"
+}

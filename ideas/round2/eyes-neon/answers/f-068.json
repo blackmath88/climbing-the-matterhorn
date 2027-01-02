@@ -1,0 +1,9 @@
+{
+  "fileId": "f-068",
+  "picId": "pic-044",
+  "verdict": "wrong",
+  "condition": "artifact-tagged-as-real-content",
+  "place": "<P> \"•  •  •\"",
+  "reason": "The purely decorative three-dot section divider is tagged as a paragraph (<P>) instead of a Layout artifact.",
+  "confidence": "sure"
+}

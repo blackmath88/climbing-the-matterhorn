@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reading_order",
+  "place": "Après le retrait sidebar",
+  "confidence": "sure",
+  "reason": "The after-collection advice is exposed before the instructions for obtaining the badge."
+}

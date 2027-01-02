@@ -1,0 +1,9 @@
+{
+  "fileId": "f-112",
+  "picId": "pic-042",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Span> \"[A]\"",
+  "reason": "The citation marker [A] is tagged as a generic <Span> instead of <Reference>.",
+  "confidence": "sure"
+}

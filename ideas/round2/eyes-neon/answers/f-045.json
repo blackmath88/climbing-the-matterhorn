@@ -1,0 +1,9 @@
+{
+  "fileId": "f-045",
+  "picId": "pic-065",
+  "verdict": "wrong",
+  "condition": "artifact-tagged-as-real-content",
+  "place": "<P> \"Collecte | 1\"",
+  "reason": "The running pagination footer \"Collecte | 1\" is tagged as real content (<P>) instead of a Pagination/Footer artifact.",
+  "confidence": "sure"
+}

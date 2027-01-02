@@ -1,0 +1,9 @@
+{
+  "fileId": "f-026",
+  "picId": "pic-070",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<P> \"Figure 1 : profil de la rampe côté cour\"",
+  "reason": "The figure caption is tagged as a plain <P> instead of <Caption>.",
+  "confidence": "sure"
+}

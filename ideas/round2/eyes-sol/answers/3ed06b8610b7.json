@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "caption_role",
+  "place": "Figure 1 line beneath the ramp diagram",
+  "confidence": "sure",
+  "reason": "The explicitly numbered figure caption is exposed as an ordinary paragraph."
+}

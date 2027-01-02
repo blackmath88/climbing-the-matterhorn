@@ -1,0 +1,9 @@
+{
+  "fileId": "f-017",
+  "picId": "pic-033",
+  "verdict": "wrong",
+  "condition": "inaccurate-alt-text",
+  "place": "<Div> containing <Figure Alt=\"Horizontal line.\"> and <Figure Alt=\"Open angle.\">",
+  "reason": "The single right-pointing arrow diagram is split into two figures with meaningless geometric alt text instead of one arrow figure.",
+  "confidence": "sure"
+}

@@ -1,0 +1,1008 @@
+{
+  "seed": "matterhorn-checks/2027-01-01/v1",
+  "groups": {
+    "tuning": {
+      "files": 66,
+      "correctFiles": 33,
+      "correctFilesWithAlarm": 0,
+      "perCondition": {
+        "01-001": {
+          "planted": 2,
+          "finds": 1,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 1
+        },
+        "01-002": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "01-006": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "02-002": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "04-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "06-004": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "09-001": {
+          "planted": 3,
+          "finds": 1,
+          "misses": 2,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 2
+        },
+        "09-002": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "09-003": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "11-007": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-002": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-003": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-005": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-006": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "13-008": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "14-001": {
+          "planted": 2,
+          "finds": 0,
+          "misses": 2,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 66,
+          "plantedAbstentions": 2
+        },
+        "15-001": {
+          "planted": 2,
+          "finds": 2,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 0
+        },
+        "15-002": {
+          "planted": 2,
+          "finds": 2,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 0
+        },
+        "15-004": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "16-003": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "17-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "18-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "19-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "19-002": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "24-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        },
+        "28-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 65,
+          "plantedAbstentions": 0
+        }
+      }
+    },
+    "heldOut": {
+      "files": 64,
+      "correctFiles": 32,
+      "correctFilesWithAlarm": 0,
+      "perCondition": {
+        "01-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "01-002": {
+          "planted": 2,
+          "finds": 0,
+          "misses": 2,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 2
+        },
+        "01-006": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "02-002": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "04-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "06-004": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 63,
+          "plantedAbstentions": 0
+        },
+        "09-001": {
+          "planted": 3,
+          "finds": 0,
+          "misses": 3,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 3
+        },
+        "09-002": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "09-003": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "11-007": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "13-001": {
+          "planted": 2,
+          "finds": 0,
+          "misses": 2,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 2
+        },
+        "13-002": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "13-003": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "13-005": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "13-006": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 63,
+          "plantedAbstentions": 0
+        },
+        "13-008": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "14-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "15-001": {
+          "planted": 1,
+          "finds": 1,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 63,
+          "plantedAbstentions": 0
+        },
+        "15-002": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "15-004": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "16-003": {
+          "planted": 2,
+          "finds": 0,
+          "misses": 2,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 2
+        },
+        "17-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "18-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "19-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "19-002": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "24-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        },
+        "28-001": {
+          "planted": 1,
+          "finds": 0,
+          "misses": 1,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 64,
+          "plantedAbstentions": 1
+        }
+      }
+    },
+    "controls": {
+      "files": 11,
+      "correctFiles": 11,
+      "correctFilesWithAlarm": 0,
+      "perCondition": {
+        "01-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "01-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "01-006": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "02-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "04-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "06-004": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "09-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "09-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "09-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "11-007": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-005": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-006": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "13-008": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "14-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "15-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "15-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "15-004": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "16-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "17-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "18-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "19-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "19-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "24-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        },
+        "28-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 11,
+          "plantedAbstentions": 0
+        }
+      }
+    },
+    "independent": {
+      "files": 32,
+      "correctFiles": 32,
+      "correctFilesWithAlarm": 0,
+      "perCondition": {
+        "01-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "01-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "01-006": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "02-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "04-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "06-004": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "09-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "09-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "09-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "11-007": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-005": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-006": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "13-008": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "14-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "15-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "15-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "15-004": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "16-003": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "17-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "18-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "19-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "19-002": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "24-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        },
+        "28-001": {
+          "planted": 0,
+          "finds": 0,
+          "misses": 0,
+          "alarms": 0,
+          "offTarget": 0,
+          "abstentions": 32,
+          "plantedAbstentions": 0
+        }
+      }
+    }
+  },
+  "failures": [],
+  "alarmDetails": [],
+  "offTargetDetails": []
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-044",
+  "picId": "pic-041",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<TBody><TR><TD> \"Main hall\"",
+  "reason": "The row header \"Main hall\" is tagged as <TD> instead of <TH Scope=Row> like the other room names.",
+  "confidence": "sure"
+}

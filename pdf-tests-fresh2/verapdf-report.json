@@ -1,0 +1,1227 @@
+[
+  {
+    "id": "tzhxc8wb",
+    "file": "tzhxc8wb.pdf",
+    "condition": "02-003",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "nqbu8q7a",
+    "file": "nqbu8q7a.pdf",
+    "condition": "02-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "9gpx9b6d",
+    "file": "9gpx9b6d.pdf",
+    "condition": "02-003",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "ttpf79ca",
+    "file": "ttpf79ca.pdf",
+    "condition": "02-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6pax95wp",
+    "file": "6pax95wp.pdf",
+    "condition": "02-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "8weycu8x",
+    "file": "8weycu8x.pdf",
+    "condition": "02-004",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "svw62wcb",
+    "file": "svw62wcb.pdf",
+    "condition": "02-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7zack7qh",
+    "file": "7zack7qh.pdf",
+    "condition": "02-004",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "afsr76k4",
+    "file": "afsr76k4.pdf",
+    "condition": "02-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "9ma26ydt",
+    "file": "9ma26ydt.pdf",
+    "condition": "02-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "hbbrphk2",
+    "file": "hbbrphk2.pdf",
+    "condition": "06-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "dcetdw8v",
+    "file": "dcetdw8v.pdf",
+    "condition": "06-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "23cdx8bc",
+    "file": "23cdx8bc.pdf",
+    "condition": "06-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "bhvr2p7d",
+    "file": "bhvr2p7d.pdf",
+    "condition": "06-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "zj2bhcau",
+    "file": "zj2bhcau.pdf",
+    "condition": "06-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7wcs7m6n",
+    "file": "7wcs7m6n.pdf",
+    "condition": "09-007",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6mvhvrc7",
+    "file": "6mvhvrc7.pdf",
+    "condition": "09-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "rqk7ekzx",
+    "file": "rqk7ekzx.pdf",
+    "condition": "09-007",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "zsucjdyd",
+    "file": "zsucjdyd.pdf",
+    "condition": "09-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "e3sx5dzg",
+    "file": "e3sx5dzg.pdf",
+    "condition": "09-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7a5qrbz6",
+    "file": "7a5qrbz6.pdf",
+    "condition": "09-008",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6xjg28wq",
+    "file": "6xjg28wq.pdf",
+    "condition": "09-008",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "futw62u8",
+    "file": "futw62u8.pdf",
+    "condition": "09-008",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "dthx9r5s",
+    "file": "dthx9r5s.pdf",
+    "condition": "09-008",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "s73mz9kw",
+    "file": "s73mz9kw.pdf",
+    "condition": "09-008",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "tcswm6pq",
+    "file": "tcswm6pq.pdf",
+    "condition": "17-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "c6ahuqk8",
+    "file": "c6ahuqk8.pdf",
+    "condition": "17-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "exyz7eaz",
+    "file": "exyz7eaz.pdf",
+    "condition": "17-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "nsusgggm",
+    "file": "nsusgggm.pdf",
+    "condition": "17-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "dfd7t6sm",
+    "file": "dfd7t6sm.pdf",
+    "condition": "17-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "wmht69qs",
+    "file": "wmht69qs.pdf",
+    "condition": "19-004",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "j79dbzpm",
+    "file": "j79dbzpm.pdf",
+    "condition": "19-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "74vxvmer",
+    "file": "74vxvmer.pdf",
+    "condition": "19-004",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "4be3qkaq",
+    "file": "4be3qkaq.pdf",
+    "condition": "19-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "e7dvsssr",
+    "file": "e7dvsssr.pdf",
+    "condition": "19-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "2hpakwum",
+    "file": "2hpakwum.pdf",
+    "condition": "28-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "z5n4zwjp",
+    "file": "z5n4zwjp.pdf",
+    "condition": "28-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "v4y9ntn8",
+    "file": "v4y9ntn8.pdf",
+    "condition": "28-002",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "db7fzpf8",
+    "file": "db7fzpf8.pdf",
+    "condition": "28-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "m8thykq9",
+    "file": "m8thykq9.pdf",
+    "condition": "28-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "gpuwxx8q",
+    "file": "gpuwxx8q.pdf",
+    "condition": "28-007",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "ycy4rjgm",
+    "file": "ycy4rjgm.pdf",
+    "condition": "28-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "wuqd9hu6",
+    "file": "wuqd9hu6.pdf",
+    "condition": "28-007",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "79qrqggt",
+    "file": "79qrqggt.pdf",
+    "condition": "28-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "f5ed6869",
+    "file": "f5ed6869.pdf",
+    "condition": "28-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "5dntdryc",
+    "file": "5dntdryc.pdf",
+    "condition": "28-014",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "6e2aej5k",
+    "file": "6e2aej5k.pdf",
+    "condition": "28-014",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "9b6e2tfu",
+    "file": "9b6e2tfu.pdf",
+    "condition": "28-014",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "n3huccfa",
+    "file": "n3huccfa.pdf",
+    "condition": "28-014",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "pmfna3t7",
+    "file": "pmfna3t7.pdf",
+    "condition": "28-014",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "p3sb5fmt",
+    "file": "p3sb5fmt.pdf",
+    "condition": "28-015",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "brd2j5m5",
+    "file": "brd2j5m5.pdf",
+    "condition": "28-015",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "xtgac4ge",
+    "file": "xtgac4ge.pdf",
+    "condition": "28-015",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "75twa92r",
+    "file": "75twa92r.pdf",
+    "condition": "28-015",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "a6nm78j4",
+    "file": "a6nm78j4.pdf",
+    "condition": "28-015",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bxb9wk2c",
+    "file": "bxb9wk2c.pdf",
+    "condition": "28-018",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "4anhc5uf",
+    "file": "4anhc5uf.pdf",
+    "condition": "28-018",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "edh5zm4j",
+    "file": "edh5zm4j.pdf",
+    "condition": "28-018",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "vcj3vszu",
+    "file": "vcj3vszu.pdf",
+    "condition": "28-018",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7j3qrbhh",
+    "file": "7j3qrbhh.pdf",
+    "condition": "28-018",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "a4ha76et",
+    "file": "a4ha76et.pdf",
+    "condition": "31-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "rh6vaafr",
+    "file": "rh6vaafr.pdf",
+    "condition": "31-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "er86mxp4",
+    "file": "er86mxp4.pdf",
+    "condition": "31-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "tqu8w9qz",
+    "file": "tqu8w9qz.pdf",
+    "condition": "31-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "r4wth4ck",
+    "file": "r4wth4ck.pdf",
+    "condition": "31-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6wmkrhes",
+    "file": "6wmkrhes.pdf",
+    "condition": "31-016",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "3kbbehef",
+    "file": "3kbbehef.pdf",
+    "condition": "31-016",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "2vvdxkt6",
+    "file": "2vvdxkt6.pdf",
+    "condition": "31-016",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "nfz6rn55",
+    "file": "nfz6rn55.pdf",
+    "condition": "31-016",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "fnehbkr3",
+    "file": "fnehbkr3.pdf",
+    "condition": "31-016",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "n4bsdket",
+    "file": "n4bsdket.pdf",
+    "condition": "31-030",
+    "expected": "fail",
+    "verapdf_ua1": "FAIL"
+  },
+  {
+    "id": "vk5a3b9e",
+    "file": "vk5a3b9e.pdf",
+    "condition": "31-030",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bqnpcap7",
+    "file": "bqnpcap7.pdf",
+    "condition": "31-030",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "km7bxh66",
+    "file": "km7bxh66.pdf",
+    "condition": "31-030",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "kt5276vm",
+    "file": "kt5276vm.pdf",
+    "condition": "31-030",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ystgzmpt",
+    "file": "ystgzmpt.pdf",
+    "condition": "03-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "sus2dvj5",
+    "file": "sus2dvj5.pdf",
+    "condition": "03-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "btp3thhu",
+    "file": "btp3thhu.pdf",
+    "condition": "03-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "teerdwyf",
+    "file": "teerdwyf.pdf",
+    "condition": "03-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "d4vkgjwr",
+    "file": "d4vkgjwr.pdf",
+    "condition": "03-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ndd7dvxk",
+    "file": "ndd7dvxk.pdf",
+    "condition": "03-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6fcshqnd",
+    "file": "6fcshqnd.pdf",
+    "condition": "03-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "qrynz52n",
+    "file": "qrynz52n.pdf",
+    "condition": "03-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "skt6a5at",
+    "file": "skt6a5at.pdf",
+    "condition": "03-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "pzwjnkdm",
+    "file": "pzwjnkdm.pdf",
+    "condition": "03-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "tkupwz3g",
+    "file": "tkupwz3g.pdf",
+    "condition": "05-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "hw6ffwxs",
+    "file": "hw6ffwxs.pdf",
+    "condition": "05-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "dckv7vmm",
+    "file": "dckv7vmm.pdf",
+    "condition": "05-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "zhjwc22d",
+    "file": "zhjwc22d.pdf",
+    "condition": "05-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "4mkh2dk4",
+    "file": "4mkh2dk4.pdf",
+    "condition": "05-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "gy9gcts4",
+    "file": "gy9gcts4.pdf",
+    "condition": "05-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "b4er3th2",
+    "file": "b4er3th2.pdf",
+    "condition": "05-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ehyc9x6a",
+    "file": "ehyc9x6a.pdf",
+    "condition": "05-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "w2m9kfxx",
+    "file": "w2m9kfxx.pdf",
+    "condition": "05-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bhkpssjz",
+    "file": "bhkpssjz.pdf",
+    "condition": "05-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "a3cezgej",
+    "file": "a3cezgej.pdf",
+    "condition": "05-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "8mcgsdf3",
+    "file": "8mcgsdf3.pdf",
+    "condition": "05-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "udp7d567",
+    "file": "udp7d567.pdf",
+    "condition": "05-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "3ajjk9c2",
+    "file": "3ajjk9c2.pdf",
+    "condition": "05-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "hfp45bnw",
+    "file": "hfp45bnw.pdf",
+    "condition": "05-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "xmyf8cyx",
+    "file": "xmyf8cyx.pdf",
+    "condition": "08-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ptaee6n2",
+    "file": "ptaee6n2.pdf",
+    "condition": "08-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ytjavdy8",
+    "file": "ytjavdy8.pdf",
+    "condition": "08-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "qvtyhg23",
+    "file": "qvtyhg23.pdf",
+    "condition": "08-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "vzqten27",
+    "file": "vzqten27.pdf",
+    "condition": "08-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "rmhrfpnq",
+    "file": "rmhrfpnq.pdf",
+    "condition": "08-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "2b6cd7dm",
+    "file": "2b6cd7dm.pdf",
+    "condition": "08-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "vz9pfnnm",
+    "file": "vz9pfnnm.pdf",
+    "condition": "08-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "db5t8yf4",
+    "file": "db5t8yf4.pdf",
+    "condition": "08-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "sgwsugp6",
+    "file": "sgwsugp6.pdf",
+    "condition": "08-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "5raueesm",
+    "file": "5raueesm.pdf",
+    "condition": "12-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "r5skbrq5",
+    "file": "r5skbrq5.pdf",
+    "condition": "12-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bn25zyna",
+    "file": "bn25zyna.pdf",
+    "condition": "12-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "x447wc8w",
+    "file": "x447wc8w.pdf",
+    "condition": "12-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "hq6snbsk",
+    "file": "hq6snbsk.pdf",
+    "condition": "12-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "crf7vp2c",
+    "file": "crf7vp2c.pdf",
+    "condition": "13-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "2kwemdbc",
+    "file": "2kwemdbc.pdf",
+    "condition": "13-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "echx7unb",
+    "file": "echx7unb.pdf",
+    "condition": "13-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "y3rzp47x",
+    "file": "y3rzp47x.pdf",
+    "condition": "13-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ad5thfze",
+    "file": "ad5thfze.pdf",
+    "condition": "13-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "k9cej5xb",
+    "file": "k9cej5xb.pdf",
+    "condition": "13-007",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "nh8jdn8u",
+    "file": "nh8jdn8u.pdf",
+    "condition": "13-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7ayect6k",
+    "file": "7ayect6k.pdf",
+    "condition": "13-007",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "3xeuww2r",
+    "file": "3xeuww2r.pdf",
+    "condition": "13-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "qbw2tcqp",
+    "file": "qbw2tcqp.pdf",
+    "condition": "13-007",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "tqdjpuen",
+    "file": "tqdjpuen.pdf",
+    "condition": "14-004",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "52bqbndn",
+    "file": "52bqbndn.pdf",
+    "condition": "14-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "vktb497g",
+    "file": "vktb497g.pdf",
+    "condition": "14-004",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "tvb89sfq",
+    "file": "tvb89sfq.pdf",
+    "condition": "14-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "cexnvrt4",
+    "file": "cexnvrt4.pdf",
+    "condition": "14-004",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "jdna7nae",
+    "file": "jdna7nae.pdf",
+    "condition": "14-005",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ak8e9w9y",
+    "file": "ak8e9w9y.pdf",
+    "condition": "14-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "42hp26g7",
+    "file": "42hp26g7.pdf",
+    "condition": "14-005",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "n3bwwx43",
+    "file": "n3bwwx43.pdf",
+    "condition": "14-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "599s4yhx",
+    "file": "599s4yhx.pdf",
+    "condition": "14-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "y7wju2rq",
+    "file": "y7wju2rq.pdf",
+    "condition": "15-005",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bxzdaqq4",
+    "file": "bxzdaqq4.pdf",
+    "condition": "15-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "nn38qnr5",
+    "file": "nn38qnr5.pdf",
+    "condition": "15-005",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "zmgrgfsr",
+    "file": "zmgrgfsr.pdf",
+    "condition": "15-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "pvmr96td",
+    "file": "pvmr96td.pdf",
+    "condition": "15-005",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7jggp3pe",
+    "file": "7jggp3pe.pdf",
+    "condition": "16-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bbxx9cnz",
+    "file": "bbxx9cnz.pdf",
+    "condition": "16-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "an6p7krc",
+    "file": "an6p7krc.pdf",
+    "condition": "16-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "t55d73bx",
+    "file": "t55d73bx.pdf",
+    "condition": "16-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "7na98ghs",
+    "file": "7na98ghs.pdf",
+    "condition": "16-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "arkfept3",
+    "file": "arkfept3.pdf",
+    "condition": "16-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "8xxqdafk",
+    "file": "8xxqdafk.pdf",
+    "condition": "16-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "t27n3fmp",
+    "file": "t27n3fmp.pdf",
+    "condition": "16-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6bss6vpm",
+    "file": "6bss6vpm.pdf",
+    "condition": "16-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "6wncn99y",
+    "file": "6wncn99y.pdf",
+    "condition": "16-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "fsxh3p8f",
+    "file": "fsxh3p8f.pdf",
+    "condition": "18-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "usq4dd6e",
+    "file": "usq4dd6e.pdf",
+    "condition": "18-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "swwurxbz",
+    "file": "swwurxbz.pdf",
+    "condition": "18-002",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "sw2v8y7f",
+    "file": "sw2v8y7f.pdf",
+    "condition": "18-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "t7m8etqw",
+    "file": "t7m8etqw.pdf",
+    "condition": "18-002",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "9n4nb7m5",
+    "file": "9n4nb7m5.pdf",
+    "condition": "22-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "5szpfa7j",
+    "file": "5szpfa7j.pdf",
+    "condition": "22-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "yzu4drgp",
+    "file": "yzu4drgp.pdf",
+    "condition": "22-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ug74x8z7",
+    "file": "ug74x8z7.pdf",
+    "condition": "22-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "kgsw9rkc",
+    "file": "kgsw9rkc.pdf",
+    "condition": "22-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "m7j6mp24",
+    "file": "m7j6mp24.pdf",
+    "condition": "28-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "wcakdcke",
+    "file": "wcakdcke.pdf",
+    "condition": "28-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "py8jgu6x",
+    "file": "py8jgu6x.pdf",
+    "condition": "28-003",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "zrufcf58",
+    "file": "zrufcf58.pdf",
+    "condition": "28-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "bck624h5",
+    "file": "bck624h5.pdf",
+    "condition": "28-003",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "vjffc59u",
+    "file": "vjffc59u.pdf",
+    "condition": "28-013",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "sky4d3ts",
+    "file": "sky4d3ts.pdf",
+    "condition": "28-013",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "sjvsktbh",
+    "file": "sjvsktbh.pdf",
+    "condition": "28-013",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "2bc9fs8g",
+    "file": "2bc9fs8g.pdf",
+    "condition": "28-013",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "ahkccy3d",
+    "file": "ahkccy3d.pdf",
+    "condition": "28-013",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "a2n8tup8",
+    "file": "a2n8tup8.pdf",
+    "condition": "29-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "kvpqz8n2",
+    "file": "kvpqz8n2.pdf",
+    "condition": "29-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "293za5q9",
+    "file": "293za5q9.pdf",
+    "condition": "29-001",
+    "expected": "fail",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "jak7jfjy",
+    "file": "jak7jfjy.pdf",
+    "condition": "29-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  },
+  {
+    "id": "gm4c74ga",
+    "file": "gm4c74ga.pdf",
+    "condition": "29-001",
+    "expected": "pass",
+    "verapdf_ua1": "PASS"
+  }
+]

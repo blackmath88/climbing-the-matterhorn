@@ -1,0 +1,9 @@
+{
+  "fileId": "f-111",
+  "picId": "pic-034",
+  "verdict": "wrong",
+  "condition": "missing-printfield-attributes",
+  "place": "<Form> \"Montant à restituer (CHF)\"",
+  "reason": "The non-interactive print text field <Form> lacks PrintField attributes (Role=tv, Desc).",
+  "confidence": "sure"
+}

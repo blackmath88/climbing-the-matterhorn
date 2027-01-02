@@ -1,0 +1,308 @@
+[
+ {
+  "id": "0481",
+  "verdict": "wrong",
+  "condition": "04-001",
+  "alternative": "01-002",
+  "confidence": "unsure",
+  "place": "page 1, coloured squares beside the four headings",
+  "reason": "The text says each square's colour matches the municipal container, but the squares are hidden and no tag or text says which colour belongs to which waste."
+ },
+ {
+  "id": "0528",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Column and row headers, headings and order match the page."
+ },
+ {
+  "id": "0839",
+  "verdict": "wrong",
+  "condition": "15-004",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, two text columns under 'Later Career'",
+  "reason": "Two columns of running prose are tagged as a one-row data table."
+ },
+ {
+  "id": "0940",
+  "verdict": "wrong",
+  "condition": "14-001",
+  "alternative": "09-003",
+  "confidence": "sure",
+  "place": "page 3, 'Essences recommandées pour les cours intérieures'",
+  "reason": "This looks exactly like the other section headings tagged H2 but is tagged P."
+ },
+ {
+  "id": "1001",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The drawn drop cap L has ActualText so the word reads correctly, and the table headers are tagged."
+ },
+ {
+  "id": "1102",
+  "verdict": "wrong",
+  "condition": "09-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, closing and signature",
+  "reason": "The closing and signature are read before the salutation and letter body."
+ },
+ {
+  "id": "1616",
+  "verdict": "wrong",
+  "condition": "01-006",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, 'Verbindliche Reihenfolge' list",
+  "reason": "The binding numbered sequence 1-5 carries ListNumbering Disc (unordered bullets) instead of Decimal."
+ },
+ {
+  "id": "2358",
+  "verdict": "wrong",
+  "condition": "15-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, first table column",
+  "reason": "The bold, shaded variety names are visible row headers but are tagged TD."
+ },
+ {
+  "id": "2611",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "AccessNote is an ordinary paragraph and is properly mapped to P; the rest matches."
+ },
+ {
+  "id": "2630",
+  "verdict": "wrong",
+  "condition": "17-001",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, 'H = (W ÷ F) × 100 %'",
+  "reason": "The hydration equation is tagged as a plain Span with no Formula tag."
+ },
+ {
+  "id": "3254",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The bottom notice is a general remark without a reference mark, so P is appropriate."
+ },
+ {
+  "id": "4027",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Struck-through old prices are explained through ActualText; the rest matches."
+ },
+ {
+  "id": "4196",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The status shown by colour is given in ActualText for every route."
+ },
+ {
+  "id": "4855",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Headings, list and table match the page."
+ },
+ {
+  "id": "4947",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Column and row headers, headings and list match the page."
+ },
+ {
+  "id": "5458",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The button is a text link with a descriptive annotation; its plain background is decoration."
+ },
+ {
+  "id": "5536",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Headings, table, list and pagination artifacts match the page."
+ },
+ {
+  "id": "5833",
+  "verdict": "wrong",
+  "condition": "18-001",
+  "alternative": "01-001",
+  "confidence": "sure",
+  "place": "pages 1-3, running headers",
+  "reason": "The repeated running header is tagged as P content, and all three are read before the title."
+ },
+ {
+  "id": "5840",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Headings, list, table and pagination artifacts match the page."
+ },
+ {
+  "id": "5857",
+  "verdict": "wrong",
+  "condition": "09-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, 'Tariffe per zone'",
+  "reason": "The whole fare table is nested inside the H2 heading."
+ },
+ {
+  "id": "6052",
+  "verdict": "wrong",
+  "condition": "13-002",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, 'Live Ouse Flood Bulletins' banner",
+  "reason": "The link's alternative text says only 'River levels', omitting the warning symbol's meaning and the live flood bulletins destination."
+ },
+ {
+  "id": "6233",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The numbered list is tagged with Decimal numbering and the order is right."
+ },
+ {
+  "id": "6281",
+  "verdict": "wrong",
+  "condition": "18-001",
+  "alternative": "01-001",
+  "confidence": "sure",
+  "place": "pages 1-2, running footers",
+  "reason": "The running footer with page number is tagged as P content instead of a pagination artifact."
+ },
+ {
+  "id": "6761",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The bar is a Figure whose alternative text gives all three shares."
+ },
+ {
+  "id": "6763",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "SectionHead is used for real section headings and mapped to H2."
+ },
+ {
+  "id": "7152",
+  "verdict": "wrong",
+  "condition": "15-004",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 1, letterhead",
+  "reason": "The sender address and the date/reference are only placed side by side but are tagged as a table."
+ },
+ {
+  "id": "7565",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The three columns are read one after the other with correct headings and lists."
+ },
+ {
+  "id": "8148",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The footnote is tagged Note and its mark Reference."
+ },
+ {
+  "id": "8172",
+  "verdict": "wrong",
+  "condition": "13-008",
+  "alternative": null,
+  "confidence": "sure",
+  "place": "page 2, JAZZ banner",
+  "reason": "The drawn lettering reads 'JAZZ', but the figure has no ActualText and its Alt mentions only geometric strokes."
+ },
+ {
+  "id": "8587",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "unsure",
+  "place": "whole document",
+  "reason": "Three running paragraphs that start with a date are acceptable as P."
+ },
+ {
+  "id": "8660",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The Italian heading and paragraph carry it-CH within the French document."
+ },
+ {
+  "id": "9601",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "The society's symbol is a Figure with fitting alternative text; the rest matches."
+ },
+ {
+  "id": "9802",
+  "verdict": "wrong",
+  "condition": "28-001",
+  "alternative": "09-001",
+  "confidence": "sure",
+  "place": "page 1, 'Formulaire de remarques en ligne' link",
+  "reason": "The link belongs to section 2 right after 'le lien ci-dessous' but is read at the very end, after section 3."
+ },
+ {
+  "id": "9996",
+  "verdict": "clean",
+  "condition": null,
+  "alternative": null,
+  "confidence": "sure",
+  "place": "whole document",
+  "reason": "Headings, list, table headers and pagination artifacts match the page."
+ }
+]

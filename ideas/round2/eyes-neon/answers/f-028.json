@@ -1,0 +1,9 @@
+{
+  "fileId": "f-028",
+  "picId": "pic-020",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<THead><TR><TD> \"Ends\"",
+  "reason": "The third column header \"Ends\" is tagged as a data cell <TD> instead of a header cell <TH Scope=Column>.",
+  "confidence": "sure"
+}

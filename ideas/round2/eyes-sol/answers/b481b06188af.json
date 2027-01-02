@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "formula_role",
+  "place": "A = 5 * P + R",
+  "confidence": "sure",
+  "reason": "The central mathematical expression has a generic span role rather than a formula role."
+}

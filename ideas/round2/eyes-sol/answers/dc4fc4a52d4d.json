@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "content_artifact",
+  "place": "Last-entry warning highlighted in the body",
+  "confidence": "sure",
+  "reason": "The actual 15:00 admission cutoff is marked as a layout artifact and omitted from the reading tree."
+}

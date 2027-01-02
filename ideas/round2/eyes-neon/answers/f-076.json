@@ -1,0 +1,9 @@
+{
+  "fileId": "f-076",
+  "picId": "pic-027",
+  "verdict": "wrong",
+  "condition": "heading-tagged-as-p",
+  "place": "<P> \"Séance calme\"",
+  "reason": "The right-column section heading \"Séance calme\" is visually an H2 matching \"Séance familiale\" but is tagged as <P>.",
+  "confidence": "sure"
+}

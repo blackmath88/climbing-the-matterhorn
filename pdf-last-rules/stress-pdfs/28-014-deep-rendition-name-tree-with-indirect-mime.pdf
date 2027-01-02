@@ -1,0 +1,75 @@
+%PDF-1.7
+%рсту
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 4 0 R /Lang (en) /MarkInfo << /Marked true >> /Metadata 13 0 R /Names << /Renditions 12 0 R >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R]  /Resources << >> >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 14 0 R  >>
+endobj
+4 0 obj
+<< /Type /StructTreeRoot /K 5 0 R  >>
+endobj
+5 0 obj
+<< /Type /StructElem /S /Document /P 4 0 R /Pg 3 0 R /K [] >>
+endobj
+6 0 obj
+<< /Length 9 /Subtype /application#2Foctet-stream >>
+stream
+turntable
+endstream
+endobj
+7 0 obj
+(application/octet-stream)
+endobj
+8 0 obj
+[(en) (Rotating geometry)]
+endobj
+9 0 obj
+<< /S /MCD /D << /Type /Filespec /F (clip.bin) /UF (clip.bin) /EF << /F 6 0 R >> >> /CT 7 0 R /Alt 8 0 R >>
+endobj
+10 0 obj
+<< /S /MR /C 9 0 R >>
+endobj
+11 0 obj
+<< /Limits [<FEFF00610062> <FEFF00610062>] /Names [<FEFF00610062> 10 0 R] >>
+endobj
+12 0 obj
+<< /Kids [11 0 R] >>
+endobj
+13 0 obj
+<< /Length 162 /Type /Metadata /Subtype /XML >>
+stream
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><r:Description r:about="" pdfuaid:part="1"/></r:RDF>
+endstream
+endobj
+14 0 obj
+<< /Length 0  >>
+stream
+
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000175 00000 n 
+0000000250 00000 n 
+0000000339 00000 n 
+0000000392 00000 n 
+0000000469 00000 n 
+0000000564 00000 n 
+0000000606 00000 n 
+0000000648 00000 n 
+0000000771 00000 n 
+0000000809 00000 n 
+0000000902 00000 n 
+0000000939 00000 n 
+0000001183 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+1234
+%%EOF

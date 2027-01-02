@@ -1,0 +1,9 @@
+answered 135 of 135 | broken 54: main id 53 second id 0 other id 0 missed 1 | alarms on 81: 3
+ID DIFFERS
+MISSED
+   ('13-002', 'bike-status-icon-link-omits-operational-graphic-meaning', 'unsure')
+ALARM
+   ('0481', '04-001', True, '04-001', 'unsure', "The text says each square's colour matches the municipal container, but the squares are hidden and no tag or text says which colour belongs to which waste.")
+   ('9605', '19-001', False, '19-002', 'sure', 'The footnote marks are buried in plain text and not tagged as Reference, although the notes themselves are Note.')
+   ('5077', '19-001', False, '19-002', 'sure', 'The endnote markers are plain paragraph text and not tagged as Reference, although the endnotes are tagged as Note.')
+rules find among eyes misses: []

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-029",
+  "picId": "pic-055",
+  "verdict": "wrong",
+  "condition": "heading-tagged-as-p",
+  "place": "<P> \"Request a fee review\"",
+  "reason": "The second section heading \"Request a fee review\" is visually an H2 but is tagged as <P>.",
+  "confidence": "sure"
+}

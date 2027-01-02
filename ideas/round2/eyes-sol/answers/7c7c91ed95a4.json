@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_grouping",
+  "place": "Right arrow toward the temporary ramp",
+  "confidence": "sure",
+  "reason": "Separate descriptions of the line and angle omit the direction conveyed by the single arrow."
+}

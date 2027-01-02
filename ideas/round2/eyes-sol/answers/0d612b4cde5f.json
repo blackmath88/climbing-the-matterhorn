@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "layout_table",
+  "place": "Riverside closure prose beneath title",
+  "confidence": "sure",
+  "reason": "The sequential closure notice does not express a table of data or a header relationship, but it is marked as a table."
+}

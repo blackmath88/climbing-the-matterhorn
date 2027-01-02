@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "decoration_tagged",
+  "place": "Three dots in horizontal separator",
+  "confidence": "sure",
+  "reason": "The ornamental separator dots are exposed as a paragraph with no content function."
+}

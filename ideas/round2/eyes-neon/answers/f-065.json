@@ -1,0 +1,9 @@
+{
+  "fileId": "f-065",
+  "picId": "pic-067",
+  "verdict": "wrong",
+  "condition": "missing-language-attribute",
+  "place": "<H2> \"English instructions\"",
+  "reason": "The English heading \"English instructions\" inside a French document lacks a Lang=\"en\" attribute.",
+  "confidence": "sure"
+}

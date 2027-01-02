@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reference_role",
+  "place": "[B] beside Sunday instruction",
+  "confidence": "sure",
+  "reason": "The superscript pointing to the matching sidebar source is tagged as an ordinary span."
+}

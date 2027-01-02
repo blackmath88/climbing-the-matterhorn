@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_grouping",
+  "place": "Right-hand exit arrow",
+  "confidence": "sure",
+  "reason": "Separate descriptions of a line and an angle lose the direction communicated by their combination as a single arrow."
+}

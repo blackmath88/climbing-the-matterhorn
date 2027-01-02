@@ -1,0 +1,9 @@
+{
+  "fileId": "f-121",
+  "picId": "pic-035",
+  "verdict": "wrong",
+  "condition": "missing-language-attribute",
+  "place": "<H2> \"Consignes en français\"",
+  "reason": "The French heading \"Consignes en français\" in a German document lacks a Lang=\"fr\" attribute.",
+  "confidence": "unsure"
+}

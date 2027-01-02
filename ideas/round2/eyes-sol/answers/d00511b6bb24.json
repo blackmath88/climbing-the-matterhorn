@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_structure",
+  "place": "Bring these documents, three bullets",
+  "confidence": "sure",
+  "reason": "The visible three-item checklist is exposed as separate paragraphs instead of a list."
+}

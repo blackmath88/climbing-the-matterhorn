@@ -1,0 +1,9 @@
+{
+  "fileId": "f-105",
+  "picId": "pic-032",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Div><P> \"(1) Das Depot wird nur gegen den Beleg zurückerstattet.\"",
+  "reason": "The footnote is tagged as a generic <Div><P> instead of <Note>.",
+  "confidence": "sure"
+}

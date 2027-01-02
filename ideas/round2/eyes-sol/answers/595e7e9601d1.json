@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_numbering",
+  "place": "Numbered instructions for hall keys",
+  "confidence": "sure",
+  "reason": "The two steps are visibly decimal and explicitly referred to by number, but their list is declared as disc bullets."
+}

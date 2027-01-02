@@ -1,0 +1,9 @@
+{
+  "fileId": "f-030",
+  "picId": "pic-051",
+  "verdict": "wrong",
+  "condition": "inaccurate-alt-text",
+  "place": "<Figure Alt=\"Eine zweibuchstabige schwarze Schablonenschrift.\">",
+  "reason": "The alternative text describes the font style instead of providing the actual word \"ZU\" shown on the sign.",
+  "confidence": "sure"
+}

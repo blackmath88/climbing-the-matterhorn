@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "missing_heading",
+  "place": "Séance calme",
+  "confidence": "sure",
+  "reason": "The label introduces a separate quiet-session schedule but is marked as a paragraph."
+}

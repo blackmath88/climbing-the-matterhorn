@@ -1,0 +1,9 @@
+{
+  "fileId": "f-100",
+  "picId": "pic-009",
+  "verdict": "wrong",
+  "condition": "actualtext-used-instead-of-alt",
+  "place": "<Figure ActualText=\"Die obere Abzweigung führt weiter am Ufer. Der kurze untere Ast endet an einer Leiter.\">",
+  "reason": "A descriptive explanation of a path diagram is placed in ActualText instead of Alt.",
+  "confidence": "sure"
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-032",
+  "picId": "pic-028",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "<Caption> \"Evening prices only: admission from 17:00\" placed after <TBody>",
+  "reason": "The table caption appears visually above the table and qualifies the prices, but is placed after <TBody> in the tag tree.",
+  "confidence": "sure"
+}

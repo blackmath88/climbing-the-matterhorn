@@ -1,0 +1,9 @@
+{
+  "fileId": "f-124",
+  "picId": "pic-054",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<THead><TR><TD> \"Durée\"",
+  "reason": "The second column header \"Durée\" is tagged as <TD> instead of <TH Scope=Column>.",
+  "confidence": "sure"
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "image_text",
+  "place": "Right-hand ZU sign",
+  "confidence": "sure",
+  "reason": "The page requires the literal word ZU, but the tag describes lettering without exposing the word."
+}

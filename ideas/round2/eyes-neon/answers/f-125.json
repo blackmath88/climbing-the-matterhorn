@@ -1,0 +1,9 @@
+{
+  "fileId": "f-125",
+  "picId": "pic-022",
+  "verdict": "wrong",
+  "condition": "artifact-tagged-as-real-content",
+  "place": "<P> \"1\"",
+  "reason": "The bottom-right page number \"1\" is tagged as real content (<P>) instead of a Pagination/Footer artifact.",
+  "confidence": "sure"
+}

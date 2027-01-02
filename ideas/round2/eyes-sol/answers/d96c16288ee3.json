@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "note_role",
+  "place": "Footnote (2) below the bottom rule",
+  "confidence": "sure",
+  "reason": "The paragraph keyed to reference (2) is in a generic division instead of having a note role."
+}

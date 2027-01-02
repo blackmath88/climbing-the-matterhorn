@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "caption_role",
+  "place": "Figure 2: return cabinet",
+  "confidence": "sure",
+  "reason": "The labelled caption directly above the cabinet diagram is tagged as an ordinary paragraph."
+}

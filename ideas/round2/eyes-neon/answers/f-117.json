@@ -1,0 +1,9 @@
+{
+  "fileId": "f-117",
+  "picId": "pic-043",
+  "verdict": "wrong",
+  "condition": "table-header-tagged-as-td",
+  "place": "<TBody><TR><TD> \"Jeudi\"",
+  "reason": "The row header \"Jeudi\" is tagged as <TD> instead of <TH Scope=Row> like the other weekday headers.",
+  "confidence": "sure"
+}

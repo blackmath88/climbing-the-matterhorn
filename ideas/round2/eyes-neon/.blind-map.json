@@ -1,0 +1,994 @@
+{
+  "seed": "pdf-eyes-matterhorn-2027",
+  "totalFiles": 141,
+  "uniquePictures": 76,
+  "files": [
+    {
+      "fileId": "f-001",
+      "picId": "pic-019",
+      "origId": "01-002-last-admission-good",
+      "origFile": "01-002-last-admission-good.pdf",
+      "pdfSha256": "1e8508cf23d3c7213600eedcf5f6fe04f3d54e58eb7fc3d975841e550f5094f7"
+    },
+    {
+      "fileId": "f-002",
+      "picId": "pic-040",
+      "origId": "13-001-lane-diagram-bad",
+      "origFile": "13-001-lane-diagram-bad.pdf",
+      "pdfSha256": "3b5eae12a84de776b49e8416f5923908ff3c51dab106d2f020cb0cf634acbabe"
+    },
+    {
+      "fileId": "f-003",
+      "picId": "pic-009",
+      "origId": "13-005-ladder-free-path-good",
+      "origFile": "13-005-ladder-free-path-good.pdf",
+      "pdfSha256": "2b841539398b0adf8ec91cd62f08def02591da5197f32e417aebfadac047b66f"
+    },
+    {
+      "fileId": "f-004",
+      "picId": "pic-019",
+      "origId": "01-002-last-admission-bad",
+      "origFile": "01-002-last-admission-bad.pdf",
+      "pdfSha256": "7be0ae0900214379d663a6350c4ff9b0b01fa4da79273519fde5284706d66991"
+    },
+    {
+      "fileId": "f-005",
+      "picId": "pic-074",
+      "origId": "control-decorative-wave",
+      "origFile": "control-decorative-wave.pdf",
+      "pdfSha256": "3a38c00e899f49fd7f1cfd67342c49ae9a1f90458d5e2b431d0b2449e1aae333"
+    },
+    {
+      "fileId": "f-006",
+      "picId": "pic-031",
+      "origId": "control-borrowed-name",
+      "origFile": "control-borrowed-name.pdf",
+      "pdfSha256": "814e5ae890a372dc2a4fdf9cdbb43d818ec7016922e75db00634dd99e39ad4ea"
+    },
+    {
+      "fileId": "f-007",
+      "picId": "pic-053",
+      "origId": "09-002-separate-rebooking-good",
+      "origFile": "09-002-separate-rebooking-good.pdf",
+      "pdfSha256": "c0ae3e07cb4877141369f2603cfd986427ceb0346528ef0d6d4fa6d1e04d08f9"
+    },
+    {
+      "fileId": "f-008",
+      "picId": "pic-015",
+      "origId": "06-004-window-return-bad",
+      "origFile": "06-004-window-return-bad.pdf",
+      "pdfSha256": "8f86f3cfb76c19abdec33e8944ddada30b65d49c33de4367e1e4c5ab44a44e13"
+    },
+    {
+      "fileId": "f-009",
+      "picId": "pic-053",
+      "origId": "09-002-separate-rebooking-bad",
+      "origFile": "09-002-separate-rebooking-bad.pdf",
+      "pdfSha256": "84dc5a6df21fbf70163eda5456f2c561edcf1bcf1d5ba48daf3946e3980f24d5"
+    },
+    {
+      "fileId": "f-010",
+      "picId": "pic-015",
+      "origId": "06-004-window-return-good",
+      "origFile": "06-004-window-return-good.pdf",
+      "pdfSha256": "143e7760098ddcc65af1da546542f733e15ef8ff40f916780c6c5ff04fc9667b"
+    },
+    {
+      "fileId": "f-011",
+      "picId": "pic-061",
+      "origId": "09-001-sidebar-bad",
+      "origFile": "09-001-sidebar-bad.pdf",
+      "pdfSha256": "938dce629423f62f8055a10518201d23f2f9445d208e610db10e5d01d9dbbfa1"
+    },
+    {
+      "fileId": "f-012",
+      "picId": "pic-012",
+      "origId": "19-001-seed-reserve-good",
+      "origFile": "19-001-seed-reserve-good.pdf",
+      "pdfSha256": "7be3d7735266fc04aa19f74717722197a7cb8138a39aba4777db05a33d3e9576"
+    },
+    {
+      "fileId": "f-013",
+      "picId": "pic-066",
+      "origId": "17-001-caution-formule-good",
+      "origFile": "17-001-caution-formule-good.pdf",
+      "pdfSha256": "1765a3728d8e6f0079c63a89402918c9c2e7c293c97c2c431ea5331b21dc57fe"
+    },
+    {
+      "fileId": "f-014",
+      "picId": "pic-065",
+      "origId": "01-001-running-title-good",
+      "origFile": "01-001-running-title-good.pdf",
+      "pdfSha256": "dce1d5a0ddfe2772f6e393e0e5e281c560285c4280e9ce47eb6c193e6c7c3c0b"
+    },
+    {
+      "fileId": "f-015",
+      "picId": "pic-030",
+      "origId": "28-001-bin-anchored-comment-bad",
+      "origFile": "28-001-bin-anchored-comment-bad.pdf",
+      "pdfSha256": "a9025ccc53e6948bd9b2f9037d11c30cc3a2269a9834092789a7a5f4cbc565d1"
+    },
+    {
+      "fileId": "f-016",
+      "picId": "pic-001",
+      "origId": "09-003-desk-action-as-quote-good",
+      "origFile": "09-003-desk-action-as-quote-good.pdf",
+      "pdfSha256": "ffd0779efb91e339a2d5fd6fb3d08563716c26ce53496c031ec68521ce6db7db"
+    },
+    {
+      "fileId": "f-017",
+      "picId": "pic-033",
+      "origId": "13-006-ramp-direction-group-bad",
+      "origFile": "13-006-ramp-direction-group-bad.pdf",
+      "pdfSha256": "a46169b083e3b08bae1613beb56fc949ec4e9dbd9bfaa74f874c65254084955b"
+    },
+    {
+      "fileId": "f-018",
+      "picId": "pic-038",
+      "origId": "19-002-source-depot-bad",
+      "origFile": "19-002-source-depot-bad.pdf",
+      "pdfSha256": "792d1b1fd3b054b03aa048f632f5b8aadc2474a90e41a992ed63e3dd01b1ecbd"
+    },
+    {
+      "fileId": "f-019",
+      "picId": "pic-012",
+      "origId": "19-001-seed-reserve-bad",
+      "origFile": "19-001-seed-reserve-bad.pdf",
+      "pdfSha256": "d9dbcd98633f18bbaf809532ca822acf6e536298a7e6a4a1d111e374622c09a7"
+    },
+    {
+      "fileId": "f-020",
+      "picId": "pic-007",
+      "origId": "15-004-single-column-prose-bad",
+      "origFile": "15-004-single-column-prose-bad.pdf",
+      "pdfSha256": "88c424517c5c542fad28ca128eb2b789a6357b6c2c8d9a9e96a5e1916d165487"
+    },
+    {
+      "fileId": "f-021",
+      "picId": "pic-062",
+      "origId": "04-001-jardin-couleurs-good",
+      "origFile": "04-001-jardin-couleurs-good.pdf",
+      "pdfSha256": "2c396fc7ec211576c62ac8480f169766a22f049fcce77cd19da024083c36dfed"
+    },
+    {
+      "fileId": "f-022",
+      "picId": "pic-003",
+      "origId": "control-map-followup",
+      "origFile": "control-map-followup.pdf",
+      "pdfSha256": "9d9e8c12ca0563cfb11c0336b8b353e1cc4da6225afbd2db8388896b731b3e87"
+    },
+    {
+      "fileId": "f-023",
+      "picId": "pic-037",
+      "origId": "09-003-water-meter-extract-bad",
+      "origFile": "09-003-water-meter-extract-bad.pdf",
+      "pdfSha256": "edcf9051c47cc5f2381a974228bd9dc21469bf6fb2fffb4cbf19fe0ffc9fec71"
+    },
+    {
+      "fileId": "f-024",
+      "picId": "pic-005",
+      "origId": "09-001-middle-heading-good",
+      "origFile": "09-001-middle-heading-good.pdf",
+      "pdfSha256": "24f7050ff1a02822e210484ad318f381537a488e959769f9ce81c13570a93ca3"
+    },
+    {
+      "fileId": "f-025",
+      "picId": "pic-063",
+      "origId": "control-single-tariff-row",
+      "origFile": "control-single-tariff-row.pdf",
+      "pdfSha256": "e0b6b4713aa0e71accc7cb31fb43ecd56301db2c2a97416c41ccd231117354fd"
+    },
+    {
+      "fileId": "f-026",
+      "picId": "pic-070",
+      "origId": "13-003-bicycle-rail-caption-bad",
+      "origFile": "13-003-bicycle-rail-caption-bad.pdf",
+      "pdfSha256": "86e17c663bc65f16fce946053406a7f85dde6e37369c9ad6f8c54379bf7b628c"
+    },
+    {
+      "fileId": "f-027",
+      "picId": "pic-062",
+      "origId": "04-001-jardin-couleurs-bad",
+      "origFile": "04-001-jardin-couleurs-bad.pdf",
+      "pdfSha256": "39cec21c719bfeb41dc0f03bf7066beb34bfc736746e546ad34c1dc9d3708641"
+    },
+    {
+      "fileId": "f-028",
+      "picId": "pic-020",
+      "origId": "15-002-pool-sessions-bad",
+      "origFile": "15-002-pool-sessions-bad.pdf",
+      "pdfSha256": "5695e64abca1fbdc82f02e06ba60d56c8ae7b0dc791ee6d570aa26306a362522"
+    },
+    {
+      "fileId": "f-029",
+      "picId": "pic-055",
+      "origId": "14-001-refund-appeal-bad",
+      "origFile": "14-001-refund-appeal-bad.pdf",
+      "pdfSha256": "f13d7cf60561a04c211568a54e59d089b8999d17d5f600fa0ecb6bffb8140588"
+    },
+    {
+      "fileId": "f-030",
+      "picId": "pic-051",
+      "origId": "13-008-tor-wortmarke-bad",
+      "origFile": "13-008-tor-wortmarke-bad.pdf",
+      "pdfSha256": "79d793ed4a79848bb1d86fe0d08eb61bac4aea32554ef0b8ce125f9dd0d1aff9"
+    },
+    {
+      "fileId": "f-031",
+      "picId": "pic-070",
+      "origId": "13-003-bicycle-rail-caption-good",
+      "origFile": "13-003-bicycle-rail-caption-good.pdf",
+      "pdfSha256": "d644aa570c36a4396b8734a6065c6d8a76e5989171069692eb11d859f33c078e"
+    },
+    {
+      "fileId": "f-032",
+      "picId": "pic-028",
+      "origId": "09-001-table-caption-bad",
+      "origFile": "09-001-table-caption-bad.pdf",
+      "pdfSha256": "d6f0ec79bf70a2b5a81d9a32d83ca68dc351ff960be39163fe179ee3c1b3860b"
+    },
+    {
+      "fileId": "f-033",
+      "picId": "pic-076",
+      "origId": "control-priority-callouts",
+      "origFile": "control-priority-callouts.pdf",
+      "pdfSha256": "3f73f72613c6fdd8a07dface1c5e8eaf4944acb816ced29f5333c6d015438e9a"
+    },
+    {
+      "fileId": "f-034",
+      "picId": "pic-064",
+      "origId": "17-001-watering-formula-good",
+      "origFile": "17-001-watering-formula-good.pdf",
+      "pdfSha256": "bc386510fd3dce709e1f21bc51132c56b8dcdc6ffcb6cf861eee0b713dcac454"
+    },
+    {
+      "fileId": "f-035",
+      "picId": "pic-006",
+      "origId": "control-card-grid",
+      "origFile": "control-card-grid.pdf",
+      "pdfSha256": "85e8db1249190969e07daf0a518e8849cdf7609ea918062abafadb8487d53ba0"
+    },
+    {
+      "fileId": "f-036",
+      "picId": "pic-057",
+      "origId": "15-004-bank-sperrung-prosa-bad",
+      "origFile": "15-004-bank-sperrung-prosa-bad.pdf",
+      "pdfSha256": "8362a772a38e4ffe31a08fa39b161a3a3e0297f3c3a024ab608718ad52c971ed"
+    },
+    {
+      "fileId": "f-037",
+      "picId": "pic-029",
+      "origId": "13-008-barrier-wordmark-bad",
+      "origFile": "13-008-barrier-wordmark-bad.pdf",
+      "pdfSha256": "81e56964b9e602519902cd2c6185cbc7c40f95a4de459fb54a6b9793a24e9655"
+    },
+    {
+      "fileId": "f-038",
+      "picId": "pic-039",
+      "origId": "01-002-cashless-counter-good",
+      "origFile": "01-002-cashless-counter-good.pdf",
+      "pdfSha256": "c2f37e7d22422160ff6ac53152442d65918c217c2df1dcab672d05a6fdaeecd3"
+    },
+    {
+      "fileId": "f-039",
+      "picId": "pic-050",
+      "origId": "04-001-hydrant-status-bad",
+      "origFile": "04-001-hydrant-status-bad.pdf",
+      "pdfSha256": "72c564823949518e49befb635fe27e61ef0a60543429129aa010a764a8648097"
+    },
+    {
+      "fileId": "f-040",
+      "picId": "pic-056",
+      "origId": "09-001-columns-good",
+      "origFile": "09-001-columns-good.pdf",
+      "pdfSha256": "d8e8de94a419900f397240be03e04efd4031cf8bdf1927c59c3989ab10b6baec"
+    },
+    {
+      "fileId": "f-041",
+      "picId": "pic-040",
+      "origId": "13-001-lane-diagram-good",
+      "origFile": "13-001-lane-diagram-good.pdf",
+      "pdfSha256": "0b034290c27051d84947cab676cb3f1b7406c9ea45285624228328b408037553"
+    },
+    {
+      "fileId": "f-042",
+      "picId": "pic-064",
+      "origId": "17-001-watering-formula-bad",
+      "origFile": "17-001-watering-formula-bad.pdf",
+      "pdfSha256": "e63f77aed433754a4a69b4579cd40cf9b92f527191ceb4661c4f139bf9c0d619"
+    },
+    {
+      "fileId": "f-043",
+      "picId": "pic-047",
+      "origId": "13-006-porte-fleche-groupe-good",
+      "origFile": "13-006-porte-fleche-groupe-good.pdf",
+      "pdfSha256": "21556e8a4ea02036d54fab23c0c4bc48a465a6d7f378db2875e91493f4a89d73"
+    },
+    {
+      "fileId": "f-044",
+      "picId": "pic-041",
+      "origId": "15-001-hall-rates-bad",
+      "origFile": "15-001-hall-rates-bad.pdf",
+      "pdfSha256": "9dcae7a66ff93932c4d96eb1a8d834d934922d34ae30910b9ae2d430c31d6e90"
+    },
+    {
+      "fileId": "f-045",
+      "picId": "pic-065",
+      "origId": "01-001-running-title-bad",
+      "origFile": "01-001-running-title-bad.pdf",
+      "pdfSha256": "e787cf60466cd833ab304e3c2401455231e924daf57118b944ea3e0daf1c3a35"
+    },
+    {
+      "fileId": "f-046",
+      "picId": "pic-061",
+      "origId": "09-001-sidebar-good",
+      "origFile": "09-001-sidebar-good.pdf",
+      "pdfSha256": "204890653501e189f162f08393a3b37ff6b147b8caebb9ca8aeccb0c11a171bc"
+    },
+    {
+      "fileId": "f-047",
+      "picId": "pic-069",
+      "origId": "control-bold-conclusion",
+      "origFile": "control-bold-conclusion.pdf",
+      "pdfSha256": "e1490dadb8088d37fa80aca9d372f75c894c9fe68436005f48f791df5560940d"
+    },
+    {
+      "fileId": "f-048",
+      "picId": "pic-028",
+      "origId": "09-001-table-caption-good",
+      "origFile": "09-001-table-caption-good.pdf",
+      "pdfSha256": "03b6a7f5ba1c0fa1222f4703c6627aa4c6f2e1ac236cde581b7b4338968aa0d8"
+    },
+    {
+      "fileId": "f-049",
+      "picId": "pic-048",
+      "origId": "02-002-communal-delay-bad",
+      "origFile": "02-002-communal-delay-bad.pdf",
+      "pdfSha256": "c4a116d321213b06e65f35fcfc07f3177ea01d79b01e39d45d16d99d0b07513d"
+    },
+    {
+      "fileId": "f-050",
+      "picId": "pic-013",
+      "origId": "14-001-counter-hours-good",
+      "origFile": "14-001-counter-hours-good.pdf",
+      "pdfSha256": "b78deb90a2a22725d1509c2c50d64f52df948c4efbe5607c7bf235cc7ff9862d"
+    },
+    {
+      "fileId": "f-051",
+      "picId": "pic-043",
+      "origId": "15-001-recycling-times-good",
+      "origFile": "15-001-recycling-times-good.pdf",
+      "pdfSha256": "0e908ba6b251b664903d5665b21678611bb7d11b553b52457b31d986e3689840"
+    },
+    {
+      "fileId": "f-052",
+      "picId": "pic-055",
+      "origId": "14-001-refund-appeal-good",
+      "origFile": "14-001-refund-appeal-good.pdf",
+      "pdfSha256": "80821fb850723a28c0e1a70375bf945e8baf6487a58a8fa77d72ffb45a138609"
+    },
+    {
+      "fileId": "f-053",
+      "picId": "pic-033",
+      "origId": "13-006-ramp-direction-group-good",
+      "origFile": "13-006-ramp-direction-group-good.pdf",
+      "pdfSha256": "0939f7f9de4003f52d7f4f44af1d303004fba721f9a2c737e1d150477039f186"
+    },
+    {
+      "fileId": "f-054",
+      "picId": "pic-049",
+      "origId": "13-001-detour-map-good",
+      "origFile": "13-001-detour-map-good.pdf",
+      "pdfSha256": "938aa2d06bfb3c75268d0351c52989d292112810b961bf1fd7e86de7fccc2b6b"
+    },
+    {
+      "fileId": "f-055",
+      "picId": "pic-038",
+      "origId": "19-002-source-depot-good",
+      "origFile": "19-002-source-depot-good.pdf",
+      "pdfSha256": "d5a9fe1e3fab5975c3891818958cb1ab871d5fe27bb5fc4b4ef9add400d80741"
+    },
+    {
+      "fileId": "f-056",
+      "picId": "pic-005",
+      "origId": "09-001-middle-heading-bad",
+      "origFile": "09-001-middle-heading-bad.pdf",
+      "pdfSha256": "a96efb902f6f82d438d6f7a722862854c2dbb85fe434a88d76d1f2ffa90ffdea"
+    },
+    {
+      "fileId": "f-057",
+      "picId": "pic-048",
+      "origId": "02-002-communal-delay-good",
+      "origFile": "02-002-communal-delay-good.pdf",
+      "pdfSha256": "50142f7a006dceddd2002f4b910ff17e61e9a79587bfc0048fcaf50a342d59fb"
+    },
+    {
+      "fileId": "f-058",
+      "picId": "pic-002",
+      "origId": "06-004-paving-shift-bad",
+      "origFile": "06-004-paving-shift-bad.pdf",
+      "pdfSha256": "910a75e1c6336432e5af6a5e4cfd65a3b67ffe9d7a6d52c1fa81b23569555b79"
+    },
+    {
+      "fileId": "f-059",
+      "picId": "pic-045",
+      "origId": "18-001-leaf-running-foot-good",
+      "origFile": "18-001-leaf-running-foot-good.pdf",
+      "pdfSha256": "6625f436a5bfec96aa5c3168a0902fd24390cce970d94d12386f455a21c9d611"
+    },
+    {
+      "fileId": "f-060",
+      "picId": "pic-059",
+      "origId": "09-001-footnote-bad",
+      "origFile": "09-001-footnote-bad.pdf",
+      "pdfSha256": "aca272fa485e7bd0f6fcd3390d2a5bf49d5236a5a89edf8fa577ec62622b9085"
+    },
+    {
+      "fileId": "f-061",
+      "picId": "pic-037",
+      "origId": "09-003-water-meter-extract-good",
+      "origFile": "09-003-water-meter-extract-good.pdf",
+      "pdfSha256": "22352d8ba870dbeaff7ef262c49189f09cec3a38ed543d5154fe09e0089d46d3"
+    },
+    {
+      "fileId": "f-062",
+      "picId": "pic-008",
+      "origId": "13-003-parcel-cabinet-caption-bad",
+      "origFile": "13-003-parcel-cabinet-caption-bad.pdf",
+      "pdfSha256": "6bd77f1bef04a4c37fe7ee984891ef2c3d479e3aed723735b70c60a77dcc98e5"
+    },
+    {
+      "fileId": "f-063",
+      "picId": "pic-047",
+      "origId": "13-006-porte-fleche-groupe-bad",
+      "origFile": "13-006-porte-fleche-groupe-bad.pdf",
+      "pdfSha256": "3135c70a2cd86456c7b4eaf1647edb208d4f8b53808576df831046ac9bb8bc70"
+    },
+    {
+      "fileId": "f-064",
+      "picId": "pic-014",
+      "origId": "control-office-line",
+      "origFile": "control-office-line.pdf",
+      "pdfSha256": "d23f10dddcf5d72bb64c7fcc99d9ea42a9bd07b5194a5a7e5f4b3f4be68fbd76"
+    },
+    {
+      "fileId": "f-065",
+      "picId": "pic-067",
+      "origId": "11-007-borrow-cart-language-good",
+      "origFile": "11-007-borrow-cart-language-good.pdf",
+      "pdfSha256": "1c592ec7d5fa8da5d2ef09e6252b0477cf097374a806bdd19debec8d8d18894f"
+    },
+    {
+      "fileId": "f-066",
+      "picId": "pic-010",
+      "origId": "24-001-paper-opt-in-good",
+      "origFile": "24-001-paper-opt-in-good.pdf",
+      "pdfSha256": "db0b927c23691c72f07e891a32c60b1b131d863258da19d3bad7678c24648970"
+    },
+    {
+      "fileId": "f-067",
+      "picId": "pic-020",
+      "origId": "15-002-pool-sessions-good",
+      "origFile": "15-002-pool-sessions-good.pdf",
+      "pdfSha256": "4b740717d9b0d66f6342fccdcba85a041355b21ae90c73398f67dc7392b0f1c6"
+    },
+    {
+      "fileId": "f-068",
+      "picId": "pic-044",
+      "origId": "01-001-divider-ornament-bad",
+      "origFile": "01-001-divider-ornament-bad.pdf",
+      "pdfSha256": "4ed2c4c175a0cb9d3584413b0d9b7987a67b352d49350f14f7d6e42084aad743"
+    },
+    {
+      "fileId": "f-069",
+      "picId": "pic-011",
+      "origId": "16-003-collection-checklist-bad",
+      "origFile": "16-003-collection-checklist-bad.pdf",
+      "pdfSha256": "b9bea90d4365b2137603bbdc92e50319a86a0f7788f7024840c195e638f14ff7"
+    },
+    {
+      "fileId": "f-070",
+      "picId": "pic-054",
+      "origId": "15-002-badge-prices-good",
+      "origFile": "15-002-badge-prices-good.pdf",
+      "pdfSha256": "fe45b5f1f59d93965a85d3dfa4cb007448a11e661cfc1040a78a074af9c9ffc9"
+    },
+    {
+      "fileId": "f-071",
+      "picId": "pic-023",
+      "origId": "01-006-kerbside-sequence-good",
+      "origFile": "01-006-kerbside-sequence-good.pdf",
+      "pdfSha256": "b5cc85d4a69920a4342dbdbbb83858c2a564c51e894ff23895359031f03d2120"
+    },
+    {
+      "fileId": "f-072",
+      "picId": "pic-007",
+      "origId": "15-004-single-column-prose-good",
+      "origFile": "15-004-single-column-prose-good.pdf",
+      "pdfSha256": "fdd8722f8bb74bacbc7d709b008e5cdc572339b0b85f3fdb7c92e3bded552fcc"
+    },
+    {
+      "fileId": "f-073",
+      "picId": "pic-030",
+      "origId": "28-001-bin-anchored-comment-good",
+      "origFile": "28-001-bin-anchored-comment-good.pdf",
+      "pdfSha256": "beed894ef5f688cd17ab3f00d290da0ec9ec5948b0163dd81bed56867e124b22"
+    },
+    {
+      "fileId": "f-074",
+      "picId": "pic-025",
+      "origId": "15-001-pool-rates-good",
+      "origFile": "15-001-pool-rates-good.pdf",
+      "pdfSha256": "3d7afd032197ad92036934caf8f2d74542d0442e724af80ad8da266aecc6047d"
+    },
+    {
+      "fileId": "f-075",
+      "picId": "pic-075",
+      "origId": "02-002-archive-quoted-order-bad",
+      "origFile": "02-002-archive-quoted-order-bad.pdf",
+      "pdfSha256": "e0fd6c31559c99d663035b112f35eb4bc977791ec4f94a02eb4b25f9a657a5b9"
+    },
+    {
+      "fileId": "f-076",
+      "picId": "pic-027",
+      "origId": "14-001-quiet-swim-bad",
+      "origFile": "14-001-quiet-swim-bad.pdf",
+      "pdfSha256": "80bc035d07d3c49ebc453fb2576139e7e5ece4317a5fbf30cc6c435decc4b720"
+    },
+    {
+      "fileId": "f-077",
+      "picId": "pic-071",
+      "origId": "15-002-material-fees-good",
+      "origFile": "15-002-material-fees-good.pdf",
+      "pdfSha256": "14ac5bd96461d39f73c12cbe14d1f243982629b53959f0ea4a1c818378391874"
+    },
+    {
+      "fileId": "f-078",
+      "picId": "pic-001",
+      "origId": "09-003-desk-action-as-quote-bad",
+      "origFile": "09-003-desk-action-as-quote-bad.pdf",
+      "pdfSha256": "6f7a9bcc04bb50f751bcdc5af9d8e36959ffb0108abcec27f48315e3814c97d6"
+    },
+    {
+      "fileId": "f-079",
+      "picId": "pic-016",
+      "origId": "01-002-sharp-glass-good",
+      "origFile": "01-002-sharp-glass-good.pdf",
+      "pdfSha256": "800334d161680611d6f814ed19ca23dbd7c95d988dbf217ed8b12038ebc607df"
+    },
+    {
+      "fileId": "f-080",
+      "picId": "pic-018",
+      "origId": "16-003-pool-bag-bad",
+      "origFile": "16-003-pool-bag-bad.pdf",
+      "pdfSha256": "6b46dd91a1a8991c3e12d8fbe709e7164034405b5cccda8aa290d8169c60d76d"
+    },
+    {
+      "fileId": "f-081",
+      "picId": "pic-057",
+      "origId": "15-004-bank-sperrung-prosa-good",
+      "origFile": "15-004-bank-sperrung-prosa-good.pdf",
+      "pdfSha256": "4b406faeaff2f4edd7de0b0db7e76d20d65163f68f24d56f1df2f22554c7e5da"
+    },
+    {
+      "fileId": "f-082",
+      "picId": "pic-039",
+      "origId": "01-002-cashless-counter-bad",
+      "origFile": "01-002-cashless-counter-bad.pdf",
+      "pdfSha256": "4e7f17498e7259f01036d1d855adaed0b0e8985a38254be0b1b0de8df6a95d55"
+    },
+    {
+      "fileId": "f-083",
+      "picId": "pic-045",
+      "origId": "18-001-leaf-running-foot-bad",
+      "origFile": "18-001-leaf-running-foot-bad.pdf",
+      "pdfSha256": "46d16374901171830dda26858d01b6bf1c1301b94115f35886315a785d99f93f"
+    },
+    {
+      "fileId": "f-084",
+      "picId": "pic-021",
+      "origId": "28-001-commente-planche-good",
+      "origFile": "28-001-commente-planche-good.pdf",
+      "pdfSha256": "0e5342637b06921de322fafadbb5d1c388b31989ad3f2bd64f6a7716ec515efb"
+    },
+    {
+      "fileId": "f-085",
+      "picId": "pic-071",
+      "origId": "15-002-material-fees-bad",
+      "origFile": "15-002-material-fees-bad.pdf",
+      "pdfSha256": "b8d34f0e2ad6c5466604a3e17a807f547c447838989220c50d54607433d22c4c"
+    },
+    {
+      "fileId": "f-086",
+      "picId": "pic-066",
+      "origId": "17-001-caution-formule-bad",
+      "origFile": "17-001-caution-formule-bad.pdf",
+      "pdfSha256": "816af3062c0380e5e7003fb3f1d54a2aa8e465e3623cb0d1019b630ee09eb6d1"
+    },
+    {
+      "fileId": "f-087",
+      "picId": "pic-024",
+      "origId": "13-002-silent-step-free-jump-good",
+      "origFile": "13-002-silent-step-free-jump-good.pdf",
+      "pdfSha256": "5de42a5a741a0c54f84580cf76e5d5392dbeb0dbe9db8e0e68ad92022161ee3c"
+    },
+    {
+      "fileId": "f-088",
+      "picId": "pic-046",
+      "origId": "18-001-lantern-permit-folio-good",
+      "origFile": "18-001-lantern-permit-folio-good.pdf",
+      "pdfSha256": "10062141ee065c4bada619e506b176a593bd9d436fe9bbeebe739ff5afc70285"
+    },
+    {
+      "fileId": "f-089",
+      "picId": "pic-010",
+      "origId": "24-001-paper-opt-in-bad",
+      "origFile": "24-001-paper-opt-in-bad.pdf",
+      "pdfSha256": "05436fb7998cc9997113e603e32b2d79854263b98aca8bd120f90e9ae774b574"
+    },
+    {
+      "fileId": "f-090",
+      "picId": "pic-068",
+      "origId": "09-002-ausleihe-notiz-bad",
+      "origFile": "09-002-ausleihe-notiz-bad.pdf",
+      "pdfSha256": "e5bf90853ffe6a6798d36044a6a3cc9f80996989b3730e0d66e5c02ad5253943"
+    },
+    {
+      "fileId": "f-091",
+      "picId": "pic-068",
+      "origId": "09-002-ausleihe-notiz-good",
+      "origFile": "09-002-ausleihe-notiz-good.pdf",
+      "pdfSha256": "4f01c08fac6f326700cbc6c138bd583e79092d2e4fbd59b694bad2f2a05a961d"
+    },
+    {
+      "fileId": "f-092",
+      "picId": "pic-036",
+      "origId": "16-003-permit-documents-bad",
+      "origFile": "16-003-permit-documents-bad.pdf",
+      "pdfSha256": "ac1f0d9a6183de08efcc26b6a9bce225d781ae57b3c4780f18b63440177e2373"
+    },
+    {
+      "fileId": "f-093",
+      "picId": "pic-034",
+      "origId": "24-001-paper-amount-line-good",
+      "origFile": "24-001-paper-amount-line-good.pdf",
+      "pdfSha256": "bca5de282835749b6e103ea3e8888bb631c04794a9c5983632d1d7c08c469e0a"
+    },
+    {
+      "fileId": "f-094",
+      "picId": "pic-013",
+      "origId": "14-001-counter-hours-bad",
+      "origFile": "14-001-counter-hours-bad.pdf",
+      "pdfSha256": "7c83417217863f306073aa0af08c6e063aa7488214ff231334ab97a9d29f9a12"
+    },
+    {
+      "fileId": "f-095",
+      "picId": "pic-029",
+      "origId": "13-008-barrier-wordmark-good",
+      "origFile": "13-008-barrier-wordmark-good.pdf",
+      "pdfSha256": "28403273a4cf6a2edf4a9d69854edd9bec0c689355f15562c7347d507819a4ae"
+    },
+    {
+      "fileId": "f-096",
+      "picId": "pic-049",
+      "origId": "13-001-detour-map-bad",
+      "origFile": "13-001-detour-map-bad.pdf",
+      "pdfSha256": "6106da805034e49bbfe68eaa8f57b52f0888557452dc3ff9852118109428ba13"
+    },
+    {
+      "fileId": "f-097",
+      "picId": "pic-051",
+      "origId": "13-008-tor-wortmarke-good",
+      "origFile": "13-008-tor-wortmarke-good.pdf",
+      "pdfSha256": "fc9fe8aba8355d1f274318bfc0f01fba2327365572437104bc8f51ff7c9bee0b"
+    },
+    {
+      "fileId": "f-098",
+      "picId": "pic-027",
+      "origId": "14-001-quiet-swim-good",
+      "origFile": "14-001-quiet-swim-good.pdf",
+      "pdfSha256": "f1594d56cbff8c5e9649faaf3c51d58c907286afb98ab7f93e5ac141fbffa3d6"
+    },
+    {
+      "fileId": "f-099",
+      "picId": "pic-042",
+      "origId": "19-002-bylaw-citation-good",
+      "origFile": "19-002-bylaw-citation-good.pdf",
+      "pdfSha256": "318a6ec6d09a613214c1d93554f8c9ac919c23252ddd3a282b5a32a950a71ad9"
+    },
+    {
+      "fileId": "f-100",
+      "picId": "pic-009",
+      "origId": "13-005-ladder-free-path-bad",
+      "origFile": "13-005-ladder-free-path-bad.pdf",
+      "pdfSha256": "08181f3d0a02cdfe888a552532de20f36e635bcf88da0525e6310197febc680b"
+    },
+    {
+      "fileId": "f-101",
+      "picId": "pic-058",
+      "origId": "01-006-nummerierte-ausgabe-good",
+      "origFile": "01-006-nummerierte-ausgabe-good.pdf",
+      "pdfSha256": "e5e5a475cb40d1659465d5239f943cec9d682428844ac07100f81449057b051f"
+    },
+    {
+      "fileId": "f-102",
+      "picId": "pic-021",
+      "origId": "28-001-commente-planche-bad",
+      "origFile": "28-001-commente-planche-bad.pdf",
+      "pdfSha256": "4b2b33e520d1f6d05d1227de7d3cd6aff6dd712c32e107b24b34ac2c35955270"
+    },
+    {
+      "fileId": "f-103",
+      "picId": "pic-059",
+      "origId": "09-001-footnote-good",
+      "origFile": "09-001-footnote-good.pdf",
+      "pdfSha256": "0c543cbed7b084cbb0c1e81a0960c2d6b3abd56752091aad06b1559a9a55b3d6"
+    },
+    {
+      "fileId": "f-104",
+      "picId": "pic-018",
+      "origId": "16-003-pool-bag-good",
+      "origFile": "16-003-pool-bag-good.pdf",
+      "pdfSha256": "76748299d325200289be3b7ca805a4d19214d605db3b262f45475af1d14e3db6"
+    },
+    {
+      "fileId": "f-105",
+      "picId": "pic-032",
+      "origId": "19-001-winter-deposit-bad",
+      "origFile": "19-001-winter-deposit-bad.pdf",
+      "pdfSha256": "bf7855446cd6cec45fb152d074fe7be2e874066efabbb67f670e02d25aad0cbd"
+    },
+    {
+      "fileId": "f-106",
+      "picId": "pic-075",
+      "origId": "02-002-archive-quoted-order-good",
+      "origFile": "02-002-archive-quoted-order-good.pdf",
+      "pdfSha256": "486eaf50371e8987bf51c490f9a05584a5dc4204e55cf642e4b925a4705d660a"
+    },
+    {
+      "fileId": "f-107",
+      "picId": "pic-017",
+      "origId": "control-low-action-strip",
+      "origFile": "control-low-action-strip.pdf",
+      "pdfSha256": "1b7a1b157c24a98c330c8ae517006ab112e1667422a11903be08f47ef31ba246"
+    },
+    {
+      "fileId": "f-108",
+      "picId": "pic-026",
+      "origId": "control-equals-in-label",
+      "origFile": "control-equals-in-label.pdf",
+      "pdfSha256": "0d22a2407008c63c5bc89b6a7063269d841679c5379fbb99d534ddb425231f5b"
+    },
+    {
+      "fileId": "f-109",
+      "picId": "pic-036",
+      "origId": "16-003-permit-documents-good",
+      "origFile": "16-003-permit-documents-good.pdf",
+      "pdfSha256": "d72549f23b22cb63a962a5d0ae1b58809a197be5d7d9e49e8072e30ab56b2560"
+    },
+    {
+      "fileId": "f-110",
+      "picId": "pic-050",
+      "origId": "04-001-hydrant-status-good",
+      "origFile": "04-001-hydrant-status-good.pdf",
+      "pdfSha256": "342ba8f6e3ee8f9bc4d0af3200ca2560e1a3a9a1b18b80d81252376c9657daa4"
+    },
+    {
+      "fileId": "f-111",
+      "picId": "pic-034",
+      "origId": "24-001-paper-amount-line-bad",
+      "origFile": "24-001-paper-amount-line-bad.pdf",
+      "pdfSha256": "88d7c9602fcb387726f7bd325dbf6bd3ef787586104a81456b629f9fc634410f"
+    },
+    {
+      "fileId": "f-112",
+      "picId": "pic-042",
+      "origId": "19-002-bylaw-citation-bad",
+      "origFile": "19-002-bylaw-citation-bad.pdf",
+      "pdfSha256": "c43361812708e4ad9a99ee330a314c17df4471777ca75f03a2c2193d2b76102f"
+    },
+    {
+      "fileId": "f-113",
+      "picId": "pic-073",
+      "origId": "13-001-dropoff-diagram-good",
+      "origFile": "13-001-dropoff-diagram-good.pdf",
+      "pdfSha256": "b40a5c32dc01aaad1141e5396550d55045bef10839c799a6ef1f335ac4ed5cb4"
+    },
+    {
+      "fileId": "f-114",
+      "picId": "pic-002",
+      "origId": "06-004-paving-shift-good",
+      "origFile": "06-004-paving-shift-good.pdf",
+      "pdfSha256": "5950d67669c8f61cf8d4f300589e1d7626fdb1e1b86d26a788251aeb8d4ee151"
+    },
+    {
+      "fileId": "f-115",
+      "picId": "pic-004",
+      "origId": "control-front-of-word-brackets",
+      "origFile": "control-front-of-word-brackets.pdf",
+      "pdfSha256": "787e67ba5677c64b58fd788ccde7cc18a0a27512be20d63c4330d38f9f9473e9"
+    },
+    {
+      "fileId": "f-116",
+      "picId": "pic-041",
+      "origId": "15-001-hall-rates-good",
+      "origFile": "15-001-hall-rates-good.pdf",
+      "pdfSha256": "ddf05b56aac2ac3c7ce67362ba5074123f2f9d0b60e93d3d4c587d2d0abca116"
+    },
+    {
+      "fileId": "f-117",
+      "picId": "pic-043",
+      "origId": "15-001-recycling-times-bad",
+      "origFile": "15-001-recycling-times-bad.pdf",
+      "pdfSha256": "cd57c3d969913e99ecbcde3d3efee03e2ffb4d6b2fcef638fa97986a71f3369a"
+    },
+    {
+      "fileId": "f-118",
+      "picId": "pic-058",
+      "origId": "01-006-nummerierte-ausgabe-bad",
+      "origFile": "01-006-nummerierte-ausgabe-bad.pdf",
+      "pdfSha256": "0d80bb930f42c9fe5db6504f02c7cfc2052ce4d9cb7b61aeca371602a6627fc4"
+    },
+    {
+      "fileId": "f-119",
+      "picId": "pic-056",
+      "origId": "09-001-columns-bad",
+      "origFile": "09-001-columns-bad.pdf",
+      "pdfSha256": "037154620d2f2d53970521bd80867fa9438181eba3ac6ac575014d9f0f2cfffc"
+    },
+    {
+      "fileId": "f-120",
+      "picId": "pic-008",
+      "origId": "13-003-parcel-cabinet-caption-good",
+      "origFile": "13-003-parcel-cabinet-caption-good.pdf",
+      "pdfSha256": "295223958bf490240a38abf0b9a734b6b11c4b9397036879d94a2fff445ee10b"
+    },
+    {
+      "fileId": "f-121",
+      "picId": "pic-035",
+      "origId": "11-007-gate-night-language-good",
+      "origFile": "11-007-gate-night-language-good.pdf",
+      "pdfSha256": "232a6f50446f1953338c8ae79de20d7c3543e448f501d9929e557163e2e45177"
+    },
+    {
+      "fileId": "f-122",
+      "picId": "pic-052",
+      "origId": "13-002-hearing-loop-jump-good",
+      "origFile": "13-002-hearing-loop-jump-good.pdf",
+      "pdfSha256": "72030c219092e6ea3ad5ed7e83002a3b26041545573f500ebfaf18c2a696a977"
+    },
+    {
+      "fileId": "f-123",
+      "picId": "pic-044",
+      "origId": "01-001-divider-ornament-good",
+      "origFile": "01-001-divider-ornament-good.pdf",
+      "pdfSha256": "e362889109b01a3cb9273d29eaf71d5f0120fdecd47be50403dddcb94a224db8"
+    },
+    {
+      "fileId": "f-124",
+      "picId": "pic-054",
+      "origId": "15-002-badge-prices-bad",
+      "origFile": "15-002-badge-prices-bad.pdf",
+      "pdfSha256": "fe9b209dac5ea6525f3e9583a267e8bcdea98d03f7db087ec8c8ca8460906575"
+    },
+    {
+      "fileId": "f-125",
+      "picId": "pic-022",
+      "origId": "01-001-printed-folio-bad",
+      "origFile": "01-001-printed-folio-bad.pdf",
+      "pdfSha256": "0a205faaa0c92e63f17441f902b43c8f0e6f7c9ff989a7b96224eafcff9c28f3"
+    },
+    {
+      "fileId": "f-126",
+      "picId": "pic-016",
+      "origId": "01-002-sharp-glass-bad",
+      "origFile": "01-002-sharp-glass-bad.pdf",
+      "pdfSha256": "96c8535682d01abddfabb1fd549277e7f6b19c09fe59119092f9b933b41d549a"
+    },
+    {
+      "fileId": "f-127",
+      "picId": "pic-025",
+      "origId": "15-001-pool-rates-bad",
+      "origFile": "15-001-pool-rates-bad.pdf",
+      "pdfSha256": "88319c0078d63b42963efdd8e374517d32a4dcef83b776ddf1ccae3d05c7b7ae"
+    },
+    {
+      "fileId": "f-128",
+      "picId": "pic-011",
+      "origId": "16-003-collection-checklist-good",
+      "origFile": "16-003-collection-checklist-good.pdf",
+      "pdfSha256": "94793944c037228b10e3f2ea77e9e51d5306e58213765fff9bc22190a10ebdb8"
+    },
+    {
+      "fileId": "f-129",
+      "picId": "pic-022",
+      "origId": "01-001-printed-folio-good",
+      "origFile": "01-001-printed-folio-good.pdf",
+      "pdfSha256": "2261271a7c438da64d0c130140e96186f268ac7fcd23b4609fbdd6f0a8d5c87c"
+    },
+    {
+      "fileId": "f-130",
+      "picId": "pic-024",
+      "origId": "13-002-silent-step-free-jump-bad",
+      "origFile": "13-002-silent-step-free-jump-bad.pdf",
+      "pdfSha256": "71e716a34c43bd8f5ff4020e5de7c71c00d56274179c835586f36f7f278ef10e"
+    },
+    {
+      "fileId": "f-131",
+      "picId": "pic-067",
+      "origId": "11-007-borrow-cart-language-bad",
+      "origFile": "11-007-borrow-cart-language-bad.pdf",
+      "pdfSha256": "7404d901a23963d9dd843c5ca7bac57eb3776669fae72fd76b40df4c3c123a92"
+    },
+    {
+      "fileId": "f-132",
+      "picId": "pic-060",
+      "origId": "13-005-barrier-gap-bad",
+      "origFile": "13-005-barrier-gap-bad.pdf",
+      "pdfSha256": "779890dadf55053d2c4bb8a6d0038308ddc22fbc74d03f12bd2a64534addf0f4"
+    },
+    {
+      "fileId": "f-133",
+      "picId": "pic-023",
+      "origId": "01-006-kerbside-sequence-bad",
+      "origFile": "01-006-kerbside-sequence-bad.pdf",
+      "pdfSha256": "49696262920c268c0fd80c31c1d444ac90d44f9123fa00d906aaf6164aee9d28"
+    },
+    {
+      "fileId": "f-134",
+      "picId": "pic-046",
+      "origId": "18-001-lantern-permit-folio-bad",
+      "origFile": "18-001-lantern-permit-folio-bad.pdf",
+      "pdfSha256": "b5669dc2ac598684cb625689f4b57cd5886107a1f237422ff4b4f455d1c9cb25"
+    },
+    {
+      "fileId": "f-135",
+      "picId": "pic-052",
+      "origId": "13-002-hearing-loop-jump-bad",
+      "origFile": "13-002-hearing-loop-jump-bad.pdf",
+      "pdfSha256": "c24210c48509c1f5237edf76dc9e28f985e29e393f4136ecd1af64298e3dad57"
+    },
+    {
+      "fileId": "f-136",
+      "picId": "pic-035",
+      "origId": "11-007-gate-night-language-bad",
+      "origFile": "11-007-gate-night-language-bad.pdf",
+      "pdfSha256": "84c25b939a61009eea029e970ddece29294555d5db2148107f1da5c66c9c241b"
+    },
+    {
+      "fileId": "f-137",
+      "picId": "pic-073",
+      "origId": "13-001-dropoff-diagram-bad",
+      "origFile": "13-001-dropoff-diagram-bad.pdf",
+      "pdfSha256": "a80fc0d8ff80d0854f0aef6353ea1b904dd8becd40b6b9173d94a8b3bd176fa5"
+    },
+    {
+      "fileId": "f-138",
+      "picId": "pic-072",
+      "origId": "09-001-paper-form-bad",
+      "origFile": "09-001-paper-form-bad.pdf",
+      "pdfSha256": "fbbd6a8773fc1afb8b10cf1b39390b3269fd82851ea57cbd2302f17b13332d8e"
+    },
+    {
+      "fileId": "f-139",
+      "picId": "pic-032",
+      "origId": "19-001-winter-deposit-good",
+      "origFile": "19-001-winter-deposit-good.pdf",
+      "pdfSha256": "2f3b48f5a156254d9958c039d2ffafcdface80dcc5887221607af7fd5ac3be7c"
+    },
+    {
+      "fileId": "f-140",
+      "picId": "pic-060",
+      "origId": "13-005-barrier-gap-good",
+      "origFile": "13-005-barrier-gap-good.pdf",
+      "pdfSha256": "d92d7f5bc072ab6196e0719c323a1d203baccfb56688ff6468caef648fd2ec3c"
+    },
+    {
+      "fileId": "f-141",
+      "picId": "pic-072",
+      "origId": "09-001-paper-form-good",
+      "origFile": "09-001-paper-form-good.pdf",
+      "pdfSha256": "05567205baf096eadf36e364aef4692287312948f5e652dc85ce7b1614efbeac"
+    }
+  ]
+}

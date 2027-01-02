@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "artifact_kind",
+  "place": "Upper-right Page 1 of 1 badge",
+  "confidence": "sure",
+  "reason": "The page counter is running pagination but its text is classified as a layout artifact."
+}

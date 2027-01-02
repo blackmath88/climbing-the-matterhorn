@@ -4,6 +4,8 @@
 
 [**Forschungsstand auf Deutsch · Kurzfassung für Basel**](docs/STATUS.md) · [Evidence files](reports/) · [Inherited pilot](docs/BASELINE.md) · [Contribute](#work-a-challenge)
 
+New here? Start with the [repository map](docs/REPO-MAP.md) to find the offline tools, their test sets, the published evidence and the research history.
+
 ## Public report and agent missions
 
 [Submit a field observation](https://github.com/blackmath88/climbing-the-matterhorn/issues/new?template=observation.yml) · [Run the local reviewer, contribute a check or publish the site](docs/MISSIONS.md)
@@ -21,6 +23,18 @@ Build the public HTML and JSON from the merged evidence with `node scripts/build
 | [08-002 · Tagged OCR text](https://github.com/blackmath88/climbing-the-matterhorn/pull/5) | Open for review · 3 controls · excluded from the score |
 
 Both merged checks test specific patterns within conditions normally assigned to people. They use deterministic rules. A program can follow a heading tag’s role mapping. Deciding whether a custom element was intended as a heading can still require a person.
+
+### In the lab · 2 January 2027
+
+We have our own test files for 133 of the 137 conditions, and three tools built with them:
+
+- **[Checker](pdf-guide/README.md):** exact rules plus a model that looks at the page and its tags. On 54 invented documents it had never seen, in a correct and a flawed version each, it found 293 of 308 planted mistakes.
+- **[Repair](pdf-repair/README.md):** changes only the hidden reading structure, after approval. It repairs about two thirds on unseen documents. In the last exam 3 of 70 repairs were wrong. They are described and not fixed yet.
+- **[PDF-Werkstatt](pdf-werkstatt/README.md):** the app to try, in German.
+
+All of this is invented material that no person has reviewed, so it earns no points.
+
+[Results, limits and all 137 rows](docs/TEST-COVERAGE.md) · [What worked, what didn't, what we would do differently](docs/RETROSPECTIVE.md) · [Check the numbers or run a new secret exam](exam/README.md)
 
 ## Why 137?
 

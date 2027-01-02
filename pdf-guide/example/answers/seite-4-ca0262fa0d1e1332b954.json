@@ -1,0 +1,6 @@
+{
+  "packetId": "seite-4-ca0262fa0d1e1332b954",
+  "findings": [
+    {"condition": "14-001", "place": "a4", "evidence": "Abholung am Nordtor", "certainty": "sure"}
+  ]
+}

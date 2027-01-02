@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "quote_role",
+  "place": "Office instruction below quoted order",
+  "confidence": "sure",
+  "reason": "The rebooking instruction is outside the visible quotation but included in its block quote tag."
+}

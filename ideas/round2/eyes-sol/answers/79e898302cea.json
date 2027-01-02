@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "note_role",
+  "place": "Receipt requirement at footnote (1)",
+  "confidence": "sure",
+  "reason": "The referenced footnote is tagged as prose inside a generic division instead of a note."
+}

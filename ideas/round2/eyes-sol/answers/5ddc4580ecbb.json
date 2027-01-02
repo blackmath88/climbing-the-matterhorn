@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "visual_encoding",
+  "place": "West gate status",
+  "confidence": "sure",
+  "reason": "The green encodes cleared, but the available text for West gate does not include that status."
+}

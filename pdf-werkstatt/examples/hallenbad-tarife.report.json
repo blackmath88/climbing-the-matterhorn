@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "title": "Hallenbad Brückenau | Eintrittspreise Hallenbad",
+  "pageCount": 1,
+  "provider": "none",
+  "issues": [],
+  "ruleCoverage": "ausgeführt",
+  "rules": [],
+  "notDecided": [],
+  "review": [],
+  "findings": [
+    {
+      "id": "h-hallenbad-15-002-1",
+      "condition": "15-002",
+      "label": "Spaltenüberschrift «Einzel» ist als Datenzelle gespeichert.",
+      "page": 1,
+      "place": {
+        "object": "17 0 R",
+        "box": [
+          0.35457,
+          0.27207,
+          0.40483,
+          0.28276
+        ]
+      },
+      "meaning": "Beim Vorlesen fehlt der Spaltenname «Einzel». Die Preise darunter klingen wie lose Zahlen ohne Zusammenhang.",
+      "repair": "Kennzeichnen Sie «Einzel» als Spaltenkopf.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Kennzeichnung: /TD in der Kopfzeile der Preistabelle (Einzel)."
+      ]
+    },
+    {
+      "id": "h-hallenbad-15-002-2",
+      "condition": "15-002",
+      "label": "Spaltenüberschrift «10er-Abo» ist als Datenzelle gespeichert.",
+      "page": 1,
+      "place": {
+        "object": "18 0 R",
+        "box": [
+          0.54755,
+          0.27207,
+          0.63181,
+          0.28277
+        ]
+      },
+      "meaning": "Beim Vorlesen fehlt der Spaltenname «10er-Abo». Die Preise darunter klingen wie lose Zahlen ohne Zusammenhang.",
+      "repair": "Kennzeichnen Sie «10er-Abo» als Spaltenkopf.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Kennzeichnung: /TD in der Kopfzeile der Preistabelle (10er-Abo)."
+      ]
+    },
+    {
+      "id": "h-hallenbad-15-002-3",
+      "condition": "15-002",
+      "label": "Spaltenüberschrift «Jahreskarte» ist als Datenzelle gespeichert.",
+      "page": 1,
+      "place": {
+        "object": "19 0 R",
+        "box": [
+          0.73972,
+          0.27207,
+          0.84316,
+          0.28277
+        ]
+      },
+      "meaning": "Beim Vorlesen fehlt der Spaltenname «Jahreskarte». Die Preise darunter klingen wie lose Zahlen ohne Zusammenhang.",
+      "repair": "Kennzeichnen Sie «Jahreskarte» als Spaltenkopf.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Kennzeichnung: /TD in der Kopfzeile der Preistabelle (Jahreskarte)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "figure_alt_field",
+  "place": "Passage schematic",
+  "confidence": "sure",
+  "reason": "The prose describing navigation is supplied as replacement text for the diagram rather than as its figure description."
+}

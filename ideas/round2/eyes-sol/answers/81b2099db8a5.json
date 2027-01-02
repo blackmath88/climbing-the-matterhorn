@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_structure",
+  "place": "Two numbered bin-return steps",
+  "confidence": "unsure",
+  "reason": "The two explicitly numbered steps are separate paragraphs with no list semantics even though the note follows the matching step."
+}

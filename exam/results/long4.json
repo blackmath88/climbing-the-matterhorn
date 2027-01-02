@@ -1,0 +1,2124 @@
+{
+ "exam": "pdf-tests-long4",
+ "codeFrozenAt": "a942a92",
+ "folders": {
+  "reader1/doc01": "3e8c0d45",
+  "reader1/doc02": "e483d92a",
+  "reader1/doc03": "90b4e7d1",
+  "reader1/doc04": "2c7d9a48",
+  "reader1/doc05": "7a4e2f91",
+  "reader1/doc06": "9f2c7e08",
+  "reader2/doc01": "47a1c8e2",
+  "reader2/doc02": "d27b5f19",
+  "reader2/doc03": "e195b3d6",
+  "reader2/doc04": "4e9b6d15",
+  "reader2/doc05": "a94d1e63",
+  "reader2/doc06": "6c2f9b54",
+  "reader3/doc01": "0f82c4b7",
+  "reader3/doc02": "61e9a30c",
+  "reader3/doc03": "b51e83f0",
+  "reader3/doc04": "54c2f8a6",
+  "reader3/doc05": "8f3a1c72",
+  "reader3/doc06": "72d04a8f",
+  "reader4/doc01": "c308b5d4",
+  "reader4/doc02": "c83f20b9",
+  "reader4/doc03": "3a75e1c9",
+  "reader4/doc04": "5d91a6c3",
+  "reader4/doc05": "f71a6b82",
+  "reader4/doc06": "1b6e4a87"
+ },
+ "rules": {
+  "0f82c4b7.pdf|06-003": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "0f82c4b7.pdf|02-004": {
+   "veraPDF": true,
+   "ownRules": true
+  },
+  "0f82c4b7.pdf|16-003": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "0f82c4b7.pdf|09-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "0f82c4b7.pdf|15-005": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "0f82c4b7.pdf|13-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "3a75e1c9.pdf|17-001": {
+   "veraPDF": false,
+   "ownRules": true
+  },
+  "3a75e1c9.pdf|13-005": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "3a75e1c9.pdf|16-002": {
+   "veraPDF": false,
+   "ownRules": true
+  },
+  "3a75e1c9.pdf|19-004": {
+   "veraPDF": true,
+   "ownRules": true
+  },
+  "3a75e1c9.pdf|31-028": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "3a75e1c9.pdf|01-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "4e9b6d15.pdf|01-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "4e9b6d15.pdf|19-003": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "4e9b6d15.pdf|11-007": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "4e9b6d15.pdf|17-002": {
+   "veraPDF": true,
+   "ownRules": true
+  },
+  "4e9b6d15.pdf|15-003": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "4e9b6d15.pdf|19-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|01-007": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|14-002": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|09-004": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|28-011": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|28-010": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "54c2f8a6.pdf|28-008": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|07-001": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|19-003": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|01-003": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|01-004": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|19-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "61e9a30c.pdf|21-001": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|11-001": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|13-003": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|09-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|15-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|19-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "72d04a8f.pdf|18-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|01-005": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|15-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|09-005": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|13-004": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|18-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "9f2c7e08.pdf|24-001": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|07-002": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|09-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|01-006": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|13-003": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|28-011": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "b51e83f0.pdf|16-001": {
+   "veraPDF": false,
+   "ownRules": true
+  },
+  "c308b5d4.pdf|06-002": {
+   "veraPDF": true,
+   "ownRules": true
+  },
+  "c308b5d4.pdf|09-006": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "c308b5d4.pdf|15-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c308b5d4.pdf|09-004": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "c308b5d4.pdf|14-003": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c308b5d4.pdf|19-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|06-004": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|02-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|01-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|15-004": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|14-007": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "c83f20b9.pdf|04-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "e483d92a.pdf|14-001": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "e483d92a.pdf|09-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "e483d92a.pdf|28-012": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "e483d92a.pdf|28-009": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "e483d92a.pdf|28-010": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "e483d92a.pdf|28-005": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "f71a6b82.pdf|02-001": {
+   "veraPDF": false,
+   "ownRules": true
+  },
+  "f71a6b82.pdf|18-002": {
+   "veraPDF": false,
+   "ownRules": false
+  },
+  "f71a6b82.pdf|01-005": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "f71a6b82.pdf|31-029": {
+   "veraPDF": true,
+   "ownRules": false
+  },
+  "f71a6b82.pdf|28-002": {
+   "veraPDF": true,
+   "ownRules": true
+  },
+  "f71a6b82.pdf|13-008": {
+   "veraPDF": false,
+   "ownRules": false
+  }
+ },
+ "readers": [
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc01",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "13-005",
+     "place": "a12",
+     "evidence": "T2 · PASSO DELLE GENZIANE · 2 180 m",
+     "certainty": "unsure",
+     "reason": "The sign is a picture with a yellow plate and a red-white-red trail mark, but the figure only has replacement text and no alternative description of these graphic parts."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "14-001",
+     "place": "a4",
+     "evidence": "Livelli didattici e prerequisiti",
+     "certainty": "sure",
+     "reason": "The line looks exactly like the other section headings (large, blue, underlined) but is tagged as a plain paragraph."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "09-002",
+     "place": "a5",
+     "evidence": "/Figure",
+     "certainty": "sure",
+     "reason": "The pool figure and its caption are nested inside the section heading, although they are separate content below the table."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc02",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc03",
+   "page": 7,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc04",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc04",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc04",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc04",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc04",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc05",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "15-002",
+     "place": "a21",
+     "evidence": "Zone Süd",
+     "certainty": "sure",
+     "reason": "This cell sits in the dark green header row like its neighbours and heads a column, but it is tagged as a data cell."
+    },
+    {
+     "condition": "15-005",
+     "place": "a32",
+     "evidence": "Jeden Donnerstag",
+     "certainty": "unsure",
+     "reason": "The cells in this column point to \"wc-su\" as their header, but that cell is not a header cell, so the zone heading cannot be resolved (same cause as the missing column header)."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a14",
+     "evidence": "Grüngut: Gartenabfälle, Rasenschnitt, Rüstabfälle und Kaffeesatz ohne Plastiksäcke",
+     "certainty": "sure",
+     "reason": "The second bullet is visibly a list item like the others, but it is tagged as a paragraph directly in the list, with its bullet inside the text."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "18-001",
+     "place": "a4",
+     "evidence": "Abfall- und Recyclingkalender 2027 — Bezirk Lindenbach",
+     "certainty": "sure",
+     "reason": "The running header, which is decoration on the other pages, is tagged here as a paragraph and is read aloud before the section heading."
+    }
+   ]
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 1,
+   "doc": "doc06",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "24-001",
+     "place": "a16",
+     "evidence": "Wunschtermin (TT.MM.2027):",
+     "certainty": "sure",
+     "reason": "This paper fill-in field lacks the print field role and description that the two fields above it have."
+    }
+   ]
+  },
+  {
+   "reader": 2,
+   "doc": "doc01",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc01",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc01",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc01",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc01",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc02",
+   "page": 7,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc03",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "01-001",
+     "place": "a3",
+     "evidence": "/P",
+     "certainty": "sure",
+     "reason": "The coloured title banner is a pure background drawing without text but is tagged as a paragraph in the reading structure instead of an artifact."
+    }
+   ]
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "11-007",
+     "place": "a11",
+     "evidence": "imposition à la source",
+     "certainty": "sure",
+     "reason": "French phrase has no language tag and inherits de-CH, while the comparable English phrase is marked en."
+    }
+   ]
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "15-005",
+     "place": "a20",
+     "evidence": "Betrag (CHF)",
+     "certainty": "sure",
+     "reason": "The column header Betrag (CHF) has no Scope or ID, unlike the two other headers, so the amounts cannot be tied to it unambiguously."
+    }
+   ]
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc04",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "19-002",
+     "place": "a10",
+     "evidence": "2",
+     "certainty": "sure",
+     "reason": "The superscript footnote mark 2 points to the note below but is only a Span, not a Reference."
+    }
+   ]
+  },
+  {
+   "reader": 2,
+   "doc": "doc05",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc05",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc05",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc05",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc05",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 2,
+   "doc": "doc06",
+   "page": 7,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc01",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "16-003",
+     "place": "a26",
+     "evidence": "1,8 kg Butternusskürbis, geschält, entkernt und in 2 cm grosse Würfel geschnitten",
+     "certainty": "sure",
+     "reason": "The visible bulleted ingredient list is tagged as five separate P elements instead of L/LI."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc01",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "09-001",
+     "place": "a9",
+     "evidence": "Zubereitungsschritte",
+     "certainty": "sure",
+     "reason": "The right column with the preparation steps is read before the left column with the ingredients."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc01",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc01",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "15-005",
+     "place": "a43",
+     "evidence": "36,4",
+     "certainty": "sure",
+     "reason": "This data cell has no Headers reference, unlike all others, and the sub-column headers carry no Scope, so its header Eiweiss (g) cannot be determined."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc01",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "13-001",
+     "place": "a7",
+     "evidence": "/P",
+     "certainty": "sure",
+     "reason": "The proportional bar chart of the plate model is tagged P instead of Figure."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "19-002",
+     "place": "a17",
+     "evidence": "2",
+     "certainty": "sure",
+     "reason": "The superscript footnote mark 2 is tagged Span instead of Reference, unlike mark 1 on page 2."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc02",
+   "page": 7,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc03",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "09-001",
+     "place": "a14",
+     "evidence": "Key Post Details",
+     "certainty": "sure",
+     "reason": "The right column Key Post Details is read before the left column About the Field Team."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc03",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a45",
+     "evidence": "HNC, HND, or BSc in Hydrology, Environmental Engineering, Physical Geography, or equivalent demonstrable",
+     "certainty": "unsure",
+     "reason": "The bullet of this list item sits inside the LBody instead of its own Lbl, unlike all other items of the list."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc03",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "13-003",
+     "place": "a73",
+     "evidence": "Figure 1: Schematic layout of the northern hydrometric network maintained from Bramley Moor Field Centre.",
+     "certainty": "sure",
+     "reason": "The visible figure caption is tagged P instead of Caption."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc03",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a11",
+     "evidence": "https://northmoor-water.example/careers",
+     "certainty": "sure",
+     "reason": "The visible, active link to the careers portal is read as plain paragraph text without a Link tag, unlike the e-mail link beside it."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc03",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "16-001",
+     "place": "a7",
+     "evidence": "/L",
+     "certainty": "sure",
+     "reason": "The visibly numbered list 1 to 4 has no ListNumbering attribute."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a6",
+     "evidence": "Community Heritage & Craft Micro-Grant Application",
+     "certainty": "sure",
+     "reason": "The large document title is tagged H2, the same level as the numbered sections, instead of H1."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "09-002",
+     "place": "a105",
+     "evidence": "Project Total",
+     "certainty": "sure",
+     "reason": "The row header Project Total is a direct child of Table, outside the TR of its row."
+    },
+    {
+     "condition": "09-001",
+     "place": "a105",
+     "evidence": "Project Total",
+     "certainty": "unsure",
+     "reason": "The row header Project Total is read after the values of its row although it stands first in the row."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a12",
+     "evidence": "https://alderton-trust.example/safeguarding",
+     "certainty": "sure",
+     "reason": "The visible, active link to the Safeguarding Policy is read as plain paragraph text without a Link tag, unlike the constitution link."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "28-003",
+     "place": "a35",
+     "evidence": "ohne zugeordneten Tag",
+     "certainty": "sure",
+     "reason": "The visible input field for the requested grant amount has no Form tag, so it is missing from the reading structure after its label."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc04",
+   "page": 7,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc05",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "11-007",
+     "place": "a6",
+     "evidence": "Rapporto d'ispezione antincendio — Edificio",
+     "certainty": "unsure",
+     "reason": "The whole document is Italian but its language entry is empty, so no language fits the text; reported once for the document."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "13-003",
+     "place": "a10",
+     "evidence": "Figura 1: Planimetria rilevata al piano terreno con uscite di sicurezza (verde) e postazioni estintori E1–E3 (rosso).",
+     "certainty": "sure",
+     "reason": "The visible figure caption is tagged P instead of Caption."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "09-001",
+     "place": "a8",
+     "evidence": "Larghezza libera: 1,25 m",
+     "certainty": "sure",
+     "reason": "The staircase drawing (Figura 3) is read right after the caption of Figura 2, and the extinguisher drawing (Figura 2) comes last after the caption of Figura 3, so figures and captions are mixed up."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "15-002",
+     "place": "a23",
+     "evidence": "Vie di fuga",
+     "certainty": "sure",
+     "reason": "The visible column header Vie di fuga is tagged TD while its neighbours are TH."
+    },
+    {
+     "condition": "15-005",
+     "place": "a34",
+     "evidence": "Conforme",
+     "certainty": "unsure",
+     "reason": "The Headers reference fi-v of the cells in this column points to a TD, so their column header cannot be resolved."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "19-001",
+     "place": "a28",
+     "evidence": "2 Mancato adempimento entro il termine fissato comporta un sopralluogo supplementare a pagamento",
+     "certainty": "sure",
+     "reason": "Footnote 2 at the bottom is tagged P instead of Note, unlike footnote 1 on page 1."
+    }
+   ]
+  },
+  {
+   "reader": 3,
+   "doc": "doc06",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "18-001",
+     "place": "a4",
+     "evidence": "Ispettorato Antincendio Valserena · Verbale IA-2026-419 | 6",
+     "certainty": "sure",
+     "reason": "The running footer with page number is read as a paragraph before the heading instead of being marked as decoration."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a14",
+     "evidence": "/P",
+     "certainty": "sure",
+     "reason": "This table of contents entry is tagged P while all sibling entries are TOCI."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "15-001",
+     "place": "a38",
+     "evidence": "Chauffage & ventilation",
+     "certainty": "sure",
+     "reason": "The visible row header is tagged TD while the other row headers are TH."
+    },
+    {
+     "condition": "09-002",
+     "place": "a79",
+     "evidence": "Total (milliers CHF)",
+     "certainty": "sure",
+     "reason": "The row header of the total row sits directly in Table outside its TR."
+    },
+    {
+     "condition": "09-001",
+     "place": "a79",
+     "evidence": "Total (milliers CHF)",
+     "certainty": "unsure",
+     "reason": "The total row's header is read after its values although it is visibly the first cell."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "09-003",
+     "place": "a15",
+     "evidence": "Position du comité référendaire (NON)",
+     "certainty": "sure",
+     "reason": "This heading is visually equal to and parallel with the H3 beside it but is tagged H4, making it a subsection of the opposing position."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "19-001",
+     "place": "a37",
+     "evidence": "2 Étude de mobilité du centre-ville de Montclair réalisée en mars 2026",
+     "certainty": "sure",
+     "reason": "The footnote is tagged P instead of Note, unlike footnote 1."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc01",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc02",
+   "page": 1,
+   "findings": [
+    {
+     "condition": "06-004",
+     "place": "a1",
+     "evidence": "Export_Programme_v3",
+     "certainty": "sure",
+     "reason": "The stored title is an export file name and does not describe the parents' evening programme."
+    },
+    {
+     "condition": "01-001",
+     "place": "a3",
+     "evidence": "/P",
+     "certainty": "sure",
+     "reason": "A pure drawing (banner background/line) without text is tagged as a paragraph instead of an artifact."
+    },
+    {
+     "condition": "02-002",
+     "place": "a11",
+     "evidence": "AtelierTitre",
+     "certainty": "sure",
+     "reason": "The custom heading role AtelierTitre is mapped to P although it marks a visible section heading."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc02",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "02-002",
+     "place": "a3",
+     "evidence": "AtelierTitre",
+     "certainty": "sure",
+     "reason": "The custom heading role AtelierTitre is mapped to P although it marks a visible section heading."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc02",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "02-002",
+     "place": "a3",
+     "evidence": "AtelierTitre",
+     "certainty": "sure",
+     "reason": "The custom heading role AtelierTitre is mapped to P although it marks a visible section heading."
+    },
+    {
+     "condition": "15-004",
+     "place": "a12",
+     "evidence": "/Table",
+     "certainty": "sure",
+     "reason": "Two side-by-side contact blocks are tagged as a data table though there is no tabular relation."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc02",
+   "page": 4,
+   "findings": [
+    {
+     "condition": "04-001",
+     "place": "a8",
+     "evidence": "Aula & Aile Nord | Bibliothèque (ascenseur) | Aile Sud 2e étage",
+     "certainty": "sure",
+     "reason": "Whether each zone is wheelchair accessible is conveyed only by green or red squares."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc02",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "02-002",
+     "place": "a3",
+     "evidence": "AtelierTitre",
+     "certainty": "sure",
+     "reason": "The custom heading role AtelierTitre is mapped to P although it marks a visible section heading."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 2,
+   "findings": [
+    {
+     "condition": "17-001",
+     "place": "a67",
+     "evidence": "L_Aeq,T = 10 × log10(",
+     "certainty": "sure",
+     "reason": "The displayed equation is tagged P instead of Formula."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "13-005",
+     "place": "a7",
+     "evidence": "/Figure",
+     "certainty": "sure",
+     "reason": "The line chart carries its description as ActualText (a text replacement) instead of an alternative description (Alt)."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "16-002",
+     "place": "a14",
+     "evidence": "/Disc",
+     "certainty": "sure",
+     "reason": "The list is visibly numbered 1., 2., 3. but ListNumbering is Disc instead of Decimal."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc03",
+   "page": 7,
+   "findings": [
+    {
+     "condition": "01-002",
+     "place": "a10",
+     "evidence": "Post-completion validation monitoring for 72 hours at M1 and M2 is recommended",
+     "certainty": "sure",
+     "reason": "A real body paragraph with a recommendation is marked as a layout artifact and not read."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc04",
+   "page": 6,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 3,
+   "findings": [
+    {
+     "condition": "18-002",
+     "place": "a67",
+     "evidence": "Guida ai sentieri — Valle del Torrente Chiaro",
+     "certainty": "sure",
+     "reason": "The running header is a Pagination artifact without Subtype Header, unlike on the other pages."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 5,
+   "findings": [
+    {
+     "condition": "28-003",
+     "place": "a12",
+     "evidence": "Passerella del Torrente Chiaro rinnovata nel maggio 2027; percorso pienamente agibile.",
+     "certainty": "unsure",
+     "reason": "The note annotation with a visible icon sits in a plain P instead of an element matching its function (Annot)."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc05",
+   "page": 6,
+   "findings": [
+    {
+     "condition": "13-008",
+     "place": "a12",
+     "evidence": "T2 · PASSO DELLE GENZIANE · 2 180 m",
+     "certainty": "unsure",
+     "reason": "The sign is meant to be read as text, but its wording is given only as Alt and there is no ActualText."
+    }
+   ]
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 1,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 2,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 3,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 4,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 5,
+   "findings": []
+  },
+  {
+   "reader": 4,
+   "doc": "doc06",
+   "page": 6,
+   "findings": []
+  }
+ ],
+ "repairs": [
+  {
+   "documentId": "doc01",
+   "condition": "01-001",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc01",
+   "condition": "11-007",
+   "page": 2,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc01",
+   "condition": "15-003",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc01",
+   "condition": "17-002",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc01",
+   "condition": "19-002",
+   "page": 6,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc01",
+   "condition": "19-003",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "01-006",
+   "page": 2,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "07-002",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "09-001",
+   "page": 1,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "13-003",
+   "page": 3,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "16-001",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc02",
+   "condition": "28-011",
+   "page": 4,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "06-002",
+   "page": null,
+   "result": "refused",
+   "reason": "Nur die herausgebende Stelle darf nach eigener Prüfung eine PDF/UA-Erklärung abgeben. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "09-004",
+   "page": 3,
+   "result": "refused",
+   "reason": "Die Stelle lässt sich nicht eindeutig und ohne Änderung am Seiteninhalt reparieren. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "09-006",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "14-003",
+   "page": 4,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "15-001",
+   "page": 3,
+   "result": "refused",
+   "reason": "Diese Tabelle hat verbundene Zellen, besondere Zuordnungen oder keine einfache Form. Hier wird nichts geändert. Seite: Diese Tabelle hat verbundene Zellen, besondere Zuordnungen oder keine einfache Form. Hier wird nichts geändert."
+  },
+  {
+   "documentId": "doc03",
+   "condition": "19-001",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "01-005",
+   "page": 1,
+   "result": "refused",
+   "reason": "Für den sichtbaren Inhalt fehlt eine eigene Seitenmarkierung. Diese müsste im Seitenstrom ergänzt werden. Seite: Der unmarkierte Bereich ist nicht als eigener Seitenabschnitt nachgewiesen."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "09-005",
+   "page": 3,
+   "result": "refused",
+   "reason": "Das Listenzeichen steht zusammen mit dem Text in einem markierten Stück. Die Trennung würde die Seite ändern. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "13-004",
+   "page": 3,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "15-002",
+   "page": 2,
+   "result": "refused",
+   "reason": "Diese Tabelle hat verbundene Zellen, besondere Zuordnungen oder keine einfache Form. Hier wird nichts geändert. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "18-001",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc04",
+   "condition": "24-001",
+   "page": 6,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "09-002",
+   "page": 3,
+   "result": "refused",
+   "reason": "Die Stelle lässt sich nicht eindeutig und ohne Änderung am Seiteninhalt reparieren. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "14-001",
+   "page": 2,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "28-005",
+   "page": 6,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "28-009",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "28-010",
+   "page": 5,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc05",
+   "condition": "28-012",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "01-002",
+   "page": 7,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "13-005",
+   "page": 3,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "16-002",
+   "page": 6,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "17-001",
+   "page": 2,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "19-004",
+   "page": 6,
+   "result": "refused",
+   "reason": "Die Kennung fehlt nicht, ist nicht doppelt oder die Liste der Kennungen lässt sich nicht sicher bearbeiten. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc06",
+   "condition": "31-028",
+   "page": 7,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "02-004",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "06-003",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "09-001",
+   "page": 2,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "13-001",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "15-005",
+   "page": 4,
+   "result": "refused",
+   "reason": "Prüfen Sie im Ausgangsprogramm das Zellraster, die Kopfbereiche und die Kennungen. Diese Zuordnung ist nicht eindeutig. Seite: Prüfen Sie im Ausgangsprogramm das Zellraster, die Kopfbereiche und die Kennungen. Diese Zuordnung ist nicht eindeutig."
+  },
+  {
+   "documentId": "doc07",
+   "condition": "16-003",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "01-003",
+   "page": 3,
+   "result": "refused",
+   "reason": "Schmuck steckt innerhalb einer Seitenmarkierung. Die nötige Trennung würde den Seitenstrom ändern. Seite: Die geteilte Markierung lässt sich nicht eindeutig mit dem Absatz verbinden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "01-004",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "07-001",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "19-002",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "19-003",
+   "page": 2,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc08",
+   "condition": "21-001",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "01-005",
+   "page": 4,
+   "result": "refused",
+   "reason": "Für den sichtbaren Inhalt fehlt eine eigene Seitenmarkierung. Diese müsste im Seitenstrom ergänzt werden. Seite: Der unmarkierte Bereich ist nicht als eigener Seitenabschnitt nachgewiesen."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "02-001",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "13-008",
+   "page": 6,
+   "result": "refused",
+   "reason": "Der eingegebene Wortlaut stimmt nicht mit dem klar lesbaren Text der Abbildung überein."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "18-002",
+   "page": 3,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "28-002",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc09",
+   "condition": "31-029",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "01-007",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "09-004",
+   "page": 2,
+   "result": "refused",
+   "reason": "Die Stelle lässt sich nicht eindeutig und ohne Änderung am Seiteninhalt reparieren. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "14-002",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "28-008",
+   "page": 6,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "28-010",
+   "page": 5,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc10",
+   "condition": "28-011",
+   "page": 3,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "01-001",
+   "page": 1,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "02-002",
+   "page": null,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Prüfen Sie die Stelle im Ausgangsprogramm und exportieren Sie danach eine neue PDF mit Lesestruktur."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "04-001",
+   "page": 4,
+   "result": "refused",
+   "reason": "Vergleich mit Zwilling nicht eindeutig: The expression evaluated to a falsy value:\n\n  assert.ok(q)\n Seite: Der als Schmuck markierte Text ist nicht eindeutig."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "06-004",
+   "page": null,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Prüfen Sie die Stelle im Ausgangsprogramm und exportieren Sie danach eine neue PDF mit Lesestruktur."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "14-007",
+   "page": 4,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc11",
+   "condition": "15-004",
+   "page": 3,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "09-001",
+   "page": 3,
+   "result": "refused",
+   "reason": "Der Prüfbericht lieferte keine eindeutig reparierbare Stelle. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "11-001",
+   "page": null,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "13-003",
+   "page": 2,
+   "result": "refused",
+   "reason": "Zu diesem Absatz gibt es keine einzelne, direkt benachbarte Abbildung oder Tabelle mit passender Legende. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "15-002",
+   "page": 4,
+   "result": "refused",
+   "reason": "Diese Tabelle hat verbundene Zellen, besondere Zuordnungen oder keine einfache Form. Hier wird nichts geändert. Seite: Kein eindeutiger Beleg im Zwilling."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "18-001",
+   "page": 6,
+   "result": "repaired",
+   "reason": "Seitenmarkierung geändert. Zwillingsvergleich im Prüfbereich und veraPDF bestanden."
+  },
+  {
+   "documentId": "doc12",
+   "condition": "19-001",
+   "page": 5,
+   "result": "repaired",
+   "reason": "Zwillingsvergleich der betroffenen Stelle und veraPDF bestanden."
+  }
+ ]
+}

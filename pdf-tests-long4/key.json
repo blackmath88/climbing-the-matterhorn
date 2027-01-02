@@ -1,0 +1,1434 @@
+[
+  {
+    "file": "documents/0f82c4b7.pdf",
+    "documentId": "doc07",
+    "language": "de-CH",
+    "pages": 5,
+    "sha256": "f0704ad887d8cf446b5c51991a67fab75b628cbe9a56731ed549f614f02acc9a",
+    "mistakes": [
+      {
+        "condition": "06-003",
+        "page": null,
+        "box": null,
+        "object": 4,
+        "where": "Catalog XMP metadata stream",
+        "why": "The XMP metadata stream omits the required dc:title element.",
+        "repair": "Add a <dc:title> entry containing \"Saisonale Rezeptsammlung für die Seniorenresidenz Sonnenhalde\" to the XMP metadata stream.",
+        "personSupplies": "Saisonale Rezeptsammlung für die Seniorenresidenz Sonnenhalde",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-004",
+        "page": null,
+        "box": null,
+        "object": 158,
+        "where": "StructTreeRoot /RoleMap dictionary",
+        "why": "The /RoleMap dictionary remaps the standard PDF structure type /Span to /P.",
+        "repair": "Remove the /Span -> /P entry from the /RoleMap dictionary so no standard structure type is remapped.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-003",
+        "page": 1,
+        "box": [
+          54,
+          447.09,
+          541.28,
+          510.09
+        ],
+        "object": 51,
+        "where": "Page 1 Recipe 1 ingredients bulleted list",
+        "why": "The five-item bulleted ingredients list is tagged as separate plain <P> paragraphs instead of an <L> list structure.",
+        "repair": "Wrap the five ingredient lines in an <L> structure element with <LI>, <Lbl>, and <LBody> children.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-001",
+        "page": 2,
+        "box": [
+          307.64,
+          561.89,
+          541.28,
+          716.29
+        ],
+        "object": 72,
+        "where": "Page 2 Recipe 2 two-column layout (\"Zutaten\" left, \"Zubereitungsschritte\" right)",
+        "why": "The right-hand preparation column <Div> precedes the left-hand ingredients column <Div> in the structure tree, breaking logical reading order.",
+        "repair": "Reorder the two column <Div> elements so the left column (\"Zutaten\") precedes the right column (\"Zubereitungsschritte\").",
+        "personSupplies": "Left column (\"Zutaten (10 Portionen)\") first, then right column (\"Zubereitungsschritte\")",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-005",
+        "page": 4,
+        "box": [
+          269,
+          622.29,
+          347,
+          641.79
+        ],
+        "object": 131,
+        "where": "Page 4 Table 1 data cell \"36,4\" (protein for Kalbsragout & Polenta)",
+        "why": "The data cell \"36,4\" under the merged multi-level header omits its /Headers attribute array, so its governing row and column headers cannot be unambiguously determined.",
+        "repair": "Add /Headers [(cr-2) (ck-n) (ck-ew)] to the table attribute dictionary (/A) of the data cell \"36,4\".",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-001",
+        "page": 5,
+        "box": [
+          54,
+          547.49,
+          541.28,
+          702.49
+        ],
+        "object": 148,
+        "where": "Page 5 Figure 1 (proportional plate-balance diagram)",
+        "why": "The meaningful vector graphic for Figure 1 is tagged as a <P> element instead of a <Figure> tag.",
+        "repair": "Change the structure element type of Figure 1 from <P> to <Figure> while retaining its /Alt description.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "documents/1b6e4a87.pdf",
+    "documentId": "doc05",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "114f1fd6c3064275682f6aab2e61d53e3454cc02837cfaa1ba55f31fad40ff52",
+    "mistakes": []
+  },
+  {
+    "file": "documents/2c7d9a48.pdf",
+    "documentId": "doc02",
+    "language": "en-GB",
+    "pages": 5,
+    "sha256": "a6809dd597c80af9adbe4cfe822ca3fda9f1074aad6c2fa05b4f7eafb12c00f3",
+    "mistakes": []
+  },
+  {
+    "file": "documents/3a75e1c9.pdf",
+    "documentId": "doc06",
+    "language": "en-GB",
+    "pages": 7,
+    "sha256": "54f89c16052bf4c19aa7907429597a3b1ec75829f4e285946788bb9578943c98",
+    "mistakes": [
+      {
+        "condition": "17-001",
+        "page": 2,
+        "box": [
+          66,
+          528.19,
+          529.28,
+          554.19
+        ],
+        "object": 86,
+        "where": "Page 2 L_Aeq,T acoustic equation box",
+        "why": "The displayed mathematical expression for L_Aeq,T is tagged as a regular <P> paragraph instead of a <Formula> structure element.",
+        "repair": "Change the structure type of the L_Aeq,T equation from <P> to <Formula> and supply an /Alt description.",
+        "personSupplies": "L A e q T equals ten times base-ten logarithm of one over T times the integral from zero to T of squared ratio of A-weighted sound pressure to reference pressure p zero, in A-weighted decibels",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-005",
+        "page": 3,
+        "box": [
+          54,
+          468.69,
+          541.28,
+          688.69
+        ],
+        "object": 89,
+        "where": "Page 3 Figure 1 (24-hour diurnal noise curve <Figure>)",
+        "why": "The <Figure> element uses /ActualText instead of /Alt to describe a complex measured-curve chart.",
+        "repair": "Move the descriptive chart text on Figure 1 from the /ActualText attribute to the /Alt attribute.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-002",
+        "page": 6,
+        "box": [
+          54,
+          647.29,
+          541.28,
+          725.89
+        ],
+        "object": 138,
+        "where": "Page 6 numbered mitigation priority list (<L>)",
+        "why": "The ordered mitigation list declares /ListNumbering /Disc, which is not a valid ordered-list value (Decimal, UpperRoman, LowerRoman, UpperAlpha, LowerAlpha).",
+        "repair": "Change the /ListNumbering attribute on the ordered mitigation <L> element from /Disc to /Decimal.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-004",
+        "page": 6,
+        "box": [
+          54,
+          600.69,
+          541.28,
+          611.69
+        ],
+        "object": 149,
+        "where": "Page 6 footnote 2 (<Note> element)",
+        "why": "Footnote 2 reuses the non-unique /ID \"fn-ac-1\" already assigned to footnote 1.",
+        "repair": "Assign a unique /ID (such as \"fn-ac-2\") to the second <Note> structure element and update the StructTreeRoot /IDTree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "31-028",
+        "page": 7,
+        "box": [
+          54,
+          710.49,
+          541.28,
+          754.49
+        ],
+        "object": 9,
+        "where": "Page 7 section symbol \"§\" in LiberationSans-Regular ToUnicode CMap",
+        "why": "The ToUnicode CMap for font F1 (LiberationSans-Regular) maps the glyph for \"§\" to Unicode value 0000 (zero).",
+        "repair": "Replace the <0000> target in the ToUnicode CMap of LiberationSans-Regular with <00A7> for the section-sign glyph.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "10-001"
+        ]
+      },
+      {
+        "condition": "01-002",
+        "page": 7,
+        "box": [
+          54,
+          685.69,
+          541.28,
+          712.29
+        ],
+        "object": 32,
+        "where": "Page 7 final recommendation paragraph (\"Post-completion validation monitoring...\")",
+        "why": "Real body text recommending post-completion validation monitoring is marked as a Layout Artifact instead of being tagged as a <P> element.",
+        "repair": "Replace the /Artifact wrapper around the final recommendation paragraph with a tagged /P marked-content sequence linked to a <P> structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/3e8c0d45.pdf",
+    "documentId": "doc09",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "3718c0d9acd5c3050a33a52de8ed46a1481d92a759195ff117dc34f87f3da145",
+    "mistakes": []
+  },
+  {
+    "file": "documents/47a1c8e2.pdf",
+    "documentId": "doc11",
+    "language": "fr-CH",
+    "pages": 5,
+    "sha256": "05bc41f80da5b67e13ffdcead5e20306bef5eed1019e17eac1f19735c1d5bf1e",
+    "mistakes": []
+  },
+  {
+    "file": "documents/4e9b6d15.pdf",
+    "documentId": "doc01",
+    "language": "de-CH",
+    "pages": 6,
+    "sha256": "cd7eb74a0863ef01d88aae62e88bd225b85c44fda9fdaa13ee069a215368a77f",
+    "mistakes": [
+      {
+        "condition": "01-001",
+        "page": 1,
+        "box": [
+          54,
+          651.89,
+          541.28,
+          777.89
+        ],
+        "object": 33,
+        "where": "Page 1 decorative header banner background rectangle",
+        "why": "The purely decorative colored banner background rectangle is tagged as a <P> element instead of being marked as an Artifact.",
+        "repair": "Remove the <P> tag from the decorative banner background rectangle and mark its painting operators as a Layout Artifact.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-003",
+        "page": 1,
+        "box": [
+          54,
+          202.09,
+          541.28,
+          224.09
+        ],
+        "object": 64,
+        "where": "Page 1 footnote 1 (<Note> element)",
+        "why": "The <Note> structure element for footnote 1 does not contain a required /ID entry.",
+        "repair": "Add a unique /ID entry (such as \"fn-tax-1\") to the <Note> structure element and register it in the StructTreeRoot /IDTree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "11-007",
+        "page": 2,
+        "box": [
+          311.09,
+          686.69,
+          405.86,
+          699.49
+        ],
+        "object": 68,
+        "where": "Page 2 French phrase \"imposition à la source\" inside section 2",
+        "why": "The French phrase \"imposition à la source\" is declared with /Lang (de-CH) instead of French (fr), so screen readers pronounce it with German phonetics.",
+        "repair": "Change the /Lang attribute on the <Span> enclosing \"imposition à la source\" from \"de-CH\" to \"fr\".",
+        "personSupplies": "fr",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "17-002",
+        "page": 4,
+        "box": [
+          66,
+          618.29,
+          529.28,
+          644.29
+        ],
+        "object": 146,
+        "where": "Page 4 taxable income calculation <Formula> in Worked Example 1",
+        "why": "The <Formula> structure element does not provide an /Alt attribute describing the mathematical expression.",
+        "repair": "Add an /Alt attribute to the <Formula> tag with a spoken German text equivalent of the calculation.",
+        "personSupplies": "Steuerbares Einkommen gleich 89 400 plus 460 minus Summe der Abzüge von 19 710 gleich 70 150 Franken",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-003",
+        "page": 4,
+        "box": [
+          407,
+          568.79,
+          541,
+          588.29
+        ],
+        "object": 152,
+        "where": "Page 4 Table 2 column header cell \"Betrag (CHF)\"",
+        "why": "In Table 2 (which is not organized with Headers attributes and IDs), the <TH> cell \"Betrag (CHF)\" omits its /Scope attribute.",
+        "repair": "Add /Scope /Column to the table attribute dictionary (/A) of the <TH> cell \"Betrag (CHF)\".",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-002",
+        "page": 6,
+        "box": [
+          357.94,
+          720.62,
+          361.86,
+          730.68
+        ],
+        "object": 199,
+        "where": "Page 6 superscript footnote reference \"2\" in section 6",
+        "why": "The superscript footnote reference \"2\" is tagged as a generic <Span> instead of a <Reference> structure element.",
+        "repair": "Change the structure type of the superscript footnote reference \"2\" from <Span> to <Reference>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "documents/54c2f8a6.pdf",
+    "documentId": "doc10",
+    "language": "en-GB",
+    "pages": 7,
+    "sha256": "b4975576f245ccb11ad490b170eaa146552ec7fa6ea96001ba7ee59ce8c938b1",
+    "mistakes": [
+      {
+        "condition": "01-007",
+        "page": null,
+        "box": null,
+        "object": 1,
+        "where": "Catalog /MarkInfo dictionary",
+        "why": "The /Suspects entry in the Catalog /MarkInfo dictionary has a value of true.",
+        "repair": "Remove /Suspects true (or set /Suspects false) in the Catalog /MarkInfo dictionary.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-002",
+        "page": 1,
+        "box": [
+          70,
+          703.89,
+          525.28,
+          753.89
+        ],
+        "object": 25,
+        "where": "Page 1 document main heading (\"Community Heritage & Craft Micro-Grant Application...\")",
+        "why": "The document uses numbered headings, but the first heading tag is <H2> instead of <H1>.",
+        "repair": "Change the first numbered heading tag on page 1 from <H2> to <H1>.",
+        "personSupplies": "H1",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-004",
+        "page": 2,
+        "box": [
+          54,
+          482.39,
+          219,
+          501.89
+        ],
+        "object": 96,
+        "where": "Page 2 Table 2 final row first cell (\"Project Total\")",
+        "why": "The cell \"Project Total\" is placed directly under <Table> outside its <TR> row, violating ISO 32000-1 Table 337.",
+        "repair": "Move the <TH> cell \"Project Total\" inside the final <TR> row as its first child.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-011",
+        "page": 3,
+        "box": [
+          285.49,
+          717.29,
+          471.77,
+          730.09
+        ],
+        "object": 144,
+        "where": "Page 3 Safeguarding Policy hyperlink (\"https://alderton-trust.example/safeguarding\")",
+        "why": "The /Link annotation for the Safeguarding Policy URL is not nested inside a <Link> structure element.",
+        "repair": "Wrap the hyperlink text and an OBJR referencing the Safeguarding Policy /Link annotation inside a <Link> structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-010",
+        "page": 5,
+        "box": [
+          54,
+          511.89,
+          234,
+          531.89
+        ],
+        "object": 163,
+        "where": "Page 5 interactive form field \"Grant amount requested from Alderton Civic Trust\"",
+        "why": "The widget annotation for the requested grant amount is not nested within a <Form> structure element.",
+        "repair": "Wrap the \"proj_grant_req\" widget annotation OBJR inside a <Form> structure element and add its /StructParent entry to the ParentTree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-008",
+        "page": 6,
+        "box": [
+          0,
+          0,
+          595.28,
+          841.89
+        ],
+        "object": 21,
+        "where": "Page 6 dictionary (page containing interactive form fields)",
+        "why": "Page 6 contains interactive widget annotations, but its page dictionary omits the required /Tabs entry.",
+        "repair": "Add /Tabs /S to the Page 6 dictionary.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/5d91a6c3.pdf",
+    "documentId": "doc04",
+    "language": "de-CH",
+    "pages": 6,
+    "sha256": "f077a7c6c83558b07e5e824f624b162a214f5cf0da0f3ae603678636d89e8e8b",
+    "mistakes": []
+  },
+  {
+    "file": "documents/61e9a30c.pdf",
+    "documentId": "doc08",
+    "language": "fr-CH",
+    "pages": 7,
+    "sha256": "78a8faca107736d2f1479e363121cc86f40d75cd3cefa34050675f08deb407d4",
+    "mistakes": [
+      {
+        "condition": "07-001",
+        "page": null,
+        "box": null,
+        "object": 1,
+        "where": "Catalog /ViewerPreferences dictionary",
+        "why": "The /ViewerPreferences dictionary in the Catalog does not contain a /DisplayDocTitle entry.",
+        "repair": "Add /DisplayDocTitle true to the Catalog /ViewerPreferences dictionary.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-003",
+        "page": 2,
+        "box": [
+          54,
+          479.59,
+          541.28,
+          490.59
+        ],
+        "object": 66,
+        "where": "Page 2 footnote 1 (<Note> element)",
+        "why": "The <Note> structure element for footnote 1 omits its required /ID entry.",
+        "repair": "Add a unique /ID entry (such as \"fn-bail-1\") to the <Note> element and register it in the StructTreeRoot /IDTree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-003",
+        "page": 3,
+        "box": [
+          54,
+          654.69,
+          541.28,
+          695.09
+        ],
+        "object": 70,
+        "where": "Page 3 Art. 6 paragraph (<P> containing nested /Artifact BDC)",
+        "why": "A Layout Artifact marked-content sequence is nested directly inside the tagged /P marked-content sequence of Art. 6.",
+        "repair": "Close the /P marked-content sequence before painting the decorative Artifact rule and reopen a new /P MCID after the Artifact ends.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-004",
+        "page": 4,
+        "box": [
+          54,
+          668.49,
+          541.28,
+          695.09
+        ],
+        "object": 78,
+        "where": "Page 4 Art. 10 paragraph (tagged <P> wrapped inside /Artifact BDC)",
+        "why": "The tagged /P marked-content sequence for Art. 10 is illegally nested inside an outer /Artifact marked-content sequence.",
+        "repair": "Remove the enclosing /Artifact marked-content wrapper around the Art. 10 <P> paragraph.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-002",
+        "page": 5,
+        "box": [
+          414.39,
+          611.22,
+          417.91,
+          621.28
+        ],
+        "object": 89,
+        "where": "Page 5 Art. 15 superscript footnote reference \"2\"",
+        "why": "The superscript footnote reference \"2\" in Art. 15 is tagged as <Span> instead of <Reference>.",
+        "repair": "Change the structure type of the superscript footnote reference \"2\" from <Span> to <Reference>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "21-001",
+        "page": null,
+        "box": null,
+        "object": 175,
+        "where": "Catalog /Names /EmbeddedFiles file specification for \"conditions-generales-2026.txt\"",
+        "why": "The file specification dictionary for the embedded file contains /F but omits the required /UF entry.",
+        "repair": "Add /UF (conditions-generales-2026.txt) to the embedded file specification dictionary.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/6c2f9b54.pdf",
+    "documentId": "doc06",
+    "language": "en-GB",
+    "pages": 7,
+    "sha256": "7474a9dc72bfcf2d994e25c69a7d13f7cc10c5e863f01eb1e07e7143548248c1",
+    "mistakes": []
+  },
+  {
+    "file": "documents/72d04a8f.pdf",
+    "documentId": "doc12",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "ec40305bf0cf27a31c406bc7e9f70703a2076181df431033df565884e4a38766",
+    "mistakes": [
+      {
+        "condition": "11-001",
+        "page": null,
+        "box": null,
+        "object": 1,
+        "where": "Document Catalog /Lang entry",
+        "why": "The Catalog dictionary omits the /Lang entry and no structure elements declare a language, so the natural language of page content cannot be determined.",
+        "repair": "Add /Lang (it-CH) to the Document Catalog dictionary.",
+        "personSupplies": "it-CH",
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "11-002"
+        ]
+      },
+      {
+        "condition": "13-003",
+        "page": 2,
+        "box": [
+          54,
+          465.49,
+          541.28,
+          477.99
+        ],
+        "object": 48,
+        "where": "Page 2 caption beneath Figure 1",
+        "why": "The caption for Figure 1 is tagged as a regular <P> instead of a <Caption> structure element.",
+        "repair": "Change the structure element type of the Figure 1 caption from <P> to <Caption>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-001",
+        "page": 3,
+        "box": [
+          54,
+          601.89,
+          541.28,
+          746.89
+        ],
+        "object": 53,
+        "where": "Page 3 Figure 2 (<Figure> element placed after Figure 3 in the tag tree)",
+        "why": "The <Figure> structure element for Figure 2 appears at the end of Page 3 after Figure 3 and its caption instead of immediately before its own caption, breaking logical reading order.",
+        "repair": "Move the Figure 2 <Figure> structure element back above its own <Caption> and before Figure 3 in the structure tree.",
+        "personSupplies": "Immediately after the Section 3 heading and before the Figure 2 Caption",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-002",
+        "page": 4,
+        "box": [
+          355,
+          675.09,
+          448,
+          694.59
+        ],
+        "object": 65,
+        "where": "Page 4 Table 1 sub-column header cell \"Vie di fuga\"",
+        "why": "The column header cell \"Vie di fuga\" under the merged header \"Esodo e compartimentazione\" is tagged as <TD> instead of <TH>.",
+        "repair": "Change the structure type of the column header cell \"Vie di fuga\" from <TD> to <TH>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "19-001",
+        "page": 5,
+        "box": [
+          54,
+          603.69,
+          541.28,
+          625.69
+        ],
+        "object": 98,
+        "where": "Page 5 footnote 2 at the bottom of Section 5",
+        "why": "Footnote 2 is tagged as a regular <P> paragraph instead of a <Note> structure element.",
+        "repair": "Change footnote 2 from <P> to <Note> and assign it a unique /ID (such as \"fn-fire-2\").",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "18-001",
+        "page": 6,
+        "box": [
+          54,
+          27,
+          541.28,
+          40
+        ],
+        "object": 99,
+        "where": "Page 6 running page footer (\"Ispettorato Antincendio Valserena · Verbale IA-2026-419\" and page number 6)",
+        "why": "The running page footer on page 6 is tagged as a <P> element instead of being marked as a pagination Artifact.",
+        "repair": "Remove the <P> tag from the page 6 running footer and mark it as /Artifact << /Type /Pagination /Subtype /Footer >>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "documents/7a4e2f91.pdf",
+    "documentId": "doc03",
+    "language": "fr-CH",
+    "pages": 6,
+    "sha256": "de48bd3dfe87e9c6e81abff91426177b213e46af0a51c234bffec41bf379a909",
+    "mistakes": []
+  },
+  {
+    "file": "documents/8f3a1c72.pdf",
+    "documentId": "doc01",
+    "language": "de-CH",
+    "pages": 6,
+    "sha256": "9f35de47ffeee92549d93ef1543cd67d7600108d60ec1fc68863878731670633",
+    "mistakes": []
+  },
+  {
+    "file": "documents/90b4e7d1.pdf",
+    "documentId": "doc10",
+    "language": "en-GB",
+    "pages": 7,
+    "sha256": "4df2e82f877fb8b7c6e15c3cdb696e18dbfe83506d6f786dc6ab0ef2ed0b2926",
+    "mistakes": []
+  },
+  {
+    "file": "documents/9f2c7e08.pdf",
+    "documentId": "doc04",
+    "language": "de-CH",
+    "pages": 6,
+    "sha256": "80cc9104729ed758c0aec2cded842bbda0bad50a384951fbaa072aa1656ee6ba",
+    "mistakes": [
+      {
+        "condition": "01-005",
+        "page": 1,
+        "box": [
+          54,
+          543.89,
+          541.28,
+          584.29
+        ],
+        "object": 23,
+        "where": "Page 1 readiness reminder paragraph (\"Wichtige Bereitstellungsregel...\")",
+        "why": "The text operators for the readiness reminder paragraph are neither tagged as real content nor marked as an Artifact.",
+        "repair": "Wrap the paragraph text operators in a /P marked-content sequence and link its MCID to a <P> element in the structure tree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "15-002",
+        "page": 2,
+        "box": [
+          261,
+          661.29,
+          353,
+          680.79
+        ],
+        "object": 49,
+        "where": "Page 2 Table 1 sub-column header cell \"Zone Süd\"",
+        "why": "The column header cell \"Zone Süd\" under the merged header \"Wöchentliche / 14-tägliche Touren\" is tagged as <TD> instead of <TH>.",
+        "repair": "Change the structure type of the column header cell \"Zone Süd\" from <TD> to <TH>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-005",
+        "page": 3,
+        "box": [
+          54,
+          673.49,
+          541.28,
+          699.69
+        ],
+        "object": 88,
+        "where": "Page 3 sorting rules list (<L>), second item (\"Grüngut...\")",
+        "why": "The second list item is tagged as a <P> directly inside <L> with the bullet mark and text merged together, violating ISO 32000-1 Table 336.",
+        "repair": "Replace the direct <P> child inside <L> with an <LI> containing a <Lbl> for the bullet and an <LBody> for the text.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "13-004",
+        "page": 3,
+        "box": [
+          54,
+          439.49,
+          541.28,
+          604.49
+        ],
+        "object": 95,
+        "where": "Page 3 Figure 1 (Entsorgungshof Lindenbach site plan <Figure>)",
+        "why": "The <Figure> structure element for the recycling depot layout omits both /Alt and /ActualText.",
+        "repair": "Add an /Alt attribute to the <Figure> element describing the four collection bays, one-way traffic loop, and weighbridge kiosk.",
+        "personSupplies": "Lageplan des Entsorgungshofs Lindenbach mit Einbahn-Rundkurs von der Einfahrt Industriestrasse vorbei an vier beschrifteten Sammelbuchten (1 Glas, 2 Metall und Alu, 3 Karton und Papier, 4 Elektro und Sonderabfall) sowie dem Annahme-Kiosk mit Waage.",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "18-001",
+        "page": 4,
+        "box": [
+          54,
+          802.89,
+          541.28,
+          815.89
+        ],
+        "object": 97,
+        "where": "Page 4 running page header (\"Abfall- und Recyclingkalender 2027 — Bezirk Lindenbach\")",
+        "why": "The running page header on page 4 is tagged as a <P> element instead of being marked as a pagination Artifact.",
+        "repair": "Remove the <P> tag from the page 4 running header and wrap it in /Artifact << /Type /Pagination /Subtype /Header >>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-001"
+        ]
+      },
+      {
+        "condition": "24-001",
+        "page": 6,
+        "box": [
+          54,
+          591.89,
+          380.16,
+          605.89
+        ],
+        "object": 151,
+        "where": "Page 6 non-interactive print field \"Wunschtermin (TT.MM.2027):\"",
+        "why": "The non-interactive print form field for the requested pickup date omits the required /PrintField attribute dictionary.",
+        "repair": "Add an attribute dictionary << /O /PrintField /Role /tv /Desc (...) >> to the <Form> element for \"Wunschtermin (TT.MM.2027):\".",
+        "personSupplies": "Handschriftliches Eingabefeld für den gewünschten Abholtermin",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/a94d1e63.pdf",
+    "documentId": "doc07",
+    "language": "de-CH",
+    "pages": 5,
+    "sha256": "d05f6a31f38305ae166027fbdefb797c4250ee46f6558fbe604d653adbd29516",
+    "mistakes": []
+  },
+  {
+    "file": "documents/b51e83f0.pdf",
+    "documentId": "doc02",
+    "language": "en-GB",
+    "pages": 5,
+    "sha256": "06093869596eb851a4a8d78c42c7e38bd3dfa3b6f52c20428607611945395c01",
+    "mistakes": [
+      {
+        "condition": "07-002",
+        "page": null,
+        "box": null,
+        "object": 1,
+        "where": "Document Catalog /ViewerPreferences dictionary",
+        "why": "The /DisplayDocTitle entry in /ViewerPreferences is set to false instead of true.",
+        "repair": "Change /DisplayDocTitle in the Catalog /ViewerPreferences dictionary from false to true.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-001",
+        "page": 1,
+        "box": [
+          307.64,
+          444.09,
+          541.28,
+          591.49
+        ],
+        "object": 32,
+        "where": "Page 1 two-column overview (\"About the Field Team\" and \"Key Post Details\")",
+        "why": "The right column <Div> (\"Key Post Details\") precedes the left column <Div> (\"About the Field Team\") in the structure tree, reversing the logical left-to-right reading order.",
+        "repair": "Reorder the two column <Div> structure elements so the left column (\"About the Field Team\") appears before the right column (\"Key Post Details\").",
+        "personSupplies": "Left column (\"About the Field Team\") first, then right column (\"Key Post Details\")",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-006",
+        "page": 2,
+        "box": [
+          54,
+          487.49,
+          541.28,
+          513.69
+        ],
+        "object": 67,
+        "where": "Page 2 Essential Criteria list, first list item",
+        "why": "The bullet list mark and the item body text are merged together inside a single <LBody> element without a separate <Lbl> tag.",
+        "repair": "Separate the bullet mark into its own <Lbl> child inside <LI> ahead of the <LBody> text.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "09-005",
+          "16-003"
+        ]
+      },
+      {
+        "condition": "13-003",
+        "page": 3,
+        "box": [
+          54,
+          373.29,
+          541.28,
+          385.79
+        ],
+        "object": 120,
+        "where": "Page 3 caption beneath Figure 1",
+        "why": "The figure caption (\"Figure 1: Schematic layout...\") is tagged as a plain <P> instead of a <Caption> structure element.",
+        "repair": "Change the structure element type of the Figure 1 caption from <P> to <Caption>.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "28-011",
+        "page": 4,
+        "box": [
+          54,
+          657.69,
+          230.46,
+          670.49
+        ],
+        "object": 149,
+        "where": "Page 4 careers portal hyperlink (\"https://northmoor-water.example/careers\")",
+        "why": "The /Link annotation for the careers portal URL is not nested inside a <Link> structure element.",
+        "repair": "Wrap the hyperlink text and an OBJR referencing the /Link annotation inside a <Link> structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "16-001",
+        "page": 5,
+        "box": [
+          54,
+          675.69,
+          541.28,
+          739.69
+        ],
+        "object": 131,
+        "where": "Page 5 numbered Pre-Submission Application Checklist (<L>)",
+        "why": "The ordered list <L> omits its required /ListNumbering attribute.",
+        "repair": "Add an attribute dictionary << /O /List /ListNumbering /Decimal >> to the ordered <L> structure element.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/c308b5d4.pdf",
+    "documentId": "doc03",
+    "language": "fr-CH",
+    "pages": 6,
+    "sha256": "cd5ba4e176dac03fbf45bb5dcd7ef55c351d553c72ec2b5a537cc4763b5119ed",
+    "mistakes": [
+      {
+        "condition": "06-002",
+        "page": null,
+        "box": null,
+        "object": 4,
+        "where": "Catalog XMP metadata stream",
+        "why": "The XMP metadata stream in the Catalog dictionary omits the required pdfuaid:part PDF/UA identifier.",
+        "repair": "Add the PDF/UA identification schema with <pdfuaid:part>1</pdfuaid:part> to the Catalog XMP metadata stream.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "09-006",
+        "page": 1,
+        "box": [
+          54,
+          586.89,
+          541.28,
+          599.89
+        ],
+        "object": 34,
+        "where": "Page 1 Table of Contents (<TOC>), second entry (\"Objet 1 : Rénovation énergétique...\")",
+        "why": "The second table-of-contents entry is tagged as a <P> directly inside <TOC> instead of a <TOCI> element, violating ISO 32000-1 Table 333.",
+        "repair": "Change the structure type of the second entry inside <TOC> from <P> to <TOCI>.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "15-001",
+        "page": 3,
+        "box": [
+          54,
+          608.49,
+          199,
+          627.99
+        ],
+        "object": 94,
+        "where": "Page 3 Table 1 row header cell \"Chauffage & ventilation\"",
+        "why": "The row header cell \"Chauffage & ventilation\" in the merged-header financing table is tagged as <TD> instead of <TH>.",
+        "repair": "Change the structure type of the row header cell \"Chauffage & ventilation\" from <TD> to <TH> with /Scope /Row.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-004",
+        "page": 3,
+        "box": [
+          54,
+          549.99,
+          199,
+          569.49
+        ],
+        "object": 116,
+        "where": "Page 3 Table 1 final row first cell (\"Total (milliers CHF)\")",
+        "why": "The cell \"Total (milliers CHF)\" is placed directly under <Table> outside its enclosing <TR> row, violating ISO 32000-1 Table 337.",
+        "repair": "Move the <TH> cell \"Total (milliers CHF)\" inside the last <TR> row as its first child.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "14-003",
+        "page": 4,
+        "box": [
+          307.64,
+          700.29,
+          541.28,
+          715.29
+        ],
+        "object": 126,
+        "where": "Page 4 right-column heading \"Position du comité référendaire (NON)\"",
+        "why": "The heading is tagged as <H4> directly beneath an <H2> section without an intervening <H3>, skipping a numbered heading level.",
+        "repair": "Change the structure type of \"Position du comité référendaire (NON)\" from <H4> to <H3>.",
+        "personSupplies": "H3",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "19-001",
+        "page": 5,
+        "box": [
+          54,
+          504.09,
+          541.28,
+          526.09
+        ],
+        "object": 147,
+        "where": "Page 5 footnote 2 at the bottom of Objet 2",
+        "why": "Footnote 2 is tagged as a regular <P> paragraph instead of a <Note> structure element.",
+        "repair": "Change footnote 2 from <P> to <Note> and assign it a unique /ID (such as \"fn-vote-2\").",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "documents/c83f20b9.pdf",
+    "documentId": "doc11",
+    "language": "fr-CH",
+    "pages": 5,
+    "sha256": "25981a24a7f2f44f372de46ead5a965cd1067b676bd88458311f1a4e3b5a68ec",
+    "mistakes": [
+      {
+        "condition": "06-004",
+        "page": null,
+        "box": null,
+        "object": 4,
+        "where": "Catalog XMP metadata stream dc:title (\"Export_Programme_v3\")",
+        "why": "The dc:title value \"Export_Programme_v3\" is an opaque draft filename that does not clearly identify the document.",
+        "repair": "Replace dc:title in the XMP metadata stream with \"Soirée des parents d'élèves — Collège de la Rive, Année 2026–2027\".",
+        "personSupplies": "Soirée des parents d'élèves — Collège de la Rive, Année 2026–2027",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "02-002",
+        "page": null,
+        "box": null,
+        "object": 128,
+        "where": "StructTreeRoot /RoleMap entry /AtelierTitre -> /P",
+        "why": "The custom section-heading tag /AtelierTitre is role-mapped to /P instead of /H2, which is semantically inappropriate.",
+        "repair": "Change the /RoleMap mapping of /AtelierTitre from /P to /H2.",
+        "personSupplies": "H2",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "01-001",
+        "page": 1,
+        "box": [
+          54,
+          651.89,
+          541.28,
+          777.89
+        ],
+        "object": 27,
+        "where": "Page 1 decorative indigo banner rectangle",
+        "why": "The decorative colored header banner rectangle is tagged as a <P> element instead of being marked as a Layout Artifact.",
+        "repair": "Remove the <P> tag from the decorative banner rectangle and mark its painting operators as a Layout Artifact.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "15-004",
+        "page": 3,
+        "box": [
+          54,
+          634.49,
+          541.28,
+          702.49
+        ],
+        "object": 90,
+        "where": "Page 3 two-column school contact card (\"Secrétariat...\" / \"Infirmerie...\")",
+        "why": "A non-tabular two-column contact card used purely for visual layout is tagged as a <Table> instead of <Div> and <P> elements.",
+        "repair": "Replace the layout <Table>/<TR>/<TD> wrapper around the two-column contact card with <Div> and <P> elements.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "14-007",
+        "page": 4,
+        "box": [
+          54,
+          761.89,
+          541.28,
+          778.89
+        ],
+        "object": 94,
+        "where": "Page 4 heading \"Accessibilité des bâtiments et garderie\"",
+        "why": "The document mixes an unnumbered <H> heading on page 4 with numbered <H1>/<H2>/<H3> headings elsewhere.",
+        "repair": "Change the unnumbered <H> heading \"Accessibilité des bâtiments et garderie\" to a numbered <H2> tag.",
+        "personSupplies": "H2",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "04-001",
+        "page": 4,
+        "box": [
+          54,
+          674.49,
+          541.28,
+          700.49
+        ],
+        "object": 96,
+        "where": "Page 4 colour-coded wheelchair accessibility indicator row",
+        "why": "Wheelchair accessibility status (green = step-free access, red = stairs only) is conveyed solely by coloured squares marked as Artifacts without reflecting that meaning in the tags or alternative text.",
+        "repair": "Tag the colour-coded accessibility indicator with alternative text or explicit text tags stating that Aula & Aile Nord and Bibliothèque have step-free access (green) while Aile Sud 2e étage is stairs-only (red).",
+        "personSupplies": "Vert (accès de plain-pied) : Aula & Aile Nord, Bibliothèque (ascenseur). Rouge (escaliers uniquement) : Aile Sud 2e étage.",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-002"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "documents/d27b5f19.pdf",
+    "documentId": "doc08",
+    "language": "fr-CH",
+    "pages": 7,
+    "sha256": "0f742e58fa07387768599649ea766e2021d49e7a1cca9fc7ed575c6524ac7686",
+    "mistakes": []
+  },
+  {
+    "file": "documents/e195b3d6.pdf",
+    "documentId": "doc12",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "94d882bbd8dcdbb9280283e8f6cd16a6d5a58ca40c0068e367b244edd128e5e6",
+    "mistakes": []
+  },
+  {
+    "file": "documents/e483d92a.pdf",
+    "documentId": "doc05",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "69a308f2274b71b70cf490b89ffad7b291e951791315a72e4da96611a44b205f",
+    "mistakes": [
+      {
+        "condition": "14-001",
+        "page": 2,
+        "box": [
+          54,
+          761.89,
+          541.28,
+          778.89
+        ],
+        "object": 48,
+        "where": "Page 2 section heading \"Livelli didattici e prerequisiti\"",
+        "why": "The visual level-2 section heading \"Livelli didattici e prerequisiti\" is tagged as a plain <P> instead of an <H2> heading.",
+        "repair": "Change the structure type of \"Livelli didattici e prerequisiti\" from <P> to <H2> (or the role-mapped <SezioneNuoto>).",
+        "personSupplies": "H2",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "01-006"
+        ]
+      },
+      {
+        "condition": "09-002",
+        "page": 3,
+        "box": [
+          54,
+          460.39,
+          541.28,
+          615.39
+        ],
+        "object": 91,
+        "where": "Page 3 Figure 1 (pool depth profile <Figure>)",
+        "why": "The <Figure> element for Figure 1 is nested as a child of the <H2> heading (\"Orari settimanali e profilo delle vasche\") instead of being a sibling after Table 2.",
+        "repair": "Move the <Figure> structure element out of the <H2> heading so it sits directly under <Document> right after Table 2 and before its <Caption>.",
+        "personSupplies": "After Table 2 and before its Caption, as a sibling under Document",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": [
+          "09-001"
+        ]
+      },
+      {
+        "condition": "28-012",
+        "page": 4,
+        "box": [
+          54,
+          672.89,
+          238.63,
+          685.69
+        ],
+        "object": 154,
+        "where": "Page 4 second hyperlink (\"https://valverde-piscina.example/certificato\")",
+        "why": "The /Link annotation for the medical certificate URL omits its /Contents alternate description.",
+        "repair": "Add a /Contents entry describing the link destination (\"Modulo certificato medico sportivo\") to the /Link annotation dictionary.",
+        "personSupplies": "Modulo certificato medico sportivo",
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "28-004"
+        ]
+      },
+      {
+        "condition": "28-009",
+        "page": 5,
+        "box": [
+          0,
+          0,
+          595.28,
+          841.89
+        ],
+        "object": 25,
+        "where": "Page 5 dictionary /Tabs entry (page containing interactive form fields)",
+        "why": "Page 5 contains interactive widget annotations, but its /Tabs entry is set to /R instead of /S (structure order).",
+        "repair": "Change the /Tabs entry in the Page 5 dictionary from /R to /S.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-010",
+        "page": 5,
+        "box": [
+          54,
+          531.29,
+          314,
+          551.29
+        ],
+        "object": 161,
+        "where": "Page 5 interactive form field \"Livello corso richiesto\"",
+        "why": "The widget annotation for the requested course level is not nested inside a <Form> structure element.",
+        "repair": "Add a <Form> structure element containing an OBJR referencing the \"livello_corso\" widget annotation and link its /StructParent in the ParentTree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "28-005",
+        "page": 6,
+        "box": [
+          54,
+          651.89,
+          294,
+          671.89
+        ],
+        "object": 169,
+        "where": "Page 6 interactive form field \"Numero di telefono d'emergenza durante le lezioni\"",
+        "why": "The widget annotation for the emergency phone number has no /TU tooltip entry and its enclosing <Form> tag has no /Alt attribute.",
+        "repair": "Add a /TU entry (\"Numero di telefono reperibile in caso di emergenza durante il corso\") to the widget annotation dictionary.",
+        "personSupplies": "Numero di telefono reperibile in caso di emergenza durante il corso",
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      }
+    ]
+  },
+  {
+    "file": "documents/f71a6b82.pdf",
+    "documentId": "doc09",
+    "language": "it-CH",
+    "pages": 6,
+    "sha256": "8a2f97b50dd3bfe2cbe23efcac73b7494b4c21f5ab213a2e11a473640c9c6fc3",
+    "mistakes": [
+      {
+        "condition": "02-001",
+        "page": null,
+        "box": null,
+        "object": 130,
+        "where": "StructTreeRoot /RoleMap dictionary",
+        "why": "The non-standard tag /InfoSentiero in /RoleMap maps to /BloccoTesto, which is not a standard PDF structure type and has no further mapping.",
+        "repair": "Map /InfoSentiero (or /BloccoTesto) in /RoleMap so the mapping chain terminates at a standard PDF structure type such as /P.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "18-002",
+        "page": 3,
+        "box": [
+          54,
+          800,
+          541.28,
+          816
+        ],
+        "object": 23,
+        "where": "Page 3 running page header (\"Guida ai sentieri — Valle del Torrente Chiaro\")",
+        "why": "The running page header on page 3 is marked as a bare /Artifact without /Type /Pagination /Subtype /Header.",
+        "repair": "Add the property list << /Type /Pagination /Subtype /Header >> to the /Artifact BDC operator for the page 3 running header.",
+        "personSupplies": null,
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      },
+      {
+        "condition": "01-005",
+        "page": 4,
+        "box": [
+          54,
+          658.09,
+          541.28,
+          698.49
+        ],
+        "object": 24,
+        "where": "Page 4 mountain rescue phone numbers paragraph (\"Numeri di soccorso alpino...\")",
+        "why": "The text operators for the emergency rescue paragraph are neither tagged as real content nor marked as an Artifact.",
+        "repair": "Wrap the emergency rescue paragraph in a /NotaSentiero (or /P) marked-content sequence and link its MCID in the structure tree.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "31-029",
+        "page": 4,
+        "box": [
+          54,
+          689.29,
+          541.28,
+          734.29
+        ],
+        "object": 9,
+        "where": "Page 4 degree symbol \"°\" in LiberationSans-Regular ToUnicode CMap",
+        "why": "The ToUnicode CMap for font F1 (LiberationSans-Regular) maps the degree-symbol glyph to U+FEFF.",
+        "repair": "Replace the <FEFF> target in the ToUnicode CMap of LiberationSans-Regular with <00B0> for the degree-symbol glyph.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": [
+          "10-001"
+        ]
+      },
+      {
+        "condition": "28-002",
+        "page": 5,
+        "box": [
+          54,
+          639.09,
+          70,
+          655.09
+        ],
+        "object": 120,
+        "where": "Page 5 sticky-note /Text annotation (\"Avviso guardiano\")",
+        "why": "The /Text annotation is nested under a <P> structure element instead of being a direct child of an <Annot> structure element.",
+        "repair": "Change the enclosing structure element of the /Text annotation OBJR from <P> to <Annot>.",
+        "personSupplies": null,
+        "evidenceNeeded": "file",
+        "acceptAlso": []
+      },
+      {
+        "condition": "13-008",
+        "page": 6,
+        "box": [
+          54,
+          648.49,
+          244,
+          702.49
+        ],
+        "object": 118,
+        "where": "Page 6 Figure 3 (typographic summit sign \"T2 · PASSO DELLE GENZIANE · 2 180 m\")",
+        "why": "The typographic summit sign <Figure>, which is intended to be consumed primarily as text, lacks an /ActualText attribute (providing only /Alt).",
+        "repair": "Add /ActualText (T2 · PASSO DELLE GENZIANE · 2 180 m) to the Figure 3 <Figure> structure element.",
+        "personSupplies": "T2 · PASSO DELLE GENZIANE · 2 180 m",
+        "evidenceNeeded": "picture and tags",
+        "acceptAlso": []
+      }
+    ]
+  }
+]

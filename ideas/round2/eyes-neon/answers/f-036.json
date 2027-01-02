@@ -1,0 +1,9 @@
+{
+  "fileId": "f-036",
+  "picId": "pic-057",
+  "verdict": "wrong",
+  "condition": "table-used-for-layout",
+  "place": "<Table> wrapping three prose paragraphs",
+  "reason": "Three plain prose paragraphs are wrongly tagged as a data <Table>.",
+  "confidence": "sure"
+}

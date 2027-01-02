@@ -28,3 +28,16 @@ On the next receipt merge, refresh the dated README and status counts from repor
 ## Public report and review inbox
 
 See [MISSIONS.md](MISSIONS.md). Baseline 98991f1, Node 24. Run `node --test tests/mission.test.mjs tests/deploy-gate.test.mjs` and `node scripts/build-report.mjs`. The report and local triage use Node built-ins only. Run the reviewer from a separate trusted main checkout. Do not run PR code on the review host. The workflow and Worker config require owner-side activation. No deployment or persistent agent was verified here. Keep the Foldkit app and Alchemy deployment guard intact.
+
+## Test files and looking models (2027-01-01)
+
+- Implemented: test sets for 133 conditions, four rule checkers and two visual trials as experiments under `ideas/round2/`. Nothing in `src/`, `reports/` or the score changed.
+- Verified: every generator gives identical files in two runs. qpdf reads all files except two that lack the encryption permissions entry on purpose. veraPDF was run on all 804 files. Results per condition are in [TEST-COVERAGE.md](TEST-COVERAGE.md).
+- Added on 2 January: `pdf-guide/` (checker with a German report) and `pdf-last-rules/` (15 machine conditions). On 36 long unseen documents they found 77 of 82 mistakes together with four blind readers.
+- Open: in 7 conditions some unseen mistakes were missed (03-002, 12-001, 13-002, 15-005, 17-002, 28-013, 31-030). No person has reviewed the answer keys. Both fresh exams are now public and can't be reused as unseen tests.
+
+## State on 2 January 2027, evening
+
+- The checker found 66 of 70 and the repair fixed 46 of 70, with 3 wrong, in the fourth secret exam. Code frozen at `780e3e2`. Numbers can be recomputed with `node exam/score.mjs long5`.
+- Open: the three wrong repairs (caption beside its figure twice, a short replacement text that removes a longer description), no human review of any answer key, no judged run on real PDFs.
+- Read [RETROSPECTIVE.md](RETROSPECTIVE.md) before spending more on this. All exams are public now and can't serve as unseen tests again.

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Durée, middle header cell",
+  "confidence": "sure",
+  "reason": "The visible heading of the duration column is marked as a data cell."
+}

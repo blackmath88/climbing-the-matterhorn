@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reading_order",
+  "place": "Phase 2, collection-day instructions",
+  "confidence": "sure",
+  "reason": "The tags read recovery of rejected items before setting them out, reversing the visible order and practical sequence."
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Jeudi row label",
+  "confidence": "sure",
+  "reason": "The day label identifies the row's hours but is marked as a data cell."
+}

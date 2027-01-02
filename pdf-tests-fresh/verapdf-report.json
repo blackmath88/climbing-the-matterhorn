@@ -1,0 +1,1217 @@
+[
+  {
+    "file": "8403bf41.pdf",
+    "condition": "01-001",
+    "pairId": "01-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "23fe2c77.pdf",
+    "condition": "01-001",
+    "pairId": "01-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "63497ca4.pdf",
+    "condition": "01-001",
+    "pairId": "01-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "fd0023f2.pdf",
+    "condition": "01-001",
+    "pairId": "01-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "cb0f7f26.pdf",
+    "condition": "01-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "8aef0719.pdf",
+    "condition": "01-002",
+    "pairId": "01-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "f2b140df.pdf",
+    "condition": "01-002",
+    "pairId": "01-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ff022f09.pdf",
+    "condition": "01-002",
+    "pairId": "01-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3b2a2327.pdf",
+    "condition": "01-002",
+    "pairId": "01-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "41f90052.pdf",
+    "condition": "01-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "7d6f102d.pdf",
+    "condition": "01-006",
+    "pairId": "01-006-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "260a8180.pdf",
+    "condition": "01-006",
+    "pairId": "01-006-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "5c34ecf9.pdf",
+    "condition": "01-006",
+    "pairId": "01-006-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "7b05a2b7.pdf",
+    "condition": "01-006",
+    "pairId": "01-006-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "32df2c32.pdf",
+    "condition": "01-006",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "c36f5a77.pdf",
+    "condition": "02-002",
+    "pairId": "02-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "f668e792.pdf",
+    "condition": "02-002",
+    "pairId": "02-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "6c11d3bf.pdf",
+    "condition": "02-002",
+    "pairId": "02-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "127c016b.pdf",
+    "condition": "02-002",
+    "pairId": "02-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "95295e46.pdf",
+    "condition": "02-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b92ff988.pdf",
+    "condition": "04-001",
+    "pairId": "04-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "8e65a890.pdf",
+    "condition": "04-001",
+    "pairId": "04-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ec8be6f7.pdf",
+    "condition": "04-001",
+    "pairId": "04-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "096293e4.pdf",
+    "condition": "04-001",
+    "pairId": "04-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "26a4410e.pdf",
+    "condition": "04-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "e560559c.pdf",
+    "condition": "06-004",
+    "pairId": "06-004-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "de2c6ff4.pdf",
+    "condition": "06-004",
+    "pairId": "06-004-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "645636f7.pdf",
+    "condition": "06-004",
+    "pairId": "06-004-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "d88740b5.pdf",
+    "condition": "06-004",
+    "pairId": "06-004-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "dfb98188.pdf",
+    "condition": "06-004",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "9cbb6501.pdf",
+    "condition": "09-001",
+    "pairId": "09-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "eadcad29.pdf",
+    "condition": "09-001",
+    "pairId": "09-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "70093efb.pdf",
+    "condition": "09-001",
+    "pairId": "09-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "7698ddaf.pdf",
+    "condition": "09-001",
+    "pairId": "09-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "4ff59661.pdf",
+    "condition": "09-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ac737b21.pdf",
+    "condition": "09-002",
+    "pairId": "09-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b17dc4fc.pdf",
+    "condition": "09-002",
+    "pairId": "09-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "600ee7d7.pdf",
+    "condition": "09-002",
+    "pairId": "09-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "65482e39.pdf",
+    "condition": "09-002",
+    "pairId": "09-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b0517f32.pdf",
+    "condition": "09-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "458bd14c.pdf",
+    "condition": "09-003",
+    "pairId": "09-003-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "e749e042.pdf",
+    "condition": "09-003",
+    "pairId": "09-003-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "bc627593.pdf",
+    "condition": "09-003",
+    "pairId": "09-003-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "34b1cef9.pdf",
+    "condition": "09-003",
+    "pairId": "09-003-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "6fcd2755.pdf",
+    "condition": "09-003",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b4a80458.pdf",
+    "condition": "11-007",
+    "pairId": "11-007-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "a25ce89b.pdf",
+    "condition": "11-007",
+    "pairId": "11-007-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "60e9af1d.pdf",
+    "condition": "11-007",
+    "pairId": "11-007-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "f82f9c01.pdf",
+    "condition": "11-007",
+    "pairId": "11-007-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ebca816e.pdf",
+    "condition": "11-007",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "151b390b.pdf",
+    "condition": "13-001",
+    "pairId": "13-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "fb86a9b0.pdf",
+    "condition": "13-001",
+    "pairId": "13-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "29a40f02.pdf",
+    "condition": "13-001",
+    "pairId": "13-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "aaf14b6d.pdf",
+    "condition": "13-001",
+    "pairId": "13-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "1118ca60.pdf",
+    "condition": "13-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "2eabb0ae.pdf",
+    "condition": "13-002",
+    "pairId": "13-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "226ee8ac.pdf",
+    "condition": "13-002",
+    "pairId": "13-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "485102bc.pdf",
+    "condition": "13-002",
+    "pairId": "13-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "2835ccaa.pdf",
+    "condition": "13-002",
+    "pairId": "13-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "564ae34a.pdf",
+    "condition": "13-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "5cf265ae.pdf",
+    "condition": "13-003",
+    "pairId": "13-003-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "a38ab1fe.pdf",
+    "condition": "13-003",
+    "pairId": "13-003-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "726b31be.pdf",
+    "condition": "13-003",
+    "pairId": "13-003-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "13409b39.pdf",
+    "condition": "13-003",
+    "pairId": "13-003-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "37f31931.pdf",
+    "condition": "13-003",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "6e30b127.pdf",
+    "condition": "13-005",
+    "pairId": "13-005-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "2335398a.pdf",
+    "condition": "13-005",
+    "pairId": "13-005-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "29d3a740.pdf",
+    "condition": "13-005",
+    "pairId": "13-005-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "94760c90.pdf",
+    "condition": "13-005",
+    "pairId": "13-005-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "c986bd93.pdf",
+    "condition": "13-005",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "c3214a5c.pdf",
+    "condition": "13-006",
+    "pairId": "13-006-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "59cd07fd.pdf",
+    "condition": "13-006",
+    "pairId": "13-006-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "9f9a963d.pdf",
+    "condition": "13-006",
+    "pairId": "13-006-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "10925f9f.pdf",
+    "condition": "13-006",
+    "pairId": "13-006-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "306bd399.pdf",
+    "condition": "13-006",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "f50b22a0.pdf",
+    "condition": "13-008",
+    "pairId": "13-008-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "56284805.pdf",
+    "condition": "13-008",
+    "pairId": "13-008-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "55f78c63.pdf",
+    "condition": "13-008",
+    "pairId": "13-008-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "4dcd4547.pdf",
+    "condition": "13-008",
+    "pairId": "13-008-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "8af3a405.pdf",
+    "condition": "13-008",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "19362a79.pdf",
+    "condition": "14-001",
+    "pairId": "14-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "0bdb1244.pdf",
+    "condition": "14-001",
+    "pairId": "14-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "e01208b6.pdf",
+    "condition": "14-001",
+    "pairId": "14-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b19fb3c1.pdf",
+    "condition": "14-001",
+    "pairId": "14-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3be9bf6b.pdf",
+    "condition": "14-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "da21c3be.pdf",
+    "condition": "15-001",
+    "pairId": "15-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "37d0ccb8.pdf",
+    "condition": "15-001",
+    "pairId": "15-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3be94f9e.pdf",
+    "condition": "15-001",
+    "pairId": "15-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "6713cddf.pdf",
+    "condition": "15-001",
+    "pairId": "15-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "dc3bed0f.pdf",
+    "condition": "15-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "83b5ea0c.pdf",
+    "condition": "15-002",
+    "pairId": "15-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "681eeec1.pdf",
+    "condition": "15-002",
+    "pairId": "15-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ece0de3b.pdf",
+    "condition": "15-002",
+    "pairId": "15-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "39df38eb.pdf",
+    "condition": "15-002",
+    "pairId": "15-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b4956204.pdf",
+    "condition": "15-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "5e61c97d.pdf",
+    "condition": "15-004",
+    "pairId": "15-004-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "0b062d92.pdf",
+    "condition": "15-004",
+    "pairId": "15-004-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "4d33be8d.pdf",
+    "condition": "15-004",
+    "pairId": "15-004-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ccf11fe4.pdf",
+    "condition": "15-004",
+    "pairId": "15-004-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "2024fce2.pdf",
+    "condition": "15-004",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "96e9361b.pdf",
+    "condition": "16-003",
+    "pairId": "16-003-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ec5a329b.pdf",
+    "condition": "16-003",
+    "pairId": "16-003-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "9033fca9.pdf",
+    "condition": "16-003",
+    "pairId": "16-003-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "872c6dbf.pdf",
+    "condition": "16-003",
+    "pairId": "16-003-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "d04dd014.pdf",
+    "condition": "16-003",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "4daee269.pdf",
+    "condition": "17-001",
+    "pairId": "17-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "98eb8d5b.pdf",
+    "condition": "17-001",
+    "pairId": "17-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3910e8b1.pdf",
+    "condition": "17-001",
+    "pairId": "17-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "26bfb8ee.pdf",
+    "condition": "17-001",
+    "pairId": "17-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "dab3e304.pdf",
+    "condition": "17-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "5b36a857.pdf",
+    "condition": "18-001",
+    "pairId": "18-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "89be3ffa.pdf",
+    "condition": "18-001",
+    "pairId": "18-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "30fedeef.pdf",
+    "condition": "18-001",
+    "pairId": "18-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "e3a1b5d7.pdf",
+    "condition": "18-001",
+    "pairId": "18-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "bf9fb88c.pdf",
+    "condition": "18-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "a602a71d.pdf",
+    "condition": "19-001",
+    "pairId": "19-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "4a0df90d.pdf",
+    "condition": "19-001",
+    "pairId": "19-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "ec332aec.pdf",
+    "condition": "19-001",
+    "pairId": "19-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3a61f11d.pdf",
+    "condition": "19-001",
+    "pairId": "19-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "390a7cf4.pdf",
+    "condition": "19-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "c9ddba32.pdf",
+    "condition": "19-002",
+    "pairId": "19-002-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3e86e187.pdf",
+    "condition": "19-002",
+    "pairId": "19-002-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "fa049ccd.pdf",
+    "condition": "19-002",
+    "pairId": "19-002-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b114a160.pdf",
+    "condition": "19-002",
+    "pairId": "19-002-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "b34dcb9f.pdf",
+    "condition": "19-002",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "1567d65d.pdf",
+    "condition": "24-001",
+    "pairId": "24-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "3a0cbabe.pdf",
+    "condition": "24-001",
+    "pairId": "24-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "37758e16.pdf",
+    "condition": "24-001",
+    "pairId": "24-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "e6e958f1.pdf",
+    "condition": "24-001",
+    "pairId": "24-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "fc81c2e1.pdf",
+    "condition": "24-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "26e5c14c.pdf",
+    "condition": "28-001",
+    "pairId": "28-001-a",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "1a2c9617.pdf",
+    "condition": "28-001",
+    "pairId": "28-001-a",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "6a619c8e.pdf",
+    "condition": "28-001",
+    "pairId": "28-001-b",
+    "control": false,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "2325d9df.pdf",
+    "condition": "28-001",
+    "pairId": "28-001-b",
+    "control": false,
+    "expected": "fail",
+    "verapdfCompliant": true,
+    "failedRules": []
+  },
+  {
+    "file": "c036acec.pdf",
+    "condition": "28-001",
+    "pairId": null,
+    "control": true,
+    "expected": "pass",
+    "verapdfCompliant": true,
+    "failedRules": []
+  }
+]

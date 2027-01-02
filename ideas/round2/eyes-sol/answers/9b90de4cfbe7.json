@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "reference_role",
+  "place": "[A] after Do not make copies of communal keys",
+  "confidence": "sure",
+  "reason": "The superscript pointing to the matching rules citation is tagged as a generic span rather than a reference."
+}

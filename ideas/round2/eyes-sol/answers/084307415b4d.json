@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "missing_heading",
+  "place": "Abendschalter",
+  "confidence": "sure",
+  "reason": "The label introduces a separate evening-hours section but is marked as a paragraph."
+}

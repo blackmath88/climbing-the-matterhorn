@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "quote_role",
+  "place": "Boxed water regulation quotation",
+  "confidence": "sure",
+  "reason": "The explicit quoted regulation is given a custom role that maps to a paragraph rather than a block quotation."
+}

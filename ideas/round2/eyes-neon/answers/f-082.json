@@ -1,0 +1,9 @@
+{
+  "fileId": "f-082",
+  "picId": "pic-039",
+  "verdict": "wrong",
+  "condition": "real-content-tagged-as-artifact",
+  "place": "Artifacts: [Layout] \"The pool desk does not accept cash.\"",
+  "reason": "The real content sentence \"The pool desk does not accept cash.\" is marked as a Layout artifact and missing from the tag tree.",
+  "confidence": "sure"
+}

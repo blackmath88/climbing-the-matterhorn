@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "Werkgebäude Klingenthal | Notfallplan im Gebäude",
+  "pageCount": 1,
+  "provider": "none",
+  "issues": [],
+  "ruleCoverage": "ausgeführt",
+  "rules": [],
+  "notDecided": [],
+  "review": [],
+  "findings": [
+    {
+      "id": "h-notfall-09-001",
+      "condition": "09-001",
+      "label": "Die zwei Spalten werden quer durcheinander vorgelesen.",
+      "page": 1,
+      "place": {
+        "object": "14 0 R",
+        "box": [
+          0.08067,
+          0.2304,
+          0.91933,
+          0.55819
+        ]
+      },
+      "meaning": "Wer zuhört, bekommt Anweisungen für Feuer und Sturm gemischt vorgelesen und weiss nicht, ob man hinaus oder in den Keller gehen muss.",
+      "repair": "Ordnen Sie die Abschnitte so, dass zuerst die ganze linke Spalte und danach die rechte Spalte gelesen wird.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Spalte «Bei Feueralarm» und Spalte «Bei Sturmwarnung» wechseln sich Zeile für Zeile ab."
+      ]
+    }
+  ]
+}

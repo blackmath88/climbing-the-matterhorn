@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "Gemeindeverwaltung Schilfau | Schlüsselübergabe Gemeindesaal",
+  "pageCount": 1,
+  "provider": "none",
+  "issues": [],
+  "ruleCoverage": "ausgeführt",
+  "rules": [],
+  "notDecided": [],
+  "review": [],
+  "findings": [
+    {
+      "id": "h-schluessel-13-004",
+      "condition": "13-004",
+      "label": "Dem Lageplan fehlt eine Bildbeschreibung.",
+      "page": 1,
+      "place": {
+        "object": "15 0 R",
+        "box": [
+          0.08067,
+          0.38242,
+          0.91933,
+          0.60808
+        ]
+      },
+      "meaning": "Wer zuhört, hört nur «Bild, ohne Beschreibung». Eingang und Tresor-Code stehen ausschliesslich in der Grafik und gehen komplett verloren.",
+      "repair": "Beschreiben Sie kurz, welche Tür gemeint ist und wie der Code lautet.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Abbildung (/Figure) ohne /Alt-Beschreibung."
+      ]
+    }
+  ]
+}

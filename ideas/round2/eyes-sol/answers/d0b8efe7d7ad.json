@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "language_mismatch",
+  "place": "English instructions paragraph",
+  "confidence": "sure",
+  "reason": "The two English sentences have a German language override."
+}

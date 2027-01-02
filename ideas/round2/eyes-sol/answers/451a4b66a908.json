@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_structure",
+  "place": "À mettre dans le sac, three bulleted items",
+  "confidence": "sure",
+  "reason": "The three explicit bullets have paragraph tags rather than a list with item structure."
+}

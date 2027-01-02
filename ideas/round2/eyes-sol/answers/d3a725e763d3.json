@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "annotation_order",
+  "place": "Comment icon beside bin-return step 1",
+  "confidence": "sure",
+  "reason": "The annotation explicitly belongs to step 1 and sits beside it, but the tags defer it until after step 2."
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "language_mismatch",
+  "place": "Consignes en français heading",
+  "confidence": "unsure",
+  "reason": "The heading itself is French but has no French override and inherits the document's German."
+}

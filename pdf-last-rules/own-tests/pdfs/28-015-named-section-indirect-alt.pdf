@@ -1,0 +1,84 @@
+%PDF-1.7
+%рсту
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 4 0 R /Lang (en) /MarkInfo << /Marked true >> /Metadata 16 0 R /Names << /Renditions << /Kids [15 0 R] >> >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R]  /Resources << >> >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Contents 17 0 R  >>
+endobj
+4 0 obj
+<< /Type /StructTreeRoot /K 5 0 R  >>
+endobj
+5 0 obj
+<< /Type /StructElem /S /Document /P 4 0 R /Pg 3 0 R /K [] >>
+endobj
+6 0 obj
+<< /Type /Filespec /F (clip.bin) /UF (clip.bin) >>
+endobj
+7 0 obj
+(audio/basic)
+endobj
+8 0 obj
+[(en) (Sample)]
+endobj
+9 0 obj
+<< /Type /MediaClip /S /MCD /D 6 0 R /CT 7 0 R /Alt 8 0 R >>
+endobj
+10 0 obj
+<< /Type /MediaClip /S /MCS /D 9 0 R /Alt [(en) (Section)] >>
+endobj
+11 0 obj
+<< /Type /Rendition /S /MR /C 10 0 R >>
+endobj
+12 0 obj
+[11 0 R]
+endobj
+13 0 obj
+<< /Type /Rendition /S /SR /R 12 0 R >>
+endobj
+14 0 obj
+<< /Limits [<FEFF0061007600FE> <FEFF0061007600FE>] /Names [<FEFF0061007600FE> 13 0 R] >>
+endobj
+15 0 obj
+<< /Limits [<FEFF0061007600FE> <FEFF0061007600FE>] /Kids [14 0 R] >>
+endobj
+16 0 obj
+<< /Length 162 /Type /Metadata /Subtype /XML >>
+stream
+<r:RDF xmlns:r="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"><r:Description r:about="" pdfuaid:part="1"/></r:RDF>
+endstream
+endobj
+17 0 obj
+<< /Length 0  >>
+stream
+
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000189 00000 n 
+0000000264 00000 n 
+0000000353 00000 n 
+0000000406 00000 n 
+0000000483 00000 n 
+0000000549 00000 n 
+0000000578 00000 n 
+0000000609 00000 n 
+0000000685 00000 n 
+0000000763 00000 n 
+0000000819 00000 n 
+0000000844 00000 n 
+0000000900 00000 n 
+0000001005 00000 n 
+0000001090 00000 n 
+0000001334 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+1385
+%%EOF

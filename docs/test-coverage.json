@@ -1,0 +1,1811 @@
+{
+ "date": "2027-01-02",
+ "note": "Results on our own test files only. Not a receipt and not part of the public score.",
+ "conditions": {
+  "01-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "01-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "01-003": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "01-004": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "01-005": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "01-006": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "01-007": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "02-001": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "02-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "02-003": {
+   "assessment": "machine",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "02-004": {
+   "assessment": "machine",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "03-001": {
+   "assessment": "human",
+   "sets": [],
+   "correct": 0,
+   "broken": 0,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "no test possible"
+  },
+  "03-002": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
+  },
+  "03-003": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "04-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "05-001": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "05-002": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "05-003": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "06-001": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "06-002": {
+   "assessment": "machine",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 4,
+   "vAlarm": 1,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "06-003": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "06-004": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "07-001": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "07-002": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "08-001": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "08-002": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 1,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "09-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 10,
+   "broken": 8,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "09-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "09-003": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "09-004": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "09-005": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "09-006": {
+   "assessment": "machine",
+   "sets": [
+    "tags"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "09-007": {
+   "assessment": "machine",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "09-008": {
+   "assessment": "machine",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "10-001": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-001": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 4,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-002": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-003": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-004": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-005": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-006": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "11-007": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "12-001": {
+   "assessment": "human",
+   "sets": [
+    "rest",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
+  },
+  "13-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 7,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "13-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh",
+    "fresh2"
+   ],
+   "correct": 8,
+   "broken": 6,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    3,
+    4
+   ],
+   "status": "some unseen files missed"
+  },
+  "13-003": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "13-004": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "13-005": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "13-006": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "13-007": {
+   "assessment": "human",
+   "sets": [
+    "rest",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "13-008": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "14-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 7,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "14-002": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "14-003": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "14-004": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 1,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "14-005": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "14-006": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "14-007": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "15-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 7,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "15-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "15-003": {
+   "assessment": "machine",
+   "sets": [
+    "meaning"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "15-004": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "15-005": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 1,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
+  },
+  "16-001": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "16-002": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "16-003": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 5,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "17-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "17-002": {
+   "assessment": "machine",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "ownRules": [
+    1,
+    2
+   ]
+  },
+  "17-003": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "18-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "18-002": {
+   "assessment": "human",
+   "sets": [
+    "meaning",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "19-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "19-002": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "19-003": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "19-004": {
+   "assessment": "machine",
+   "sets": [
+    "rest",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "20-001": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "20-002": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "20-003": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "21-001": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "22-001": {
+   "assessment": "human",
+   "sets": [
+    "rest",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "23-001": {
+   "assessment": "none",
+   "sets": [],
+   "correct": 0,
+   "broken": 0,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "no test possible"
+  },
+  "24-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 2,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "25-001": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "26-001": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "26-002": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "27-001": {
+   "assessment": "none",
+   "sets": [],
+   "correct": 0,
+   "broken": 0,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "no test possible"
+  },
+  "28-001": {
+   "assessment": "human",
+   "sets": [
+    "twins",
+    "fresh"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "look": [
+    2,
+    2
+   ],
+   "status": "found by looking"
+  },
+  "28-002": {
+   "assessment": "machine",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 4,
+   "vAlarm": 1,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "28-003": {
+   "assessment": "human",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "28-004": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-005": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-006": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-007": {
+   "assessment": "machine",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "28-008": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-009": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-010": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-011": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-012": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-013": {
+   "assessment": "human",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
+  },
+  "28-014": {
+   "assessment": "machine",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "28-015": {
+   "assessment": "machine",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "28-016": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-017": {
+   "assessment": "machine",
+   "sets": [
+    "objects"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "28-018": {
+   "assessment": "machine",
+   "sets": [
+    "objects",
+    "fresh2"
+   ],
+   "correct": 5,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "29-001": {
+   "assessment": "human",
+   "sets": [
+    "tags",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
+  },
+  "30-001": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "30-002": {
+   "assessment": "machine",
+   "sets": [
+    "rest"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-001": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-002": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-003": {
+   "assessment": "machine",
+   "sets": [
+    "fonts",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 0,
+   "vAlarm": 2,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "31-004": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-005": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-006": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-007": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-008": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-009": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 4,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-010": {
+   "assessment": "human",
+   "sets": [],
+   "correct": 0,
+   "broken": 0,
+   "vFound": 0,
+   "vAlarm": 0,
+   "status": "no test possible"
+  },
+  "31-011": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-012": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-013": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-014": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-015": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-016": {
+   "assessment": "machine",
+   "sets": [
+    "fonts",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 1,
+   "vAlarm": 0,
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
+  },
+  "31-017": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-018": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-019": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-020": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-021": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-022": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-023": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-024": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-025": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-026": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-027": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-028": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 2,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-029": {
+   "assessment": "machine",
+   "sets": [
+    "fonts"
+   ],
+   "correct": 3,
+   "broken": 2,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "found by veraPDF"
+  },
+  "31-030": {
+   "assessment": "machine",
+   "sets": [
+    "fonts",
+    "fresh2"
+   ],
+   "correct": 6,
+   "broken": 4,
+   "vFound": 2,
+   "vAlarm": 0,
+   "status": "some unseen files missed",
+   "ownRules": [
+    1,
+    2
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-042",
+  "picId": "pic-064",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Span Alt=\"A equals five times P plus R.\"> \"A = 5 * P + R\"",
+  "reason": "The displayed mathematical formula \"A = 5 * P + R\" is tagged as a generic <Span> instead of <Formula>.",
+  "confidence": "sure"
+}

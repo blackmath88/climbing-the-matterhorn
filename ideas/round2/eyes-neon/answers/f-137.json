@@ -1,0 +1,9 @@
+{
+  "fileId": "f-137",
+  "picId": "pic-073",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<P Alt=\"Follow the arrow from the square bag...\"> [graphic]",
+  "reason": "The bag-sorting diagram is tagged as a paragraph (<P>) instead of <Figure>.",
+  "confidence": "sure"
+}

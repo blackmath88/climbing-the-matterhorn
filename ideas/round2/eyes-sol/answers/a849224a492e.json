@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "table_header",
+  "place": "Material, left column heading",
+  "confidence": "sure",
+  "reason": "The first column's visible heading is marked as a data cell."
+}

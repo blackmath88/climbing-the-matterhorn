@@ -1,0 +1,1018 @@
+{
+  "tool": "veraPDF 1.30.4 (-f ua1) + qpdf 12.3.2",
+  "files": [
+    {
+      "id": "01-003-nested-bdc-pass",
+      "condition": "01-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-003-nested-bdc-fail",
+      "condition": "01-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-2",
+        "7.1-1"
+      ]
+    },
+    {
+      "id": "01-003-form-xobject-pass",
+      "condition": "01-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-003-form-xobject-fail",
+      "condition": "01-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-2",
+        "7.1-1"
+      ]
+    },
+    {
+      "id": "01-003-ctrl-nested-non-artifact-and-sibling",
+      "condition": "01-003",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-003-inapplicable-no-artifacts",
+      "condition": "01-003",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-004-direct-mcid-pass",
+      "condition": "01-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-004-direct-mcid-fail",
+      "condition": "01-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-2"
+      ]
+    },
+    {
+      "id": "01-004-xobject-in-artifact-pass",
+      "condition": "01-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-004-xobject-in-artifact-fail",
+      "condition": "01-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-2"
+      ]
+    },
+    {
+      "id": "01-004-ctrl-bmc-without-mcid-in-artifact",
+      "condition": "01-004",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-004-inapplicable-untagged-document",
+      "condition": "01-004",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "6.2-1",
+        "7.1-11",
+        "5-1"
+      ]
+    },
+    {
+      "id": "01-005-unmarked-text-pass",
+      "condition": "01-005",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-005-unmarked-text-fail",
+      "condition": "01-005",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-3"
+      ]
+    },
+    {
+      "id": "01-005-unmarked-xobject-path-pass",
+      "condition": "01-005",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-005-unmarked-xobject-path-fail",
+      "condition": "01-005",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-3"
+      ]
+    },
+    {
+      "id": "01-005-ctrl-nonpainting-and-unused-xobject",
+      "condition": "01-005",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-005-inapplicable-empty-content",
+      "condition": "01-005",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-007-direct-markinfo-pass",
+      "condition": "01-007",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-007-direct-markinfo-fail",
+      "condition": "01-007",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-4"
+      ]
+    },
+    {
+      "id": "01-007-indirect-markinfo-pass",
+      "condition": "01-007",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-007-indirect-markinfo-fail",
+      "condition": "01-007",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-4"
+      ]
+    },
+    {
+      "id": "01-007-ctrl-suspects-false-with-unused-decoy",
+      "condition": "01-007",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "01-007-inapplicable-no-markinfo",
+      "condition": "01-007",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "6.2-1",
+        "7.1-11",
+        "7.1-3",
+        "5-1"
+      ]
+    },
+    {
+      "id": "02-001-dead-end-chain-pass",
+      "condition": "02-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-001-dead-end-chain-fail",
+      "condition": "02-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-5"
+      ]
+    },
+    {
+      "id": "02-001-h7-indirect-rolemap-pass",
+      "condition": "02-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-001-h7-indirect-rolemap-fail",
+      "condition": "02-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-5"
+      ]
+    },
+    {
+      "id": "02-001-ctrl-three-hop-chain",
+      "condition": "02-001",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-001-inapplicable-standard-types-only",
+      "condition": "02-001",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-003-two-node-cycle-pass",
+      "condition": "02-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-003-two-node-cycle-fail",
+      "condition": "02-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-6"
+      ]
+    },
+    {
+      "id": "02-003-unused-three-node-cycle-pass",
+      "condition": "02-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-003-unused-three-node-cycle-fail",
+      "condition": "02-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-003-ctrl-diamond-dag",
+      "condition": "02-003",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-004-standard-p-remapped-pass",
+      "condition": "02-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-004-standard-p-remapped-fail",
+      "condition": "02-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-7"
+      ]
+    },
+    {
+      "id": "02-004-unused-standard-indirect-pass",
+      "condition": "02-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-004-unused-standard-indirect-fail",
+      "condition": "02-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-004-ctrl-case-sensitive-custom-names",
+      "condition": "02-004",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "02-004-inapplicable-no-rolemap",
+      "condition": "02-004",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-004-td-direct-in-table-pass",
+      "condition": "09-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-004-td-direct-in-table-fail",
+      "condition": "09-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-9",
+        "7.2-3"
+      ]
+    },
+    {
+      "id": "09-004-rolemapped-tr-outside-table-pass",
+      "condition": "09-004",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-004-rolemapped-tr-outside-table-fail",
+      "condition": "09-004",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-4"
+      ]
+    },
+    {
+      "id": "09-004-ctrl-caption-groups-nested-table",
+      "condition": "09-004",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-004-inapplicable-no-tables",
+      "condition": "09-004",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-005-p-direct-in-l-pass",
+      "condition": "09-005",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-005-p-direct-in-l-fail",
+      "condition": "09-005",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-19"
+      ]
+    },
+    {
+      "id": "09-005-rolemapped-li-outside-l-pass",
+      "condition": "09-005",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-005-rolemapped-li-outside-l-fail",
+      "condition": "09-005",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-17"
+      ]
+    },
+    {
+      "id": "09-005-ctrl-caption-and-nested-list",
+      "condition": "09-005",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-006-toci-outside-toc-pass",
+      "condition": "09-006",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-006-toci-outside-toc-fail",
+      "condition": "09-006",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-26"
+      ]
+    },
+    {
+      "id": "09-006-p-direct-in-toc-pass",
+      "condition": "09-006",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-006-p-direct-in-toc-fail",
+      "condition": "09-006",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.2-27"
+      ]
+    },
+    {
+      "id": "09-006-ctrl-nested-toc-in-toci",
+      "condition": "09-006",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-007-ruby-missing-rb-pass",
+      "condition": "09-007",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-007-ruby-missing-rb-fail",
+      "condition": "09-007",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-007-rt-outside-ruby-pass",
+      "condition": "09-007",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-007-rt-outside-ruby-fail",
+      "condition": "09-007",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-007-ctrl-ruby-four-element-rp",
+      "condition": "09-007",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-008-warichu-missing-wp-pass",
+      "condition": "09-008",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-008-warichu-missing-wp-fail",
+      "condition": "09-008",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-008-wt-outside-warichu-pass",
+      "condition": "09-008",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-008-wt-outside-warichu-fail",
+      "condition": "09-008",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "09-008-inapplicable-no-warichu",
+      "condition": "09-008",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-001-ocr-digit-corruption-pass",
+      "condition": "08-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-001-ocr-digit-corruption-fail",
+      "condition": "08-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-001-ocr-page2-dropped-date-pass",
+      "condition": "08-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-001-ocr-page2-dropped-date-fail",
+      "condition": "08-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-001-ctrl-accurate-invisible-ocr",
+      "condition": "08-001",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-002-unmarked-ocr-text-pass",
+      "condition": "08-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-002-unmarked-ocr-text-fail",
+      "condition": "08-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "FAIL",
+      "verapdfFailedRules": [
+        "7.1-3"
+      ]
+    },
+    {
+      "id": "08-002-ocr-wrapped-as-artifact-pass",
+      "condition": "08-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-002-ocr-wrapped-as-artifact-fail",
+      "condition": "08-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "08-002-inapplicable-born-digital",
+      "condition": "08-002",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-002-strobe-gif-screen-pass",
+      "condition": "03-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-002-strobe-gif-screen-fail",
+      "condition": "03-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-002-page2-strobe-gif-pass",
+      "condition": "03-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-002-page2-strobe-gif-fail",
+      "condition": "03-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-003-js-interval-strobe-pass",
+      "condition": "03-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-003-js-interval-strobe-fail",
+      "condition": "03-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-003-js-widget-blink-pass",
+      "condition": "03-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-003-js-widget-blink-fail",
+      "condition": "03-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "03-003-ctrl-js-one-minute-clock",
+      "condition": "03-003",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-001-screen-audio-no-transcript-pass",
+      "condition": "05-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-001-screen-audio-no-transcript-fail",
+      "condition": "05-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-001-page2-screen-audio-pass",
+      "condition": "05-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-001-page2-screen-audio-fail",
+      "condition": "05-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-001-ctrl-screen-silent-image-only",
+      "condition": "05-001",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-002-sound-annot-no-transcript-pass",
+      "condition": "05-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-002-sound-annot-no-transcript-fail",
+      "condition": "05-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-002-page2-sound-annot-pass",
+      "condition": "05-002",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-002-page2-sound-annot-fail",
+      "condition": "05-002",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-002-inapplicable-no-sound-annot",
+      "condition": "05-002",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-003-js-validate-beep-only-pass",
+      "condition": "05-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-003-js-validate-beep-only-fail",
+      "condition": "05-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-003-js-openaction-beep-only-pass",
+      "condition": "05-003",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-003-js-openaction-beep-only-fail",
+      "condition": "05-003",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "05-003-ctrl-js-comment-only-beep",
+      "condition": "05-003",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-interkey-timeout-pass",
+      "condition": "29-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-interkey-timeout-fail",
+      "condition": "29-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-keystroke-lockout-timer-pass",
+      "condition": "29-001",
+      "expected": "pass",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-keystroke-lockout-timer-fail",
+      "condition": "29-001",
+      "expected": "fail",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-ctrl-keystroke-uses-date-without-timing",
+      "condition": "29-001",
+      "expected": "pass",
+      "control": true,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    },
+    {
+      "id": "29-001-inapplicable-no-scripts",
+      "condition": "29-001",
+      "expected": "inapplicable",
+      "control": false,
+      "qpdf": "PASS",
+      "verapdf": "PASS",
+      "verapdfFailedRules": []
+    }
+  ]
+}

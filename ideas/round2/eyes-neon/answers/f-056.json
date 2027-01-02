@@ -1,0 +1,9 @@
+{
+  "fileId": "f-056",
+  "picId": "pic-005",
+  "verdict": "wrong",
+  "condition": "wrong-reading-order",
+  "place": "Under <H2> \"2. Le jour de la collecte : sortie et reprise des objets\"",
+  "reason": "The right-column paragraph about taking back rejected items is placed before the left-column paragraph about putting items out at 7 h.",
+  "confidence": "sure"
+}

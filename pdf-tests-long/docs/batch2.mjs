@@ -1,0 +1,797 @@
+// Batch 2: Docs 03–06
+// doc-03: Building permit guide (de-CH, inherited-gov-cms)
+// doc-04: School leaflet (de-CH + it-CH, objstm-inherited-hybrid)
+// doc-05: City bus timetable & network (de-CH + en-GB, office-writer)
+// doc-06: Housing grant application form + instructions (de-CH, objstm-indesign)
+
+export function getBatch2Docs() {
+  const doc03 = {
+    documentId: 'doc-03',
+    profile: 'inherited-gov-cms',
+    language: 'de-CH',
+    title: 'Leitfaden Baubewilligungsverfahren – Stadt Talbruck',
+    shortTitle: 'Leitfaden Baubewilligungsverfahren',
+    subtitle: 'Bauverwaltung · Wegleitung für Bauherrschaften, Architekturbüros und Eigentümerschaften · Ausgabe 2026',
+    authority: 'Stadt Talbruck · Bauverwaltung',
+    docCode: 'BAU-2026-03',
+    accentColor: [0.46, 0.24, 0.14],
+    crestAlt: 'Wappen der Stadt Talbruck in Rostbraun mit weisser Brücke und goldenem Stern',
+    mistakes: [
+      {
+        id: 'm03-art',
+        condition: '01-002',
+        where: 'Im Kapitel zu den Verfahrensarten ist der wichtige Hinweis zur Einsprachefrist als Artefakt markiert.',
+        why: 'Der inhaltlich relevante Absatz über die 20-tägige Einsprachefrist liegt in einem Artifact-Block statt in einem Struktur-Tag.',
+        readerImpact: 'Screenreader überspringen die verbindliche Fristangabe vollständig.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm03-cap',
+        condition: '13-003',
+        where: 'Die Tabellenüberschrift der Gebührentabelle ist als gewöhnlicher Absatz statt als Caption getaggt.',
+        why: 'Die Beschriftung steht als eigenständiges P-Element vor der Tabelle statt als Caption-Kind innerhalb des Table-Tags.',
+        readerImpact: 'Hilfsmittel ordnen den Titel nicht programmatisch der nachfolgenden Tabelle zu.',
+        acceptAlso: ['01-006'],
+      },
+      {
+        id: 'm03-h',
+        condition: '14-001',
+        where: 'Die Zwischenüberschrift «4.1 Solaranlagen und Wärmepumpen» ist nicht als Überschrift ausgezeichnet.',
+        why: 'Der visuell hervorgehobene Abschnittstitel ist als P-Element statt als H3-Element getaggt.',
+        readerImpact: 'Beim Springen von Überschrift zu Überschrift wird der gesamte Abschnitt zu bewilligungsfreien Energieanlagen übersehen.',
+        acceptAlso: ['01-006'],
+      },
+      {
+        id: 'm03-list',
+        condition: '16-001',
+        where: 'Die nummerierte Schritt-für-Schritt-Liste zum Einreichen eines Baugesuchs besitzt kein ListNumbering-Attribut.',
+        why: 'Das L-Element einer geordneten Liste enthält kein List-Attribut mit ListNumbering Decimal.',
+        readerImpact: 'Assistive Technologien können nicht erkennen, dass die Reihenfolge der Einreichungsschritte verbindlich ist.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm03-link',
+        condition: '28-012',
+        where: 'Der Link zum digitalen Baugesuchsportal am Dokumentende hat keinen Contents-Eintrag.',
+        why: 'Die Link-Annotation enthält keine alternative Beschreibung im Contents-Schlüssel.',
+        readerImpact: 'Nutzerinnen und Nutzer erhalten über die Linkliste des Screenreaders keine sprechende Beschreibung des Linkziels.',
+        acceptAlso: ['28-004'],
+      },
+    ],
+    blocks: [
+      {
+        type: 'toc',
+        title: 'Inhaltsverzeichnis',
+        items: [
+          { title: '1. Zweck dieses Leitfadens und Rechtsgrundlagen', targetId: 'd3-1' },
+          { title: '2. Verfahrensarten und Fristen im Überblick', targetId: 'd3-2' },
+          { title: '3. Schritt-für-Schritt-Ablauf der Eingabe', targetId: 'd3-3' },
+          { title: '4. Bewilligungsfreie Bauvorhaben und Energieanlagen', targetId: 'd3-4' },
+          { title: '5. Gebührenordnung und Verfahrensdauer', targetId: 'd3-5' },
+          { title: '6. Baukontrollen, Bauabnahme und Kontakt', targetId: 'd3-6' },
+        ],
+      },
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd3-1', text: '1. Zweck dieses Leitfadens und Rechtsgrundlagen' },
+      {
+        type: 'paragraph',
+        text: 'Wer in der Stadt Talbruck ein Gebäude errichtet, umbaut, erweitert oder dessen Nutzung ändert, benötigt in der Regel eine Baubewilligung. Dieser Leitfaden erläutert den Ablauf des Baubewilligungsverfahrens von der Vorabklärung bis zur Schlussabnahme und nennt die erforderlichen Planunterlagen.',
+        footnote: {
+          mark: '¹',
+          text: 'Massgebend sind das kantonale Planungs- und Baugesetz Felsberg (PBG 700.1) sowie die Bau- und Zonenordnung der Stadt Talbruck (BZO 710.1).',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: 'Eine frühzeitige Vorabklärung bei der Bauverwaltung spart Zeit und Planungskosten. Bei grösseren Projekten, Bauvorhaben in der Kernzone oder Vorhaben nahe von Gewässern und Kulturobjekten empfiehlt die Bauverwaltung eine unverbindliche Voranfrage vor Einreichung des definitiven Gesuchs.',
+      },
+      {
+        type: 'sideBox',
+        icon: 'building',
+        iconAlt: 'Gebäudesymbol der Bauverwaltung',
+        title: 'Bauberatung am Schalter und telefonisch',
+        text: 'Die Bauverwaltung am Rathausplatz 3 berät Bauherrschaften dienstags und donnerstags von 08.30 bis 11.30 Uhr ohne Voranmeldung. Für komplexe Vorhaben vereinbaren Sie bitte einen Termin mit der zuständigen Bauinspektorin.',
+      },
+
+      { type: 'heading', level: 2, id: 'd3-2', text: '2. Verfahrensarten und Fristen im Überblick' },
+      {
+        type: 'paragraph',
+        text: 'Das kantonale Recht unterscheidet drei Verfahrensarten, je nach Auswirkung des Bauvorhabens auf Nachbarschaft, Ortsbild und Umwelt: das ordentliche Verfahren mit öffentlicher Auflage, das vereinfachte Verfahren ohne Ausschreibung sowie das Meldeverfahren für bestimmte Solaranlagen.',
+      },
+      {
+        type: 'paragraph',
+        mistakeId: 'm03-art',
+        bold: true,
+        text: 'Wichtiger Fristthinweis: Im ordentlichen Verfahren beträgt die öffentliche Auflage- und Einsprachefrist genau 20 Kalendertage ab Publikation im Amtsblatt; verspätete Einsprachen können nicht berücksichtigt werden.',
+      },
+      {
+        type: 'twoColumns',
+        leftTitle: 'Ordentliches Verfahren',
+        leftText: 'Gilt für Neubauten, wesentliche Umbauten, Dachaufbauten sowie alle Vorhaben mit Ausnahmegesuchen. Das Baugespann muss mindestens zwei Tage vor Beginn der Auflage vollständig ausgesteckt sein. Die Baukommission entscheidet in der Regel innert zehn bis zwölf Wochen nach vollständiger Eingabe.',
+        rightTitle: 'Vereinfachtes Verfahren',
+        rightText: 'Anwendbar auf untergeordnete Bauten wie kleinere Gartenhäuser, Sitzplatzüberdachungen oder reine Innenumbauten ohne Änderung der Nutzfläche, sofern alle direkt betroffenen Nachbarinnen und Nachbarn schriftlich zustimmen. Die Behandlungsdauer beträgt vier bis sechs Wochen.',
+      },
+      {
+        type: 'chart',
+        chartType: 'bar',
+        height: 165,
+        title: 'Durchschnittliche Verfahrensdauer 2025/26 nach Verfahrensart (in Tagen)',
+        unit: 'Kalendertage',
+        bars: [
+          { label: 'Meldung', value: 18, color: [0.46, 0.24, 0.14] },
+          { label: 'Vereinfacht', value: 36, color: [0.60, 0.36, 0.20] },
+          { label: 'Ordentlich', value: 78, color: [0.22, 0.42, 0.54] },
+          { label: 'Mit Einspr.', value: 112, color: [0.38, 0.46, 0.52] },
+        ],
+        maxValue: 120,
+        alt: 'Balkendiagramm der durchschnittlichen Verfahrensdauer 2025/26: Meldeverfahren 18 Tage, vereinfachtes Verfahren 36 Tage, ordentliches Verfahren 78 Tage und ordentliches Verfahren mit Einsprache 112 Tage.',
+        caption: 'Abbildung 1: Mittlere Bearbeitungszeiten abgeschlossener Baugesuche der Stadt Talbruck 2025/26.',
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd3-3', text: '3. Schritt-für-Schritt-Ablauf der Eingabe' },
+      {
+        type: 'paragraph',
+        text: 'Damit Ihr Baugesuch ohne Rückfragen geprüft werden kann, reichen Sie die Unterlagen bitte in folgender Reihenfolge vollständig ein:',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        numbering: 'Decimal',
+        mistakeId: 'm03-list',
+        items: [
+          'Aktuellen Katasterplan im Massstab 1:500 beim Vermessungsamt beziehen und das geplante Bauvorhaben mit genauen Grenzabständen einzeichnen.',
+          'Grundrisse, Schnitte und sämtliche Fassaden im Massstab 1:100 erstellen; bestehende Bauteile schwarz, Abbruch gelb und Neubauteile rot darstellen.',
+          'Energienachweis, Lärmschutznachweis (bei Wärmepumpen) sowie Entwässerungsschema durch eine zugelassene Fachperson unterzeichnen lassen.',
+          'Baugesuchsformular vollständig ausfüllen, von Bauherrschaft, Grundeigentümerschaft und Projektverfasserin unterzeichnen lassen.',
+          'Alle Unterlagen digital als PDF/A-Dateien über das Bauportal hochladen und zwei unterzeichnete Papierexemplare bei der Bauverwaltung einreichen.',
+          'Nach Eingangsprüfung innert zehn Arbeitstagen allfällige Nachforderungen ergänzen und das Baugespann termingerecht stellen.',
+          'Nach Rechtskraft der Baubewilligung mindestens fünf Arbeitstage vor Baubeginn die Baufreigabe bei der Bauverwaltung auslösen.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Unvollständige Gesuche unterbrechen die gesetzliche Behandlungsfrist. Die Bauverwaltung informiert die Projektverfasserin elektronisch über fehlende Beilagen.',
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd3-4', text: '4. Bewilligungsfreie Bauvorhaben und Energieanlagen' },
+      {
+        type: 'paragraph',
+        text: 'Gewisse geringfügige Bauvorhaben ausserhalb der Kernzone und ausserhalb von Schutzzonen benötigen keine Baubewilligung, müssen jedoch weiterhin alle privatrechtlichen und öffentlich-rechtlichen Grenzabstände sowie Brandschutzvorschriften einhalten.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        mistakeId: 'm03-h',
+        text: '4.1 Solaranlagen und Wärmepumpen',
+      },
+      {
+        type: 'paragraph',
+        text: 'Genügend angepasste Solaranlagen auf Dächern ausserhalb von Kultur- und Naturdenkmälern von kantonaler Bedeutung sind bewilligungsfrei, unterstehen aber einer Meldepflicht 30 Tage vor Baubeginn. Aussen aufgestellte Luft-Wasser-Wärmepumpen sind im vereinfachten Verfahren zu bewilligen und müssen die Planungswerte der Lärmschutzverordnung am nächstgelegenen Nachbarfenster nachweisen.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Für den Ersatz fossiler Heizungen durch Fernwärme oder Erdsonden-Wärmepumpen richtet die Stadt Talbruck Förderbeiträge aus dem kommunalen Energiefonds aus. Die Auszahlung erfolgt nach Vorlage des Inbetriebnahmeprotokolls.',
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd3-5', text: '5. Gebührenordnung und Verfahrensdauer' },
+      {
+        type: 'paragraph',
+        text: 'Die Bewilligungsgebühr richtet sich nach dem deklarierten Baukostenbetrag sowie dem effektiven Prüfaufwand. Zusätzliche Fachberichte kantonaler Amtsstellen (z. B. Denkmalpflege oder Gewässerschutz) werden separat nach Aufwand weiterverrechnet.',
+      },
+      {
+        type: 'table',
+        captionMistakeId: 'm03-cap',
+        caption: 'Tabelle 1: Gebührenansätze der Bauverwaltung Talbruck nach Bausumme (gültig ab 1. Januar 2026)',
+        headers: ['Baukostenklasse (CHF)', 'Grundgebühr', 'Zuschlag', 'Publikation', 'Richtdauer'],
+        colWidths: [0.30, 0.16, 0.18, 0.18, 0.18],
+        rightAlignCols: [1, 2, 3],
+        hasRowHeaders: true,
+        rows: [
+          ['Bis 25’000 (Kleinvorhaben)', 'CHF 280', 'Keine', 'CHF 0', '3–4 Wochen'],
+          ['25’001 bis 100’000', 'CHF 450', '0,45% Bausumme', 'CHF 140', '4–6 Wochen'],
+          ['100’001 bis 300’000', 'CHF 750', '0,40% Bausumme', 'CHF 180', '6–8 Wochen'],
+          ['300’001 bis 750’000', 'CHF 1’200', '0,35% Bausumme', 'CHF 220', '8–10 Wochen'],
+          ['750’001 bis 1’500’000', 'CHF 1’900', '0,30% Bausumme', 'CHF 260', '10–12 Wochen'],
+          ['1’500’001 bis 3’000’000', 'CHF 2’800', '0,25% Bausumme', 'CHF 320', '10–14 Wochen'],
+          ['Über 3’000’000', 'CHF 4’200', '0,20% Bausumme', 'CHF 380', '12–16 Wochen'],
+          ['Voranfrage / Vorentscheid', 'CHF 350', 'Nach Aufwand', 'Keine', '4 Wochen'],
+          ['Projektänderung nach Bewilligung', 'CHF 320', 'Nach Aufwand', 'Falls nötig', '4–6 Wochen'],
+          ['Rohbau- und Schlussabnahme', 'Inbegriffen', 'Nachkontr. 180', 'Keine', 'Nach Termin'],
+        ],
+      },
+
+      { type: 'heading', level: 2, id: 'd3-6', text: '6. Baukontrollen, Bauabnahme und Kontakt' },
+      {
+        type: 'paragraph',
+        text: 'Während der Ausführung meldet die Bauleitung mindestens drei Arbeitstage im Voraus folgende obligatorischen Kontrollpunkte: Schnurgerüstkontrolle, Kanalisations- und Leitungsabnahme am offenen Graben, Rohbauabnahme sowie Bezugsabnahme vor Erstbezug.',
+        footnote: {
+          mark: '²',
+          text: 'Ohne bestandene Bezugsabnahme darf ein Neubau gemäss Art. 48 BZO nicht bezogen werden.',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: 'Sämtliche Formulare, Checklisten sowie der Zugang zur elektronischen Baugesuchseingabe stehen auf der Website der Stadt Talbruck bereit:',
+        link: {
+          label: 'https://stadt-talbruck.example/bauen/baubewilligung',
+          uri: 'https://stadt-talbruck.example/bauen/baubewilligung',
+          contents: 'Bauportal der Stadt Talbruck mit Formularen und digitaler Eingabe öffnen',
+          mistakeId: 'm03-link',
+        },
+      },
+    ],
+  };
+
+  const doc04 = {
+    documentId: 'doc-04',
+    profile: 'objstm-inherited-hybrid',
+    language: 'de-CH',
+    title: 'Schulinformationsheft Primarstufe 2026/27 – Stadt Talbruck',
+    shortTitle: 'Schulinformationsheft 2026/27',
+    subtitle: 'Bildungsamt Talbruck · Wegweiser für Eltern und Erziehungsberechtigte · Mit Kurzinfo auf Italienisch',
+    authority: 'Stadt Talbruck · Bildungsamt',
+    docCode: 'BILD-2026-04',
+    accentColor: [0.16, 0.34, 0.56],
+    crestAlt: 'Wappen der Stadt Talbruck mit blauer Schildform, weisser Brücke und goldenem Stern',
+    mistakes: [
+      {
+        id: 'm04-untag',
+        condition: '01-005',
+        where: 'Im Kapitel zum Schulweg und zur Sicherheit ist der Absatz zum Pedibus weder getaggt noch als Artefakt markiert.',
+        why: 'Die Textoperatoren dieses Absatzes liegen ausserhalb jeder Marked-Content-Sequenz im Inhaltsstrom.',
+        readerImpact: 'Screenreader können den ungetaggten Text vollständig übergehen oder an falscher Stelle ausgeben.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm04-lang',
+        condition: '11-007',
+        where: 'Die italienischsprachige Elterninformation am Schluss des Hefts trägt kein Sprachattribut it-CH.',
+        why: 'Der italienische Absatz übernimmt die Dokumentsprache de-CH, weil das Lang-Attribut fehlt.',
+        readerImpact: 'Die Sprachausgabe liest den italienischen Text mit deutscher Phonetik vor.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm04-th',
+        condition: '15-002',
+        where: 'In der Ferien- und Feiertagstabelle ist die erste Spaltenüberschrift als Datenzelle TD statt als Kopfzelle TH getaggt.',
+        why: 'Die linke Spaltenüberschrift der Kopfzeile verwendet TD statt TH mit Scope Column.',
+        readerImpact: 'Nutzerinnen und Nutzer erhalten beim Navigieren in der ersten Spalte keine Spaltenüberschrift angesagt.',
+        acceptAlso: ['01-006'],
+      },
+      {
+        id: 'm04-note',
+        condition: '19-001',
+        where: 'Die Fussnote zu den Blockzeiten ist als normaler Absatz P statt als Note getaggt.',
+        why: 'Der Fussnotentext am Seitenende trägt keinen Note-Tag und keine zugehörige ID.',
+        readerImpact: 'Assistive Technologien erkennen den Text nicht als Fussnote, sondern lesen ihn wie normalen Fliesstext.',
+        acceptAlso: ['01-006', '19-003'],
+      },
+      {
+        id: 'm04-link',
+        condition: '28-011',
+        where: 'Die Link-Annotation zum Elternportal am Ende des Hefts ist nicht in ein Link-Strukturelement eingebettet.',
+        why: 'Die Annotation besitzt kein OBJR-Verweisobjekt innerhalb eines Link-Tags im Strukturbaum.',
+        readerImpact: 'Tastatur- und Screenreader-Nutzende finden den Link nicht im logischen Strukturbaum.',
+        acceptAlso: ['28-001'],
+      },
+    ],
+    blocks: [
+      {
+        type: 'toc',
+        title: 'Inhalt auf einen Blick',
+        items: [
+          { title: '1. Herzlich willkommen im Schuljahr 2026/27', targetId: 'd4-1' },
+          { title: '2. Unterrichtszeiten, Blockzeiten und Absenzen', targetId: 'd4-2' },
+          { title: '3. Schulferien und schulfreie Tage 2026/27', targetId: 'd4-3' },
+          { title: '4. Tagesstrukturen, Mittagstisch und Musikschule', targetId: 'd4-4' },
+          { title: '5. Schulweg, Sicherheit und Gesundheit', targetId: 'd4-5' },
+          { title: '6. Informazioni per le famiglie (Italiano)', targetId: 'd4-6' },
+        ],
+      },
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd4-1', text: '1. Herzlich willkommen im Schuljahr 2026/27' },
+      {
+        type: 'paragraph',
+        text: 'Liebe Eltern und Erziehungsberechtigte, am Montag, 17. August 2026 beginnt das neue Schuljahr an den drei Primarschulhäusern Nordquartier, Oberfeld und Lindenhof. Rund 1’140 Kinder besuchen in diesem Jahr unsere Kindergärten und Primarklassen. Dieses Informationsheft bündelt alle wichtigen Termine, Ansprechpersonen und Angebote für den Schulalltag.',
+      },
+      {
+        type: 'sideBox',
+        icon: 'calendar',
+        iconAlt: 'Kalendersymbol für den Schuljahresstart',
+        title: 'Elternabende im September 2026',
+        text: 'Die Klassen-Elternabende finden zwischen dem 7. und 18. September 2026 jeweils um 19.30 Uhr im Schulzimmer Ihres Kindes statt. Eine persönliche Einladung mit Traktandenliste erhalten Sie in der ersten Schulwoche.',
+      },
+
+      { type: 'heading', level: 2, id: 'd4-2', text: '2. Unterrichtszeiten, Blockzeiten und Absenzen' },
+      {
+        type: 'paragraph',
+        text: 'An allen städtischen Primarschulen gelten am Vormittag verbindliche Blockzeiten von 08.15 bis 11.50 Uhr. Während dieser Zeit ist die Betreuung aller Kinder gewährleistet, auch wenn einzelne Lektionen ausfallen oder Halbklassenunterricht stattfindet.',
+        footnote: {
+          mark: '¹',
+          noteMistakeId: 'm04-note',
+          text: 'Die Blockzeitenverordnung des Kantons Felsberg (BZV 412.5) gilt verpflichtend vom ersten Kindergartenjahr bis zur 6. Klasse.',
+        },
+      },
+      {
+        type: 'paragraph',
+        text: 'Bei Krankheit oder Unfall melden Sie Ihr Kind bitte bis spätestens 07.55 Uhr über die Eltern-App oder telefonisch im Schulsekretariat ab. Für planbare Arzttermine oder familiäre Ereignisse stehen pro Schuljahr zwei frei wählbare Jokertage zur Verfügung; diese müssen mindestens fünf Schultage im Voraus schriftlich gemeldet werden.',
+      },
+      {
+        type: 'twoColumns',
+        leftTitle: 'Unterstufe (1.–3. Klasse)',
+        leftText: 'Vormittagsunterricht Montag bis Freitag von 08.15 bis 11.50 Uhr. Nachmittagsunterricht an zwei Nachmittagen (Dienstag und Donnerstag) von 13.30 bis 15.10 Uhr. Die Grosse Pause dauert von 09.55 bis 10.15 Uhr.',
+        rightTitle: 'Mittelstufe (4.–6. Klasse)',
+        rightText: 'Vormittagsunterricht Montag bis Freitag von 08.15 bis 11.50 Uhr. Nachmittagsunterricht an drei Nachmittagen (Montag, Dienstag und Donnerstag) von 13.30 bis 15.10 Uhr oder 16.00 Uhr bei Wahlfächern.',
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd4-3', text: '3. Schulferien und schulfreie Tage 2026/27' },
+      {
+        type: 'paragraph',
+        text: 'Bitte planen Sie Familienreisen ausschliesslich während der offiziellen Schulferien. Unmittelbar vor oder nach den Ferien können Jokertage nicht bezogen werden.',
+      },
+      {
+        type: 'table',
+        mistakeId: 'm04-th',
+        caption: 'Tabelle 1: Ferienplan und schulfreie Tage der Schulen Talbruck im Schuljahr 2026/27',
+        headers: ['Ferien / Anlass', 'Erster freier Tag', 'Letzter freier Tag', 'Wiederbeginn'],
+        colWidths: [0.34, 0.22, 0.22, 0.22],
+        hasRowHeaders: true,
+        rows: [
+          ['Herbstferien 2026', 'Samstag, 03.10.2026', 'Sonntag, 18.10.2026', 'Montag, 19.10.2026'],
+          ['Weiterbildungstag Lehrpersonen', 'Mittwoch, 11.11.2026', 'Mittwoch, 11.11.2026', 'Donnerstag, 12.11.2026'],
+          ['Weihnachtsferien 2026/27', 'Samstag, 19.12.2026', 'Sonntag, 03.01.2027', 'Montag, 04.01.2027'],
+          ['Sportferien 2027', 'Samstag, 13.02.2027', 'Sonntag, 28.02.2027', 'Montag, 01.03.2027'],
+          ['Oster- und Frühlingsferien', 'Freitag, 26.03.2027', 'Sonntag, 11.04.2027', 'Montag, 12.04.2027'],
+          ['Auffahrtsbrücke 2027', 'Donnerstag, 06.05.2027', 'Sonntag, 09.05.2027', 'Montag, 10.05.2027'],
+          ['Pfingstmontag 2027', 'Montag, 17.05.2027', 'Montag, 17.05.2027', 'Dienstag, 18.05.2027'],
+          ['Sommerferien 2027', 'Samstag, 03.07.2027', 'Sonntag, 15.08.2027', 'Montag, 16.08.2027'],
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd4-4', text: '4. Tagesstrukturen, Mittagstisch und Musikschule' },
+      {
+        type: 'paragraph',
+        text: 'An allen drei Schulstandorten bietet die Stadt Talbruck eine familienergänzende Betreuung von 07.00 bis 18.00 Uhr an. Die Module Frühbetreuung, Mittagstisch, Nachmittagsbetreuung und Ferienbetreuung sind flexibel kombinierbar. Die Tarife richten sich nach dem massgebenden Familieneinkommen.',
+      },
+      {
+        type: 'list',
+        ordered: false,
+        items: [
+          'Frühbetreuung (07.00 bis 08.15 Uhr): Ruhiger Start in den Tag mit Frühstücksangebot.',
+          'Mittagstisch (11.50 bis 13.30 Uhr): Ausgewogene, frisch gekochte Mahlzeiten aus der Zentralküche Lindenhof; vegetarische und allergiegerechte Menüs jederzeit möglich.',
+          'Nachmittagsbetreuung (13.30 bis 18.00 Uhr): Begleitete Hausaufgabenzeit, freies Spiel im Aussenraum und angeleitete Werkangebote.',
+          'Musikschule Talbruck: Einzel- und Gruppenunterricht für über 20 Instrumente sowie Kinderchor direkt im Schulhaus im Anschluss an den Unterricht.',
+        ],
+      },
+
+      { type: 'heading', level: 2, id: 'd4-5', text: '5. Schulweg, Sicherheit und Gesundheit' },
+      {
+        type: 'paragraph',
+        text: 'Ein selbstständig zu Fuss zurückgelegter Schulweg fördert Bewegung, Orientierung und soziale Kontakte. Bitte verzichten Sie darauf, Kinder mit dem Auto bis vor das Schulhaustor zu fahren, da Wendemanöver den Fussverkehr gefährden.',
+      },
+      {
+        type: 'paragraph',
+        mistakeId: 'm04-untag',
+        text: 'Für Kindergartenkinder und Erstklässler organisiert der Elternrat auf vier Quartierrouten begleitete Pedibus-Linien. Freiwillige Begleitpersonen treffen die Kinder jeweils um 07.50 Uhr an den markierten Haltestellen und begleiten sie sicher bis zum Pausenplatz.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Der schulärztliche Dienst führt im Kindergarten sowie in der 4. Klasse kostenlose Vorsorgeuntersuchungen zu Seh- und Hörvermögen durch. Die jährliche zahnärztliche Reihenuntersuchung ist für alle Schülerinnen und Schüler obligatorisch und unentgeltlich.',
+      },
+
+      { type: 'pageBreak' },
+      { type: 'section' },
+      { type: 'heading', level: 2, id: 'd4-6', lang: 'it-CH', text: '6. Informazioni per le famiglie (Italiano)' },
+      {
+        type: 'paragraph',
+        lang: 'it-CH',
+        mistakeId: 'm04-lang',
+        text: 'Le scuole elementari della Città di Talbruck offrono orari bloccati al mattino dalle 08.15 alle 11.50 dal lunedì al venerdì. In caso di malattia del bambino, i genitori sono pregati di avvisare la segreteria scolastica entro le 07.55. Le strutture diurne con mensa scolastica sono aperte fino alle 18.00.',
+      },
+      {
+        type: 'paragraph',
+        lang: 'it-CH',
+        text: 'Per colloqui con gli insegnanti è possibile richiedere gratuitamente un servizio di interpretariato interculturale tramite la direzione scolastica.',
+      },
+
+      { type: 'section' },
+      {
+        type: 'paragraph',
+        text: 'Aktuelle Stundenpläne, Anmeldeformulare für den Mittagstisch und die Kontaktdaten aller Schulleitungen finden Sie im Elternportal:',
+        link: {
+          label: 'https://stadt-talbruck.example/bildung/elternportal',
+          uri: 'https://stadt-talbruck.example/bildung/elternportal',
+          contents: 'Elternportal des Bildungsamts Talbruck öffnen',
+          mistakeId: 'm04-link',
+        },
+      },
+    ],
+  };
+
+  const doc05 = {
+    documentId: 'doc-05',
+    profile: 'office-writer',
+    language: 'de-CH',
+    title: 'Stadtbus Talbruck – Fahrplan und Liniennetz 2027',
+    shortTitle: 'Stadtbus Fahrplan 2027',
+    subtitle: 'Verkehrsbetriebe Talbruck (VBT) · Gültig ab 13. Dezember 2026 bis 11. Dezember 2027 · Alle Linien niederflurig',
+    authority: 'Stadt Talbruck · Verkehrsbetriebe VBT',
+    docCode: 'VBT-2027-05',
+    accentColor: [0.09, 0.28, 0.48],
+    crestAlt: 'Wappen der Stadt Talbruck mit weisser Brücke auf blauem Schild',
+    footerMistakePage: 5,
+    footerMistakeId: 'm05-ftr',
+    mistakes: [
+      {
+        id: 'm05-scope',
+        condition: '01-006',
+        where: 'In der Abfahrtstabelle der Linie 1 trägt die erste Spaltenüberschrift «Haltestelle» das unpassende Attribut Scope Row statt Scope Column.',
+        why: 'Das Tabellen-Kopfzellenattribut widerspricht der semantischen Rolle der Zelle als Spaltenüberschrift.',
+        readerImpact: 'Screenreader verknüpfen die Kopfzelle fälschlich mit den Zellen derselben Zeile statt mit der Spalte darunter.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm05-ddt',
+        condition: '07-001',
+        where: 'In den ViewerPreferences des Dokumentkatalogs fehlt der Eintrag DisplayDocTitle.',
+        why: 'Der Katalog weist den PDF-Viewer nicht an, den Dokumenttitel statt des Dateinamens in der Titelleiste anzuzeigen.',
+        readerImpact: 'Nutzerinnen und Nutzer sehen in der Fensterleiste nur den kryptischen Dateinamen statt «Stadtbus Talbruck – Fahrplan 2027».',
+        acceptAlso: [],
+      },
+      {
+        id: 'm05-rowhdr',
+        condition: '15-001',
+        where: 'In der Tarifzonen- und Billetpreistabelle ist die erste Zeilenüberschrift «Einzelbillett 1 Zone» als TD statt als TH ausgezeichnet.',
+        why: 'Eine semantische Zeilenkopfzeile ist als normale Datenzelle TD ohne Scope Row getaggt.',
+        readerImpact: 'Beim Durchgehen der Preise für Halbtax und Kinder fehlt der Bezug zur jeweiligen Billettart.',
+        acceptAlso: ['01-006'],
+      },
+      {
+        id: 'm05-ftr',
+        condition: '18-002',
+        where: 'Auf Seite 5 ist die Fusszeile zwar als Artifact markiert, aber ohne Subtype Footer klassifiziert.',
+        why: 'Der Artifact-Operator der laufenden Fusszeile enthält weder Type Pagination noch Subtype Footer.',
+        readerImpact: 'Hilfsmittel können die Fusszeile auf Wunsch nicht gezielt als Seitenfuss oder Seitenzahl abfragen.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm05-tounicode',
+        condition: '31-028',
+        char: 'ü',
+        where: 'In der eingebetteten Schrift NoticeLab-Regular verweist der ToUnicode-Eintrag für den Buchstaben «ü» auf den Unicode-Wert U+0000.',
+        why: 'Mindestens ein Eintrag in der ToUnicode-CMap der verwendeten Schrift ist auf den unzulässigen Nullwert 0000 gesetzt.',
+        readerImpact: 'Beim Vorlesen, Suchen oder Kopieren verschwindet der Buchstabe «ü» aus Wörtern wie «Mühlbach» oder «gültig».',
+        acceptAlso: ['10-001'],
+      },
+    ],
+    blocks: [
+      {
+        type: 'toc',
+        title: 'Linien- und Themenverzeichnis',
+        items: [
+          { title: '1. Das Stadtbusnetz 2027 im Überblick', targetId: 'd5-1' },
+          { title: '2. Linie 1: Bahnhof – Zentrum – Nordquartier – Oberfeld', targetId: 'd5-2' },
+          { title: '3. Linie 2: Bahnhof – Mühlbach – Spital – Sonnenberg', targetId: 'd5-3' },
+          { title: '4. Tarife, Abonnemente und Nachtzuschlag', targetId: 'd5-4' },
+          { title: '5. Barrierefreies Reisen und Fahrgastrechte', targetId: 'd5-5' },
+          { title: '6. Visitor Information in English', targetId: 'd5-6' },
+        ],
+      },
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd5-1', text: '1. Das Stadtbusnetz 2027 im Überblick' },
+      {
+        type: 'paragraph',
+        text: 'Mit dem Fahrplanwechsel vom 13. Dezember 2026 verdichten die Verkehrsbetriebe Talbruck (VBT) den Takt auf den Hauptlinien 1 und 2 zur Hauptverkehrszeit auf einen durchgehenden 7,5-Minuten-Takt. Alle 18 eingesetzten Elektrobusse sind vollständig niederflurig, mit elektrisch ausfahrbaren Rampen ausgestattet und bieten akustische sowie kontrastreiche optische Haltestellenansagen.',
+      },
+      {
+        type: 'chart',
+        chartType: 'line',
+        height: 170,
+        title: 'Fahrgastentwicklung Stadtbus Talbruck 2022–2027 (in Mio. Fahrten)',
+        unit: 'Mio. Fahrten',
+        labels: ['2022', '2023', '2024', '2025', '2026', '2027*'],
+        minValue: 3,
+        maxValue: 7,
+        series: [
+          { name: 'Linie 1 Nord', values: [2.1, 2.3, 2.5, 2.8, 3.0, 3.3], color: [0.09, 0.28, 0.48] },
+          { name: 'Linie 2 Süd', values: [1.6, 1.8, 2.0, 2.1, 2.3, 2.6], color: [0.18, 0.50, 0.42] },
+        ],
+        alt: 'Liniendiagramm der Fahrgastzahlen von 2022 bis 2027 Prognose: Linie 1 steigt von 2,1 auf 3,3 Millionen Fahrten, Linie 2 von 1,6 auf 2,6 Millionen Fahrten.',
+        caption: 'Abbildung 1: Jährliche Fahrgastzahlen auf den beiden Hauptlinien (2027* = Prognose nach Taktverdichtung).',
+      },
+
+      { type: 'heading', level: 2, id: 'd5-2', text: '2. Linie 1: Bahnhof – Zentrum – Nordquartier – Oberfeld' },
+      {
+        type: 'paragraph',
+        text: 'Die Linie 1 verkehrt werktags von 05.30 bis 00.15 Uhr und stellt am Bahnhof Talbruck schlanke Anschlüsse an die InterRegio-Züge Richtung Felsberg und Bern sicher.',
+      },
+      {
+        type: 'table',
+        mistakeId: 'm05-scope',
+        caption: 'Tabelle 1: Regelabfahrtszeiten Linie 1 ab Bahnhof Talbruck (Montag bis Freitag)',
+        headers: ['Haltestelle', 'Fahrzeit', 'Früh (05.30–06.30)', 'HVZ (06.30–19.00)', 'Abend (19.00–00.15)'],
+        colWidths: [0.30, 0.12, 0.19, 0.19, 0.20],
+        hasRowHeaders: true,
+        rows: [
+          ['Bahnhof Talbruck (Kante B)', '0 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Rathausplatz / Altstadt', '3 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Lindenhof Alterszentrum', '5 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Birkenallee / Schule Nord', '8 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Nordquartier Zentrum', '10 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Ahornweg', '12 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Oberfeld Schulhaus', '14 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+          ['Oberfeld Endstation', '16 min', 'alle 15 min', 'alle 7,5 min', 'alle 15 min'],
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd5-3', text: '3. Linie 2: Bahnhof – Mühlbach – Spital – Sonnenberg' },
+      {
+        type: 'paragraph',
+        text: 'Die Linie 2 verbindet den Bahnhof über das Gewerbequartier Mühlbach und das Regionalspital Talbruck mit der Wohnsiedlung Sonnenberg. Am Samstag gilt ganztägig ein 10-Minuten-Takt, am Sonntag ein 15-Minuten-Takt.',
+      },
+      {
+        type: 'table',
+        caption: 'Tabelle 2: Regelabfahrtszeiten Linie 2 ab Bahnhof Talbruck (Samstag und Sonntag)',
+        headers: ['Haltestelle', 'Fahrzeit', 'Samstag Tag', 'Sonntag Tag', 'Nachtbus N2'],
+        colWidths: [0.32, 0.12, 0.18, 0.18, 0.20],
+        hasRowHeaders: true,
+        rows: [
+          ['Bahnhof Talbruck (Kante C)', '0 min', 'alle 10 min', 'alle 15 min', '00.45 / 01.45 / 02.45'],
+          ['Postplatz', '2 min', 'alle 10 min', 'alle 15 min', '00.47 / 01.47 / 02.47'],
+          ['Mühlbachbrücke', '5 min', 'alle 10 min', 'alle 15 min', '00.50 / 01.50 / 02.50'],
+          ['Werkhof / Gewerbezone', '7 min', 'alle 10 min', 'alle 15 min', '00.52 / 01.52 / 02.52'],
+          ['Regionalspital Haupteingang', '10 min', 'alle 10 min', 'alle 15 min', '00.55 / 01.55 / 02.55'],
+          ['Quartierpark Sonnenberg', '13 min', 'alle 10 min', 'alle 15 min', '00.58 / 01.58 / 02.58'],
+          ['Sonnenberg Panorama', '15 min', 'alle 10 min', 'alle 15 min', '01.00 / 02.00 / 03.00'],
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd5-4', text: '4. Tarife, Abonnemente und Nachtzuschlag' },
+      {
+        type: 'paragraph',
+        text: 'Das gesamte Stadtgebiet Talbruck bildet die Tarifzone 10 im Tarifverbund Felsberg. Alle Billette gelten für beliebig viele Umstiege innerhalb der Gültigkeitsdauer. Auf den Nachtbussen N1 und N2 ist kein separater Nachtzuschlag mehr erforderlich.',
+      },
+      {
+        type: 'table',
+        mistakeId: 'm05-rowhdr',
+        caption: 'Tabelle 3: Billett- und Abonnementpreise Zone 10 (gültig ab 13. Dezember 2026)',
+        headers: ['Billettart', 'Volltarif', 'Halbtax / Kind', 'Gültigkeit'],
+        colWidths: [0.38, 0.18, 0.20, 0.24],
+        rightAlignCols: [1, 2],
+        hasRowHeaders: true,
+        rows: [
+          ['Einzelbillett 1 Zone', 'CHF 3.20', 'CHF 2.40', '60 Minuten'],
+          ['Kurzstrecke (bis 4 Haltestellen)', 'CHF 2.40', 'CHF 2.20', '30 Minuten'],
+          ['Tageskarte Zone 10', 'CHF 6.40', 'CHF 4.80', '24 Stunden'],
+          ['Mehrfahrtenkarte (6 Fahrten)', 'CHF 17.40', 'CHF 13.20', '3 Jahre'],
+          ['Monatsabonnement Erwachsene', 'CHF 68.00', 'CHF 68.00', '1 Kalendermonat'],
+          ['Jahresabonnement Erwachsene', 'CHF 612.00', 'CHF 612.00', '12 Monate'],
+          ['Jahresabonnement Jugend (bis 25)', 'CHF 430.00', 'CHF 430.00', '12 Monate'],
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd5-5', text: '5. Barrierefreies Reisen und Fahrgastrechte' },
+      {
+        type: 'paragraph',
+        text: 'An 29 von 36 Haltestellen im Stadtgebiet ermöglichen erhöhte Buskanten einen stufenlosen Einstieg mit Rollstuhl, Rollator oder Kinderwagen. An den verbleibenden sieben Haltestellen legt das Fahrpersonal auf Knopfdruck die manuelle Klapprampe an.',
+        footnote: {
+          mark: '¹',
+          text: 'Die verbleibenden sieben Haltestellen werden gemäss Investitionsplan 2027/28 bis Ende 2028 hindernisfrei umgebaut.',
+        },
+      },
+
+      { type: 'section' },
+      { type: 'heading', level: 2, id: 'd5-6', lang: 'en-GB', text: '6. Visitor Information in English' },
+      {
+        type: 'paragraph',
+        lang: 'en-GB',
+        text: 'All Talbruck city buses are step-free electric vehicles operating within Fare Zone 10. Tickets can be purchased at every stop machine, via the regional transit app, or at the railway station travel centre. Guests staying at a Talbruck hotel receive a free guest pass valid on all local buses.',
+      },
+      { type: 'section' },
+      {
+        type: 'paragraph',
+        text: 'Echtzeit-Abfahrtszeiten und allfällige Baustellenumleitungen sind laufend online abrufbar:',
+        link: {
+          label: 'https://stadt-talbruck.example/vbt/fahrplan-2027',
+          uri: 'https://stadt-talbruck.example/vbt/fahrplan-2027',
+          contents: 'Echtzeit-Fahrplan der Verkehrsbetriebe Talbruck öffnen',
+        },
+      },
+    ],
+  };
+
+  const doc06 = {
+    documentId: 'doc-06',
+    profile: 'objstm-indesign',
+    language: 'de-CH',
+    title: 'Gesuch um Wohnbauförderung und Mietzinsbeitrag – Stadt Talbruck',
+    shortTitle: 'Gesuch Wohnbauförderung 2026',
+    subtitle: 'Amt für Wohnen und Soziales · Ausfüllanleitung und interaktives Antragsformular',
+    authority: 'Stadt Talbruck · Amt für Wohnen und Soziales',
+    docCode: 'WOHN-2026-06',
+    accentColor: [0.34, 0.22, 0.46],
+    crestAlt: 'Wappen der Stadt Talbruck in Violett mit weisser Brücke und goldenem Stern',
+    mistakes: [
+      {
+        id: 'm06-uaid',
+        condition: '06-002',
+        where: 'Im XMP-Metadatenstrom des Dokuments fehlt die PDF/UA-Kennung (pdfuaid:part).',
+        why: 'Der XMP-Metadatenblock deklariert keine Konformitätskennung für PDF/UA-1.',
+        readerImpact: 'Prüfprogramme und Assistenzsysteme erkennen das Dokument nicht als PDF/UA-konform.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm06-tu',
+        condition: '28-005',
+        where: 'Im Abschnitt «Angaben zur Wohnung» fehlt beim Formularfeld «Monatliche Nettomiete (CHF)» der Tooltip (/TU).',
+        why: 'Das Widget besitzt weder ein TU-Attribut noch ein Alt-Attribut am Form-Element.',
+        readerImpact: 'Screenreader-Nutzende erfahren beim Fokussieren des Felds nicht, dass die Nettomiete ohne Nebenkosten gemeint ist.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm06-tabs',
+        condition: '28-008',
+        where: 'Auf der Formularseite mit den Angaben zum Haushalt fehlt der Tabs-Eintrag im Seitenverzeichnis.',
+        why: 'Eine Seite mit interaktiven Formular-Annotationen definiert keinen /Tabs-Schlüssel mit dem Wert /S.',
+        readerImpact: 'Die Tabulator-Reihenfolge beim Ausfüllen mit der Tastatur kann von der logischen Strukturreihenfolge abweichen.',
+        acceptAlso: [],
+      },
+      {
+        id: 'm06-form',
+        condition: '28-010',
+        where: 'Das Kontrollkästchen «Bestätigung Richtigkeit der Angaben» liegt ausserhalb eines Form-Strukturelements.',
+        why: 'Die Widget-Annotation ist nicht über ein OBJR-Objekt in ein Form-Tag eingebunden.',
+        readerImpact: 'Das Pflichtfeld erscheint nicht an der erwarteten Stelle im Strukturbaum der Assistenzsoftware.',
+        acceptAlso: ['28-001'],
+      },
+    ],
+    blocks: [
+      {
+        type: 'toc',
+        title: 'Aufbau dieses Formulars',
+        items: [
+          { title: '1. Anspruchsvoraussetzungen und Einkommensgrenzen', targetId: 'd6-1' },
+          { title: '2. Erforderliche Beilagen und Einreichungsfrist', targetId: 'd6-2' },
+          { title: '3. Teil A: Angaben zur gesuchstellenden Person', targetId: 'd6-3' },
+          { title: '4. Teil B: Angaben zur Wohnung und Mietbelastung', targetId: 'd6-4' },
+          { title: '5. Teil C: Erklärung, Datenschutz und Einreichung', targetId: 'd6-5' },
+        ],
+      },
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd6-1', text: '1. Anspruchsvoraussetzungen und Einkommensgrenzen' },
+      {
+        type: 'paragraph',
+        text: 'Die Stadt Talbruck unterstützt Haushalte mit bescheidenem Einkommen sowie Familien mit minderjährigen Kindern durch monatliche Mietzinsbeiträge, sofern die Nettomiete mehr als 25 Prozent des anrechenbaren Haushaltseinkommens beansprucht und die Wohnungsgrösse dem Haushaltsbedarf entspricht.',
+        footnote: {
+          mark: '¹',
+          text: 'Rechtsgrundlage ist die Verordnung über die kommunalen Mietzinsbeiträge der Stadt Talbruck (MBV 840.3) vom 14. November 2024.',
+        },
+      },
+      {
+        type: 'table',
+        caption: 'Tabelle 1: Massgebende Einkommens- und Mietzinsgrenzen pro Jahr (gültig 2026/27)',
+        headers: ['Haushaltsgrösse', 'Max. Einkommen', 'Max. Nettomiete/Mt.', 'Max. Beitrag/Mt.'],
+        colWidths: [0.34, 0.22, 0.22, 0.22],
+        rightAlignCols: [1, 2, 3],
+        hasRowHeaders: true,
+        rows: [
+          ['1 Person (Einzelhaushalt)', 'CHF 42’000', 'CHF 1’350', 'CHF 280'],
+          ['2 Personen (Paar / Alleinerz. + 1)', 'CHF 58’000', 'CHF 1’680', 'CHF 360'],
+          ['3 Personen', 'CHF 71’000', 'CHF 1’980', 'CHF 440'],
+          ['4 Personen', 'CHF 84’000', 'CHF 2’250', 'CHF 520'],
+          ['5 und mehr Personen', 'CHF 96’000', 'CHF 2’550', 'CHF 600'],
+        ],
+      },
+      {
+        type: 'sideBox',
+        icon: 'info',
+        iconAlt: 'Informationssymbol für Beratung',
+        title: 'Kostenlose Ausfüllhilfe',
+        text: 'Wenn Sie Unterstützung beim Ausfüllen dieses Gesuchs wünschen, steht Ihnen die Beratungsstelle Wohnen im Stadthaus Süd (Zimmer 104) jeden Montag- und Mittwochnachmittag ohne Voranmeldung zur Verfügung.',
+      },
+
+      { type: 'heading', level: 2, id: 'd6-2', text: '2. Erforderliche Beilagen und Einreichungsfrist' },
+      {
+        type: 'paragraph',
+        text: 'Bitte legen Sie dem vollständig ausgefüllten Gesuch Kopien folgender Unterlagen bei. Originaldokumente werden nicht benötigt:',
+      },
+      {
+        type: 'list',
+        ordered: false,
+        items: [
+          'Aktueller Mietvertrag samt allfälliger letzter Mietzinsanpassung.',
+          'Letzte rechtskräftige Steuerveranlagung oder aktuelle Lohnabrechnungen der letzten drei Monate aller erwerbstätigen Haushaltsmitglieder.',
+          'Wohnsitzbestätigung (nur erforderlich, wenn der Zuzug nach Talbruck weniger als zwölf Monate zurückliegt).',
+          'Bei getrenntlebenden Eltern: Kopie der Unterhaltsvereinbarung oder des Scheidungsurteils.',
+          'IBAN-Nachweis des Kontos, auf das die monatlichen Beiträge überwiesen werden sollen.',
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd6-3', text: '3. Teil A: Angaben zur gesuchstellenden Person' },
+      {
+        type: 'paragraph',
+        text: 'Bitte tragen Sie die Personalien der hauptverantwortlichen Person sowie die Anzahl der im gleichen Haushalt lebenden Personen ein.',
+      },
+      {
+        type: 'form',
+        tabsMistakeId: 'm06-tabs',
+        fields: [
+          { type: 'text', name: 'pers_vorname', label: 'Vorname:', tooltip: 'Vorname der gesuchstellenden Person eingeben' },
+          { type: 'text', name: 'pers_nachname', label: 'Nachname:', tooltip: 'Nachname der gesuchstellenden Person eingeben' },
+          { type: 'text', name: 'pers_geburt', label: 'Geburtsdatum (TT.MM.JJJJ):', tooltip: 'Geburtsdatum im Format Tag, Monat, Jahr eingeben' },
+          { type: 'text', name: 'pers_adresse', label: 'Strasse und Hausnummer:', tooltip: 'Aktuelle Wohnadresse in Talbruck eingeben' },
+          { type: 'text', name: 'pers_telefon', label: 'Telefonnummer:', tooltip: 'Telefonnummer für Rückfragen tagsüber eingeben' },
+          { type: 'text', name: 'pers_haushalt', label: 'Anzahl Personen im Haushalt:', tooltip: 'Gesamtzahl aller im Haushalt gemeldeten Personen' },
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd6-4', text: '4. Teil B: Angaben zur Wohnung und Mietbelastung' },
+      {
+        type: 'paragraph',
+        text: 'Geben Sie die monatliche Nettomiete ohne Nebenkosten sowie das massgebende Jahresbruttoeinkommen gemäss Steuerveranlagung an.',
+      },
+      {
+        type: 'form',
+        fields: [
+          { type: 'text', name: 'wohn_zimmer', label: 'Anzahl Zimmer:', tooltip: 'Zimmerzahl gemäss Mietvertrag angeben, z. B. 3,5' },
+          {
+            type: 'text',
+            name: 'wohn_nettomiete',
+            label: 'Monatliche Nettomiete (CHF):',
+            tooltip: 'Monatliche Nettomiete in Franken ohne Nebenkosten eingeben',
+            mistakeId: 'm06-tu',
+          },
+          { type: 'text', name: 'wohn_nebenkosten', label: 'Monatliche Nebenkosten (CHF):', tooltip: 'Akonto- oder Pauschalbetrag für Nebenkosten eingeben' },
+          { type: 'text', name: 'wohn_einkommen', label: 'Jahreseinkommen Haushalt (CHF):', tooltip: 'Steuerbares Haushaltseinkommen gemäss letzter Veranlagung' },
+          { type: 'text', name: 'wohn_iban', label: 'IBAN für Auszahlung:', tooltip: 'Schweizer IBAN-Kontonummer für die monatliche Überweisung' },
+        ],
+      },
+
+      { type: 'pageBreak' },
+      { type: 'heading', level: 2, id: 'd6-5', text: '5. Teil C: Erklärung, Datenschutz und Einreichung' },
+      {
+        type: 'paragraph',
+        text: 'Mit dem Ankreuzen des nachfolgenden Felds bestätigen Sie, dass alle Angaben wahrheitsgetreu und vollständig sind, und ermächtigen das Amt für Wohnen und Soziales, die Angaben mit dem Steueramt Talbruck abzugleichen. Änderungen der Einkommens- oder Wohnsituation sind innert 30 Tagen zu melden.',
+      },
+      {
+        type: 'form',
+        fields: [
+          {
+            type: 'checkbox',
+            name: 'bestaetigung_wahrheit',
+            label: 'Bestätigung Richtigkeit:',
+            tooltip: 'Ankreuzen, um die Richtigkeit und Vollständigkeit der Angaben zu bestätigen',
+            mistakeId: 'm06-form',
+          },
+          {
+            type: 'text',
+            name: 'ort_datum',
+            label: 'Ort und Datum:',
+            tooltip: 'Ort und Datum der Einreichung eingeben',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Informationen zum Datenschutz und zur elektronischen Einreichung finden Sie auf der Website des Amtes:',
+        link: {
+          label: 'https://stadt-talbruck.example/soziales/wohnbaufoerderung',
+          uri: 'https://stadt-talbruck.example/soziales/wohnbaufoerderung',
+          contents: 'Informationsseite zur Wohnbauförderung der Stadt Talbruck öffnen',
+        },
+      },
+    ],
+  };
+
+  return [doc03, doc04, doc05, doc06];
+}

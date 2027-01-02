@@ -1,0 +1,9 @@
+{
+  "fileId": "f-135",
+  "picId": "pic-052",
+  "verdict": "wrong",
+  "condition": "alt-overrides-child-figure-meaning",
+  "place": "<Link Alt=\"Go to room and times.\">",
+  "reason": "The Link Alt attribute overrides its child induction-loop Figure and omits the hearing-loop meaning.",
+  "confidence": "sure"
+}

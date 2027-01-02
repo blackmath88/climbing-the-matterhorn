@@ -1,0 +1,9 @@
+{
+  "fileId": "f-083",
+  "picId": "pic-045",
+  "verdict": "wrong",
+  "condition": "wrong-artifact-type",
+  "place": "Artifacts: [Layout] \"Werkhof-Mitteilungen | Seite 1\"",
+  "reason": "The running pagination footer \"Werkhof-Mitteilungen | Seite 1\" is marked as a Layout artifact instead of Pagination/Footer.",
+  "confidence": "sure"
+}

@@ -1,0 +1,9 @@
+{
+  "fileId": "f-003",
+  "picId": "pic-009",
+  "verdict": "wrong",
+  "condition": "inaccurate-alt-text",
+  "place": "<Figure Alt=\"Die obere Abzweigung führt weiter am Ufer. Der kurze untere Ast endet an einer Leiter.\">",
+  "reason": "The alternative text says the upper branch continues along the bank and the lower branch ends at a ladder, which conflicts with the detour diagram by the pump house.",
+  "confidence": "unsure"
+}

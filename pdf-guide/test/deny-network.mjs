@@ -1,0 +1,11 @@
+import {syncBuiltinESMExports} from 'node:module';
+import http from 'node:http';
+import https from 'node:https';
+import net from 'node:net';
+import tls from 'node:tls';
+import dns from 'node:dns';
+const deny=()=>{throw Error('NETWORK_CALL_ATTEMPT');};
+globalThis.fetch=deny;
+http.request=http.get=https.request=https.get=net.connect=net.createConnection=tls.connect=dns.lookup=dns.resolve=deny;
+net.Socket.prototype.connect=deny;
+syncBuiltinESMExports();

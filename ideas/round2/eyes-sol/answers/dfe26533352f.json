@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "print_form_semantics",
+  "place": "Ersatzsack gewünscht checkbox",
+  "confidence": "sure",
+  "reason": "The print field shows an unchecked checkbox but the Form tag provides neither a checkbox role nor its state."
+}

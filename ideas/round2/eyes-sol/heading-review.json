@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "question": "Does this visible line introduce a section, or is it just an emphasized sentence?",
+  "scope": "Four chosen pictures for a retrospective demonstration. Answers transcribed from the frozen page-only notes, not the per-PDF verdicts or the key.",
+  "pictures": [
+    {"picture":"p-4d35a590f7a8","candidates":[{"text":"Abendschalter","answer":"heading"}]},
+    {"picture":"p-acfc666d8639","candidates":[{"text":"Séance calme","answer":"heading"}]},
+    {"picture":"p-4bfde2eb4e89","candidates":[{"text":"Request a fee review","answer":"heading"}]},
+    {"picture":"p-0ca0161382be","candidates":[{"text":"There is no replacement fee.","answer":"not_heading"}]}
+  ]
+}

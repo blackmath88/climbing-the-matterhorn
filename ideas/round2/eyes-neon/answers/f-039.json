@@ -1,0 +1,9 @@
+{
+  "fileId": "f-039",
+  "picId": "pic-050",
+  "verdict": "wrong",
+  "condition": "color-only-information",
+  "place": "<Span> \"West gate\" without ActualText",
+  "reason": "The cleared status of \"West gate\" is conveyed only by green text color and is missing from the tag tree.",
+  "confidence": "sure"
+}

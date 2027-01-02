@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "print_form_semantics",
+  "place": "Montant à restituer (CHF) line",
+  "confidence": "sure",
+  "reason": "The line is explicitly for handwriting an amount, but its Form tag does not identify a printed text-value field."
+}

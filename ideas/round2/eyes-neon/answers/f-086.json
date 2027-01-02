@@ -1,0 +1,9 @@
+{
+  "fileId": "f-086",
+  "picId": "pic-066",
+  "verdict": "wrong",
+  "condition": "wrong-structure-type",
+  "place": "<Span Alt=\"C égale douze fois N.\"> \"C = 12 * N\"",
+  "reason": "The displayed mathematical formula \"C = 12 * N\" is tagged as a generic <Span> instead of <Formula>.",
+  "confidence": "sure"
+}

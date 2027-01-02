@@ -1,0 +1,9 @@
+{
+  "fileId": "f-090",
+  "picId": "pic-068",
+  "verdict": "wrong",
+  "condition": "wrong-nesting",
+  "place": "<P> \"Rückgabe: Stellen Sie alle Bänke bis Montag in den Hof.\" inside <Note>",
+  "reason": "The main-body return instruction is visually outside the footnote box but is nested inside <Note>.",
+  "confidence": "sure"
+}

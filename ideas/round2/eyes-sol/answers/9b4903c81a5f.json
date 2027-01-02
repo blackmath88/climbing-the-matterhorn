@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "content_artifact",
+  "place": "Rigid-box instruction",
+  "confidence": "sure",
+  "reason": "The instruction to bring broken glass in a rigid box is meaningful content but is marked as a layout artifact."
+}

@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "list_numbering",
+  "place": "Three numbered pickup steps",
+  "confidence": "sure",
+  "reason": "The list declares disc bullets even though meaningful decimal numbering is printed and step 2 is referenced in the introduction."
+}

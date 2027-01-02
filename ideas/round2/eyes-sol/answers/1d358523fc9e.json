@@ -1,0 +1,7 @@
+{
+  "verdict": "wrong",
+  "condition": "caption_order",
+  "place": "Evening prices only caption for admission table",
+  "confidence": "sure",
+  "reason": "The 17:00 qualifier is read after the prices it limits, reversing the visible order and withholding context at the point of use."
+}
