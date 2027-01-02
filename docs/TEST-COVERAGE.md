@@ -77,7 +77,7 @@ For the second version, the place of each mistake in the long documents was give
 
 ## Limits
 
-- All files are invented. Real documents are messier.
+- All files are invented. Real documents are messier. In a first trial with 10 public PDFs, 2 crashed the checker. Both causes are fixed, but on some pages the outline still misses text, and nobody has judged the findings yet.
 - Two unseen broken files per condition are few. They show that a check works, not how often it will fail.
 - 28-007-b is disputed: the key calls a hidden TrapNet a mistake, the protocol exempts hidden annotations. 28-017-c has a side defect that the key does not list. Details in [disputes.md](../pdf-last-rules/disputes.md).
 - Readers knew the list of 27 conditions and that a file has at most one planted mistake.
@@ -102,6 +102,7 @@ For the second version, the place of each mistake in the long documents was give
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
 | `pdf-tests-fresh2/` | The second fresh exam: 175 files for 35 conditions |
 | `pdf-guide/` | The checker: 21 rules, 46 possible questions, German offline report |
+| `pdf-werkstatt/` | A local app: hear what a screen reader gets, decide, repair, hear the difference |
 | `pdf-repair/` | Repairs for 32 conditions, with approval and proof |
 | `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
 | `pdf-last-rules/` | Rules for 15 machine conditions |

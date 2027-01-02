@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="werkstatt-token" content="__WERKSTATT_TOKEN__">
+  <title>PDF-Werkstatt</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button type="button" class="brand-home" id="btn-home" aria-label="PDF-Werkstatt, zur Startseite">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">PDF-Werkstatt</span>
+        </button>
+        <span class="brand-note" id="local-note">Alles bleibt auf diesem Rechner.</span>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Ansichten">
+        <button type="button" class="nav-btn" id="nav-arrive" aria-current="page">Start</button>
+        <button type="button" class="nav-btn" id="nav-workshop" hidden>Werkstatt</button>
+        <button type="button" class="nav-btn" id="nav-compare" hidden>Vorher und Nachher</button>
+        <button type="button" class="nav-btn" id="nav-folder">Ordner prüfen</button>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="theme-btn" id="btn-theme" aria-pressed="false">Dunkel</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="live-bar" aria-live="polite" aria-atomic="true" id="live-status"></div>
+
+  <main id="hauptinhalt" tabindex="-1">
+    <!-- ANSICHT 1: ANKOMMEN -->
+    <section id="view-arrive" class="view" aria-labelledby="arrive-heading">
+      <div class="arrive-layout">
+        <div class="arrive-intro">
+          <h1 id="arrive-heading">Hören, was ein Vorleseprogramm bekommt.</h1>
+          <p class="lead">
+            Legen Sie eine PDF auf den Arbeitstisch. Sie hören die Seite in der gespeicherten
+            Lesereihenfolge, sehen den Lesefaden auf dem Seitenbild und können einzelne
+            Strukturfehler gezielt beheben.
+          </p>
+        </div>
+
+        <div class="drop-surface" id="single-dropzone" role="region" aria-labelledby="drop-label">
+          <h2 id="drop-label" class="drop-title">PDF auf den Tisch legen</h2>
+          <p class="drop-hint">Ziehen Sie eine PDF-Datei hierher oder wählen Sie eine Datei von Ihrem Rechner (bis 50 MB).</p>
+          <div class="drop-actions">
+            <input type="file" id="single-file-input" accept="application/pdf,.pdf" class="sr-only">
+            <button type="button" class="btn-primary" id="btn-pick-pdf">PDF auswählen</button>
+          </div>
+          <p class="progress-text" id="arrive-progress" hidden></p>
+          <p class="error-text" id="arrive-error" role="alert" hidden></p>
+        </div>
+
+        <div class="examples-block" aria-labelledby="examples-heading">
+          <h2 id="examples-heading" class="section-rule">Oder eines von drei erfundenen Beispielen öffnen</h2>
+          <ol class="example-list" id="example-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANSICHT 2: WERKSTATT (HÖREN, FINDEN, ENTSCHEIDEN) -->
+    <section id="view-workshop" class="view" aria-labelledby="doc-title" hidden>
+      <div class="doc-bar">
+        <div class="doc-meta">
+          <h1 id="doc-title" class="doc-heading"></h1>
+          <p id="doc-sub" class="doc-sub"></p>
+        </div>
+        <div class="doc-controls">
+          <input type="file" id="report-file-input" accept="application/json,.json" class="sr-only">
+          <button type="button" class="btn-quiet" id="btn-load-report">Bericht laden (report.json)</button>
+          <button type="button" class="btn-quiet" id="btn-back-start">Andere PDF</button>
+        </div>
+      </div>
+
+      <p class="notice-line" id="workshop-notice" hidden></p>
+      <p class="error-text" id="workshop-error" role="alert" hidden></p>
+
+      <!-- Seitenleiste für mehrseitige Dokumente -->
+      <nav class="page-strip" id="page-strip" aria-label="Seitenauswahl" hidden>
+        <button type="button" class="btn-quiet" id="btn-prev-page">Vorherige Seite</button>
+        <label class="page-select-wrap" for="page-select">
+          <span>Seite</span>
+          <select id="page-select" aria-label="Seite wählen"></select>
+          <span id="page-count-label"></span>
+        </label>
+        <button type="button" class="btn-quiet" id="btn-next-page">Nächste Seite</button>
+        <span class="page-finding-hint" id="page-finding-hint"></span>
+      </nav>
+
+      <!-- Wiedergabesteuerung -->
+      <div class="player-bar" role="region" aria-label="Vorlesesteuerung">
+        <div class="player-group">
+          <button type="button" class="btn-primary" id="btn-play">Abspielen</button>
+          <button type="button" class="btn-quiet" id="btn-pause" disabled>Pause</button>
+          <button type="button" class="btn-quiet" id="btn-stop" disabled>Stopp</button>
+          <button type="button" class="btn-quiet" id="btn-step-prev">Zurück</button>
+          <button type="button" class="btn-quiet" id="btn-step-next">Weiter</button>
+        </div>
+        <div class="player-group player-options">
+          <label class="check-inline">
+            <input type="checkbox" id="chk-speech">
+            <span>Browser-Stimme nutzen</span>
+          </label>
+          <span class="step-counter" id="step-counter"></span>
+        </div>
+      </div>
+
+      <!-- Arbeitsfläche: Seitenbild mit Lesefaden links, Skript und Entscheidungen rechts -->
+      <div class="workbench">
+        <div class="stage-pane" aria-labelledby="stage-heading">
+          <h2 id="stage-heading" class="sr-only">Seitenbild mit Lesefaden</h2>
+          <div class="page-frame" id="page-frame">
+            <div class="page-canvas-wrap" id="page-canvas-wrap">
+              <img id="page-image" alt="" decoding="async">
+              <svg id="reading-thread-svg" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <p class="page-caption" id="page-caption"></p>
+          </div>
+        </div>
+
+        <div class="script-pane" aria-labelledby="script-heading">
+          <div class="script-head">
+            <h2 id="script-heading">Vorleseskript</h2>
+            <p class="script-sub" id="script-lang-note"></p>
+          </div>
+
+          <div id="doc-level-block" class="doc-level-block" hidden></div>
+
+          <ol class="script-list" id="script-list"></ol>
+
+          <div id="table-explorer" class="table-explorer" hidden></div>
+
+          <div id="page-extras" class="page-extras" hidden></div>
+
+          <div id="apply-bar" class="apply-bar" hidden>
+            <div class="apply-summary" id="apply-summary"></div>
+            <button type="button" class="btn-primary" id="btn-apply">Ausgewählte Änderungen übernehmen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANSICHT 3: DEN UNTERSCHIED HÖREN (VORHER / NACHHER) -->
+    <section id="view-compare" class="view" aria-labelledby="compare-heading" hidden>
+      <div class="doc-bar">
+        <div class="doc-meta">
+          <h1 id="compare-heading" class="doc-heading">Den Unterschied hören</h1>
+          <p id="compare-sub" class="doc-sub"></p>
+        </div>
+        <div class="doc-controls">
+          <button type="button" class="btn-quiet" id="btn-return-workshop">Zurück zur Werkstatt</button>
+        </div>
+      </div>
+
+      <!-- Ein Abspielknopf, der zwischen Vorher und Nachher umschaltet -->
+      <div class="compare-player" role="region" aria-label="Vergleich abspielen">
+        <div class="compare-player-main">
+          <button type="button" class="btn-primary" id="btn-compare-play">Vorher abspielen</button>
+          <button type="button" class="btn-quiet" id="btn-compare-stop" disabled>Stopp</button>
+          <span class="compare-active-label" id="compare-active-label">Bereit. Der Knopf wechselt zwischen Vorher und Nachher.</span>
+        </div>
+        <div class="compare-player-page" id="compare-page-controls" hidden>
+          <label for="compare-page-select">Seite:</label>
+          <select id="compare-page-select"></select>
+        </div>
+      </div>
+
+      <div class="compare-columns">
+        <article class="compare-col" id="compare-col-before" aria-labelledby="compare-before-title">
+          <h2 id="compare-before-title" class="compare-col-title">Vorher (Original)</h2>
+          <ol class="compare-script" id="compare-script-before"></ol>
+        </article>
+        <article class="compare-col compare-col-after" id="compare-col-after" aria-labelledby="compare-after-title">
+          <h2 id="compare-after-title" class="compare-col-title">Nachher (Repariert)</h2>
+          <ol class="compare-script" id="compare-script-after"></ol>
+        </article>
+      </div>
+
+      <section class="proof-section" aria-labelledby="proof-heading">
+        <h2 id="proof-heading" class="section-rule">Nachweis und Speichern</h2>
+        <div class="proof-grid">
+          <div>
+            <h3>Prüfung der neuen Datei</h3>
+            <p id="proof-pixels">Alle Seiten haben bei 144 dpi exakt dieselben Bildpunkte. Das Original wurde nicht überschrieben.</p>
+            <h3>Was geändert wurde</h3>
+            <ul class="plain-list" id="proof-changed-list"></ul>
+          </div>
+          <div>
+            <h3>Was noch offen ist</h3>
+            <ul class="plain-list" id="proof-open-list"></ul>
+            <div class="download-actions">
+              <a class="btn-primary" id="dl-pdf" download>Reparierte PDF speichern</a>
+              <a class="btn-quiet" id="dl-decisions" download>Entscheidungen (JSON)</a>
+              <a class="btn-quiet" id="dl-receipt" download>Nachweis (Markdown)</a>
+            </div>
+          </div>
+        </div>
+        <details class="receipt-details">
+          <summary>Vollständigen Nachweis anzeigen</summary>
+          <pre id="proof-raw" class="receipt-pre"></pre>
+        </details>
+      </section>
+    </section>
+
+    <!-- ANSICHT 4: EIN GANZER ORDNER -->
+    <section id="view-folder" class="view" aria-labelledby="folder-heading" hidden>
+      <div class="folder-layout">
+        <div class="folder-intro">
+          <h1 id="folder-heading">Einen ganzen Ordner sichten</h1>
+          <p class="lead">
+            Legen Sie mehrere PDF-Dateien gleichzeitig ab. Sie sehen pro Datei, was gefunden wurde,
+            was sich direkt beheben lässt und wo ein Mensch prüfen muss.
+          </p>
+        </div>
+
+        <div class="drop-surface" id="folder-dropzone" role="region" aria-labelledby="folder-drop-label">
+          <h2 id="folder-drop-label" class="drop-title">Mehrere PDFs ablegen</h2>
+          <p class="drop-hint">Ziehen Sie mehrere PDF-Dateien hierher oder wählen Sie sie gemeinsam aus.</p>
+          <div class="drop-actions">
+            <input type="file" id="folder-file-input" accept="application/pdf,.pdf" multiple class="sr-only">
+            <button type="button" class="btn-primary" id="btn-pick-folder">PDFs auswählen</button>
+          </div>
+          <p class="progress-text" id="folder-progress" hidden></p>
+        </div>
+
+        <div class="folder-table-wrap" id="folder-results-wrap" hidden>
+          <table class="folder-table" aria-labelledby="folder-results-caption">
+            <caption id="folder-results-caption" class="sr-only">Geprüfte PDF-Dateien</caption>
+            <thead>
+              <tr>
+                <th scope="col">Datei</th>
+                <th scope="col">Seiten</th>
+                <th scope="col">Gefunden</th>
+                <th scope="col">Reparierbar</th>
+                <th scope="col">Braucht einen Menschen</th>
+                <th scope="col">Öffnen</th>
+              </tr>
+            </thead>
+            <tbody id="folder-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ Both merged checks test specific patterns within conditions normally assigned to
 
 ### In the lab · 1 January 2027
 
-We now have our own test files for 133 of the 137 conditions. On those files, 126 conditions are found completely: 72 by veraPDF, 13 by our own rules and 41 by a model that looks at the page and its tags. Our rules and the model were tested on files they had never seen. On 18 long invented documents, rules and looking together found 77 of 82 planted mistakes. This earns no points yet. [The checker](pdf-guide/README.md) · [Results, limits and all 137 rows](docs/TEST-COVERAGE.md)
+We now have our own test files for 133 of the 137 conditions. On those files, 126 conditions are found completely: 72 by veraPDF, 13 by our own rules and 41 by a model that looks at the page and its tags. Our rules and the model were tested on files they had never seen. On 18 long invented documents, rules and looking together found 77 of 82 planted mistakes. This earns no points yet. [PDF-Werkstatt, the app to try](pdf-werkstatt/README.md) · [The checker](pdf-guide/README.md) · [Results, limits and all 137 rows](docs/TEST-COVERAGE.md)
 
 ## Why 137?
 

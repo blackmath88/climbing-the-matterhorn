@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { lexer, pdfDictValue, pdfArrayValue } from './syntax.mjs';
+import {readQpdf} from './qpdf-json.mjs';
 
 export const ref = x => typeof x === 'string' && /^\d+ \d+ R$/.test(x);
 export const dict = x => x != null && typeof x === 'object' && !Array.isArray(x);
@@ -17,19 +18,17 @@ export class PDF {
   constructor(bytes) {
     this.bytes = bytes;
     const dir = mkdtempSync(join(tmpdir(), 'last-rules-'));
-    let run;
+    let graph;
     try {
       const path = join(dir, 'input.pdf');
       writeFileSync(path, bytes);
-      run = spawnSync('qpdf', ['--suppress-recovery', '--json-output=2', '--json-stream-data=inline',
-        '--decode-level=specialized', path], {encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 30000});
+      graph=readQpdf(path,{strict:true,limit:128*1024*1024});
+    } catch (e) {
+      if (e.code==='ENOENT') throw Error('qpdf is not installed');
+      if (e.code) throw Error('qpdf processing limit or execution error');
+      throw Error('qpdf could not read the PDF without recovery (malformed, encrypted or unsupported)');
     } finally { rmSync(dir, {recursive: true, force: true}); }
-    if (run.error?.code === 'ENOENT') throw Error('qpdf is not installed');
-    if (run.error) throw Error('qpdf processing limit or execution error');
-    // Code 3 means at least one warning. Preserve the graph and let each reader
-    // identify unavailable evidence; qpdf was explicitly told not to reconstruct xrefs.
-    if (![0, 3].includes(run.status)) throw Error('qpdf could not read the PDF without recovery (malformed, encrypted or unsupported)');
-    try { [, this.objects] = JSON.parse(run.stdout).qpdf; } catch { throw Error('Invalid qpdf JSON'); }
+    [,this.objects]=graph.qpdf;
     this.rawCatalog = this.objects.trailer?.value?.['/Root'];
     this.catalog = this.val(this.rawCatalog);
     if (!dict(this.catalog)) throw Error('Catalog unavailable');

@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "title": "Gemeinde Drosselgrat | Gebühren am Werkhof",
+  "pageCount": 1,
+  "provider": "none",
+  "issues": [],
+  "ruleCoverage": "ausgeführt",
+  "rules": [
+    {
+      "condition": "01-006",
+      "test": "Eine als Aufzählung mit Punkten deklarierte Liste trägt fortlaufende Zahlzeichen."
+    },
+    {
+      "condition": "09-002",
+      "test": "Eine Tabelle steckt in einer Überschrift oder ein sichtbar abgetrennter Hinweis steckt im Zitat."
+    },
+    {
+      "condition": "13-003",
+      "test": "Eine nummerierte Legende steht direkt bei genau einer Abbildung oder Tabelle, ist aber als Absatz gekennzeichnet."
+    },
+    {
+      "condition": "02-003",
+      "test": "Verweisen eigene Kennzeichnungen im Kreis aufeinander?"
+    },
+    {
+      "condition": "02-004",
+      "test": "Wird eine Standardkennzeichnung auf etwas anderes umgebogen?"
+    },
+    {
+      "condition": "06-002",
+      "test": "Fehlt die Angabe, dass die Datei für PDF/UA gedacht ist?"
+    },
+    {
+      "condition": "09-007",
+      "test": "Ist eine Aussprachehilfe (Ruby) falsch aufgebaut?"
+    },
+    {
+      "condition": "09-008",
+      "test": "Ist eine zweizeilige Anmerkung im Text (Warichu) falsch aufgebaut?"
+    },
+    {
+      "condition": "17-002",
+      "test": "Fehlt der Formel eine Beschreibung?"
+    },
+    {
+      "condition": "19-004",
+      "test": "Hat eine Anmerkung eine Kennung, die schon vergeben ist?"
+    },
+    {
+      "condition": "28-002",
+      "test": "Hängt eine Anmerkung nicht an einem passenden Element?"
+    },
+    {
+      "condition": "28-007",
+      "test": "Enthält die Seite ein Element nur für die Druckvorstufe (TrapNet)?"
+    },
+    {
+      "condition": "28-014",
+      "test": "Fehlt bei einem Medienclip die Angabe der Medienart?"
+    },
+    {
+      "condition": "28-015",
+      "test": "Fehlt einem Medienclip eine Beschreibung?"
+    },
+    {
+      "condition": "28-018",
+      "test": "Ist eine Druckmarke nicht als Dekoration gekennzeichnet?"
+    },
+    {
+      "condition": "31-003",
+      "test": "Passt die Zeichensammlung der Schrift nicht zu ihrer Zeichentabelle?"
+    },
+    {
+      "condition": "31-016",
+      "test": "Stimmen die Zeichenbreiten der Datei nicht mit der Schrift überein?"
+    },
+    {
+      "condition": "31-030",
+      "test": "Verwendet der Text ein Zeichen, das in der Schrift fehlt?"
+    },
+    {
+      "condition": "16-001",
+      "test": "Fehlt einer geordneten Liste die Art der Nummerierung?"
+    },
+    {
+      "condition": "16-002",
+      "test": "Verwendet eine geordnete Liste einen unzulässigen Wert für die Nummerierung?"
+    },
+    {
+      "condition": "18-002",
+      "test": "Fehlt einem als Dekoration markierten Seitenkopf oder Seitenfuss die passende Unterart?"
+    }
+  ],
+  "notDecided": [],
+  "review": [],
+  "findings": [
+    {
+      "id": "h-werkhof-15-002",
+      "condition": "15-002",
+      "label": "Ist eine Spaltenüberschrift als Datenzelle gekennzeichnet?",
+      "page": 1,
+      "place": {
+        "object": "13 0 R",
+        "box": [
+          0.09916,
+          0.30998,
+          0.17465,
+          0.32423
+        ]
+      },
+      "meaning": "Wer durch die Tabelle tastet, kann den zugehörigen Spaltenkopf verpassen.",
+      "repair": "Kennzeichnen Sie die betreffende Zelle als Kopf für die Spalte.",
+      "source": "looking",
+      "sources": [
+        "looking"
+      ],
+      "certainty": "sure",
+      "evidence": [
+        "Kennzeichnung: /TD in der Kopfzeile der Gebührentabelle",
+        "Material"
+      ],
+      "observations": [
+        {
+          "source": "looking",
+          "certainty": "sure",
+          "evidence": [
+            "Material steht in der Kopfzeile, ist aber als Datenzelle (TD) gespeichert."
+          ],
+          "place": {
+            "object": "13 0 R",
+            "box": [
+              0.09916,
+              0.30998,
+              0.17465,
+              0.32423
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

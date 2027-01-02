@@ -1,5 +1,5 @@
-import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
+import {readQpdf} from '../../pdf-last-rules/lib/qpdf-json.mjs';
 import {tokenize, cmap, pdfString, unicode} from './syntax.mjs';
 import {localToolEnv} from '../providers.mjs';
 export {pdfString};
@@ -23,9 +23,7 @@ const combine = boxes => bounds(boxes.filter(Boolean).flatMap(([a,b,c,d])=>[[a,b
 
 export function qjson(file) {
   try {
-    return JSON.parse(execFileSync('qpdf',['--json','--json-key=qpdf','--json-key=pages',
-      '--json-stream-data=inline',resolve(file)],{maxBuffer:192*1024*1024,timeout:60000,
-      stdio:['ignore','pipe','pipe'],env:localToolEnv()}));
+    return readQpdf(resolve(file),{pages:true,env:localToolEnv()});
   } catch (e) {
     if(e.code==='ENOENT') throw Error('qpdf ist nicht installiert.');
     if(e.code==='ETIMEDOUT'||e.code==='ENOBUFS') throw Error('qpdf hat das Zeit- oder Speicherlimit überschritten.');
@@ -190,12 +188,25 @@ export function readJSON(json) {
       emit(item);
       if (gs.render>=4) clip=true;
     };
-    for (const {r,source} of pieces) {
-      let ordinal=0;
-      for (const t of tokenize(source)) {
+    if(pieces.length) {
+      // /Contents arrays form one logical sequence: an array or dictionary of
+      // operands may start in one stream and end in the next.
+      let end=pieces[0].source.length+1, index=0, ordinal=0;
+      const source=pieces.map(p=>p.source).join('\n');
+      const onToken=offset=>{
+        while(offset>=end && index+1<pieces.length) {
+          end+=pieces[++index].source.length+1; ordinal=0;
+        }
+      };
+      const tokens=tokenize(source,onToken);
+      let resume;
+      for (let next; !(next=tokens.next(resume)).done;) {
+        resume=undefined;
+        const t=next.value;
+        const {r}=pieces[index];
         if (!t || !Object.hasOwn(t,'op')) { args.push(t); if(args.length>10000) throw Error('content operand limit'); continue; }
         const a=args.splice(0), op=t.op;
-        if (op==='BI') { note('inline image stops interpretation of a stream'); break; }
+        if (op==='BI') { note('inline image stops interpretation of a stream'); resume=end; continue; }
         if (op==='q') { saved.push([gs,clip]); if(saved.length>128) throw Error('graphics stack limit'); }
         else if (op==='Q') { if (saved.length) [gs,clip]=saved.pop(); else note('graphics stack underflow'); }
         else if (op==='cm' && a.length===6 && a.every(Number.isFinite)) set('ctm',mul(gs.ctm,a));

@@ -1,7 +1,7 @@
 // Content syntax only. Indirect object syntax is qpdf's responsibility.
 const white = c => c !== undefined && /[\0\t\n\f\r ]/.test(c);
 const delimiter = c => c === undefined || white(c) || '()<>[]{}/%'.includes(c);
-export function* tokenize(s) {
+export function* tokenize(s, onToken) {
   let i = 0;
   const ws = () => {
     while (i < s.length) {
@@ -68,7 +68,12 @@ export function* tokenize(s) {
     return {op:t};
   }
   ws();
-  while (i < s.length) { yield read(); ws(); }
+  while (i < s.length) {
+    onToken?.(i);
+    const resume=yield read();
+    if(Number.isInteger(resume)&&resume>i) i=resume;
+    ws();
+  }
 }
 
 export function unicode(bytes) {
