@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const generateScript = path.join(rootDir, 'generate.mjs');
-const verapdfCmd = process.env.VERAPDF_BIN || '/tmp/tools/run-verapdf.sh';
+const verapdfCmd = process.env.VERAPDF_BIN || 'verapdf';
 
 function run(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 50 * 1024 * 1024, ...opts });

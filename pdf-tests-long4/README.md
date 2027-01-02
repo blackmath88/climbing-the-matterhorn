@@ -22,7 +22,7 @@ To run the full verification suite (determinism, `qpdf --check`, unpacked spoile
 node tests/verify.mjs
 ```
 
-Set `VERAPDF_BIN=/path/to/verapdf` if veraPDF is not installed at `/tmp/tools/run-verapdf.sh`.
+Set `VERAPDF_BIN=/path/to/verapdf` if veraPDF is not on the path as `verapdf`.
 
 ## Document Catalogue
 
