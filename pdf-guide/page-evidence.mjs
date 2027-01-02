@@ -170,7 +170,10 @@ export function inspectEvidence(core,document,pageBox,inventory) {
     const add=(embedded,label,mime,alt,raster=null)=>{
       const s=streamBytes(embedded,true);
       const info=s.bytes?gifInfo(s.bytes):null;
-      assets.push({label:cut(label,100),mime:cut(mime,80),alt:cut(alt,220),size:s.size,encoded:s.encoded,info,raster});
+      // An SVG can blink by itself. Quote its animation rules; nothing is played.
+      const svg=s.bytes&&/svg/i.test(mime??label??'')?s.bytes.toString('utf8'):'';
+      const motion=[...svg.matchAll(/<(?:animate|animateTransform|animateMotion|set)\b[^>]*>|@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*|animation(?:-[a-z]+)?\s*:[^;}"]+/gi)].slice(0,6).map(m=>cut(m[0].replace(/\s+/g,' '),220));
+      assets.push({label:cut(label,100),mime:cut(mime,80),alt:cut(alt,220),size:s.size,encoded:s.encoded,info,raster,...(motion.length?{motion}:{})});
     };
     for(const x of renditions) {
       const pending=[x], seen=new Set();
@@ -328,10 +331,11 @@ export function inspectEvidence(core,document,pageBox,inventory) {
         label:cut(text(d['/Contents'])),alt:cut(text(owned?.dict?.['/Alt'])),
         appearance:appearances?artifact?'Artefakt-Markierung im Aussehen':draws?'Zeichnung vorhanden':'vorhanden (Inhalt nicht bestimmt)':'kein eigener Aussehensstrom',
       });
-      if(subtype!=='Link') continue;
       let isMap=false, action=null;
       actions(d['/A'],a=>{isMap||=get(a['/IsMap'])===true;action??=get(a['/S']);});
       for(const a of Object.values(get(d['/AA'])??{})) actions(a,d=>{isMap||=get(d['/IsMap'])===true;});
+      // A button can carry the same kind of image map as a link.
+      if(subtype!=='Link'&&!isMap) continue;
       hasImageMap||=isMap;
       const under=graphics.filter(g=>within(g.box,box)||intersects(g.box,box)&&g.kind==='image');
       const types=Object.create(null), figures=new Set();
@@ -342,7 +346,7 @@ export function inspectEvidence(core,document,pageBox,inventory) {
         let n=g.raw; while(n&&n.role!=='/Figure') n=n.parent;
         const alt=text(n?.dict?.['/Alt']);if(alt) figures.add(cut(alt,120));
       }
-      linkBackgrounds.push({object:id,box,isMap,action:action?name(action):d['/Dest']?'Ziel auf Seite':null,
+      linkBackgrounds.push({object:id,box,isMap,...(subtype==='Link'?{}:{subtype}),action:action?name(action):d['/Dest']?'Ziel auf Seite':null,
         label:cut(owned?textOf(owned):all.filter(({e})=>e.kind==='text'&&intersects(pageBox(p,e.box),box))
           .slice(0,4).map(({e})=>e.text).join(' | ')),
         contents:cut(text(d['/Contents'])),alt:cut(text(owned?.dict?.['/Alt'])),
@@ -378,7 +382,7 @@ export function inspectEvidence(core,document,pageBox,inventory) {
       mediaAnnotAbsent:!uncertainActions&&!media.some(m=>m.subtype!=='Sound'),
       soundAbsent:!uncertainAnnots&&!media.some(m=>m.subtype==='Sound'),
       textAbsent:!uncertainGraphics&&!p.invisible.length&&!all.some(({e})=>e.kind==='text'),
-      linkAbsent:!uncertainAnnots&&!linkBackgrounds.length&&!roles.has('/Link'),
+      linkAbsent:!uncertainAnnots&&!linkBackgrounds.some(l=>!l.subtype)&&!roles.has('/Link'),
       annotationsAbsent:!uncertainAnnots&&!items.length,
       imageMapAbsent:!uncertainActions&&!hasImageMap,
       threadAbsent:!brokenThreads&&!threads.length,

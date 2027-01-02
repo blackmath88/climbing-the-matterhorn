@@ -6,12 +6,28 @@
 |---|---:|
 | Have our own correct and broken test files | 133 |
 | Every broken test file found by veraPDF, no correct one rejected | 72 |
-| Every broken fresh test file found by a model that looks at the page and its tags | 26 |
-| Both broken test files found by our own new rules, which could study them | 14 |
-| Tested, but not reliably found yet | 21 |
+| Both unseen broken files found by our own rules | 13 |
+| Every unseen broken file found by a model that looks at the page and its tags | 41 |
+| Some unseen broken files missed | 7 |
 | No honest test file possible, reason below | 4 |
 
 **This is not the public score.** Two conditions have a merged public receipt. Everything here comes from files we made ourselves, so it shows what is possible, not what is proven. Credit still needs independent files and a human reviewer, as described in [BASELINE.md](BASELINE.md).
+
+## The second fresh exam: 64 of 70
+
+35 conditions were still open, or had a rule that had only been tested on files it could study. One lab wrote 175 new files for them, `pdf-tests-fresh2/`, without opening our earlier ones. 70 files carry one mistake, 105 are correct.
+
+| | Mistakes found | False alarms on correct files |
+|---|---:|---:|
+| Rules, 15 conditions | 28 of 30 | 2 of 105 |
+| Looking, 20 conditions | 36 of 40 | 1 of 60, plus the titles below |
+
+- **Fixed since.** Both false alarms were mistakes in our rules. One didn't look inside nested drawings, one judged character codes that are never shown. An empty formula description now counts as missing. With these fixes the rules find 29 of 30 with no alarm, but those files are no longer unseen.
+- **The last one is disputed.** In `bqnpcap7.pdf` the key says the unused byte 81 shows no character. PDF 1.7, Annex D, says unused codes in this encoding show a bullet. We think our rule is right, and still count it as missed.
+- **Two of the four misses were the tool's fault.** It did not show the reader that a button carried an image map, and not that an SVG picture blinks. It shows both now. This hasn't been measured again.
+- **A weakness of this exam.** Most files share the same base pages, and their stored title often names another topic than the main heading. One of the four readers reported that in 20 files, 11 of them correct. An expert might agree with them. The other three noticed it and left it out. We don't count these in the table.
+- **Shared pages help readers.** One reader noticed that some of their files looked alike. Both versions of a pair never went to the same reader, but comparing similar files can still give a hint.
+- **How it was kept fair.** As below: answers fixed by hash first, logs checked, no access to the key.
 
 ## Long documents: 77 of 82
 
@@ -62,8 +78,8 @@ For the second version, the place of each mistake in the long documents was give
 ## Limits
 
 - All files are invented. Real documents are messier.
-- The 14 conditions with a new rule were only tested on files the author could study. See point 1 above for why that proves little.
-- 28-007-b is disputed: the key calls a hidden TrapNet a mistake, the protocol exempts hidden annotations. 28-017-c and control-31-022-agl-euro have a side defect that the key does not list. Details in [disputes.md](../pdf-last-rules/disputes.md).
+- Two unseen broken files per condition are few. They show that a check works, not how often it will fail.
+- 28-007-b is disputed: the key calls a hidden TrapNet a mistake, the protocol exempts hidden annotations. 28-017-c has a side defect that the key does not list. Details in [disputes.md](../pdf-last-rules/disputes.md).
 - Readers knew the list of 27 conditions and that a file has at most one planted mistake.
 - "Found by veraPDF" means it rejects the broken file and accepts the correct ones. We did not check rule by rule that it does so for the intended reason.
 - No person has reviewed the answer keys yet. In the fresh set, files 9605 and 5077 of the reading package probably miss Reference tags.
@@ -84,6 +100,7 @@ For the second version, the place of each mistake in the long documents was give
 | `pdf-tests-fonts/`, `pdf-tests-objects/` | 210 files for fonts and annotations |
 | `pdf-tests-tags/`, `pdf-tests-meaning/`, `pdf-tests-rest/` | 318 files for 60 conditions |
 | `pdf-tests-fresh/` | The fresh exam: 135 files for the 27 conditions of the twins |
+| `pdf-tests-fresh2/` | The second fresh exam: 175 files for 35 conditions |
 | `pdf-guide/` | The checker: 21 rules, 46 possible questions, German offline report |
 | `pdf-repair/` | Repairs for 32 conditions, with approval and proof |
 | `pdf-tests-long/` | 18 long documents in a correct and a flawed version, 218 pages, 82 mistakes |
@@ -94,146 +111,146 @@ Each folder has a generator: `node pdf-tests-fresh/generate.mjs OUTDIR`. File ha
 
 ## All 137
 
-Numbers under veraPDF and Looking are broken files found. Looking was measured on the fresh exam only.
+Numbers are broken files found. Own rules and Looking count only files that the checker or reader had never seen: the two fresh exams.
 
-| Condition | Assigned to | Correct / broken files | veraPDF | Looking | Status |
-|---|---|---:|---:|---:|---|
-| 01-001 | human | 6 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 01-002 | human | 6 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 01-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 01-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 01-005 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 01-006 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 01-007 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 02-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 02-002 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 02-003 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 02-004 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 03-001 | human | 0 / 0 | – | – | no test possible |
-| 03-002 | human | 2 / 2 | 0 of 2 | – | open |
-| 03-003 | human | 3 / 2 | 0 of 2 | – | open |
-| 04-001 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 05-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 05-002 | human | 2 / 2 | 0 of 2 | – | open |
-| 05-003 | human | 3 / 2 | 0 of 2 | – | open |
-| 06-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 06-002 | machine | 3 / 2 | 2 of 2, 1 false | – | new rule, needs a fresh exam |
-| 06-003 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 06-004 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 07-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 07-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 08-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 08-002 | human | 2 / 2 | 1 of 2 | – | open |
-| 09-001 | human | 10 / 8 | 0 of 8 | 2 of 2 | found by looking |
-| 09-002 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 09-003 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 09-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 09-005 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 09-006 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 09-007 | machine | 3 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
-| 09-008 | machine | 2 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
-| 10-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-001 | machine | 4 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-002 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-003 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-004 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-005 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-006 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 11-007 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 12-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 13-001 | human | 7 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 13-002 | human | 5 / 4 | 0 of 4 | 1 of 2 | open |
-| 13-003 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 13-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 13-005 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 13-006 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 13-007 | human | 3 / 2 | 0 of 2 | – | open |
-| 13-008 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 14-001 | human | 7 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 14-002 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 14-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 14-004 | human | 2 / 2 | 1 of 2 | – | open |
-| 14-005 | human | 2 / 2 | 0 of 2 | – | open |
-| 14-006 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 14-007 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 15-001 | human | 7 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 15-002 | human | 6 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 15-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 15-004 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 15-005 | human | 2 / 2 | 1 of 2 | – | open |
-| 16-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 16-002 | human | 2 / 2 | 0 of 2 | – | open |
-| 16-003 | human | 6 / 5 | 0 of 5 | 2 of 2 | found by looking |
-| 17-001 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 17-002 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 17-003 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 18-001 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 18-002 | human | 3 / 2 | 0 of 2 | – | open |
-| 19-001 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 19-002 | human | 6 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 19-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 19-004 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 20-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 20-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 20-003 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 21-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 22-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 23-001 | none | 0 / 0 | – | – | no test possible |
-| 24-001 | human | 6 / 4 | 2 of 4 | 2 of 2 | found by looking |
-| 25-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 26-001 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 26-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 27-001 | none | 0 / 0 | – | – | no test possible |
-| 28-001 | human | 5 / 4 | 0 of 4 | 2 of 2 | found by looking |
-| 28-002 | machine | 2 / 2 | 2 of 2, 1 false | – | new rule, needs a fresh exam |
-| 28-003 | human | 2 / 2 | 0 of 2 | – | open |
-| 28-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-005 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-006 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-007 | machine | 2 / 2 | 1 of 2 | – | open |
-| 28-008 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-009 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-010 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-011 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-012 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-013 | human | 2 / 2 | 0 of 2 | – | open |
-| 28-014 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 28-015 | machine | 2 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 28-016 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-017 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 28-018 | machine | 2 / 2 | 0 of 2 | – | new rule, needs a fresh exam |
-| 29-001 | human | 3 / 2 | 0 of 2 | – | open |
-| 30-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 30-002 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-001 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-002 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-003 | machine | 3 / 2 | 0 of 2, 2 false | – | new rule, needs a fresh exam |
-| 31-004 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-005 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-006 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-007 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-008 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-009 | machine | 4 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-010 | human | 0 / 0 | – | – | no test possible |
-| 31-011 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-012 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-013 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-014 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-015 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-016 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
-| 31-017 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-018 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-019 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-020 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-021 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-022 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-023 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-024 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-025 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-026 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-027 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-028 | machine | 2 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-029 | machine | 3 / 2 | 2 of 2 | – | found by veraPDF |
-| 31-030 | machine | 3 / 2 | 1 of 2 | – | new rule, needs a fresh exam |
+| Condition | Assigned to | Correct / broken files | veraPDF | Own rules | Looking | Status |
+|---|---|---:|---:|---:|---:|---|
+| 01-001 | human | 6 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 01-002 | human | 6 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 01-003 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 01-004 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 01-005 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 01-006 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 01-007 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 02-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 02-002 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 02-003 | machine | 6 / 4 | 3 of 4 | 2 of 2 | – | found by own rules |
+| 02-004 | machine | 6 / 4 | 3 of 4 | 2 of 2 | – | found by own rules |
+| 03-001 | human | 0 / 0 | – | – | – | no test possible |
+| 03-002 | human | 5 / 4 | 0 of 4 | – | 1 of 2 | some unseen files missed |
+| 03-003 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 04-001 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 05-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 05-002 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 05-003 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 06-001 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 06-002 | machine | 6 / 4 | 4 of 4, 1 false | 2 of 2 | – | found by own rules |
+| 06-003 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 06-004 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 07-001 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 07-002 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 08-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 08-002 | human | 5 / 4 | 1 of 4 | – | 2 of 2 | found by looking |
+| 09-001 | human | 10 / 8 | 0 of 8 | – | 2 of 2 | found by looking |
+| 09-002 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 09-003 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 09-004 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 09-005 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 09-006 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 09-007 | machine | 6 / 4 | 0 of 4 | 2 of 2 | – | found by own rules |
+| 09-008 | machine | 5 / 4 | 0 of 4 | 2 of 2 | – | found by own rules |
+| 10-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-001 | machine | 4 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-002 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-003 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-004 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-005 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-006 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 11-007 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 12-001 | human | 6 / 4 | 0 of 4 | – | 1 of 2 | some unseen files missed |
+| 13-001 | human | 7 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 13-002 | human | 8 / 6 | 0 of 6 | – | 3 of 4 | some unseen files missed |
+| 13-003 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 13-004 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 13-005 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 13-006 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 13-007 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 13-008 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 14-001 | human | 7 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 14-002 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 14-003 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 14-004 | human | 5 / 4 | 1 of 4 | – | 2 of 2 | found by looking |
+| 14-005 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 14-006 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 14-007 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 15-001 | human | 7 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 15-002 | human | 6 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 15-003 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 15-004 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 15-005 | human | 5 / 4 | 1 of 4 | – | 1 of 2 | some unseen files missed |
+| 16-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 16-002 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 16-003 | human | 6 / 5 | 0 of 5 | – | 2 of 2 | found by looking |
+| 17-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 17-002 | machine | 5 / 4 | 3 of 4 | 1 of 2 | – | some unseen files missed |
+| 17-003 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 18-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 18-002 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 19-001 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 19-002 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 19-003 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 19-004 | machine | 6 / 4 | 2 of 4 | 2 of 2 | – | found by own rules |
+| 20-001 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 20-002 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 20-003 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 21-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 22-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 23-001 | none | 0 / 0 | – | – | – | no test possible |
+| 24-001 | human | 6 / 4 | 2 of 4 | – | 2 of 2 | found by looking |
+| 25-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 26-001 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 26-002 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 27-001 | none | 0 / 0 | – | – | – | no test possible |
+| 28-001 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 28-002 | machine | 5 / 4 | 4 of 4, 1 false | 2 of 2 | – | found by own rules |
+| 28-003 | human | 5 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 28-004 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-005 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-006 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-007 | machine | 5 / 4 | 3 of 4 | 2 of 2 | – | found by own rules |
+| 28-008 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-009 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-010 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-011 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-012 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-013 | human | 5 / 4 | 0 of 4 | – | 1 of 2 | some unseen files missed |
+| 28-014 | machine | 5 / 4 | 3 of 4 | 2 of 2 | – | found by own rules |
+| 28-015 | machine | 5 / 4 | 3 of 4 | 2 of 2 | – | found by own rules |
+| 28-016 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-017 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 28-018 | machine | 5 / 4 | 0 of 4 | 2 of 2 | – | found by own rules |
+| 29-001 | human | 6 / 4 | 0 of 4 | – | 2 of 2 | found by looking |
+| 30-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 30-002 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-001 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-002 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-003 | machine | 6 / 4 | 0 of 4, 2 false | 2 of 2 | – | found by own rules |
+| 31-004 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-005 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-006 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-007 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-008 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-009 | machine | 4 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-010 | human | 0 / 0 | – | – | – | no test possible |
+| 31-011 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-012 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-013 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-014 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-015 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-016 | machine | 6 / 4 | 1 of 4 | 2 of 2 | – | found by own rules |
+| 31-017 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-018 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-019 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-020 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-021 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-022 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-023 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-024 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-025 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-026 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-027 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-028 | machine | 2 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-029 | machine | 3 / 2 | 2 of 2 | – | – | found by veraPDF |
+| 31-030 | machine | 6 / 4 | 2 of 4 | 1 of 2 | – | some unseen files missed |
 
 Machine-readable: [test-coverage.json](test-coverage.json)

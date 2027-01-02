@@ -27,7 +27,7 @@ const prerequisites={
   '22-001':['threadAbsent','Keine Artikelkette enthält einen Abschnitt auf dieser Seite.'],
   '28-001':noAnnot,
   '28-003':noAnnot,
-  '28-013':['imageMapAbsent','Keine Linkaktion auf dieser Seite enthält IsMap=true.'],
+  '28-013':['imageMapAbsent','Keine Aktion eines Links oder einer Schaltfläche auf dieser Seite enthält IsMap=true.'],
   '29-001':noScript,
 };
 

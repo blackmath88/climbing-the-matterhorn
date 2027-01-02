@@ -39,7 +39,8 @@ function evidence(out,e,p) {
       return (a.mime?q(a.mime):'Medientyp unbekannt')+named('eingebetteter Name',a.label)+
         (a.size==null?' · Bytezahl nicht lesbar':` · ${a.size} Byte${a.encoded?' (kodiert)':''}`)+
         (a.raster?` · ${q(a.raster)} px`:'')+named('Clip-Alternativtext (kein Nachweis eines Transkripts)',a.alt)+
-        (g?` · GIF ${g.width}×${g.height} px, ${g.count} Frames${g.complete?'':' (unvollständig)'}, ${g.loop===0?'Endlosschleife':g.loop==null?'Wiederholung unbekannt':g.loop+' Wiederholungen'}; Dauer je Frame: ${g.frames.map(f=>f.delay==null?'?':f.delay+' ms').join(', ')}; erste Pixel: ${g.frames.map(f=>f.first??'?').join(', ')} (Stichprobe, kein Flackernachweis)`:'');
+        (g?` · GIF ${g.width}×${g.height} px, ${g.count} Frames${g.complete?'':' (unvollständig)'}, ${g.loop===0?'Endlosschleife':g.loop==null?'Wiederholung unbekannt':g.loop+' Wiederholungen'}; Dauer je Frame: ${g.frames.map(f=>f.delay==null?'?':f.delay+' ms').join(', ')}; erste Pixel: ${g.frames.map(f=>f.first??'?').join(', ')} (Stichprobe, kein Flackernachweis)`:'')+
+        (a.motion?` · eingebaute Bewegung (nicht abgespielt): ${a.motion.map(q).join(' | ')}`:'');
     });
     return `- Medium ${m.subtype}${at(m)}${where(m.box)}${m.size?` · Rahmen ${m.size.join('×')} pt`:''}${named('Beschriftung',m.label)}${named('Tag-Alternativtext',m.alt)}`+
       (!m.alt&&!m.assets.some(a=>a.alt)?' · kein Medien-Alternativtext benannt':'')+
@@ -72,7 +73,7 @@ function evidence(out,e,p) {
   const map=e.linkBackgrounds?.some(l=>l.isMap);
   list(out,'Links und Grafiken im Linkbereich (Grafikbedeutung nur mit Seitenbild prüfen):',
     e.linkBackgrounds?.filter(l=>map||l.appearance||Object.keys(l.graphics).length),l=>
-    `- ${l.isMap?'Link IsMap=true':'Link'}${at(l)}${where(l.box)}${l.action?' · '+l.action:''}${named('sichtbarer Text',l.label)}${named('Link-Alternativtext',l.alt)}${named('Anmerkungstext',l.contents)}`+
+    `- ${l.subtype??'Link'}${l.isMap?' IsMap=true':''}${at(l)}${where(l.box)}${l.action?' · '+l.action:''}${named('sichtbarer Text',l.label)}${named('Link-Alternativtext',l.alt)}${named('Anmerkungstext',l.contents)}`+
     (Object.keys(l.graphics).length?' · Grafik '+Object.entries(l.graphics).map(([k,v])=>v+'× '+k).join(', '):'')+
     (l.appearance?' · eigenes Anmerkungsaussehen':'')+named('Grafik-Alternativtext',l.figures.join(' | ')));
   if(e.unreadable||e.unknownRuns)

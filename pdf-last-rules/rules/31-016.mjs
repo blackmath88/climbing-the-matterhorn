@@ -13,6 +13,10 @@ function tooFar(pdfWidth,fontWidth,scale,ratio){
   const distance=a*d-c*b;
   return (distance<0n?-distance:distance)*x>b*d*y;
 }
+// PDF 1.7 Annex D: WinAnsiEncoding shows a bullet for its unused codes, and a second
+// space and hyphen at 160 and 173. Their width entry
+// says nothing unless the code is really shown, so only shown text is judged for them.
+const spare=new Map([...[127,129,141,143,144,157].map(c=>[c,'bullet']),[160,'space'],[173,'hyphen']]);
 export default function(pdf,flag,abstain){
   const done=new Map(), first=new Set();
   for(const u of fontUses(pdf,abstain))if(u.render){
@@ -23,10 +27,12 @@ export default function(pdf,flag,abstain){
       const w=m.w();
       if(!done.has(u.font))done.set(u.font,new Set());
       const seen=done.get(u.font);
-      function compare(entry) {
+      function compare(entry,listed=false) {
         const k=m.type0?entry.cid:entry.value;
-        if(seen.has(k))return;seen.add(k);
+        if(seen.has(k))return;
         const g=m.resolve(entry);
+        if(listed&&!m.type0&&spare.has(entry.value)&&g.label?.includes('(/'+spare.get(entry.value)+')'))return;
+        seen.add(k);
         if(g.notdef)return; // Missing glyph selection is 31-030 / 31-011, not evidence of differing widths.
         const pdfWidth=w.h(m.type0?g.cid:g.code), fontWidth=g.advance();
         const scale=g.scale===undefined?1:g.scale;
@@ -37,7 +43,7 @@ export default function(pdf,flag,abstain){
       for(const entry of m.decode(u.bytes))try{compare(entry);}catch(e){abstain(e.message);}
       if(!first.has(u.font)){
         first.add(u.font);
-        for(const code of w.explicit??[])try{compare({value:code});}catch(e){abstain(e.message);}
+        for(const code of w.explicit??[])try{compare({value:code},true);}catch(e){abstain(e.message);}
         if(m.type0)for(const cid of w.cids())try{compare({cid,value:cid,alternate:null});}catch(e){abstain(e.message);}
       }
     }catch(e){abstain(e.message);}

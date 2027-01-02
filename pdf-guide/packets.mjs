@@ -37,10 +37,10 @@ export function makePackets(doc, images, fileBytes='') {
     const pageEvidence=Object.fromEntries(Object.entries(p.evidence??{}).map(([k,items])=>[k,
       Array.isArray(items)&&!['alternatives','scanImages'].includes(k)?items.map(x=>{
         const [label,quotes]={
-          scripts:['JavaScript', [x.trigger,x.code]],media:['Medium '+x.subtype,[x.label,x.alt,...(x.assets??[]).map(a=>a.alt)]],
+          scripts:['JavaScript', [x.trigger,x.code]],media:['Medium '+x.subtype,[x.label,x.alt,...(x.assets??[]).flatMap(a=>[a.alt,...(a.motion??[])])]],
           ocr:['Unsichtbarer Text',[x.text,x.status]],threads:['Artikelkette',[x.title]],
           annotations:['Anmerkung '+x.subtype,[x.label,x.alt,x.appearance]],
-          linkBackgrounds:[x.isMap?'Link IsMap=true':'Link',[x.label,x.alt,x.contents,...(x.figures??[])]],
+          linkBackgrounds:[(x.subtype??'Link')+(x.isMap?' IsMap=true':''),[x.label,x.alt,x.contents,...(x.figures??[])]],
           table:['Tabellenzelle '+x.role,[x.text,x.id,...(x.headers??[]).map(h=>h.id)]],
         }[k];
         return {...x,anchor:anchor({id:x.object,box:x.box},[...quotes,label]),labelKey:label};

@@ -124,26 +124,34 @@
   "02-003": {
    "assessment": "machine",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 6,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "02-004": {
    "assessment": "machine",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 6,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "03-001": {
    "assessment": "human",
@@ -157,24 +165,34 @@
   "03-002": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
   },
   "03-003": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "04-001": {
    "assessment": "human",
@@ -195,35 +213,50 @@
   "05-001": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "05-002": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "05-003": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "06-001": {
    "assessment": "machine",
@@ -239,14 +272,18 @@
   "06-002": {
    "assessment": "machine",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
-   "vFound": 2,
+   "correct": 6,
+   "broken": 4,
+   "vFound": 4,
    "vAlarm": 1,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "06-003": {
    "assessment": "machine",
@@ -300,24 +337,34 @@
   "08-001": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "08-002": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "09-001": {
    "assessment": "human",
@@ -403,26 +450,34 @@
   "09-007": {
    "assessment": "machine",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "09-008": {
    "assessment": "machine",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "10-001": {
    "assessment": "machine",
@@ -520,13 +575,18 @@
   "12-001": {
    "assessment": "human",
    "sets": [
-    "rest"
+    "rest",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
   },
   "13-001": {
    "assessment": "human",
@@ -548,17 +608,18 @@
    "assessment": "human",
    "sets": [
     "twins",
-    "fresh"
+    "fresh",
+    "fresh2"
    ],
-   "correct": 5,
-   "broken": 4,
+   "correct": 8,
+   "broken": 6,
    "vFound": 0,
    "vAlarm": 0,
    "look": [
-    1,
-    2
+    3,
+    4
    ],
-   "status": "open"
+   "status": "some unseen files missed"
   },
   "13-003": {
    "assessment": "human",
@@ -622,13 +683,18 @@
   "13-007": {
    "assessment": "human",
    "sets": [
-    "rest"
+    "rest",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "13-008": {
    "assessment": "human",
@@ -687,24 +753,34 @@
   "14-004": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "14-005": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "14-006": {
    "assessment": "machine",
@@ -790,35 +866,50 @@
   "15-005": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "open"
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
   },
   "16-001": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "16-002": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "16-003": {
    "assessment": "human",
@@ -855,14 +946,18 @@
   "17-002": {
    "assessment": "machine",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "some unseen files missed",
+   "ownRules": [
+    1,
+    2
+   ]
   },
   "17-003": {
    "assessment": "machine",
@@ -894,13 +989,18 @@
   "18-002": {
    "assessment": "human",
    "sets": [
-    "meaning"
+    "meaning",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "19-001": {
    "assessment": "human",
@@ -948,14 +1048,18 @@
   "19-004": {
    "assessment": "machine",
    "sets": [
-    "rest"
+    "rest",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 6,
+   "broken": 4,
+   "vFound": 2,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "20-001": {
    "assessment": "machine",
@@ -1004,13 +1108,18 @@
   "22-001": {
    "assessment": "human",
    "sets": [
-    "rest"
+    "rest",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "23-001": {
    "assessment": "none",
@@ -1098,25 +1207,34 @@
   "28-002": {
    "assessment": "machine",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
-   "vFound": 2,
+   "correct": 5,
+   "broken": 4,
+   "vFound": 4,
    "vAlarm": 1,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "28-003": {
    "assessment": "human",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "28-004": {
    "assessment": "machine",
@@ -1154,14 +1272,18 @@
   "28-007": {
    "assessment": "machine",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "open",
-   "newRules": "1 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "28-008": {
    "assessment": "machine",
@@ -1221,37 +1343,50 @@
   "28-013": {
    "assessment": "human",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "some unseen files missed",
+   "look": [
+    1,
+    2
+   ]
   },
   "28-014": {
    "assessment": "machine",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "28-015": {
    "assessment": "machine",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 5,
+   "broken": 4,
+   "vFound": 3,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "28-016": {
    "assessment": "machine",
@@ -1278,25 +1413,34 @@
   "28-018": {
    "assessment": "machine",
    "sets": [
-    "objects"
+    "objects",
+    "fresh2"
    ],
-   "correct": 2,
-   "broken": 2,
+   "correct": 5,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "29-001": {
    "assessment": "human",
    "sets": [
-    "tags"
+    "tags",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 0,
-   "status": "open"
+   "status": "found by looking",
+   "look": [
+    2,
+    2
+   ]
   },
   "30-001": {
    "assessment": "machine",
@@ -1345,14 +1489,18 @@
   "31-003": {
    "assessment": "machine",
    "sets": [
-    "fonts"
+    "fonts",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 0,
    "vAlarm": 2,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "31-004": {
    "assessment": "machine",
@@ -1487,14 +1635,18 @@
   "31-016": {
    "assessment": "machine",
    "sets": [
-    "fonts"
+    "fonts",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
+   "correct": 6,
+   "broken": 4,
    "vFound": 1,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "found by own rules",
+   "ownRules": [
+    2,
+    2
+   ]
   },
   "31-017": {
    "assessment": "machine",
@@ -1642,14 +1794,18 @@
   "31-030": {
    "assessment": "machine",
    "sets": [
-    "fonts"
+    "fonts",
+    "fresh2"
    ],
-   "correct": 3,
-   "broken": 2,
-   "vFound": 1,
+   "correct": 6,
+   "broken": 4,
+   "vFound": 2,
    "vAlarm": 0,
-   "status": "new rule, needs a fresh exam",
-   "newRules": "2 of 2"
+   "status": "some unseen files missed",
+   "ownRules": [
+    1,
+    2
+   ]
   }
  }
 }

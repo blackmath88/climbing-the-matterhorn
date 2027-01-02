@@ -12,14 +12,19 @@ export function* instructions(bytes) {
   if(args.length) throw Error('Trailing operands in content stream');
 }
 export const paint=new Set('S s f F f* B B* b b* sh Do Tj TJ \' " BI'.split(' '));
-export function unmarkedPaint(bytes) {
+// form(name) judges a nested form XObject: undefined when it is an image or unknown.
+export function unmarkedPaint(bytes,form=()=>undefined) {
   const marks=[];
   for (const [op,args] of instructions(bytes)) {
     if(op==='BMC'||op==='BDC') marks.push(args[0]==='/Artifact');
     else if(op==='EMC') {
       if(!marks.length) throw Error('Unmatched EMC in appearance stream');
       marks.pop();
-    } else if(paint.has(op)&&!marks.includes(true)) return op;
+    } else if(paint.has(op)&&!marks.includes(true)) {
+      const nested=op==='Do'?form(args.at(-1)):undefined;
+      if(nested===undefined) return op;
+      if(nested) return op+' > '+nested;
+    }
   }
   if(marks.length) throw Error('Unclosed marked content in appearance stream');
   return null;

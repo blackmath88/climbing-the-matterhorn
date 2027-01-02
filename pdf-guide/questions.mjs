@@ -45,7 +45,7 @@ export const moreQuestions = {
   '15-005':'Lässt sich für eine Tabellenzelle der zugehörige Kopf nicht eindeutig ermitteln?',
   '22-001':'Weicht die Reihenfolge der Abschnitte einer Artikelkette von der logischen Lesereihenfolge ab?',
   '28-003':'Dient eine Anmerkung der sichtbaren Gestaltung, ist aber nicht ihrer inhaltlichen Funktion entsprechend gekennzeichnet?',
-  '28-013':'Fehlt bei einem Link mit IsMap=true eine andere Möglichkeit, dieselbe Funktion zu nutzen?',
+  '28-013':'Fehlt bei einem Link oder einer Schaltfläche mit IsMap=true eine andere Möglichkeit, dieselbe Funktion zu nutzen?',
   '29-001':'Verlangt ein Skript für einzelne Tastenanschläge ein bestimmtes Timing?',
 };
 export const fallbackQuestions = {

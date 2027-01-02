@@ -85,3 +85,10 @@ Automatically indexed from the final machine results. Includes relevant veraPDF 
 | 31-030 / 7.21.8-1 | `pdf-tests-fonts/31-022-non-agl-direct-fail.pdf` | not keyed (31-022) | Shown character <41> selects the .notdef glyph | No matching finding |
 | 31-030 / 7.21.8-1 | `pdf-tests-fonts/31-022-non-agl-xobject-fail.pdf` | not keyed (31-022) | Shown character <42> selects the .notdef glyph | No matching finding |
 | 31-030 / 7.21.8-1 | `pdf-tests-fonts/31-030-cidtogidmap-to-zero-fail.pdf` | fail | Shown character <0002> selects the .notdef glyph | No matching finding |
+
+## Changes on 2 January 2027, after the second fresh exam
+
+- **31-016:** width entries of the spare WinAnsi codes (127, 129, 141, 143, 144, 157, 160, 173) are judged only when the code is really shown. This removes the finding on `control-31-022-agl-euro.pdf` described above. We now call it a false alarm.
+- **28-018:** a form drawn by the appearance is fine when everything it paints is marked as Artifact inside.
+- **17-002:** an empty or blank `/Alt` counts as missing.
+- **31-030, `pdf-tests-fresh2` file `bqnpcap7`:** keyed as a missing glyph for byte 81. PDF 1.7, Annex D, assigns a bullet to unused WinAnsi codes, so the checker reports no missing glyph. Disputed, counted as missed.

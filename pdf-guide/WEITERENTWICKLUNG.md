@@ -92,3 +92,4 @@ Die neuen Tests erzeugen öffentliche Prüffälle aus temporären Kopien der Gen
 - **18-002:** Die zwei verpassten Fälle findet keine Regel. Die Lesefassung zeigt den Unterschied jetzt, und die Frage wird gestellt. Ob ein Modell sie beantwortet, ist noch nicht gemessen.
 - **Kosten:** 32 bis 37 Fragen pro Seite, die Lesefassung im Median rund 6 KB, höchstens 13 KB.
 - **macOS:** Zwei Tests erzeugten keine Dateien, weil der Temp-Ordner dort ein Verweis ist. Behoben. Alle 22 Tests bestehen.
+- **Zweite unbekannte Prüfung:** Leser ohne Kenntnis der Lösung fanden 36 von 40 Fehlern zu den neuen Fragen. Zwei verpasste lagen an der Lesefassung: Eine Schaltfläche mit Bildkarte und eine blinkende SVG-Grafik waren nicht erkennbar. Beides steht jetzt darin, `fresh2.test.mjs` prüft es.
