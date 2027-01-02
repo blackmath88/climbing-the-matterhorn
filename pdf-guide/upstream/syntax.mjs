@@ -93,7 +93,7 @@ export function pdfString(s) {
   return '';
 }
 
-export function cmap(source) {
+export function cmap(source, codeBytes=null) {
   const map = new Map(), spaces = [];
   if (/\busecmap\b/.test(source)) return null;
   const numeric = b => b.readUIntBE(0, b.length);
@@ -128,10 +128,12 @@ export function cmap(source) {
   return bytes => {
     const glyphs = [];
     for (let i = 0; i < bytes.length;) {
-      const len = spaces.length ? spaces.find(([n,lo,hi]) => i+n <= bytes.length &&
+      // Bei einfachen Schriften ist ein Zeichencode immer genau ein Byte.
+      // Einige Exporte deklarieren trotzdem den Zweibyte-Bereich einer CID-Schrift.
+      const len = codeBytes ?? (spaces.length ? spaces.find(([n,lo,hi]) => i+n <= bytes.length &&
         bytes.readUIntBE(i,n) >= lo && bytes.readUIntBE(i,n) <= hi)?.[0]
-        : sizes.find(n => map.has(bytes.subarray(i,i+n).toString('hex')));
-      if (!len) return null;
+        : sizes.find(n => map.has(bytes.subarray(i,i+n).toString('hex'))));
+      if (!len || i+len>bytes.length) return null;
       const key = bytes.subarray(i, i+len).toString('hex'), text = map.get(key);
       const unreadable=text===undefined||text===''||/[\u0000\uFFFD\uFFFE\uFEFF\uD800-\uDFFF]/u.test(text);
       glyphs.push({code:parseInt(key,16),text:unreadable?'[nicht lesbar]':text,unreadable}); i+=len;

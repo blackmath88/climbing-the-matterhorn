@@ -110,14 +110,17 @@ export function outline(p) {
     out.push('',title);
     const seen=new Map();
     for(const n of list) {
-      const line=`- ${n.text?q(n.text):'ohne Text'}${n.text?at(n):''}${attributes(n)}${n.objects?.length?` + ${counts(n.objects)}`:''}`;
+      const line=`- ${n.text?q(n.text):'ohne Text'}${n.text?at(n):''}${attributes(n)}${n.actualText?` · Ersatztext ${q(n.actualText)}`:''}${n.objects?.length?` + ${counts(n.objects)}`:''}`;
       seen.set(line,(seen.get(line)??0)+1);
     }
     for(const [line,n] of seen) out.push(line+(n>1?` (${n}×)`:''));
   };
   loose('Als Dekoration markiert, wird NICHT vorgelesen:',p.artifacts);
   loose('Weder Inhalt noch Dekoration:',p.unmarked);
+  loose('Markierter Inhalt ohne Lesestruktur:',p.detached);
+  loose('Lesewörter über weiche Trennstriche:',p.continued);
   loose('Links, Felder und Anmerkungen auf der Seite:',p.annotations);
+  loose('Sichtbarer Text in Anmerkungsbildern:',p.appearanceText);
   evidence(out,p.evidence,p);
   out.push('','Fragen:',...Object.entries(p.questions??{}).map(([k,v])=>`${k}: ${v}`));
   return out.join('\n')+'\n';

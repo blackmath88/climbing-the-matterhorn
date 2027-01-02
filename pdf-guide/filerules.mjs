@@ -32,7 +32,7 @@ export function runFileRules(file,run=check,core) {
     findings:[...findings,...extra.findings].map(f=>{
       const [label,meaning,repair]=(fileRules[f.condition]??moreRules[f.condition]);
       return {condition:f.condition,label,meaning,repair,source:'filerule',certainty:'sure',page:f.page,
-        place:{object:f.object,box:null},evidence:[(moreRules[f.condition]?'Dateibefund: ':'Technischer Befund (englisch): ')+f.why]};
+      place:{object:f.object,box:null},evidence:[(moreRules[f.condition]||f.condition==='31-016'?'Dateibefund: ':'Technischer Befund (englisch): ')+f.why]};
     }),
     open:[...abstained,...extra.abstained].map(a=>({condition:a.condition,why:a.why})),
   };

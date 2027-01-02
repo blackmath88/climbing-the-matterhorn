@@ -49,6 +49,9 @@ export function makePackets(doc, images, fileBytes='') {
     const cleanTitle=unreadableTitle?content.title.replace(/[\u0000\uFFFD]/g,'[nicht lesbar]'):content.title;
     if(unreadableTitle&&content.titleAnchor) anchors[content.titleAnchor].quotes.push(cleanTitle);
     const current={...content,title:cleanTitle,...selectQuestions(p.features),evidence:pageEvidence,legacyPacketId,
+      ...(p.detached?.length?{detached:p.detached.map(n=>project(n))}:{}),
+      ...(p.continued?.length?{continued:p.continued.map(n=>project(n))}:{}),
+      ...(p.appearanceText?.length?{appearanceText:p.appearanceText.map(n=>project(n))}:{}),
       ...(unreadableTitle?{unreadableTitle}:{})};
     return {packetId:id(current),...current};
   });

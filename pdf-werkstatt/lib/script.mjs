@@ -30,6 +30,42 @@ const unionBox = (boxes) => {
   ];
 };
 
+const collectVisibleText = (node) => {
+  if (!node) return '';
+  if (node.kind === 'content') return contentText(node);
+  if (node.kind === 'object') return '';
+  if (node.kind === 'tag') {
+    const a = node.attributes ?? {};
+    if (typeof a['/ActualText'] === 'string' && a['/ActualText'].trim()) {
+      return clean(a['/ActualText']);
+    }
+    const parts = [];
+    for (const child of node.items ?? []) {
+      const t = collectVisibleText(child);
+      if (t) parts.push(t);
+    }
+    return parts.join(' ').trim();
+  }
+  return '';
+};
+
+const collectObjectDesc = (node) => {
+  if (!node) return '';
+  if (node.kind === 'object') {
+    const a = node.attributes ?? {};
+    return clean(a['/TU'] || a['/Contents'] || a['/T'] || '');
+  }
+  if (node.kind === 'tag') {
+    const parts = [];
+    for (const child of node.items ?? []) {
+      const t = collectObjectDesc(child);
+      if (t) parts.push(t);
+    }
+    return parts.join(' ').trim();
+  }
+  return '';
+};
+
 const collectText = (node) => {
   if (!node) return '';
   if (node.kind === 'content') {
@@ -43,6 +79,20 @@ const collectText = (node) => {
     const a = node.attributes ?? {};
     if (typeof a['/ActualText'] === 'string' && a['/ActualText'].trim()) {
       return clean(a['/ActualText']);
+    }
+    if (node.role === '/Link') {
+      const alt = clean(a['/Alt'] || '');
+      if (alt) return alt;
+      const visible = collectVisibleText(node);
+      const desc = collectObjectDesc(node);
+      if (visible && desc) {
+        const vl = visible.toLowerCase();
+        const dl = desc.toLowerCase();
+        if (vl === dl || dl.includes(vl)) return desc;
+        if (vl.includes(dl)) return visible;
+        return visible;
+      }
+      return visible || desc;
     }
     const parts = [];
     for (const child of node.items ?? []) {
@@ -227,6 +277,7 @@ export function buildPageScript(page, docLanguage = 'de-CH') {
       kind: step.kind || 'text',
       tableMeta: step.tableMeta || null,
       missingDesc: Boolean(step.missingDesc),
+      linkDesc: step.linkDesc || null,
     });
     return idx;
   };
@@ -550,9 +601,28 @@ export function buildPageScript(page, docLanguage = 'de-CH') {
         return;
       }
 
-      // Link
+      // Link: sichtbarer Text und Beschreibung nicht doppelt vorlesen
       if (role === '/Link') {
-        const text = alt || collectText(node);
+        const visible = collectVisibleText(node);
+        const desc = collectObjectDesc(node);
+        let text = alt;
+        let linkDesc = null;
+        if (!text) {
+          if (visible && desc) {
+            const vl = visible.toLowerCase();
+            const dl = desc.toLowerCase();
+            if (vl === dl || dl.includes(vl)) {
+              text = desc;
+            } else if (vl.includes(dl)) {
+              text = visible;
+            } else {
+              text = visible;
+              linkDesc = desc;
+            }
+          } else {
+            text = visible || desc;
+          }
+        }
         const box = node.box || firstBox(node);
         if (text || box) {
           pushStep({
@@ -566,6 +636,7 @@ export function buildPageScript(page, docLanguage = 'de-CH') {
             role,
             kind: 'link',
             missingDesc: !text,
+            linkDesc,
           });
         }
         return;

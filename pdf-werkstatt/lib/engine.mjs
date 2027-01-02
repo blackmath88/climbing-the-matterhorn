@@ -18,7 +18,7 @@ import { read as readPdf } from '../../pdf-guide/reader.mjs';
 import { run as runGuide } from '../../pdf-guide/guide.mjs';
 import { json as formatJson } from '../../pdf-guide/packets.mjs';
 import { runPlan, reportData } from '../../pdf-repair/plan.mjs';
-import { runApply } from '../../pdf-repair/apply.mjs';
+import { runSteps } from '../../pdf-repair/steps.mjs';
 import { buildPageScript } from './script.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -28,28 +28,37 @@ export const MAX_JSON_BYTES = 16 * 1024 * 1024;
 
 export const EXAMPLES = [
   {
-    id: 'werkhof',
-    file: 'werkhof-gebuehren.pdf',
-    reportFile: 'werkhof-gebuehren.report.json',
-    title: 'Gebühren am Werkhof',
-    subtitle: 'Gemeinde Drosselgrat · 1 Seite',
-    focus: 'Tabelle mit fehlendem Spaltenkopf — erst Zahlensuppe, nach einem Klick verständlich.',
+    id: 'notfall',
+    file: 'notfall-klingenthal.pdf',
+    twinFile: 'notfall-klingenthal.twin.pdf',
+    reportFile: 'notfall-klingenthal.report.json',
+    title: 'Notfallplan im Gebäude',
+    subtitle: 'Werkgebäude Klingenthal, 1 Seite',
+    focus: 'Es brennt. Sie hören den Notfallplan, sehen ihn aber nicht. Wohin gehen Sie?',
+    listenQuestion: 'Es brennt. Wohin müssen Sie gehen?',
+    revealNote: 'Der rote Faden zeigt, warum sich die Anweisungen widersprechen: Er springt quer zwischen Feuer und Sturm hin und her.',
   },
   {
-    id: 'baugesuch',
-    file: 'baugesuch-talbruck.pdf',
-    reportFile: null,
-    title: 'Wegleitung Baugesuch',
-    subtitle: 'Stadt Talbruck · 5 Seiten',
-    focus: 'Nummerierte Schrittfolge ohne Listenangabe und Tabellenlegende als gewöhnlicher Absatz.',
+    id: 'hallenbad',
+    file: 'hallenbad-tarife.pdf',
+    twinFile: 'hallenbad-tarife.twin.pdf',
+    reportFile: 'hallenbad-tarife.report.json',
+    title: 'Eintrittspreise Hallenbad',
+    subtitle: 'Hallenbad Brückenau, 1 Seite',
+    focus: 'Sie möchten wissen, was ein 10er-Abo für Kinder kostet.',
+    listenQuestion: 'Was kostet ein 10er-Abo für Kinder?',
+    revealNote: 'Die drei Preisspalten sind nicht als Spaltenköpfe gespeichert. Deshalb stehen alle Beträge beim Vorlesen ohne Tarifname da.',
   },
   {
-    id: 'ausschreibung',
-    file: 'ausschreibung-talbruck.pdf',
-    reportFile: null,
-    title: 'Ausschreibung Beschaffung',
-    subtitle: 'Stadt Talbruck · 6 Seiten',
-    focus: 'Zwei Fussnoten mit derselben Kennung — braucht eine eigene Eingabe zur Unterscheidung.',
+    id: 'schluessel',
+    file: 'schluessel-brief.pdf',
+    twinFile: 'schluessel-brief.twin.pdf',
+    reportFile: 'schluessel-brief.report.json',
+    title: 'Schlüsselübergabe Gemeindesaal',
+    subtitle: 'Gemeindeverwaltung Schilfau, 1 Seite',
+    focus: 'Sie sollen einen Schlüssel holen. Der Brief erklärt den Weg.',
+    listenQuestion: 'Wo ist der Eingang, und wie lautet der Code für den Schlüsseltresor?',
+    revealNote: 'Der gesamte Plan mit der Osttür und dem Code 4829 steckt als unbeschriebenes Bild im PDF. Wer zuhört, bleibt vor verschlossener Tür.',
   },
 ];
 
@@ -130,7 +139,7 @@ export class WerkstattEngine {
     return this.sessions.get(id) || null;
   }
 
-  async openFromBuffer(buffer, displayName, { preloadedReport = null } = {}) {
+  async openFromBuffer(buffer, displayName, { preloadedReport = null, story = null } = {}) {
     if (!Buffer.isBuffer(buffer) || buffer.length === 0) {
       throw new Error('Die Datei ist leer.');
     }
@@ -177,6 +186,7 @@ export class WerkstattEngine {
       plan: null,
       planPath: null,
       repaired: null,
+      story,
     };
 
     this.sessions.set(id, session);
@@ -209,7 +219,15 @@ export class WerkstattEngine {
     if (ex.reportFile) {
       preloadedReport = JSON.parse(readFileSync(join(EXAMPLES_DIR, ex.reportFile), 'utf8'));
     }
-    return this.openFromBuffer(buf, ex.file, { preloadedReport });
+    const story = ex.listenQuestion
+      ? {
+          id: ex.id,
+          title: ex.title,
+          listenQuestion: ex.listenQuestion,
+          revealNote: ex.revealNote || '',
+        }
+      : null;
+    return this.openFromBuffer(buf, ex.file, { preloadedReport, story });
   }
 
   async _runLocalAnalysis(session) {
@@ -382,7 +400,7 @@ export class WerkstattEngine {
     writeFileSync(decisionsPath, formatJson(decisionsObj), { mode: 0o600 });
 
     const outPdfPath = nextRepairedPath(session.pdfPath);
-    const result = runApply({
+    const result = runSteps({
       file: session.pdfPath,
       plan: session.planPath,
       decisions: decisionsPath,
@@ -488,6 +506,7 @@ export class WerkstattEngine {
       planItems: items,
       planError: session.plan?.error || null,
       pagesOverview,
+      story: session.story || null,
       repaired: session.repaired
         ? {
             pdfFilename: session.repaired.pdfFilename,

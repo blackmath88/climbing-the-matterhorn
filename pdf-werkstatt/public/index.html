@@ -40,16 +40,21 @@
     <section id="view-arrive" class="view" aria-labelledby="arrive-heading">
       <div class="arrive-layout">
         <div class="arrive-intro">
-          <h1 id="arrive-heading">Hören, was ein Vorleseprogramm bekommt.</h1>
+          <h1 id="arrive-heading">Hören Sie, was ein Vorleseprogramm bekommt.</h1>
           <p class="lead">
-            Legen Sie eine PDF auf den Arbeitstisch. Sie hören die Seite in der gespeicherten
-            Lesereihenfolge, sehen den Lesefaden auf dem Seitenbild und können einzelne
-            Strukturfehler gezielt beheben.
+            Starten Sie mit einer kurzen Geschichte ohne Seitenbild, oder legen Sie eine eigene PDF
+            auf den Tisch. Sie hören die gespeicherte Lesereihenfolge, sehen den roten Lesefaden
+            und beheben einzelne Fehler direkt in der Datei.
           </p>
         </div>
 
+        <div class="examples-block" aria-labelledby="examples-heading">
+          <h2 id="examples-heading" class="section-rule">In einer Minute erleben</h2>
+          <ol class="example-list" id="example-list"></ol>
+        </div>
+
         <div class="drop-surface" id="single-dropzone" role="region" aria-labelledby="drop-label">
-          <h2 id="drop-label" class="drop-title">PDF auf den Tisch legen</h2>
+          <h2 id="drop-label" class="drop-title">Eigene PDF auf den Tisch legen</h2>
           <p class="drop-hint">Ziehen Sie eine PDF-Datei hierher oder wählen Sie eine Datei von Ihrem Rechner (bis 50 MB).</p>
           <div class="drop-actions">
             <input type="file" id="single-file-input" accept="application/pdf,.pdf" class="sr-only">
@@ -58,92 +63,149 @@
           <p class="progress-text" id="arrive-progress" hidden></p>
           <p class="error-text" id="arrive-error" role="alert" hidden></p>
         </div>
-
-        <div class="examples-block" aria-labelledby="examples-heading">
-          <h2 id="examples-heading" class="section-rule">Oder eines von drei erfundenen Beispielen öffnen</h2>
-          <ol class="example-list" id="example-list"></ol>
-        </div>
       </div>
     </section>
 
-    <!-- ANSICHT 2: WERKSTATT (HÖREN, FINDEN, ENTSCHEIDEN) -->
+    <!-- ANSICHT 2: WERKSTATT (ZUERST ZUHÖREN + SEITE UND STIMME) -->
     <section id="view-workshop" class="view" aria-labelledby="doc-title" hidden>
-      <div class="doc-bar">
-        <div class="doc-meta">
-          <h1 id="doc-title" class="doc-heading"></h1>
-          <p id="doc-sub" class="doc-sub"></p>
+      <!-- ZUERST ZUHÖREN: SEITE VERDECKT -->
+      <div id="listen-stage" class="listen-stage" role="region" aria-labelledby="listen-question" hidden>
+        <div class="listen-header">
+          <p class="listen-eyebrow" id="listen-eyebrow">Zuerst zuhören, ohne die Seite zu sehen</p>
+          <h1 id="listen-question" class="listen-question"></h1>
         </div>
-        <div class="doc-controls">
-          <input type="file" id="report-file-input" accept="application/json,.json" class="sr-only">
-          <button type="button" class="btn-quiet" id="btn-load-report">Bericht laden (report.json)</button>
-          <button type="button" class="btn-quiet" id="btn-back-start">Andere PDF</button>
+
+        <div class="listen-line-box" id="listen-line-box" aria-live="polite" aria-atomic="true">
+          <span class="listen-cue" id="listen-cue"></span>
+          <p class="listen-text" id="listen-text">Drücken Sie auf «Abspielen» oder «Weiter», um die erste Zeile zu hören.</p>
+          <p class="listen-progress" id="listen-progress"></p>
         </div>
-      </div>
 
-      <p class="notice-line" id="workshop-notice" hidden></p>
-      <p class="error-text" id="workshop-error" role="alert" hidden></p>
-
-      <!-- Seitenleiste für mehrseitige Dokumente -->
-      <nav class="page-strip" id="page-strip" aria-label="Seitenauswahl" hidden>
-        <button type="button" class="btn-quiet" id="btn-prev-page">Vorherige Seite</button>
-        <label class="page-select-wrap" for="page-select">
-          <span>Seite</span>
-          <select id="page-select" aria-label="Seite wählen"></select>
-          <span id="page-count-label"></span>
-        </label>
-        <button type="button" class="btn-quiet" id="btn-next-page">Nächste Seite</button>
-        <span class="page-finding-hint" id="page-finding-hint"></span>
-      </nav>
-
-      <!-- Wiedergabesteuerung -->
-      <div class="player-bar" role="region" aria-label="Vorlesesteuerung">
-        <div class="player-group">
-          <button type="button" class="btn-primary" id="btn-play">Abspielen</button>
-          <button type="button" class="btn-quiet" id="btn-pause" disabled>Pause</button>
-          <button type="button" class="btn-quiet" id="btn-stop" disabled>Stopp</button>
-          <button type="button" class="btn-quiet" id="btn-step-prev">Zurück</button>
-          <button type="button" class="btn-quiet" id="btn-step-next">Weiter</button>
-        </div>
-        <div class="player-group player-options">
+        <div class="listen-controls">
+          <div class="listen-player-btns">
+            <button type="button" class="btn-primary" id="btn-listen-play">Abspielen</button>
+            <button type="button" class="btn-quiet" id="btn-listen-pause" disabled>Pause</button>
+            <button type="button" class="btn-quiet" id="btn-listen-stop" disabled>Stopp</button>
+            <button type="button" class="btn-quiet" id="btn-listen-prev">Zurück</button>
+            <button type="button" class="btn-quiet" id="btn-listen-next">Weiter</button>
+          </div>
           <label class="check-inline">
-            <input type="checkbox" id="chk-speech">
-            <span>Browser-Stimme nutzen</span>
+            <input type="checkbox" id="chk-listen-speech">
+            <span>Stimme</span>
           </label>
-          <span class="step-counter" id="step-counter"></span>
+        </div>
+
+        <div class="listen-reveal-row" id="listen-reveal-row">
+          <p class="listen-reveal-hint" id="listen-reveal-hint">Wenn Sie bereit sind, decken Sie die Seite mit dem roten Lesefaden auf.</p>
+          <button type="button" class="btn-reveal" id="btn-reveal-page">Seite aufdecken</button>
         </div>
       </div>
 
-      <!-- Arbeitsfläche: Seitenbild mit Lesefaden links, Skript und Entscheidungen rechts -->
-      <div class="workbench">
-        <div class="stage-pane" aria-labelledby="stage-heading">
-          <h2 id="stage-heading" class="sr-only">Seitenbild mit Lesefaden</h2>
-          <div class="page-frame" id="page-frame">
-            <div class="page-canvas-wrap" id="page-canvas-wrap">
-              <img id="page-image" alt="" decoding="async">
-              <svg id="reading-thread-svg" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <!-- WERKSTATT MIT SEITE UND STIMME -->
+      <div id="workshop-main">
+        <!-- Eine schlanke, immer erreichbare Steuerleiste -->
+        <div class="slim-bar" id="slim-bar" role="region" aria-label="Steuerung">
+          <div class="slim-bar-left">
+            <button type="button" class="btn-primary btn-compact" id="btn-play">Abspielen</button>
+            <button type="button" class="btn-quiet btn-compact" id="btn-pause" disabled>Pause</button>
+            <button type="button" class="btn-quiet btn-compact" id="btn-stop" disabled>Stopp</button>
+            <button type="button" class="btn-quiet btn-compact" id="btn-step-prev" aria-label="Vorheriger Schritt">Zurück</button>
+            <button type="button" class="btn-quiet btn-compact" id="btn-step-next" aria-label="Nächster Schritt">Weiter</button>
+            <label class="check-inline check-compact">
+              <input type="checkbox" id="chk-speech">
+              <span>Stimme</span>
+            </label>
+            <span class="step-counter" id="step-counter"></span>
+          </div>
+
+          <div class="slim-bar-right">
+            <div class="page-inline" id="page-strip" hidden>
+              <button type="button" class="btn-quiet btn-compact" id="btn-prev-page" aria-label="Vorherige Seite">Zurück</button>
+              <label class="page-select-wrap" for="page-select">
+                <span class="sr-only">Seite wählen</span>
+                <select id="page-select" aria-label="Seite wählen"></select>
+                <span id="page-count-label"></span>
+              </label>
+              <button type="button" class="btn-quiet btn-compact" id="btn-next-page" aria-label="Nächste Seite">Weiter</button>
             </div>
-            <p class="page-caption" id="page-caption"></p>
+
+            <button type="button" class="btn-quiet btn-compact mobile-sheet-trigger" id="btn-open-sheet" hidden>
+              Hinweise öffnen
+            </button>
+
+            <details class="tools-menu" id="tools-menu">
+              <summary class="btn-quiet btn-compact">Werkzeuge</summary>
+              <div class="tools-panel">
+                <button type="button" class="tools-action" id="btn-mode-listen">Ohne Seitenbild hören</button>
+                <input type="file" id="report-file-input" accept="application/json,.json" class="sr-only">
+                <button type="button" class="tools-action" id="btn-load-report">Bericht laden (report.json)</button>
+                <button type="button" class="tools-action" id="btn-back-start">Andere PDF öffnen</button>
+              </div>
+            </details>
           </div>
         </div>
 
-        <div class="script-pane" aria-labelledby="script-heading">
-          <div class="script-head">
-            <h2 id="script-heading">Vorleseskript</h2>
-            <p class="script-sub" id="script-lang-note"></p>
+        <!-- Schlanke Dokumentzeile direkt unter der Steuerleiste -->
+        <div class="doc-strip">
+          <h1 id="doc-title" class="doc-heading-slim"></h1>
+          <p id="doc-sub" class="doc-sub-slim"></p>
+        </div>
+
+        <p class="reveal-banner" id="reveal-banner" hidden></p>
+        <p class="notice-line" id="workshop-notice" hidden></p>
+        <p class="error-text" id="workshop-error" role="alert" hidden></p>
+
+        <!-- Arbeitsfläche: Seite immer im Blick, Skript folgt der Stimme -->
+        <div class="workbench" id="workbench">
+          <div class="stage-pane" aria-labelledby="stage-heading">
+            <h2 id="stage-heading" class="sr-only">Seitenbild mit Lesefaden</h2>
+            <div class="page-frame" id="page-frame">
+              <div class="page-canvas-wrap" id="page-canvas-wrap">
+                <img id="page-image" alt="" decoding="async">
+                <svg id="reading-thread-svg" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <p class="page-caption" id="page-caption"></p>
+            </div>
+            <!-- Auf dem Smartphone: aktuelle Zeile direkt unter dem Seitenbild -->
+            <div class="mobile-current-line" id="mobile-current-line" aria-live="polite">
+              <span class="mobile-line-cue" id="mobile-line-cue"></span>
+              <span class="mobile-line-text" id="mobile-line-text">Tippen Sie auf «Abspielen», um zu hören.</span>
+            </div>
           </div>
 
-          <div id="doc-level-block" class="doc-level-block" hidden></div>
+          <div class="script-pane" aria-labelledby="script-heading">
+            <div class="script-head">
+              <h2 id="script-heading">Vorleseskript</h2>
+              <p class="script-sub" id="script-lang-note"></p>
+            </div>
 
-          <ol class="script-list" id="script-list"></ol>
+            <div id="doc-level-block" class="doc-level-block" hidden></div>
 
-          <div id="table-explorer" class="table-explorer" hidden></div>
+            <ol class="script-list" id="script-list"></ol>
 
-          <div id="page-extras" class="page-extras" hidden></div>
+            <div id="table-explorer" class="table-explorer" hidden></div>
 
-          <div id="apply-bar" class="apply-bar" hidden>
-            <div class="apply-summary" id="apply-summary"></div>
-            <button type="button" class="btn-primary" id="btn-apply">Ausgewählte Änderungen übernehmen</button>
+            <div id="page-extras" class="page-extras" hidden></div>
+
+            <div id="apply-bar" class="apply-bar" hidden>
+              <div class="apply-summary" id="apply-summary"></div>
+              <button type="button" class="btn-primary" id="btn-apply">Ausgewählte Änderungen übernehmen</button>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Smartphone-Sheet für Hinweise und Entscheidungen -->
+      <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+      <div class="findings-sheet" id="findings-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+        <div class="sheet-head">
+          <h2 id="sheet-title">Hinweise und Entscheidungen</h2>
+          <button type="button" class="btn-quiet btn-compact" id="btn-close-sheet">Schliessen</button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+        <div class="sheet-foot" id="sheet-foot">
+          <span class="apply-summary" id="sheet-apply-summary"></span>
+          <button type="button" class="btn-primary btn-compact" id="btn-sheet-apply">Übernehmen</button>
         </div>
       </div>
     </section>
@@ -152,37 +214,107 @@
     <section id="view-compare" class="view" aria-labelledby="compare-heading" hidden>
       <div class="doc-bar">
         <div class="doc-meta">
-          <h1 id="compare-heading" class="doc-heading">Den Unterschied hören</h1>
+          <h1 id="compare-heading" class="doc-heading">Der Unterschied</h1>
           <p id="compare-sub" class="doc-sub"></p>
         </div>
         <div class="doc-controls">
+          <div class="compare-player-page" id="compare-page-controls" hidden>
+            <label for="compare-page-select">Seite:</label>
+            <select id="compare-page-select"></select>
+          </div>
           <button type="button" class="btn-quiet" id="btn-return-workshop">Zurück zur Werkstatt</button>
         </div>
       </div>
 
-      <!-- Ein Abspielknopf, der zwischen Vorher und Nachher umschaltet -->
-      <div class="compare-player" role="region" aria-label="Vergleich abspielen">
-        <div class="compare-player-main">
-          <button type="button" class="btn-primary" id="btn-compare-play">Vorher abspielen</button>
-          <button type="button" class="btn-quiet" id="btn-compare-stop" disabled>Stopp</button>
-          <span class="compare-active-label" id="compare-active-label">Bereit. Der Knopf wechselt zwischen Vorher und Nachher.</span>
+      <!-- Zuerst nur die geänderte Stelle: wie sie klang und wie sie jetzt klingt -->
+      <section class="diff-hero" aria-labelledby="diff-hero-heading">
+        <div class="diff-hero-top">
+          <h2 id="diff-hero-heading" class="diff-hero-title">Nur die geänderte Stelle</h2>
+          <div class="diff-hero-actions">
+            <button type="button" class="btn-primary" id="btn-compare-pair">Vorher und Nachher nacheinander hören</button>
+            <button type="button" class="btn-quiet" id="btn-compare-stop" disabled>Stopp</button>
+            <label class="check-inline check-compact">
+              <input type="checkbox" id="chk-compare-speech">
+              <span>Stimme</span>
+            </label>
+          </div>
         </div>
-        <div class="compare-player-page" id="compare-page-controls" hidden>
-          <label for="compare-page-select">Seite:</label>
-          <select id="compare-page-select"></select>
-        </div>
-      </div>
+        <p class="compare-active-label" id="compare-active-label">Hören Sie zuerst die ursprüngliche Fassung, danach direkt die reparierte Fassung.</p>
 
-      <div class="compare-columns">
-        <article class="compare-col" id="compare-col-before" aria-labelledby="compare-before-title">
-          <h2 id="compare-before-title" class="compare-col-title">Vorher (Original)</h2>
-          <ol class="compare-script" id="compare-script-before"></ol>
-        </article>
-        <article class="compare-col compare-col-after" id="compare-col-after" aria-labelledby="compare-after-title">
-          <h2 id="compare-after-title" class="compare-col-title">Nachher (Repariert)</h2>
-          <ol class="compare-script" id="compare-script-after"></ol>
-        </article>
-      </div>
+        <div class="diff-pair">
+          <article class="diff-card diff-card-before" id="diff-card-before" aria-labelledby="diff-before-label">
+            <h3 id="diff-before-label" class="diff-card-label">So klang es vorher</h3>
+            <ol class="diff-lines" id="diff-lines-before"></ol>
+          </article>
+          <article class="diff-card diff-card-after" id="diff-card-after" aria-labelledby="diff-after-label">
+            <h3 id="diff-after-label" class="diff-card-label">So klingt es jetzt</h3>
+            <ol class="diff-lines" id="diff-lines-after"></ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- Der Faden entwirrt sich vor den Augen (bei reduzierter Bewegung nebeneinander) -->
+      <section class="untangle-section" id="untangle-section" aria-labelledby="untangle-heading">
+        <div class="untangle-head">
+          <div>
+            <h2 id="untangle-heading" class="section-rule-tight">Der Lesefaden nach der Reparatur</h2>
+            <p class="untangle-summary" id="untangle-summary"></p>
+          </div>
+          <div class="untangle-controls">
+            <button type="button" class="btn-quiet btn-compact" id="btn-replay-untangle">Faden entwirren</button>
+            <button type="button" class="btn-quiet btn-compact" id="btn-toggle-sidebyside" aria-pressed="false">Nebeneinander</button>
+          </div>
+        </div>
+
+        <!-- Animierte Einzelansicht -->
+        <div class="untangle-single" id="untangle-single">
+          <div class="page-frame untangle-frame">
+            <div class="page-canvas-wrap">
+              <img id="untangle-img" alt="" decoding="async">
+              <svg id="untangle-svg" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <p class="page-caption" id="untangle-caption"></p>
+          </div>
+        </div>
+
+        <!-- Nebeneinander-Ansicht (Standard bei reduzierter Bewegung) -->
+        <div class="untangle-sidebyside" id="untangle-sidebyside" hidden>
+          <div class="page-frame">
+            <p class="side-label">Vorher (Original)</p>
+            <div class="page-canvas-wrap">
+              <img id="side-img-before" alt="" decoding="async">
+              <svg id="side-svg-before" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <p class="page-caption" id="side-caption-before"></p>
+          </div>
+          <div class="page-frame">
+            <p class="side-label side-label-after">Nachher (Repariert)</p>
+            <div class="page-canvas-wrap">
+              <img id="side-img-after" alt="" decoding="async">
+              <svg id="side-svg-after" class="thread-svg" viewBox="0 0 1000 1414" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <p class="page-caption" id="side-caption-after"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vollständiger Vergleich bleibt einen Schritt entfernt -->
+      <details class="full-compare-details" id="full-compare-details">
+        <summary>Vollständigen Vergleich beider Skripte öffnen</summary>
+        <div class="compare-player" role="region" aria-label="Vollständigen Vergleich abspielen">
+          <button type="button" class="btn-quiet" id="btn-compare-play">Ganzes Skript: Vorher abspielen</button>
+        </div>
+        <div class="compare-columns">
+          <article class="compare-col" id="compare-col-before" aria-labelledby="compare-before-title">
+            <h3 id="compare-before-title" class="compare-col-title">Vorher (Original)</h3>
+            <ol class="compare-script" id="compare-script-before"></ol>
+          </article>
+          <article class="compare-col compare-col-after" id="compare-col-after" aria-labelledby="compare-after-title">
+            <h3 id="compare-after-title" class="compare-col-title">Nachher (Repariert)</h3>
+            <ol class="compare-script" id="compare-script-after"></ol>
+          </article>
+        </div>
+      </details>
 
       <section class="proof-section" aria-labelledby="proof-heading">
         <h2 id="proof-heading" class="section-rule">Nachweis und Speichern</h2>

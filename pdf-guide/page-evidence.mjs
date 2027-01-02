@@ -366,7 +366,8 @@ export function inspectEvidence(core,document,pageBox,inventory) {
       });
       table.push({object:n.object,box:pageBox(p,n.box),role:name(n.role),id:cut(id,90),text:textOf(n,100),scopes,headers,spans});
     }
-    const missing=[...all.map(x=>x.e),...p.invisible.map(x=>x.item)].filter(e=>e.unreadable||e.unknownCount);
+    const missing=[...all.map(x=>x.e),...p.invisible.map(x=>x.item),...p.appearances.flatMap(a=>a.events)]
+      .filter(e=>e.unreadable||e.unknownCount);
     document.pages[p.n-1].evidence={scripts,media,
       alternatives:media.length?namedAlternatives.slice().sort((a,b)=>Math.abs(a.page-p.n)-Math.abs(b.page-p.n)).slice(0,4):[],
       ocr:invisibles,scanImages:images.map(g=>g.box).filter(Boolean),

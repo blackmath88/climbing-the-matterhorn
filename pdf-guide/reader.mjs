@@ -25,11 +25,46 @@ const labels = new Map([
   ['optional-content visibility is not interpreted','Die Sichtbarkeit von Ebenen wurde nicht ausgewertet.'],
   ['some visible text could not be decoded','Ein Teil des Textes konnte nicht gelesen werden.'],
   ['inline image stops interpretation of a stream','Ein eingebettetes Bild hat das Lesen eines Seitenabschnitts unterbrochen.'],
+  ['annotation appearance could not be read','Ein Anmerkungsbild konnte nicht vollständig gelesen werden.'],
 ]);
+
+// Ein Textbefehl ist kein Wort. Fasse nur direkt benachbarte Teile auf
+// derselben Zeile zusammen, und behalte gespeicherte Leerzeichen.
+function touching(a,b) {
+  if(a.kind!=='text'||b.kind!=='text'||!a.text||!b.text||!a.straight||!b.straight||
+     !a.exact||!a.box||a.order+1!==b.order||a.clipped!==b.clipped||a.lang!==b.lang||a.actual!==b.actual)return false;
+  const size=Math.min(a.size,b.size), gap=b.x-a.box[2];
+  return size>0&&Math.abs(a.y-b.y)<=size*.05&&gap>=-size*.20&&gap<=size*.12;
+}
+function nextLine(a,b) {
+  return a.kind==='text'&&b.kind==='text'&&a.exact&&a.straight&&b.straight&&
+    a.lang===b.lang&&a.actual===b.actual&&a.clipped===b.clipped&&a.box&&b.box&&
+    b.y<a.y-a.size*.65&&b.y>a.y-a.size*2.35&&b.x<=a.x+a.size*.2&&
+    b.x<a.box[2]-a.size&&Math.abs(a.size-b.size)<=a.size*.1;
+}
+function runs(events,decorativeHyphen=()=>false) {
+  const groups=[];
+  let prev;
+  for(const event of events) {
+    const sameLine=prev&&touching(prev,event);
+    const wrap=prev&&!sameLine&&nextLine(prev,event)&&prev.order+1===event.order&&
+      /[\p{L}\p{M}]\u00ad?$/u.test(prev.text??'')&&/^\p{Ll}/u.test(event.text??'')&&
+      (prev.text.endsWith('\u00ad')||decorativeHyphen(prev));
+    if(sameLine||wrap) {
+      const last=groups.at(-1), a=last.box,b=event.box;
+      if(wrap&&last.text.endsWith('\u00ad'))last.text=last.text.slice(0,-1);
+      last.text+=event.text;
+      last.box=a&&b?[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]:a??b;
+    } else groups.push({kind:event.kind,text:event.text??null,box:event.box});
+    prev=event;
+  }
+  return groups;
+}
 
 export function read(file) {
   const core=readPDF(file), {get,catalog,root,stream,raw}=core;
-  const issues=new Set(core.issues.map(x=>labels.get(x)??'Ein Teil der PDF-Struktur konnte nicht zuverlässig ausgewertet werden.'));
+  const issues=new Set([...core.issues,...core.appearanceIssues].map(x=>
+    labels.get(x)??'Ein Teil der PDF-Struktur konnte nicht zuverlässig ausgewertet werden.'));
   if(!root) issues.add('Die PDF enthält keine Lesestruktur (Tags).');
   if(!core.pages.length) throw Error('Die PDF enthält keine Seiten.');
   function plain(x, depth=0, seen=new Set()) {
@@ -64,8 +99,23 @@ export function read(file) {
     ?? (xt?xml.match(new RegExp('\\s'+xt+'\\s*=\\s*(["\'])([^<]*?)\\1'))?.[2]:null);
   const title=xmpTitle?.trim()?decode(xmpTitle.trim()):pdfString(get(info?.['/Title']))||null;
   const pages=core.pages.map(p=>{
-    const summary=events=>({
-      text:events.filter(e=>e.kind==='text'&&e.text?.trim()).map(e=>e.text.trim()).join(' | '),
+    const hyphens=new Map();
+    for(const m of p.marks) if(m.artifact)for(const e of m.events) {
+      if(e.kind!=='text'||!e.straight||!/^[-\u00ad\u2010]$/u.test(e.text))continue;
+      const row=Math.round(e.y);
+      if(!hyphens.has(row))hyphens.set(row,[]);
+      hyphens.get(row).push(e);
+    }
+    const decorativeHyphen=e=>{
+      const row=Math.round(e.y),max=e.size*.15;
+      for(let y=row-1;y<=row+1;y++)if(hyphens.get(y)?.some(h=>
+        Math.abs(h.y-e.y)<=Math.min(.9,e.size*.07)&&Math.abs(h.x-e.box[2])<=max&&
+        Math.abs(h.size-e.size)<=max))return true;
+      return false;
+    };
+    const summary=(events,wrapped=false)=>({
+      text:runs(events,wrapped?decorativeHyphen:undefined)
+        .filter(e=>e.kind==='text'&&e.text?.trim()).map(e=>e.text.trim()).join(' | '),
       objects:events.filter(e=>e.kind!=='text').map(e=>e.kind),
     });
     const annotation=r=>{
@@ -74,11 +124,29 @@ export function read(file) {
         attributes:selected(d,['/Subtype','/Contents','/Lang','/T','/TU','/F','/StructParent','/FT','/Dest'])};
     };
     const annotations=p.annotations.map(annotation);
-    const roots=[];
+    const roots=[], continued=[];
     function walk(node, list, lang) {
       if(Object.hasOwn(node,'rawRole')) {
         const items=[];
         const language=node.ownLang||lang||null;
+        // Die Datei selbst bezeichnet den separat markierten Strich als weich.
+        // Die ursprünglichen Tags und Zitatanker bleiben unverändert.
+        for(let i=1;i+1<node.items.length;i++) {
+          const [left,mid,right]=node.items.slice(i-1,i+2);
+          if(!left.events||!right.events||left.page!==p.n||right.page!==p.n||
+             pdfString(get(mid.dict?.['/ActualText']))!=='\u00ad'||mid.items?.length!==1)continue;
+          const bridge=mid.items[0].events;
+          if(!bridge||bridge.length!==1)continue;
+          const [h]=bridge, a=left.events.at(-1),b=right.events[0];
+          if(!a||!b||!nextLine(a,b)||a.order+1!==h.order||h.order+1!==b.order||
+             !/^[-\u00ad\u2010]$/u.test(h.text??'')||Math.abs(h.y-a.y)>a.size*.08||
+             Math.abs(h.x-a.box[2])>a.size*.18)continue;
+          const start=runs(left.events).at(-1)?.text?.match(/[\p{L}\p{M}]+$/u)?.[0];
+          const end=runs(right.events)[0]?.text?.match(/^\p{Ll}[\p{L}\p{M}]*/u)?.[0];
+          if(start&&end)continued.push({id:node.object,text:start+end,
+            box:pageBox(p,[Math.min(a.box[0],b.box[0]),Math.min(a.box[1],b.box[1]),
+              Math.max(a.box[2],b.box[2]),Math.max(a.box[3],b.box[3])])});
+        }
         for(const child of node.items) walk(child,items,language);
         if(items.length||node.page===p.n||(p.n===1&&node.page==null&&node.items.length===0))
           list.push({kind:'tag',id:node.object,role:node.role,originalRole:node.rawRole,language,
@@ -87,16 +155,25 @@ export function read(file) {
       } else if(node.page===p.n) {
         if(node.missing) list.push({kind:'unresolved',mcid:node.mcid,box:null});
         else if(node.events) list.push({kind:'content',id:node.object,mcid:node.mcid,box:pageBox(p,node.box),
-          language:node.lang||lang||null,actualText:node.actual||null,...summary(node.events)});
+          language:node.lang||lang||null,actualText:node.actual||null,...summary(node.events,true)});
         else list.push({kind:'object',...annotation(node.object)});
       }
     }
     for(const n of core.nodes) if(!n.parent) walk(n,roots,core.lang);
-    const unmarked=p.unmarked.map(e=>({kind:e.kind,text:e.text??null,box:pageBox(p,e.box)}));
+    const unmarked=runs(p.unmarked).map(e=>({kind:e.kind,text:e.text??null,box:pageBox(p,e.box)}));
     const artifacts=p.marks.filter(m=>m.artifact).map(m=>({id:m.object,box:pageBox(p,m.box??get(m.props?.['/BBox'])),
       attributes:selected(m.props,['/Type','/Subtype','/BBox','/Attached']),...summary(m.events)}));
+    const detached=p.marks.filter(m=>!m.node&&!m.artifact&&m.events.length).map(m=>({
+      id:m.object,box:pageBox(p,m.box),actualText:m.actual||null,...summary(m.events),
+    }));
+    const appearanceText=p.appearances.map(a=>({
+      id:isRef(a.id)?a.id:null,box:pageBox(p,a.box),...summary(a.events),
+    })).filter(x=>x.text);
     const textOf=(n)=>n.items.flatMap(x=>x.events?summary(x.events).text:x.items?textOf(x):[]).filter(Boolean);
     return {number:p.n,language:p.lang,tree:roots,annotations,artifacts,unmarked,
+      ...(detached.length?{detached}:{}),
+      ...(continued.length?{continued}:{}),
+      ...(appearanceText.length?{appearanceText}:{}),
       headings:core.nodes.filter(n=>n.page===p.n&&/^\/H(?:\d+)?$/.test(n.role??'')).map(n=>({
         role:n.role,text:pdfString(n.dict['/ActualText'])||textOf(n).join(' | '),
       }))};

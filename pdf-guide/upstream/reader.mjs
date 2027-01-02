@@ -1,6 +1,8 @@
 import {resolve} from 'node:path';
 import {readQpdf} from '../../pdf-last-rules/lib/qpdf-json.mjs';
+import {standard} from '../../pdf-last-rules/lib/pdf.mjs';
 import {tokenize, cmap, pdfString, unicode} from './syntax.mjs';
+import {simpleFontDecoder} from './simple-font.mjs';
 import {localToolEnv} from '../providers.mjs';
 export {pdfString};
 
@@ -53,8 +55,9 @@ export function readJSON(json) {
   };
   const catalogRef = raw.trailer?.value?.['/Root'], catalog = get(catalogRef);
   if (!catalog || catalog['/Type'] !== '/Catalog') throw Error('missing PDF catalog');
-  const issues = new Set(), pages = [], marks = [], nodes = [], objects = [], fontCache = new Map();
+  const issues = new Set(), appearanceIssues=new Set(), pages = [], marks = [], nodes = [], objects = [], fontCache = new Map();
   const note = x => issues.add(x);
+  const noteAppearance=()=>appearanceIssues.add('annotation appearance could not be read');
   const root = get(catalog['/StructTreeRoot']);
   if(catalog['/OCProperties'])note('optional-content visibility is not interpreted');
   const parentTree = new Map(), numberSeen = new Set(), numberActive = new Set();
@@ -75,9 +78,14 @@ export function readJSON(json) {
   if (root?.['/ParentTree']) numberTree(root['/ParentTree']);
   const roleMap = get(root?.['/RoleMap']) ?? {};
   function mapped(role) {
-    if (/^\/H[1-9]\d*$/.test(role)) return role;
     const seen=new Set();
-    while (roleMap[role] && !seen.has(role)) { seen.add(role); role=roleMap[role]; }
+    // Eine unzulässige Zuordnung meldet die Dateiregel. Im Abriss darf sie
+    // die festgelegte Bedeutung der Standardrolle nicht überschreiben.
+    while(!standard.has(role)&&!/^\/H[1-9]\d*$/.test(role)&&!seen.has(role)) {
+      const next=get(roleMap[role]);
+      if(typeof next!=='string'||!next.startsWith('/'))break;
+      seen.add(role);role=next;
+    }
     return seen.has(role) ? null : role;
   }
   function inherited(r,key) {
@@ -93,14 +101,8 @@ export function readJSON(json) {
     const d=get(r) ?? {}, type=d['/Subtype'], enc=get(d['/Encoding']);
     let decode=null, width=()=>null;
     if (d['/ToUnicode']) {
-      try { decode=cmap(stream(d['/ToUnicode'])); } catch { /* do not guess */ }
-    } else if (type !== '/Type0' && (!enc || ['/WinAnsiEncoding','/MacRomanEncoding','/StandardEncoding'].includes(enc))
-      && !/(?:Symbol|ZapfDingbats)$/i.test(d['/BaseFont'] ?? '')) {
-      const td = enc === '/WinAnsiEncoding' ? new TextDecoder('windows-1252')
-        : enc === '/MacRomanEncoding' ? new TextDecoder('macintosh') : null;
-      decode=b=>!td && b.some(n=>n<32 || n>126 || n===39 || n===96) ? null
-        : Array.from(b,code=>({code,text:td ? td.decode(Uint8Array.of(code)) : String.fromCharCode(code)}));
-    }
+      try { decode=cmap(stream(d['/ToUnicode']),type==='/Type0'?null:1); } catch { /* do not guess */ }
+    } else if (type !== '/Type0') decode=simpleFontDecoder(d,enc,get);
     if (type === '/Type0' && enc === '/Identity-H') {
       const cid=get(arr(get(d['/DescendantFonts']))[0]) ?? {}, w=get(cid['/W']) ?? [], intervals=[];
       for (let i=0;i<w.length && intervals.length<10000;) {
@@ -133,10 +135,19 @@ export function readJSON(json) {
   }
   const scoped=new Map(), formCalls=new Map();
   const key=(page,scope,mcid)=>JSON.stringify([page,scope,mcid]);
-  function interpret(page, pieces, scope, resources, gs, outer, active) {
+  const notePage=note;
+  function interpret(page, pieces, scope, resources, gs, outer, active, appearance=null) {
+    const note=appearance?noteAppearance:notePage;
     if (active.size>40) throw Error('form recursion limit');
     const local=[], saved=[], args=[];
-    let tm=I,lm=I,textOpen=false,path=[],clip=false,pendingClip=false,budget=0;
+    let tm=I,lm=I,textOpen=false,points=[],pathBox=null,clip=false,pendingClip=false,budget=0;
+    const point=([x,y])=>{
+      if(points.length<9)points.push([x,y]);
+      if(!Number.isFinite(x)||!Number.isFinite(y))return;
+      if(!pathBox)pathBox=[x,y,x,y];
+      else {pathBox[0]=Math.min(pathBox[0],x);pathBox[1]=Math.min(pathBox[1],y);
+        pathBox[2]=Math.max(pathBox[2],x);pathBox[3]=Math.max(pathBox[3],y);}
+    };
     const all=()=>outer.concat(local);
     const emit = event => {
       if (++budget > 300000 || ++events > 1200000) throw Error('content event limit');
@@ -144,6 +155,7 @@ export function readJSON(json) {
       event.order=events; event.page=page.n; event.clipped=Boolean(clip || gs.clipped);
       event.lang=unicode(stack.findLast(x=>x.props?.['/Lang'])?.props?.['/Lang']);
       event.actual=unicode(stack.findLast(x=>x.props?.['/ActualText'])?.props?.['/ActualText']);
+      if(appearance){if(event.kind==='text')appearance.push(event);return;}
       const target=stack.findLast(x=>x.mcid!==null || x.artifact) ?? stack.at(-1);
       if (target) target.events.push(event);
       else page.unmarked.push(event);
@@ -178,6 +190,7 @@ export function readJSON(json) {
         bold:f.bold,color:gs.color,exact,unreadable,unknownCount,invisible,
         box:bounds(quad(transform,[0,gs.rise,advance,gs.rise+gs.size]))};
       if(invisible) {
+        if(appearance)return;
         const stack=all();
         const target=stack.findLast(x=>x.mcid!==null||x.artifact)??stack.at(-1);
         if(++events>1200000) throw Error('content event limit');
@@ -238,9 +251,10 @@ export function readJSON(json) {
           const mark={tag:a[0],props,mcid:Number.isInteger(props?.['/MCID'])?props['/MCID']:null,
             artifact:a[0]==='/Artifact',page:page.n,pageRef:page.ref,scope,stream:r,ordinal:++ordinal,
             events:[],children:[],object:`${r}#${ordinal}`};
-          local.at(-1)?.children.push(mark); local.push(mark); marks.push(mark); page.marks.push(mark);
+          local.at(-1)?.children.push(mark); local.push(mark);
+          if(!appearance){marks.push(mark);page.marks.push(mark);}
           if (local.length>128) throw Error('marked-content nesting limit');
-          if (mark.mcid!==null) {
+          if (!appearance&&mark.mcid!==null) {
             const k=key(page.ref,scope,mark.mcid);
             if (!scoped.has(k)) scoped.set(k,[]);
             scoped.get(k).push(mark);
@@ -250,36 +264,62 @@ export function readJSON(json) {
           const id=get(resources?.['/XObject'])?.[a[0]], d=get(id);
           if(d?.['/Subtype']==='/Form') {
             if(active.has(id)) throw Error('cyclic form XObject: '+id);
-            formCalls.set(id,(formCalls.get(id)??0)+1);
+            if(!appearance)formCalls.set(id,(formCalls.get(id)??0)+1);
             active.add(id);
             interpret(page,[{r:id,source:stream(id)}],id,get(d['/Resources'])??resources,
-              {...gs,ctm:mul(gs.ctm,get(d['/Matrix'])??I),clipped:clip||gs.clipped},all(),active);
+              {...gs,ctm:mul(gs.ctm,get(d['/Matrix'])??I),clipped:clip||gs.clipped},all(),active,appearance);
             active.delete(id);
           } else if(d?.['/Subtype']==='/Image') emit({kind:'image',object:id,box:bounds(quad(gs.ctm,[0,0,1,1]))});
           else note('unresolved or unsupported XObject');
         } else if(op==='re' && a.length===4) {
-          path.push(...quad(gs.ctm,[a[0],a[1],a[0]+a[2],a[1]+a[3]]));
+          for(const pt of quad(gs.ctm,[a[0],a[1],a[0]+a[2],a[1]+a[3]]))point(pt);
         } else if (['m','l','c','v','y'].includes(op)) {
-          for(let i=0;i<a.length;i+=2) path.push(xy(gs.ctm,a[i],a[i+1]));
+          for(let i=0;i<a.length;i+=2) point(xy(gs.ctm,a[i],a[i+1]));
         } else if(op==='W'||op==='W*') pendingClip=true;
         else if (/^(?:n|S|s|f\*?|F|[Bb]\*?)$/.test(op)) {
-          if(op!=='n' && path.length) emit({kind:'path',color:gs.color,box:bounds(path),paint:op,
-            points:path.length<=8?path:undefined});
+          if(op!=='n' && points.length) emit({kind:'path',color:gs.color,box:pathBox,paint:op,
+            points:points.length<=8?points:undefined});
           if(pendingClip) {clip=true;pendingClip=false;}
-          path=[];
+          points=[];pathBox=null;
         } else if (op==='sh') emit({kind:'shading',box:null});
-        if (path.length>20000) throw Error('path coordinate limit');
       }
     }
     if (local.length) note('unclosed marked-content sequence');
   }
   let events=0;
+  const graphicsState=ctm=>({ctm,font:null,size:0,leading:0,cs:0,ws:0,h:1,rise:0,render:0,color:['g',0]});
+  const vector=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
   for (const p of pages) {
     const contents=json.pages[p.n-1].contents;
     if(!Array.isArray(contents)) throw Error('invalid Contents listing');
-    p.unmarked=[];p.invisible=[];
+    p.unmarked=[];p.invisible=[];p.appearances=[];
     interpret(p,contents.map(r=>({r,source:stream(r)})),p.ref,inherited(p.ref,'/Resources'),
-      {ctm:I,font:null,size:0,leading:0,cs:0,ws:0,h:1,rise:0,render:0,color:['g',0]},[],new Set());
+      graphicsState(I),[],new Set());
+  }
+  // Das normale Erscheinungsbild einer Anmerkung ist kein Teil ihres Seiten-
+  // Inhaltsstroms. Es kann trotzdem Text zeichnen, auch in verschachtelten Forms.
+  for(const p of pages)for(const r of p.annotations) {
+    const annot=get(r), rect=get(annot?.['/Rect']);
+    if(!vector(rect,4)||(get(annot?.['/F'])&(2|32)))continue;
+    const [x0,y0,x1,y1]=bounds(quad(I,rect));
+    if(x1<=p.box[0]||y1<=p.box[1]||x0>=p.box[2]||y0>=p.box[3]||x1===x0||y1===y0)continue;
+    const normal=get(annot?.['/AP'])?.['/N'], state=get(annot?.['/AS']);
+    const id=entry(normal)?.stream?normal:typeof state==='string'?get(normal)?.[state]:null;
+    const d=get(id);
+    if(!id||d?.['/Subtype']!=='/Form')continue;
+    const box=get(d['/BBox']), matrix=get(d['/Matrix'])??I;
+    if(!vector(box,4)||!vector(matrix,6)){noteAppearance();continue;}
+    const transformed=bounds(quad(matrix,box));
+    if(!transformed)continue;
+    const [a,b,c,e]=transformed;
+    if(c<=a||e<=b)continue;
+    const sx=(x1-x0)/(c-a),sy=(y1-y0)/(e-b);
+    const fit=[sx,0,0,sy,x0-a*sx,y0-b*sy], text=[];
+    try {
+      interpret(p,[{r:id,source:stream(id)}],id,get(d['/Resources'])??inherited(p.ref,'/Resources'),
+        graphicsState(mul(fit,matrix)),[],new Set([id]),text);
+      if(text.length)p.appearances.push({id:r,box:[x0,y0,x1,y1],events:text});
+    } catch {noteAppearance();}
   }
   const seen=new Set();
   function walk(k,parent,pg,depth=0) {
@@ -350,6 +390,6 @@ export function readJSON(json) {
     const classMap=get(root?.['/ClassMap']);
     return [...resolveAttrs(n.dict['/A']),...arr(get(n.dict['/C'])).flatMap(c=>resolveAttrs(classMap?.[c]))];
   };
-  return {pages,nodes,marks,objects,issues:[...issues],lang:pdfString(catalog['/Lang']),titleSource,attributes,
+  return {pages,nodes,marks,objects,issues:[...issues],appearanceIssues:[...appearanceIssues],lang:pdfString(catalog['/Lang']),titleSource,attributes,
     hasInteractiveForm:!!catalog['/AcroForm'], catalog, root, get, stream, parentTree, raw};
 }
